@@ -1,0 +1,5 @@
+Tactics4IWD2EE/backup/
+*.DEBUG
+*.zip
+Thumbs.db
+.DS_Store

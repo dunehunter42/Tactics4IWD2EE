@@ -1,0 +1,358 @@
+IF
+  !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
+THEN RESPONSE #100
+  SetGlobalTimer("I2TPA_PreBuff","LOCALS",24000)
+  ReallyForceSpell(Myself,WIZARD_ARMOR)
+  ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_EVIL)
+  ReallyForceSpell(Myself,WIZARD_STONESKIN)
+  ReallyForceSpell(Myself,WIZARD_STRENGTH)  // SPWI214.SPL (Ox's Fortitude)
+  ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
+END
+
+IF
+  CreatureHidden(Myself)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_IRON_BODY)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
+END
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("I2TPA_Seen","LOCALS")
+THEN RESPONSE #100
+  SetGlobalTimer("I2TPA_Seen","LOCALS",2400)
+  ReallyForceSpell(Myself,WIZARD_SHIELD)
+  // v0.4 duplicate removed: WIZARD_MIRROR_IMAGE
+  ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+  ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+  // v0.4 duplicate removed: WIZARD_GLOBE_OF_INVULNERABILITY
+  ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+  ReallyForceSpell(Myself,WIZARD_AEGIS)
+  ReallyForceSpell(Myself,WIZARD_FIRESHIELD_RED)
+  ReallyForceSpell(Myself,WIZARD_FIRESHIELD_BLUE)
+END
+IF
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,4,LESS_THAN)
+  HaveSpell(WIZARD_MALAVONS_RAGE)
+  LevelInClassGT(Myself,12,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(Myself,WIZARD_MALAVONS_RAGE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,7,LESS_THAN)
+  HaveSpell(WIZARD_PRISMATIC_SPRAY)
+  LevelInClassGT(Myself,12,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_PRISMATIC_SPRAY)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_SUMMON_MONSTER_IX)
+  LevelInClassGT(Myself,16,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Monster_IX","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Monster_IX","LOCALS",35)
+    Spell(LastMarkedObject,WIZARD_SUMMON_MONSTER_IX)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  HaveSpell(WIZARD_SUMMON_MONSTER_IX)
+  LevelInClassGT(Myself,16,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Monster_IX","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Monster_IX","LOCALS",35)
+    Spell(Myself,WIZARD_SUMMON_MONSTER_IX)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,3,MAGICDAMAGERESISTANCE)
+  !CheckSpellState(LastMarkedObject,SHIELD)
+  HaveSpellRES("USWI652")
+  LevelInClassGT(Myself,10,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Missile_Storm","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Missile_Storm","LOCALS",18)
+    SpellRES("USWI652",LastMarkedObject)  // ~Isaac's Greater Missile Storm~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,50,RESISTFIRE)
+  LevelGT(LastMarkedObject,17)
+  HaveSpell(WIZARD_METEOR_SWARM)
+  LevelInClassGT(Myself,16,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_METEOR_SWARM)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,50,MAGICDAMAGERESISTANCE)
+  HaveSpell(WIZARD_ABI_DALZIMS_HORRID_WILTING)
+  LevelInClassGT(Myself,14,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_ABI_DALZIMS_HORRID_WILTING)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckSpellState(Myself,PROTECTION_FROM_EVIL)
+  HaveSpell(WIZARD_SUMMON_FIEND)
+  LevelInClassGT(Myself,14,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_SUMMON_FIEND)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckSpellState(Myself,PROTECTION_FROM_EVIL)
+  HaveSpell(WIZARD_GATE)
+  LevelInClassGT(Myself,16,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_GATE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,8,MAGICDAMAGERESISTANCE)
+  !CheckSpellState(LastMarkedObject,SHIELD)
+  HaveSpell(WIZARD_MORDENKAINENS_FORCE_MISSILES)
+  LevelInClassGT(Myself,6,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_MORDENKAINENS_FORCE_MISSILES)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !StateCheck(LastMarkedObject,STATE_STONE_DEATH)
+  !CheckSpellState(LastMarkedObject,PROTECTION_FROM_PETRIFICATION)
+  HaveSpell(WIZARD_FLESH_TO_STONE)
+  LevelInClassGT(Myself,10,MAGE)
+  !GlobalTimerNotExpired("US_Flesh_To_Stone","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Flesh_To_Stone","LOCALS",24)
+    Spell(LastMarkedObject,WIZARD_FLESH_TO_STONE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !StateCheck(LastMarkedObject,STATE_STONE_DEATH)
+  !CheckSpellState(LastMarkedObject,PROTECTION_FROM_PETRIFICATION)
+  HaveSpell(WIZARD_FLESH_TO_STONE)
+  LevelInClassGT(Myself,10,MAGE)
+  !GlobalTimerNotExpired("US_Flesh_To_Stone","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Flesh_To_Stone","LOCALS",24)
+    Spell(LastMarkedObject,WIZARD_FLESH_TO_STONE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !StateCheck(LastMarkedObject,STATE_STONE_DEATH)
+  !CheckSpellState(LastMarkedObject,PROTECTION_FROM_PETRIFICATION)
+  HaveSpell(WIZARD_FLESH_TO_STONE)
+  LevelInClassGT(Myself,10,MAGE)
+  !GlobalTimerNotExpired("US_Flesh_To_Stone","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Flesh_To_Stone","LOCALS",24)
+    Spell(LastMarkedObject,WIZARD_FLESH_TO_STONE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !StateCheck(LastMarkedObject,STATE_STONE_DEATH)
+  !CheckSpellState(LastMarkedObject,PROTECTION_FROM_PETRIFICATION)
+  HaveSpell(WIZARD_FLESH_TO_STONE)
+  LevelInClassGT(Myself,10,MAGE)
+  !GlobalTimerNotExpired("US_Flesh_To_Stone","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Flesh_To_Stone","LOCALS",24)
+    Spell(LastMarkedObject,WIZARD_FLESH_TO_STONE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,25,RESISTELECTRICITY)
+  HaveSpell(WIZARD_LIGHTNING_BOLT)
+  LevelInClassGT(Myself,4,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_LIGHTNING_BOLT)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,3,MAGICDAMAGERESISTANCE)
+  !CheckSpellState(LastMarkedObject,SHIELD)
+  HaveSpell(WIZARD_MAGIC_MISSILE)
+  LevelInClassGT(Myself,0,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_MAGIC_MISSILE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    RunAwayFromNoLeaveArea(LastMarkedObject,30)
+END
+
+
+
+
+
+
+

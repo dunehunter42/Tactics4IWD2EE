@@ -1,0 +1,287 @@
+IF
+  !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
+THEN RESPONSE #100
+  SetGlobalTimer("I2TPA_PreBuff","LOCALS",24000)
+  ReallyForceSpellRES("USPR156",Myself) // Lesser Entropy Shield (IWD2EE)
+  ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)
+  ReallyForceSpell(Myself,WIZARD_STRENGTH)  // SPWI214.SPL (Ox's Fortitude)
+  ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
+  ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+    ReallyForceSpell(Myself,CLERIC_STORM_SHELL)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,6,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_MINOR_ELEMENTAL_BARRIER)
+END
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("I2TPA_Seen","LOCALS")
+THEN RESPONSE #100
+  SetGlobalTimer("I2TPA_Seen","LOCALS",2400)
+  // v0.4 duplicate removed: CLERIC_ARMOR_OF_FAITH
+  ReallyForceSpell(Myself,CLERIC_AID)
+  ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
+  ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+  ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+END
+IF
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  LevelInClassGT(Myself,18,CLERIC)
+  !GlobalTimerNotExpired("US_Auril_Domain_9","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Auril_Domain_9","LOCALS",2400)
+    SpellNoDecRES("USIP951",Myself)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,20,RESISTCOLD)
+  LevelInClassGT(Myself,18,CLERIC)
+  !GlobalTimerNotExpired("US_Auril_Domain_7","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Auril_Domain_7","LOCALS",2400)
+    SpellNoDecRES("USIP751",Myself)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,LESS_THAN)
+  CheckStatLT(LastMarkedObject,15,RESISTCOLD)
+  LevelInClassGT(Myself,8,CLERIC)
+  !GlobalTimerNotExpired("US_Auril_Domain_5","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Auril_Domain_5","LOCALS",2400)
+    SpellNoDecRES("USIW504",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  NumInPartyLT(3)
+  See(NearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,40,RESISTCOLD)
+  LevelInClassGT(Myself,10,CLERIC)
+  !GlobalTimerNotExpired("US_Auril_Domain_6","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Auril_Domain_6","LOCALS",2400)
+    SpellNoDecRES("USIW612",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FarthestEnemyOf(Myself),0)
+  IEex_LuaTrigger("return IEex_MatchAOE(2,200,{['pconly'] = true, ['stat'] = {{15,15,2}}, ['opcode'] = 12, ['spell'] = 'USIW404'})")
+  LevelInClassGT(Myself,6,CLERIC)
+  !GlobalTimerNotExpired("US_Auril_Domain_4","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  Or(2)
+    !GlobalTimerNotExpired("US_Ice_Storm_Sync","GLOBAL")
+    IsHeartOfFuryModeOn()
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Auril_Domain_4","LOCALS",2400)
+    SetGlobalTimer("US_Ice_Storm_Sync","GLOBAL",14)
+    SpellNoDecRES("USIW404",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,10,RESISTCOLD)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  LevelInClassGT(Myself,4,CLERIC)
+  !GlobalTimerNotExpired("US_Auril_Domain_3","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Auril_Domain_3","LOCALS",2400)
+    SpellNoDecRES("USIW318",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,10,RESISTCOLD)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  LevelInClassGT(Myself,4,CLERIC)
+  !GlobalTimerNotExpired("US_Auril_Domain_3","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Auril_Domain_3","LOCALS",2400)
+    SpellNoDecRES("USIW318",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,10,RESISTCOLD)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  LevelInClassGT(Myself,4,CLERIC)
+  !GlobalTimerNotExpired("US_Auril_Domain_3","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Auril_Domain_3","LOCALS",2400)
+    SpellNoDecRES("USIW318",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  False()
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  LevelInClassGT(Myself,0,CLERIC)
+  !GlobalTimerNotExpired("US_Auril_Domain_1","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Auril_Domain_1","LOCALS",2400)
+    SpellNoDecRES("USIP428",Myself)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FarthestEnemyOf(Myself),0)
+  IEex_LuaTrigger("return IEex_MatchAOE(1,200,{['pconly'] = true, ['stat'] = {{15,15,2}}, ['opcode'] = 12, ['spell'] = 'USIW404'})")
+  LevelInClassGT(Myself,6,CLERIC)
+  !GlobalTimerNotExpired("US_Auril_Domain_4","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  Or(2)
+    !GlobalTimerNotExpired("US_Ice_Storm_Sync","GLOBAL")
+    IsHeartOfFuryModeOn()
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Auril_Domain_4","LOCALS",2400)
+    SetGlobalTimer("US_Ice_Storm_Sync","GLOBAL",14)
+    SpellNoDecRES("USIW404",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FarthestEnemyOf(Myself),0)
+  IEex_LuaTrigger("return IEex_MatchAOE(2,200,{['stat'] = {{15,10,2}}, ['opcode'] = 12, ['spell'] = 'USIW220'})")
+  LevelInClassGT(Myself,2,CLERIC)
+  !GlobalTimerNotExpired("US_Auril_Domain_2","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Auril_Domain_2","LOCALS",2400)
+    SpellNoDecRES("USIW220",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_HOLD_PERSON)
+  LevelInClassGT(Myself,2,CLERIC)
+  General(LastMarkedObject,HUMANOID)
+  !CheckSpellState(LastMarkedObject,FREE_ACTION)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_HOLD_PERSON)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_CLOUD_OF_PESTILENCE)
+  LevelInClassGT(Myself,6,CLERIC)
+  LevelInClass(LastMarkedObject,0,PALADIN)
+  !General(LastMarkedObject,UNDEAD)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SpellRES("SPPR417",LastMarkedObject)  // ~Cloud of Pestilence~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+
+
+
+
+
+
