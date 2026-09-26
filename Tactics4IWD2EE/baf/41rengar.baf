@@ -2,11 +2,9 @@ IF
   !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
 THEN RESPONSE #100
   SetGlobalTimer("I2TPA_PreBuff","LOCALS",24000)
-  ReallyForceSpellRES("USPR156",Myself) // Lesser Entropy Shield (IWD2EE)
   ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)
   ReallyForceSpell(Myself,WIZARD_STRENGTH)  // SPWI214.SPL (Ox's Fortitude)
   ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
-  ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
 END
 
 IF
@@ -42,8 +40,12 @@ THEN
     ReallyForceSpell(Myself,CLERIC_BLESS)
     ReallyForceSpell(Myself,CLERIC_DRAW_UPON_HOLY_MIGHT)
     ReallyForceSpell(Myself,WIZARD_DEATH_ARMOR)
-    ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
     ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+    // Tactics4IWD2EE: merged combat buffs
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_AID)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
 END
 
 IF
@@ -58,20 +60,13 @@ THEN
     ReallyForceSpell(Myself,CLERIC_BLESS)
     ReallyForceSpell(Myself,CLERIC_DRAW_UPON_HOLY_MIGHT)
     ReallyForceSpell(Myself,WIZARD_DEATH_ARMOR)
+    // Tactics4IWD2EE: merged combat buffs
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_AID)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
 END
 
-
-IF
-  See(NearestEnemyOf(Myself),0)
-  !GlobalTimerNotExpired("I2TPA_Seen","LOCALS")
-THEN RESPONSE #100
-  SetGlobalTimer("I2TPA_Seen","LOCALS",2400)
-  ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
-  ReallyForceSpell(Myself,CLERIC_AID)
-  ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
-  ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
-  ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
-END
 IF
   GlobalTimerNotExpired("US_Prepare","LOCALS")
   HaveSpell(CLERIC_HOLY_POWER)

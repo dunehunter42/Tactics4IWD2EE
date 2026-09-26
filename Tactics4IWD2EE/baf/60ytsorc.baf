@@ -1,13 +1,3 @@
-IF
-  !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
-THEN RESPONSE #100
-  SetGlobalTimer("I2TPA_PreBuff","LOCALS",24000)
-  ReallyForceSpell(Myself,WIZARD_ARMOR)
-  ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_EVIL)
-  // v0.4 duplicate removed: WIZARD_STONESKIN
-  ReallyForceSpell(Myself,WIZARD_STRENGTH)  // SPWI214.SPL (Ox's Fortitude)
-  ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
-END
 
 IF
   LevelInClass(Myself,1,SORCERER)
@@ -269,6 +259,31 @@ THEN
     SetGlobal("US_Sorcerer_Level_9","LOCALS",5)
 END
 
+
+IF
+  !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
+THEN RESPONSE #100
+  SetGlobalTimer("I2TPA_PreBuff","LOCALS",24000)
+  IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
+  ReallyForceSpell(Myself,WIZARD_ARMOR)
+  IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
+  ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_EVIL)
+  // v0.4 duplicate removed: WIZARD_STONESKIN
+  IncrementGlobal("US_Sorcerer_Level_2","LOCALS",-1)
+  ReallyForceSpell(Myself,WIZARD_STRENGTH)  // SPWI214.SPL (Ox's Fortitude)
+END
+
+
+IF
+  LevelInClassGT(Myself,15,SORCERER)
+  !GlobalTimerNotExpired("I2TPA_PreBuff8","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff8","LOCALS",24000)
+    IncrementGlobal("US_Sorcerer_Level_8","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
+END
+
 IF
   See(NearestEnemyOf(Myself),0)
   LevelInClassGT(Myself,25,SORCERER)
@@ -288,6 +303,13 @@ THEN
     ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
     ReallyForceSpell(Myself,WIZARD_EXECUTIONERS_EYES)
     ReallyForceSpellRES("USES004",Myself)  // ~Epic Mage Armor~
+    // Tactics4IWD2EE: merged combat buffs
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    IncrementGlobal("US_Sorcerer_Level_7","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
 END
 
 IF
@@ -307,6 +329,13 @@ THEN
     ReallyForceSpell(Myself,WIZARD_STONESKIN)
     ReallyForceSpell(Myself,WIZARD_SPIRIT_ARMOR)
     ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+    // Tactics4IWD2EE: merged combat buffs
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    IncrementGlobal("US_Sorcerer_Level_7","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
 END
 
 IF
@@ -326,6 +355,13 @@ THEN
     ReallyForceSpell(Myself,WIZARD_STONESKIN)
     ReallyForceSpell(Myself,WIZARD_SPIRIT_ARMOR)
     ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+    // Tactics4IWD2EE: merged combat buffs
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    IncrementGlobal("US_Sorcerer_Level_7","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
 END
 
 IF
@@ -345,24 +381,15 @@ THEN
     ReallyForceSpell(Myself,WIZARD_HASTE)
     ReallyForceSpell(Myself,WIZARD_STONESKIN)
     ReallyForceSpell(Myself,WIZARD_SPIRIT_ARMOR)
+    // Tactics4IWD2EE: merged combat buffs
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    IncrementGlobal("US_Sorcerer_Level_7","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
 END
 
-
-IF
-  See(NearestEnemyOf(Myself),0)
-  !GlobalTimerNotExpired("I2TPA_Seen","LOCALS")
-THEN RESPONSE #100
-  SetGlobalTimer("I2TPA_Seen","LOCALS",2400)
-  // v0.4 duplicate removed: WIZARD_SHIELD
-  // v0.4 duplicate removed: WIZARD_MIRROR_IMAGE
-  ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
-  // v0.4 duplicate removed: WIZARD_IMPROVED_HASTE
-  ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
-  ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
-  ReallyForceSpell(Myself,WIZARD_AEGIS)
-  ReallyForceSpell(Myself,WIZARD_FIRESHIELD_RED)
-  ReallyForceSpell(Myself,WIZARD_FIRESHIELD_BLUE)
-END
 IF
   GlobalTimerNotExpired("US_Prepare","LOCALS")
   !StateCheck(Myself,STATE_MIRRORIMAGE)

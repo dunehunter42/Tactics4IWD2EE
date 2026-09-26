@@ -1,24 +1,12 @@
 IF
   !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
-  LevelInClassLT(Myself,7,MAGE)
-THEN RESPONSE #100
-  SetGlobalTimer("I2TPA_PreBuff","LOCALS",24000)
-  ReallyForceSpell(Myself,WIZARD_ARMOR)
-  ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_EVIL)
-  ReallyForceSpell(Myself,WIZARD_STONESKIN)
-  ReallyForceSpell(Myself,WIZARD_STRENGTH)  // SPWI214.SPL (Ox's Fortitude)
-END
-
-
-IF
-  !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
-  LevelInClassGT(Myself,6,MAGE)
 THEN RESPONSE #100
   SetGlobalTimer("I2TPA_PreBuff","LOCALS",24000)
   ReallyForceSpell(Myself,WIZARD_ARMOR)
   ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_EVIL)
   ReallyForceSpell(Myself,WIZARD_STRENGTH)  // SPWI214.SPL (Ox's Fortitude)
 END
+
 
 IF
   NumberOfTimesTalkedTo(0)

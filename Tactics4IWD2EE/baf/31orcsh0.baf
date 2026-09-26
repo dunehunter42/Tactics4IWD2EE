@@ -24,6 +24,11 @@ THEN
     ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
     SetGlobalTimer("US_Gruumsh_Domain_7","LOCALS",2400)
     ReallyForceSpellRES("USIP729",Myself)  // ~Aura of Vitality~
+    // Tactics4IWD2EE: merged combat buffs
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_AID)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
 END
 
 IF
@@ -39,6 +44,11 @@ THEN
     ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
     SetGlobalTimer("US_Gruumsh_Domain_7","LOCALS",2400)
     ReallyForceSpellRES("USIP729",Myself)  // ~Aura of Vitality~
+    // Tactics4IWD2EE: merged combat buffs
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_AID)
+    ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
 END
 
 IF
@@ -52,6 +62,12 @@ THEN
     ReallyForceSpell(Myself,CLERIC_PRAYER)
     ReallyForceSpell(Myself,CLERIC_RECITATION)
     ReallyForceSpell(Myself,CLERIC_STRENGTH_OF_ONE)
+    // Tactics4IWD2EE: merged combat buffs
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_AID)
+    ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
 END
 
 IF
@@ -64,6 +80,12 @@ THEN
     ReallyForceSpell(Myself,CLERIC_BLESS)
     ReallyForceSpell(Myself,CLERIC_CHANT)
     ReallyForceSpell(Myself,CLERIC_STRENGTH_OF_ONE)
+    // Tactics4IWD2EE: merged combat buffs
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_AID)
+    ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
 END
 
 IF
@@ -75,20 +97,14 @@ THEN
     SetGlobalTimer("US_Prepare","LOCALS",2400)
     ReallyForceSpell(Myself,CLERIC_BLESS)
     ReallyForceSpell(Myself,CLERIC_DRAW_UPON_HOLY_MIGHT)
+    // Tactics4IWD2EE: merged combat buffs
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_AID)
+    ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
 END
 
-
-IF
-  See(NearestEnemyOf(Myself),0)
-  !GlobalTimerNotExpired("I2TPA_Seen","LOCALS")
-THEN RESPONSE #100
-  SetGlobalTimer("I2TPA_Seen","LOCALS",2400)
-  ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
-  ReallyForceSpell(Myself,CLERIC_AID)
-  ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
-  ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
-  ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
-END
 IF
   GlobalTimerNotExpired("US_Prepare","LOCALS")
   LevelInClassGT(Myself,20,CLERIC)

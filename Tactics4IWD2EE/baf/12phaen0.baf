@@ -35,6 +35,8 @@ THEN
     ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
     ReallyForceSpell(Myself,WIZARD_STRENGTH)
     ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    // Tactics4IWD2EE: merged combat buffs
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
 END
 
 IF
@@ -46,17 +48,10 @@ THEN
     SetGlobalTimer("US_Prepare","LOCALS",2400)
     ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
     ReallyForceSpell(Myself,WIZARD_STRENGTH)
+    // Tactics4IWD2EE: merged combat buffs
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
 END
 
-
-IF
-  See(NearestEnemyOf(Myself),0)
-  !GlobalTimerNotExpired("I2TPA_Seen","LOCALS")
-THEN RESPONSE #100
-  SetGlobalTimer("I2TPA_Seen","LOCALS",2400)
-  ReallyForceSpell(Myself,WIZARD_SHIELD)
-  // v0.4 duplicate removed: WIZARD_MIRROR_IMAGE
-END
 IF
   GlobalTimerNotExpired("US_Prepare","LOCALS")
   HaveSpell(WIZARD_BLINK)

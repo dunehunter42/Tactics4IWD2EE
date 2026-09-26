@@ -64,6 +64,11 @@ THEN
     ReallyForceSpell(Myself,WIZARD_MASS_INVISIBILITY)
     ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
     ReallyForceSpellRES("USES004",Myself)  // ~Epic Mage Armor~
+    // Tactics4IWD2EE: merged combat buffs
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
 END
 
 IF
@@ -80,24 +85,13 @@ THEN
     ReallyForceSpell(Myself,WIZARD_STONESKIN)
     ReallyForceSpell(Myself,WIZARD_MASS_INVISIBILITY)
     ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
+    // Tactics4IWD2EE: merged combat buffs
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
 END
 
-
-IF
-  See(NearestEnemyOf(Myself),0)
-  !GlobalTimerNotExpired("I2TPA_Seen","LOCALS")
-THEN RESPONSE #100
-  SetGlobalTimer("I2TPA_Seen","LOCALS",2400)
-  // v0.4 duplicate removed: WIZARD_SHIELD
-  // v0.4 duplicate removed: WIZARD_MIRROR_IMAGE
-  ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
-  ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
-  ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
-  ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
-  ReallyForceSpell(Myself,WIZARD_AEGIS)
-  ReallyForceSpell(Myself,WIZARD_FIRESHIELD_RED)
-  ReallyForceSpell(Myself,WIZARD_FIRESHIELD_BLUE)
-END
 IF
   GlobalTimerNotExpired("US_Prepare","LOCALS")
   HaveSpell(WIZARD_MIRROR_IMAGE)

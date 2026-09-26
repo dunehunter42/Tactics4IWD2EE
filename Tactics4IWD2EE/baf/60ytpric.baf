@@ -22,6 +22,12 @@ THEN
     ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
     ReallyForceSpell(Myself,CLERIC_MAGIC_RESISTANCE)
     ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+    // Tactics4IWD2EE: merged combat buffs
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_AID)
+    ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+    ReallyForceSpellRES("USPR853",Myself) // Unholy Aura (IWD2EE)
 END
 
 IF
@@ -35,23 +41,14 @@ THEN
     ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
     ReallyForceSpell(Myself,CLERIC_MAGIC_RESISTANCE)
     ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+    // Tactics4IWD2EE: merged combat buffs
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_AID)
+    ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+    ReallyForceSpellRES("USPR853",Myself) // Unholy Aura (IWD2EE)
 END
 
-
-IF
-  See(NearestEnemyOf(Myself),0)
-  !GlobalTimerNotExpired("I2TPA_Seen","LOCALS")
-THEN RESPONSE #100
-  SetGlobalTimer("I2TPA_Seen","LOCALS",2400)
-  ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
-  ReallyForceSpell(Myself,CLERIC_AID)
-  ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
-  // v0.4 duplicate removed: CLERIC_FREE_ACTION
-  ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
-  // v0.4 duplicate removed: CLERIC_DIVINE_SHELL
-  ReallyForceSpellRES("USPR853",Myself) // Unholy Aura (IWD2EE)
-  ReallyForceSpell(Myself,WIZARD_AEGIS)
-END
 IF
   HPPercentLT(Myself,50)
   HaveSpell(CLERIC_CURE_CRITICAL_WOUNDS)

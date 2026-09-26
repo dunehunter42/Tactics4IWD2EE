@@ -1,12 +1,3 @@
-IF
-  !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
-THEN RESPONSE #100
-  SetGlobalTimer("I2TPA_PreBuff","LOCALS",24000)
-  ReallyForceSpell(Myself,WIZARD_ARMOR)
-  ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_EVIL)
-  ReallyForceSpell(Myself,WIZARD_STONESKIN)
-  ReallyForceSpell(Myself,WIZARD_STRENGTH)  // SPWI214.SPL (Ox's Fortitude)
-END
 
 IF
   LevelInClass(Myself,1,SORCERER)
@@ -268,6 +259,19 @@ THEN
     SetGlobal("US_Sorcerer_Level_9","LOCALS",5)
 END
 
+
+IF
+  !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
+THEN RESPONSE #100
+  SetGlobalTimer("I2TPA_PreBuff","LOCALS",24000)
+  IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
+  ReallyForceSpell(Myself,WIZARD_ARMOR)
+  IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
+  ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_EVIL)
+  IncrementGlobal("US_Sorcerer_Level_2","LOCALS",-1)
+  ReallyForceSpell(Myself,WIZARD_STRENGTH)  // SPWI214.SPL (Ox's Fortitude)
+END
+
 IF
   See(NearestEnemyOf(Myself),0)
   LevelInClassGT(Myself,15,SORCERER)
@@ -283,6 +287,9 @@ THEN
     ReallyForceSpell(Myself,WIZARD_MELFS_MINUTE_METEORS)
     ReallyForceSpell(Myself,WIZARD_EMOTION_HOPE)
     ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    // Tactics4IWD2EE: merged combat buffs
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_HASTE)
 END
 
 IF
@@ -298,6 +305,9 @@ THEN
     ReallyForceSpell(Myself,WIZARD_SHIELD)
     ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
     ReallyForceSpell(Myself,WIZARD_MELFS_MINUTE_METEORS)
+    // Tactics4IWD2EE: merged combat buffs
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_HASTE)
 END
 
 IF
@@ -311,20 +321,11 @@ THEN
     IncrementGlobal("US_Sorcerer_Level_2","LOCALS",-1)
     ReallyForceSpell(Myself,WIZARD_SHIELD)
     ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    // Tactics4IWD2EE: merged combat buffs
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_HASTE)
 END
 
-
-IF
-  See(NearestEnemyOf(Myself),0)
-  !GlobalTimerNotExpired("I2TPA_Seen","LOCALS")
-THEN RESPONSE #100
-  SetGlobalTimer("I2TPA_Seen","LOCALS",2400)
-  // v0.4 duplicate removed: WIZARD_SHIELD
-  // v0.4 duplicate removed: WIZARD_MIRROR_IMAGE
-  ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
-  ReallyForceSpell(Myself,WIZARD_HASTE)
-  ReallyForceSpell(Myself,WIZARD_MINOR_GLOBE_OF_INVULNERABILITY)
-END
 IF
   GlobalTimerNotExpired("US_Prepare","LOCALS")
   !StateCheck(Myself,STATE_HASTED)
