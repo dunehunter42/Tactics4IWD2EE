@@ -6,6 +6,7 @@ THEN RESPONSE #100
   ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_EVIL)
   ReallyForceSpell(Myself,WIZARD_STONESKIN)
   ReallyForceSpell(Myself,WIZARD_STRENGTH)  // SPWI214.SPL (Ox's Fortitude)
+  ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
 END
 
 IF
@@ -26,6 +27,9 @@ THEN
     ReallyForceSpellRES("USMANTL6",Myself)  // ~Mantle~
     // Tactics4IWD2EE: merged combat buffs
     ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
 END
 
 IF
@@ -43,7 +47,10 @@ THEN
     ReallyForceSpellRES("USMANTL3",Myself)  // ~Mantle~
     // Tactics4IWD2EE: merged combat buffs
     ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
-    ReallyForceSpell(Myself,WIZARD_MINOR_GLOBE_OF_INVULNERABILITY)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    ReallyForceSpell(Myself,WIZARD_AEGIS)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
 END
 
 IF

@@ -287,9 +287,6 @@ THEN
     ReallyForceSpell(Myself,WIZARD_MELFS_MINUTE_METEORS)
     ReallyForceSpell(Myself,WIZARD_EMOTION_HOPE)
     ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
-    // Tactics4IWD2EE: merged combat buffs
-    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
-    ReallyForceSpell(Myself,WIZARD_HASTE)
 END
 
 IF
@@ -305,9 +302,6 @@ THEN
     ReallyForceSpell(Myself,WIZARD_SHIELD)
     ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
     ReallyForceSpell(Myself,WIZARD_MELFS_MINUTE_METEORS)
-    // Tactics4IWD2EE: merged combat buffs
-    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
-    ReallyForceSpell(Myself,WIZARD_HASTE)
 END
 
 IF
@@ -321,9 +315,6 @@ THEN
     IncrementGlobal("US_Sorcerer_Level_2","LOCALS",-1)
     ReallyForceSpell(Myself,WIZARD_SHIELD)
     ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
-    // Tactics4IWD2EE: merged combat buffs
-    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
-    ReallyForceSpell(Myself,WIZARD_HASTE)
 END
 
 IF

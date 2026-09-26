@@ -329,6 +329,10 @@ THEN
     ReallyForceSpell(Myself,WIZARD_SHIELD)
     IncrementGlobal("US_Sorcerer_Level_2","LOCALS",-1)
     ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_HASTE)
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_MINOR_GLOBE_OF_INVULNERABILITY)
 END
 
 IF

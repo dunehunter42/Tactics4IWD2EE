@@ -5,8 +5,6 @@ THEN RESPONSE #100
   ReallyForceSpellRES("USPR156",Myself) // Lesser Entropy Shield (IWD2EE)
   ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)
   ReallyForceSpell(Myself,WIZARD_STRENGTH)  // SPWI214.SPL (Ox's Fortitude)
-  ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
-  ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
 END
 
 IF
@@ -83,9 +81,6 @@ THEN
     // Tactics4IWD2EE: merged combat buffs
     ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
     ReallyForceSpell(Myself,CLERIC_AID)
-    ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
-    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
-    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
 END
 
 IF
@@ -100,9 +95,6 @@ THEN
     // Tactics4IWD2EE: merged combat buffs
     ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
     ReallyForceSpell(Myself,CLERIC_AID)
-    ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
-    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
-    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
 END
 
 IF
