@@ -1,6 +1,6 @@
 # Tactics4IWD2EE
 
-Tactics 风格的施法者战前、战时加持，与 IWD2EE 的 Core、Spell、Creature、Item、Class Revisions 共存。当前源码及本机游戏安装版本：**v0.34-alpha**。本包编译 51 个 BCS，并修改 AR6305 中 Narinian 的 Combat 脚本引用；`61IZBEL2` 暂不新增战前、战时加持。
+Tactics 风格的施法者战前、战时加持，与 IWD2EE 的 Core、Spell、Creature、Item、Class Revisions 共存。当前源码及本机游戏安装版本：**v0.35-alpha**。本包编译 54 个 BCS，并修改 AR6305 中 Narinian 的 Combat 脚本引用；`61IZBEL2` 暂不新增战前、战时加持。
 
 ## 安装与回退
 
@@ -75,7 +75,11 @@ Arcane 档位以职业等级为基线：法师 1–6／术士 1–7 为 low；�
 | Madae（第一/二阶段：`63MADAE` / `63MADAE2`） | `63MADAEC`（Combat） | 牧20/战10/圣5 | CLERIC 20，`>16` | `Tactics4IWD2EE/baf/63madaec.baf` → `63MADAEC.BCS` | — | Cloak of Fear；Iron Skins；Magic Resistance；Holy Power；Divine Shell；Impervious Sanctity of Mind | Protection from Evil；Ox’s Fortitude；Death Ward；Iron Skins（重复）；Mind Blank | Armor of Faith；Aid；Chaotic Commands；Free Action；Defensive Harmony；Divine Shell（重复）；Elemental Barrier；Aegis | Lesser Entropy Shield (USPR156)；Protection From Evil；Ox's Fortitude (SPWI214)；Death Ward；Mind Blank | Armor Of Faith；Aid；Chaotic Commands；Free Action；Defensive Harmony；Aegis |
 | Zilvar (`63ZILVAR`) | `63ZILVAC`（Combat） | 牧18 | CLERIC 18，`>16` | `Tactics4IWD2EE/baf/63zilvac.baf` → `63ZILVAC.BCS` | — | PfE；Protection from Fire；Free Action；Draw Upon Holy Might；Magic Resistance；Divine Shell；Circle of Blades | Protection from Evil（重复）；Ox’s Fortitude；Death Ward；Iron Skins；Mind Blank | Armor of Faith；Aid；Chaotic Commands；Free Action（重复）；Defensive Harmony；Divine Shell（重复）；Elemental Barrier；Aegis | Lesser Entropy Shield (USPR156)；Ox's Fortitude (SPWI214)；Death Ward；Iron Skins；Mind Blank | Armor Of Faith；Aid；Chaotic Commands；Defensive Harmony；Unholy Aura (USPR853)；Aegis |
 | Tyrannar Brutai Mar (`65BRUTAI`) | `65BRUTAC`（Combat） | 牧24/战4 | CLERIC 24，`>16` | `Tactics4IWD2EE/baf/65brutac.baf` → `65BRUTAC.BCS` | — | Cloak of Fear；Iron Skins；Magic Resistance；Holy Power；Divine Shell；Impervious Sanctity of Mind；Maximize Attacks | Protection from Evil；Ox’s Fortitude；Death Ward；Iron Skins（重复）；Mind Blank | Armor of Faith；Aid；Chaotic Commands；Free Action；Defensive Harmony；Divine Shell（重复）；Elemental Barrier；Aegis | Lesser Entropy Shield (USPR156)；Protection From Evil；Ox's Fortitude (SPWI214)；Death Ward；Mind Blank | Armor Of Faith；Aid；Chaotic Commands；Free Action；Defensive Harmony；Aegis |
-| Narinian (`63SERAK`, AR6305) | `I2TPSERA`（Combat；原 `USHDRBLU`） | `63SERAK` | 参照原 `USHDRBLU` 高阶分支 | `Tactics4IWD2EE/baf/i2tpsera.baf` → `I2TPSERA.BCS` | 原脚本与 Area actor 使用 `USHDRBLU` | 原 `USHDRBLU` 加持保留 | —（旧表未覆盖） | —（旧表未覆盖） | Protection From Evil；Ox's Fortitude (SPWI214) | Mirror Image；Improved Invisibility；Minor Globe Of Invulnerability |
+| Narinian (`63SERAK`, AR6305) | `I2TPSERA`（Combat；原 `USHDRBLU`） | 战13／法11 | MAGE 11，`>10` | `Tactics4IWD2EE/baf/i2tpsera.baf` → `I2TPSERA.BCS` | 原脚本与 Area actor 使用 `USHDRBLU` | 原 `USHDRBLU` 加持保留 | —（旧表未覆盖） | —（旧表未覆盖） | Protection From Evil；Ox's Fortitude (SPWI214) | Mirror Image；Improved Invisibility；Minor Globe Of Invulnerability |
+| Guard Commander (`63GRDCOM`, AR6300) | `USHDRBLU`（Combat） | 战13／法11 | MAGE 11，`>10` | `Tactics4IWD2EE/baf/ushdrblu.baf` → `USHDRBLU.BCS` | — | Shield；Cat's Grace；Spirit Armor；Stoneskin；Mass Haste | —（旧表未覆盖） | —（旧表未覆盖） | Protection From Evil；Ox's Fortitude (SPWI214) | Mirror Image；Improved Invisibility；Minor Globe Of Invulnerability |
+| Undead Sherincal (`66DSHERI`, AR6503) | `USHDRBLU`（Special2；另有 `6503STOP`） | 战12／法12 | MAGE 12，`>10` | 与 Guard Commander 共用 `Tactics4IWD2EE/baf/ushdrblu.baf` → `USHDRBLU.BCS` | — | Shield；Cat's Grace；Spirit Armor；Stoneskin；Mass Haste | —（旧表未覆盖） | —（旧表未覆盖） | Protection From Evil；Ox's Fortitude (SPWI214) | Mirror Image；Improved Invisibility；Minor Globe Of Invulnerability |
+| Ruinlord ×5 (`65RUCOL2/3/4`，AR6503；`65RUCOL6/7`，AR6501) | `65RLORDC`（Combat） | 均牧16 | CLERIC 16，`>12` | `Tactics4IWD2EE/baf/65rlordc.baf` → `65RLORDC.BCS` | — | Cloak of Fear；Iron Skins；Magic Resistance；Divine Shell | —（旧表未覆盖） | —（旧表未覆盖） | Lesser Entropy Shield (USPR156)；Protection From Evil；Ox's Fortitude (SPWI214)；Death Ward | Armor of Faith；Aid；Chaotic Commands；Free Action；Defensive Harmony；不加 Aegis（牧师未满17级） |
+| Undead Harshom (`66DHARSH`, AR6503) | `USDHARSH`（Special2） | 法20 | MAGE 20，`>14` | `Tactics4IWD2EE/baf/usdharsh.baf` → `USDHARSH.BCS` | — | Shield；Mirror Image；Spirit Armor；Protection From Evil 10′；Minor Globe；Mantle；战中可补 Mass Haste | —（旧表未覆盖） | —（旧表未覆盖） | Stoneskin；Ox's Fortitude (SPWI214)；Mind Blank | Improved Invisibility；Mass Haste；Seven Eyes；Aegis；Globe of Invulnerability（替换原 Minor Globe，排在施法末尾） |
 | Guardian (`60GUARDI`) | `60GUARDC`（战斗脚本） | 术12 | 术士中阶；原脚本 Aegis 要求术士 `>19`，不触发 | `Tactics4IWD2EE/baf/60GUARDC.baf` → `60GUARDC.BCS` | —（未复核） | Haste；Stoneskin；See Invisibility；战中可补 Improved Invisibility、Haste | Arcane medium 目标，经逐项去重 | Arcane medium 目标，经逐项去重；Mirror Image 与 Minor Globe 因巨型体型和原有高魔抗排除 | Mage Armor；Protection from Evil；Ox's Fortitude | Shield |
 | Oria (`41ORIA`，当前 AR4102 使用) | `41BORIA`（战斗脚本） | 牧3／法9 | 当前低阶分支；高阶 Oria 变体不在当前 actor 中 | `Tactics4IWD2EE/baf/41BORIA.baf` → `41BORIA.BCS` | —（未复核） | Mirror Image；Death Armor；Fireshield Blue；Stoneskin；Sanctuary | Arcane medium + Divine low 去重目标 | Arcane medium + Divine low 去重目标 | Mage Armor；Protection from Evil；Ox's Fortitude；Lesser Entropy Shield | Shield；Improved Invisibility；Haste；Minor Globe；Armor of Faith；Aid |
 | Cedra (`60CEDRA`) | `60CEDRAC`（战斗脚本） | 术18 | 高阶术士；原生 Aegis 已覆盖 | `Tactics4IWD2EE/baf/60CEDRAC.baf` → `60CEDRAC.BCS` | —（未复核） | Shield；Mirror Image；Death Armor；Stoneskin；Mass Invisibility；Globe；Improved Haste；Mind Blank | Arcane high 去重目标 | Arcane high 去重目标 | Mage Armor；Protection from Evil；Ox's Fortitude | Improved Invisibility；Seven Eyes；Aegis |
@@ -105,13 +109,39 @@ Arcane 档位以职业等级为基线：法师 1–6／术士 1–7 为 low；�
 
 Elder Brain `53ELDERC` 为灵能 AI，不据 CRE 显示的法师等级套用 Arcane high。Zil-t’yor 的 `61ZILTYO` 同名 BCS 目前未证实绑定到遭遇实例。按本轮决定，Zil-t’yor、King Lothar、Yxbudur’zmutkimdu 与 Pfinik’millillin 均暂缓；本版不编译它们的专属 BAF。
 
+## Martial 候选（尚未加药水／战技逻辑）
+
+下表职业等级来自当前 IWD2EE Override CRE。普通 BCS 是共享资源；未来做 Martial low／medium／high 时，不能直接改 `00AATGN`、`00AATBN`、`00AATGHN`。Lost Followers 四人的脚本值目前来自 CRE 槽，区域 actor 槽仍待逐项核对。
+
+| 目标 | CRE | 职业等级 | 当前 BCS（槽） |
+|---|---|---|---|
+| Guthma | `31BUGGUT` | 野蛮人12 | `31ABRAST`（AR3101 Combat） |
+| Kaervas’ Death’s Head | `60KAERVA` | 战士21 | `00AATGN`（CRE Special2） |
+| Jaiger | `60JAIGER` | 游侠21 | `00AATGN`（CRE Special2） |
+| Broken Khree | `60KHREE` | 武僧21 | `00AATGN`（CRE Special2）；`00MONKG0`（CRE Special3） |
+| Veddion Kairne | `60KAIRN` | 野蛮人21 | `00AATBN`（CRE Special2） |
+| Phaen Xyltin | `63PHAEN` | 武僧19 | `63PHAENC`（AR6305 Combat）；`00MONKG0`（Special2） |
+| Tilzen Ghaun | `63TILZEN` | 战士4／盗贼15 | `63TILZEC`（AR6305 Combat） |
+| Pustule | `67PUSJU` | 战士18 | `00AATGN`（AR6701 Combat） |
+| Harcourt Rustblade | `67HARC` | 牧师1／战士20 | `00AATGN`（AR6701 Combat） |
+| Morvyn | `66MORVYN` | 牧师1／武僧22 | `00AATGN`（AR6601 Combat）；`00MONKG0`（Special2） |
+| Eltob | `66ELTOB` | 武僧14 | `00AATGN`（AR6601 Combat）；`00MONKG0`（Special2） |
+| Puuk | `62PUUK` | 野蛮人18／战士4 | `62KRORCC`（AR6200 Combat） |
+| Gorg | `62GORG` | 野蛮人18／战士4 | `62GORGC`（AR6200 Combat） |
+| Tsol Silverblade | `62TSOL` | 战士15 | `00AATGN`（AR6200 Combat）；`62TSOL3`（Special3） |
+| Pudu | `66PUDU` | 战士24 | `USPUDU`（AR6603 Combat） |
+| Undead Gaernat Sharptooth | `66DGAERN` | 盗贼17 | `00AATGHN`（AR6503 Combat） |
+| Undead Guthma | `66DGUTH` | 牧师1／战士10 | `00AATGHN`（AR6503 Combat） |
+
+Guard Commander（`63GRDCOM`，战士13／法师11）已在上方施法者表中按 Arcane medium 处理，暂不加入 Martial 药水档。
+
 ## 实施与验证
 
-- 51 个 BAF 编译为 51 个 BCS，外加一个 `AR6305.ARE` actor 脚本槽补丁。Narinian 使用独立 `I2TPSERA`，不改共享的 `USHDRBLU`。
+- 54 个 BAF 编译为 54 个 BCS，外加一个 `AR6305.ARE` actor 脚本槽补丁。Narinian 使用独立 `I2TPSERA`；Guard Commander 和 Undead Sherincal 共用增强后的 `USHDRBLU`。
 - 战前块使用 `I2TPA_PreBuff` / 24000；战时块使用 `I2TPA_Seen` / 2400。计时器是各生物的 `LOCALS`，不会在不同 CRE 之间共享。
 - Buvai Denaly 的战时块允许 `See(NearestEnemyOf(Myself),0)` 或 `Global("TEAM_1","MYAREA",1)`，以覆盖远离队伍的战斗站位。
 - 独立备份目录为 `Tactics4IWD2EE/backup`；安装、卸载由 WeiDU 管理。
-- v0.23 已用 WeiDU 24900 编译 51 个脚本并安装到当前游戏目录；反编译安装后的 `63BUVAIC.BCS`，确认新增战时块无 Fireshield Blue。遭遇行为仍需手动测试，卸载回退沿用 WeiDU 备份机制。
+- 安装、卸载与回退由 WeiDU 24900 和 `Tactics4IWD2EE/backup` 管理；遭遇行为仍需手动测试。
 
 ## GitHub 发布注意事项
 
@@ -119,6 +149,7 @@ Elder Brain `53ELDERC` 为灵能 AI，不据 CRE 显示的法师等级套用 Arc
 
 ## History / 修复记录
 
+- v0.35-alpha：补入 Guard Commander、Undead Sherincal、五名 Ruinlord 和 Undead Harshom。`USHDRBLU` 只在当前法师11–12级命中的分支新增奥术加持；`65RLORDC` 的牧师16级分支按 Divine medium 补差；`USDHARSH` 的法师20级分支将原 Minor Globe 升级为末尾的 Globe。README 增列尚未实施的 Martial 候选。
 - v0.21-alpha：逐 BAF 核对高级／低级加持覆盖关系；`53DRWITC`、`53SORAPC` 已有 Globe of Invulnerability，移除 Alpha 新增的 Minor Globe。Harshom 原脚本可施放 `SPWI623`（IWD2EE 的 Mass Haste），移除新增 Haste；`31GOBSR0` 的高级加速分支不满足术士等级门槛，保留新增 Haste。
 - v0.22-alpha：从 Arcane high 档位移除 Fireshield Red、Fireshield Blue；同步清理所有目标 BAF 的 Alpha 战时注入块，保留 IWD2EE 原生脚本自带的 Fireshield。
 - v0.23-alpha：九个使用 IWD2EE `US_Sorcerer_Level_*` 计数的术士 BAF，新增加持逐法术扣除对应环级法术位，战前块移到术士法术位初始化之后；移除术6／术10／术14目标的越级 Alpha 奥术加持。`60YTSORC` 的 Mind Blank 仅保留给术士 16 级分支。Iyachtu Xvim 是无此法术位计数体系的特殊例外，维持原有配置。

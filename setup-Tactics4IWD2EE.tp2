@@ -1,6 +1,6 @@
 BACKUP ~Tactics4IWD2EE/backup~
 AUTHOR ~Local compatibility layer for IWD2EE + Tactics4IWD2~
-VERSION ~v0.34-alpha~
+VERSION ~v0.35-alpha~
 
 BEGIN ~Tactics4IWD2EE: Caster prebuffs (Alpha)~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
