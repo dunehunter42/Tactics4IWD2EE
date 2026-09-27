@@ -1,13 +1,13 @@
 # Tactics4IWD2EE
 
-Tactics 风格的施法者战前、战时加持，与 IWD2EE 的 Core、Spell、Creature、Item、Class Revisions 共存。当前源码及本机游戏安装版本：**v0.35-alpha**。本包编译 54 个 BCS，并修改 AR6305 中 Narinian 的 Combat 脚本引用；`61IZBEL2` 暂不新增战前、战时加持。
+Tactics 风格的施法者与战系敌人加持，与 IWD2EE 的 Core、Spell、Creature、Item、Class Revisions 共存。当前源码及本机游戏安装版本：**v0.36-alpha**。施法者组件编译 56 个 BCS，并修改 AR6305 中 Narinian 的 Combat 脚本引用；`61IZBEL2` 暂不新增战前、战时加持。Martial 组件另安装药水法术与逐目标脚本。
 
 ## 安装与回退
 
 1. 在已安装所需 IWD2EE 组件的《冰风谷 2》目录中，放入 `setup-Tactics4IWD2EE.exe`、`setup-Tactics4IWD2EE.tp2` 和整个 `Tactics4IWD2EE` 文件夹。
 2. 若旧版 `iwd2ee-tactics-prebuff` 已安装，先用旧版安装器正常卸载其 component 0；不要手工删除 Override 脚本。
-3. 运行 `setup-Tactics4IWD2EE.exe`，安装 component 0。确认 `WeiDU.log` 末尾出现 `SETUP-TACTICS4IWD2EE.TP2`。
-4. 回退时再次运行该安装器并卸载 component 0；WeiDU 会使用备份恢复修改前的资源。
+3. 运行 `setup-Tactics4IWD2EE.exe`，安装组件 #0（施法者）、#1（Martial 药水资源）、#2（战系目标分配与脚本增强）。组件 #2 依赖 #1；确认 `WeiDU.log` 中三个组件均显示 `v0.36-alpha`。
+4. 回退时再次运行安装器，按 WeiDU 提示卸载相关组件；WeiDU 会使用备份恢复修改前的资源。
 
 建议在新开遭遇或尚未进入的区域测试；已保存游戏中的 CRE 实例与脚本状态不一定随 Override 更新。
 
@@ -109,13 +109,13 @@ Arcane 档位以职业等级为基线：法师 1–6／术士 1–7 为 low；�
 
 Elder Brain `53ELDERC` 为灵能 AI，不据 CRE 显示的法师等级套用 Arcane high。Zil-t’yor 的 `61ZILTYO` 同名 BCS 目前未证实绑定到遭遇实例。按本轮决定，Zil-t’yor、King Lothar、Yxbudur’zmutkimdu 与 Pfinik’millillin 均暂缓；本版不编译它们的专属 BAF。
 
-## Martial 候选（尚未加药水／战技逻辑）
+## Martial 目标与脚本分配
 
-下表职业等级来自当前 IWD2EE Override CRE。普通 BCS 是共享资源；未来做 Martial low／medium／high 时，不能直接改 `00AATGN`、`00AATBN`、`00AATGHN`。Lost Followers 四人的脚本值目前来自 CRE 槽，区域 actor 槽仍待逐项核对。
+下表职业等级来自当前 IWD2EE Override CRE。组件 #2 对这些目标按主要职业和总等级添加固定单档 Martial 加持；不修改共享的 `00AATGN`、`00AATBN`、`00AATGHN`。空闲 Special 1 直接分配对应固定档脚本；已有 Special 1 的目标复制原脚本到私有 BCS，再向私有脚本加入对应单档药水块。专用 Combat 脚本通过 `EXTEND_TOP` 注入。Tsol 是囚犯，本轮排除。Lost Followers 四人的分配来自 CRE 槽，区域 actor 槽仍待逐项核对。
 
 | 目标 | CRE | 职业等级 | 当前 BCS（槽） |
 |---|---|---|---|
-| Guthma | `31BUGGUT` | 野蛮人12 | `31ABRAST`（AR3101 Combat） |
+| Guthma | `31BUGGUT` | 野蛮人12 | `AR3101`（AR3101 Combat） |
 | Kaervas’ Death’s Head | `60KAERVA` | 战士21 | `00AATGN`（CRE Special2） |
 | Jaiger | `60JAIGER` | 游侠21 | `00AATGN`（CRE Special2） |
 | Broken Khree | `60KHREE` | 武僧21 | `00AATGN`（CRE Special2）；`00MONKG0`（CRE Special3） |
@@ -130,13 +130,14 @@ Elder Brain `53ELDERC` 为灵能 AI，不据 CRE 显示的法师等级套用 Arc
 | Gorg | `62GORG` | 野蛮人18／战士4 | `62GORGC`（AR6200 Combat） |
 | Tsol Silverblade | `62TSOL` | 战士15 | `00AATGN`（AR6200 Combat）；`62TSOL3`（Special3） |
 | Pudu | `66PUDU` | 战士24 | `USPUDU`（AR6603 Combat） |
-| Undead Gaernat Sharptooth | `66DGAERN` | 盗贼17 | `00AATGHN`（AR6503 Combat） |
-| Undead Guthma | `66DGUTH` | 牧师1／战士10 | `00AATGHN`（AR6503 Combat） |
-
-Guard Commander（`63GRDCOM`，战士13／法师11）已在上方施法者表中按 Arcane medium 处理，暂不加入 Martial 药水档。
+| Undead Gaernat Sharptooth（AR6503） | `66DGAERN` | 盗贼17 | `00AATGHN`（Combat，共享） |
+| Undead Guthma（AR6503） | `66DGUTH` | 牧师1／战士10 | `00AATGHN`（Combat，共享） |
 
 ## 实施与验证
 
+- Martial 独立组件（#1）安装十二种药水效果的自我目标法术：`I2P002FX`、`I2P003FX`、`I2P019FX`、`I2P021FX`、`I2P022FX`、`I2P025FX`、`I2P033FX`、`I2P070FX`、`I2P076FX`、`I2P081FX`、`I2P083FX`、`I2P084FX`。`I2P022FX` 仅放在 Override 供手动实验，不由 Martial 脚本自动施放；`00POTN67` 隐身药水暂不包含。法术名称采用对应药水的游戏内名称；脚本统一显示一次 `Gulp!`。加速效果使用本 mod 独立的 `I2P81HST`（固定 10 轮），与 `iwd2ee_patch` 组件 #9 无安装或资源依赖。
+- 组件 #1 编译四套独立脚本，均按总等级分 Low（<7）、Medium（7–12）、High（≥13）：`I2PMWAR.BCS` 用于最高职业是战士／野蛮人／圣武士／游侠，Low 加速、反射 +4、意志 +4；`I2PMROG.BCS` 用于盗贼，`I2PMMONK.BCS` 用于武僧，Low 均加速、强韧 +4、意志 +4；`I2PMARTL.BCS` 用于其他最高职业，Low 加速并加三种豁免各 +4。Medium 均另加自由术、树皮 +4 AC、六项属性 +2；High 均另加力量 +6、英雄气概、法抗 +25、心智免疫，但武僧不使用 `I2P076FX`（法抗药水）。其他 High 先施放 `00POTN76`、再施放 `00POTN33`；武僧 High 从 `00POTN33` 开始。各档见敌后只触发一次，统一显示一次 `Gulp!`；这四套通用脚本不自动挂载到 CRE/ARE。
+- 药水法术资源可通过 `py -3 Tactics4IWD2EE/build_potion_spells.py "游戏目录"` 从当前游戏的药水物品重新生成。组件 #1 的安装、卸载由 WeiDU 管理；实际药水效果仍需逐瓶游戏内测试。
 - 54 个 BAF 编译为 54 个 BCS，外加一个 `AR6305.ARE` actor 脚本槽补丁。Narinian 使用独立 `I2TPSERA`；Guard Commander 和 Undead Sherincal 共用增强后的 `USHDRBLU`。
 - 战前块使用 `I2TPA_PreBuff` / 24000；战时块使用 `I2TPA_Seen` / 2400。计时器是各生物的 `LOCALS`，不会在不同 CRE 之间共享。
 - Buvai Denaly 的战时块允许 `See(NearestEnemyOf(Myself),0)` 或 `Global("TEAM_1","MYAREA",1)`，以覆盖远离队伍的战斗站位。
@@ -149,6 +150,18 @@ Guard Commander（`63GRDCOM`，战士13／法师11）已在上方施法者表中
 
 ## History / 修复记录
 
+- v0.36-alpha：组件 #2 的逐目标 Martial 注入改为固定单档，不再把 Low／Medium／High 三段及等级检查一起注入；Guthma 与 Undead Guthma 用 WAR Medium，其余已纳入目标按主要职业用 High。最终战 Phaen、Tilzen 的一次性药水块不再要求见敌，Tilzen 的块移到 `CreatureHidden()` 之前。武僧单独使用 `I2PMMONK`／`I2PMHIGH`，Phaen、Broken Khree、Morvyn、Eltob 不再施放 `I2P076FX`；盗贼与战士系保持原药水选择。Tsol 仍排除。
+
+- Martial 药水分组：战士系 `I2PMWAR`、盗贼系 `I2PMROG`、武僧系 `I2PMMONK`、其他系 `I2PMARTL`。武僧 High 不使用含驱散的 `00POTN76`，其余 High 仍先施放该药水、第二发施放 `00POTN33`。这些通用脚本仅编译，未自动挂载 CRE。
+- 组件 #2 将 Tilzen Ghaun 的专用战斗脚本 `63TILZEC` 扩展为盗贼系 High 药水加持，并加入两次低血量隐身、短暂游走及隐身优先攻击最弱目标的逻辑。游走块不使用 `Continue()`，防止计时器期间继续匹配攻击块；不改动共享脚本或其他 CRE。
+- 组件 #2 的 Special 1 私有合并：`31BUGGUT`：`USGUTN05` → `I2PBUGGU`（WAR Medium）；`60KAERVA`：`00ASTIVN` → `I2PKAERV`（WAR High）；`60JAIGER`：`00ASTIVN` → `I2PJAIGE`（WAR High）；`60KHREE`：`00ASTIVN` → `I2PKHREE`（MONK High）；`60KAIRN`：`00ASTIVN` → `I2PKAIRN`（WAR High）；`67HARC`：`67AIDC` → `I2PHARC`（WAR High）；`66DGAERN`：`00ASTIVN` → `I2PDGAER`（ROG High）；`66DGUTH`：`00ASTIVN` → `I2PDGUTH`（WAR Medium）。私有脚本保留原块，只注入该目标实际档位的一段药水块，不再带等级判断。
+- Special 1 直接分配：`67PUSJU`→`I2PWHIGH`、`66MORVYN`／`66ELTOB`→`I2PMHIGH`。专用 Combat 注入：`63PHAENC`→MONK High，`62KRORCC`／`62GORGC`／`USPUDU`→WAR High。`63TILZEC` 已含盗贼 High 档块，不重复注入且不再做等级判断；`62TSOL` 未改。固定单档 BAF 位于 `martial_fixed/`；所有武僧档均不施放 `I2P076FX`。
+- 最终战的 Phaen（`63PHAENC`）使用专属 `I2PPHAE` 单档块，不要求 `See`；Tilzen（`63TILZEC`）的一次性药水块移至 `CreatureHidden()` 停手块之前。两者在脚本首次运行时可加持，不以 `Allegiance(ENEMY)` 冒充开战检测；严格的剧情开战时点仍需另行验证区域变量。
+- 生命值叠加问题：两个生命上限 SPL 连续施放时，第二个只提高上限而不提高当前生命。Martial 档位改用 `00POTN25`，High 档将 `I2P033FX` 调整为第一发；`I2P022FX` 仍安装到 Override，供手动测试，不参与自动施法。`I2P033FX` 的 +20 当前生命效果紧接 +20 最大生命效果。专用 Lua 补血回调已移除；先前 1 秒延迟实验保留在 `test-backups/hp-buff-1s-before-tick-test-20260927/`。
+- Martial 药水档位：`I2PMARTL` 按总等级分为 Low / Medium / High 三个互斥触发块，加持累计为 2 / 5 / 8 种。
+- 三套 Martial 独立脚本移除 `00POTN07`、`00POTN05`、`00POTN04` 的 `HasItem`／`UseItem` 低血量回血块；现仅负责战时加持。
+- Martial 药水扩展：加入 `00POTN02` 对应的 `I2P002FX.SPL`，保留物品原有 350 秒效果并由脚本统一显示 `Gulp!`。
+- Martial 药水准备：把七种瞬发药水法术从 `iwd2ee_patch` 临时组件迁至本 mod 的独立组件 #1；由本 mod 自行生成专用固定 10 轮的 `I2P81HST`，不要求安装补丁组件 #9。`I2PMTEST`／`I2TPA_Test_Haste` 正式更名为 `I2PMARTL`／`I2TPA_MartialBuff`。
 - v0.35-alpha：补入 Guard Commander、Undead Sherincal、五名 Ruinlord 和 Undead Harshom。`USHDRBLU` 只在当前法师11–12级命中的分支新增奥术加持；`65RLORDC` 的牧师16级分支按 Divine medium 补差；`USDHARSH` 的法师20级分支将原 Minor Globe 升级为末尾的 Globe。README 增列尚未实施的 Martial 候选。
 - v0.21-alpha：逐 BAF 核对高级／低级加持覆盖关系；`53DRWITC`、`53SORAPC` 已有 Globe of Invulnerability，移除 Alpha 新增的 Minor Globe。Harshom 原脚本可施放 `SPWI623`（IWD2EE 的 Mass Haste），移除新增 Haste；`31GOBSR0` 的高级加速分支不满足术士等级门槛，保留新增 Haste。
 - v0.22-alpha：从 Arcane high 档位移除 Fireshield Red、Fireshield Blue；同步清理所有目标 BAF 的 Alpha 战时注入块，保留 IWD2EE 原生脚本自带的 Fireshield。

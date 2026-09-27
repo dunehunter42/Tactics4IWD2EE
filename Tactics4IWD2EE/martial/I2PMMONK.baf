@@ -1,0 +1,49 @@
+// Monk-primary potion script. Unlike rogues, monks never use I2P076FX.
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelLT(Myself,7)
+  !Global("I2TPA_MartialBuff","LOCALS",1)
+THEN
+  RESPONSE #100
+    SetGlobal("I2TPA_MartialBuff","LOCALS",1)
+    DisplayString(Myself,16233)  // Gulp!
+    ReallyForceSpellRES("I2P081FX",Myself)  // Oil of Speed
+    ReallyForceSpellRES("I2P083FX",Myself)  // +4 Fortitude
+    ReallyForceSpellRES("I2P002FX",Myself)  // +4 Will
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelGT(Myself,6)
+  LevelLT(Myself,13)
+  !Global("I2TPA_MartialBuff","LOCALS",1)
+THEN
+  RESPONSE #100
+    SetGlobal("I2TPA_MartialBuff","LOCALS",1)
+    DisplayString(Myself,16233)  // Gulp!
+    ReallyForceSpellRES("I2P081FX",Myself)  // Oil of Speed
+    ReallyForceSpellRES("I2P083FX",Myself)  // +4 Fortitude
+    ReallyForceSpellRES("I2P002FX",Myself)  // +4 Will
+    ReallyForceSpellRES("I2P019FX",Myself)  // Freedom of Movement
+    ReallyForceSpellRES("I2P070FX",Myself)  // Barkskin
+    ReallyForceSpellRES("I2P025FX",Myself)  // +2 to all six abilities
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelGT(Myself,12)
+  !Global("I2TPA_MartialBuff","LOCALS",1)
+THEN
+  RESPONSE #100
+    SetGlobal("I2TPA_MartialBuff","LOCALS",1)
+    DisplayString(Myself,16233)  // Gulp!
+    ReallyForceSpellRES("I2P033FX",Myself)  // Potion of Heroism first
+    ReallyForceSpellRES("I2P081FX",Myself)  // Oil of Speed
+    ReallyForceSpellRES("I2P083FX",Myself)  // +4 Fortitude
+    ReallyForceSpellRES("I2P002FX",Myself)  // +4 Will
+    ReallyForceSpellRES("I2P019FX",Myself)  // Freedom of Movement
+    ReallyForceSpellRES("I2P070FX",Myself)  // Barkskin
+    ReallyForceSpellRES("I2P025FX",Myself)  // +2 to all six abilities
+    ReallyForceSpellRES("I2P021FX",Myself)  // +6 Strength
+    ReallyForceSpellRES("I2P084FX",Myself)  // Potion of Clarity
+END
