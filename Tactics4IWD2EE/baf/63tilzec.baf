@@ -66,6 +66,17 @@ THEN
 END
 
 IF
+  !StateCheck(Myself,STATE_INVISIBLE)
+  !GlobalTimerNotExpired("I2TPA_Heal","LOCALS")
+  HasItem("00POTN07",Myself)  // Spirit Essence
+  HPPercentLT(Myself,75)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_Heal","LOCALS",14)
+    UseItem("00POTN07",Myself)  // Spirit Essence
+END
+
+IF
   StateCheck(Myself,STATE_INVISIBLE)
   See(WeakestOf(Myself),0)
   !StateCheck(WeakestOf(Myself),STATE_INVISIBLE)

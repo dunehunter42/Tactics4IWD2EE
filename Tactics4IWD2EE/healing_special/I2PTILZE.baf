@@ -1,0 +1,109 @@
+IF
+  !Global("I2TPA_MartialBuff","LOCALS",1)
+THEN
+  RESPONSE #100
+    SetGlobal("I2TPA_MartialBuff","LOCALS",1)
+    DisplayString(Myself,16233)  // Gulp!
+    ReallyForceSpellRES("I2P076FX",Myself)  // Burning Syrup
+    ReallyForceSpellRES("I2P033FX",Myself)  // Potion of Heroism
+    ReallyForceSpellRES("I2P081FX",Myself)  // Oil of Speed
+    ReallyForceSpellRES("I2P083FX",Myself)  // Bitter Tonic
+    ReallyForceSpellRES("I2P002FX",Myself)  // Brine Solution
+    ReallyForceSpellRES("I2P019FX",Myself)  // Fish Lubricant
+    ReallyForceSpellRES("I2P070FX",Myself)  // Treant Sap
+    ReallyForceSpellRES("I2P025FX",Myself)  // Blood Nectar
+    ReallyForceSpellRES("I2P021FX",Myself)  // Musk Wine
+    ReallyForceSpellRES("I2P084FX",Myself)  // Potion of Clarity
+END
+
+IF
+  CreatureHidden(Myself)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  !Detect([GOODCUTOFF])
+  !StateCheck(Myself,STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    DisplayString(Myself,16233)  // Gulp!
+    ReallyForceSpell(Myself,INNATE_INVISIBILITY_NO_FEEDBACK)
+END
+
+IF
+  TimerActive(50)
+  StateCheck(Myself,STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    RandomWalk()
+END
+
+IF
+  Global("SmokeBomb","LOCALS",0)
+  !StateCheck(Myself,STATE_INVISIBLE)
+  HPPercentLT(Myself,75)
+THEN
+  RESPONSE #100
+    SetGlobal("SmokeBomb","LOCALS",1)
+    DisplayString(Myself,16233)  // Gulp!
+    ReallyForceSpell(Myself,INNATE_INVISIBILITY_NO_FEEDBACK)
+    StartRandomTimer(50,2,3)
+END
+
+IF
+  Global("SmokeBomb","LOCALS",1)
+  !StateCheck(Myself,STATE_INVISIBLE)
+  HPPercentLT(Myself,50)
+THEN
+  RESPONSE #100
+    SetGlobal("SmokeBomb","LOCALS",2)
+    DisplayString(Myself,16233)  // Gulp!
+    ReallyForceSpell(Myself,INNATE_INVISIBILITY_NO_FEEDBACK)
+    StartRandomTimer(50,2,3)
+END
+
+IF
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !StateCheck(Myself,STATE_INVISIBLE)
+  !GlobalTimerNotExpired("I2TPA_Heal","LOCALS")
+  HasItem("00POTN07",Myself)  // Spirit Essence
+  HPPercentLT(Myself,75)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("I2TPA_Heal","LOCALS",12)
+    UseItem("00POTN07",Myself)  // Spirit Essence
+END
+
+IF
+  StateCheck(Myself,STATE_INVISIBLE)
+  See(WeakestOf(Myself),0)
+  !StateCheck(WeakestOf(Myself),STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  StateCheck(Myself,STATE_INVISIBLE)
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  !StateCheck(Myself,STATE_INVISIBLE)
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END

@@ -49,3 +49,47 @@ THEN
     ReallyForceSpellRES("I2P021FX",Myself)  // +6 Strength
     ReallyForceSpellRES("I2P084FX",Myself)  // Mind-affecting immunity
 END
+
+// Physical healing potions run after the one-time prebuff.
+IF
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !StateCheck(Myself,STATE_INVISIBLE)
+  !GlobalTimerNotExpired("I2TPA_Heal","LOCALS")
+  HasItem("00POTN07",Myself)  // Spirit Essence
+  HPPercentLT(Myself,75)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("I2TPA_Heal","LOCALS",12)
+    UseItem("00POTN07",Myself)  // Spirit Essence
+END
+
+IF
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("I2TPA_Heal","LOCALS")
+  HasItem("00POTN05",Myself)  // Sour Draught
+  HPPercentLT(Myself,75)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("I2TPA_Heal","LOCALS",12)
+    UseItem("00POTN05",Myself)  // Sour Draught
+END
+
+IF
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("I2TPA_Heal","LOCALS")
+  HasItem("00POTN04",Myself)  // Rainwater Brew
+  HPPercentLT(Myself,75)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("I2TPA_Heal","LOCALS",12)
+    UseItem("00POTN04",Myself)  // Rainwater Brew
+END

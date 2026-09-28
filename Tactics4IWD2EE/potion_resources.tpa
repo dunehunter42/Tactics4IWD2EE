@@ -1,0 +1,15 @@
+// Shared by components 2 and 3: each can install its own spell and item
+// resources without relying on the other component's installation state.
+APPEND ~ACTION.IDS~ ~181 ReallyForceSpellRES(S:RES*,O:Target)~
+  UNLESS ~181 ReallyForceSpellRES(S:RES\*,O:Target)~
+
+ACTION_FOR_EACH i2tpa_spell IN
+  ~I2P002FX~ ~I2P003FX~ ~I2P019FX~ ~I2P021FX~ ~I2P022FX~
+  ~I2P025FX~ ~I2P033FX~ ~I2P070FX~ ~I2P076FX~ ~I2P081FX~
+  ~I2P81HST~ ~I2P083FX~ ~I2P084FX~
+BEGIN
+  COPY ~Tactics4IWD2EE/potion_spells/%i2tpa_spell%.SPL~ ~override~
+END
+
+COPY ~Tactics4IWD2EE/potion_items/00POTN05.ITM~ ~override~
+COPY ~Tactics4IWD2EE/potion_items/00POTN07.ITM~ ~override~

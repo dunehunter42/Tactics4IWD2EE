@@ -1,0 +1,13 @@
+IF
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("I2TPA_Heal","LOCALS")
+  HasItem("00POTN05",Myself)  // Sour Draught
+  HPPercentLT(Myself,75)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("I2TPA_Heal","LOCALS",12)
+    UseItem("00POTN05",Myself)  // Sour Draught
+END

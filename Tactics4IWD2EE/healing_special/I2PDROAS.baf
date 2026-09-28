@@ -1,0 +1,77 @@
+IF
+  TimerActive(50)
+THEN
+  RESPONSE #100
+    RandomWalk()
+END
+
+IF
+  Global("SmokeBomb","LOCALS",0)
+  !StateCheck(Myself,STATE_INVISIBLE)
+  HPPercentLT(Myself,75)
+THEN
+  RESPONSE #100
+    SetGlobal("SmokeBomb","LOCALS",1)
+    SpellHitEffectSprite(Myself,Myself,SOLS_SEARING_ORB,10)
+    SpellHitEffectSprite(Myself,Myself,CONE_OF_COLD,10)
+    ReallyForceSpell(Myself,WIZARD_SKULL_TRAP)  // SPWI313.SPL (Skull Trap)
+    ForceHide(Myself)
+    StartRandomTimer(50,2,3)
+END
+
+IF
+  Global("SmokeBomb","LOCALS",1)
+  !StateCheck(Myself,STATE_INVISIBLE)
+  HPPercentLT(Myself,50)
+THEN
+  RESPONSE #100
+    SetGlobal("SmokeBomb","LOCALS",2)
+    SpellHitEffectSprite(Myself,Myself,COLD,0)
+    ReallyForceSpell(Myself,CLERIC_GLYPH_OF_WARDING)  // SPPR304.SPL (Glyph of Warding)
+    ForceHide(Myself)
+    StartRandomTimer(50,2,3)
+END
+
+IF
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("I2TPA_Heal","LOCALS")
+  HasItem("00POTN05",Myself)  // Sour Draught
+  HPPercentLT(Myself,75)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("I2TPA_Heal","LOCALS",12)
+    UseItem("00POTN05",Myself)  // Sour Draught
+END
+
+IF
+  !TimerActive(50)
+  StateCheck(Myself,STATE_INVISIBLE)
+  See(WeakestOf(Myself),0)
+  !StateCheck(WeakestOf(Myself),STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  !TimerActive(50)
+  StateCheck(Myself,STATE_INVISIBLE)
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  !StateCheck(Myself,STATE_INVISIBLE)
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
