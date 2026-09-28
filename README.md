@@ -1,4 +1,4 @@
-# Tactics4IWD2EE（v0.37）
+# Tactics4IWD2EE（v0.38-alpha）
 
 适用于已安装 IWD2EE Core 和 Creature Revisions 的《冰风谷 2》。本模组为指定敌人补充战前、战时加持，并为武斗类敌人增加药水效果和部分战斗脚本修复。它按具体生物和脚本处理，避免重复施放 IWD2EE 已有的加持。
 
@@ -7,15 +7,15 @@
 把 `setup-Tactics4IWD2EE.exe`、`setup-Tactics4IWD2EE.tp2` 和 `Tactics4IWD2EE` 文件夹一起放到游戏根目录，运行安装器。三个组件依次为：
 
 1. 施法者预加持。需要 IWD2EE Core（组件 1000）和 Creature Revisions（组件 5）。
-2. 武斗类敌人的药水加持与效果法术；为非不死生物 Boss 添加按等级分配的三瓶回血药及喝药脚本，生命低于 75% 时使用。安装 `00POTN04/05/07.ITM`。
-3. 现有战斗脚本增强与修复。可单独安装；会自行安装所需药水效果 SPL、`00POTN05.ITM` 和 `00POTN07.ITM`。
+2. 武斗类敌人的药水加持、回血药与战斗脚本（Martial potion buffs, healing and combat scripts，WeiDU #1）。为指定 Boss 加入一次性药水效果和脚本引用；给非不死生物 Boss 按等级分配三瓶回血药及喝药逻辑，生命低于 75% 时使用。安装 `00POTN04/05/07.ITM`。
+3. 现有 CRE 修复与增强（Enhance/Fix existing creatures，WeiDU #2）。为指定的非施法者补足 Save feats，并在新增专长时同步提高对应基础豁免值。后续 CRE 修复与增强也放在这里。
 
 通过 `WeiDU.log` 确认安装结果。卸载或升级时使用 WeiDU 安装器；先卸载旧版，再安装新版，不要手动删除 Override 中的资源。建议从尚未进入的区域测试，存档中已生成的生物可能保留旧脚本状态。
 
 ## 实现范围
 
 - 施法者：按角色及原脚本的已有法术，加入奥术或神术的低、中、高档加持。战前与战时各有独立的 `LOCALS` 计时器；Narinian 使用独立脚本，避免改动共享的 `USHDRBLU`。
-- 武斗类敌人：按等级和职业使用一次性药水效果；第二组件负责非不死生物 Boss 的实物回血药和喝药脚本，第三组件补充部分脚本槽、专属战斗脚本和专长。具体目标见 `非施法者药水脚本与物品栏审计.md`。
+- 武斗类敌人：按等级和职业使用一次性药水效果；第二组件负责战前药水加持、非不死生物 Boss 的回血药与战斗脚本；第三组件负责 Save feats 与对应基础豁免值。具体目标见 `非施法者药水脚本与物品栏审计.md`。
 - Tilzen 的 `00POTN07` 治疗分支在低于 75% 生命值、非隐形且治疗计时器结束时触发；同时按 `US_Cast`/`AURACLEANSING` 判断可行动时机，避免前一技能尚在执行时反复尝试喝药。
 - 安装器使用 WeiDU 备份和回退；部分区域与脚本槽改动会先检查审计过的原值，不匹配则中止安装。
 
@@ -145,7 +145,7 @@ Drow Assassin (`53DROAS`, AR5300) 只调整专属战斗与回血药逻辑，没�
 
 ## Save feats 增补对象
 
-组件 3 检查 Great Fortitude（强韧，26）、Lightning Reflexes（反射，35）、Iron Will（意志，34），只补缺少的专长。对应基础豁免值仅在新增专长时加 3。前四名在 [Holy Avenger 遭遇](https://www.gamebanshee.com/icewinddaleii/walkthrough/holyavenger.php)中剧情生成，精确 ARE 编号待核。
+组件 3（WeiDU #2）检查 Great Fortitude（强韧，26）、Lightning Reflexes（反射，35）、Iron Will（意志，34），只补缺少的专长。对应基础豁免值仅在新增专长时加 3。前四名在 [Holy Avenger 遭遇](https://www.gamebanshee.com/icewinddaleii/walkthrough/holyavenger.php)中剧情生成，精确 ARE 编号待核。
 
 | 目标 | 原有三项 | 本次新增 |
 |---|---|---|
