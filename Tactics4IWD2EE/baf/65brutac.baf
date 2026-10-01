@@ -1,14 +1,16 @@
 IF
   !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
-THEN RESPONSE #100
-  SetGlobalTimer("I2TPA_PreBuff","LOCALS",24000)
-  ReallyForceSpellRES("USPR156",Myself) // Lesser Entropy Shield (IWD2EE)
-  ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)
-  ReallyForceSpell(Myself,WIZARD_STRENGTH)  // SPWI214.SPL (Ox's Fortitude)
-  ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
-  // v0.4 duplicate removed: CLERIC_IRON_SKINS
-  ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
+THEN
+    RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)
+    ReallyForceSpell(Myself,WIZARD_STRENGTH)
+    ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
+    ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
+    ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
 END
+
+
 
 IF
   See([PC],0)
@@ -41,11 +43,9 @@ THEN
     ReallyForceSpellRES("USES003",Myself)  // ~Epic Warding~
     ReallyForceSpellRES("USPR853",Myself)  // ~Unholy Aura~
     // Tactics4IWD2EE: merged combat buffs
-    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
     ReallyForceSpell(Myself,CLERIC_AID)
     ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
     ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
-    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
     ReallyForceSpell(Myself,WIZARD_AEGIS)
 END
 
@@ -65,11 +65,9 @@ THEN
     ReallyForceSpell(Myself,INNATE_MAXIMIZE_ATTACKS)
     ReallyForceSpellRES("USPR853",Myself)  // ~Unholy Aura~
     // Tactics4IWD2EE: merged combat buffs
-    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
     ReallyForceSpell(Myself,CLERIC_AID)
     ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
     ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
-    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
     ReallyForceSpell(Myself,WIZARD_AEGIS)
 END
 

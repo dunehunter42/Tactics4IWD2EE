@@ -1,14 +1,15 @@
 // Guard Commander (W11) and Undead Sherincal (W12) share this script.
+
 IF
   !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
-  LevelInClassGT(Myself,10,MAGE)
-  LevelInClassLT(Myself,13,MAGE)
 THEN
-  RESPONSE #100
-    SetGlobalTimer("I2TPA_PreBuff","LOCALS",24000)
-    ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_EVIL)
-    ReallyForceSpell(Myself,WIZARD_STRENGTH)  // SPWI214.SPL (Ox's Fortitude)
+    RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_NORMAL_MISSILES)
 END
+
 
 IF
   See(NearestEnemyOf(Myself),0)
@@ -20,11 +21,15 @@ THEN
     ReallyForceSpell(Myself,WIZARD_SHIELD)
     ReallyForceSpell(Myself,WIZARD_CATS_GRACE)
     ReallyForceSpell(Myself,WIZARD_STONESKIN)
-    ReallyForceSpell(Myself,WIZARD_AEGIS)
     ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
     ReallyForceSpell(Myself,WIZARD_EXECUTIONERS_EYES)
     ReallyForceSpellRES("USES004",Myself)  // ~Epic Mage Armor~
     ReallyForceSpellRES("USWI958",Myself)  // ~Improved Haste~
+    // Tactics4IWD2EE: Arcane high buffs for Mage 22+.
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
 END
 
 IF
@@ -40,6 +45,11 @@ THEN
     ReallyForceSpell(Myself,WIZARD_STONESKIN)
     ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
     ReallyForceSpell(Myself,WIZARD_EXECUTIONERS_EYES)
+    // Tactics4IWD2EE: Arcane high buffs for Mage 17-21.
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
 END
 
 IF
@@ -57,6 +67,7 @@ THEN
     // Tactics4IWD2EE: Arcane medium difference after the native buffs.
     ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
     ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    ReallyForceSpell(Myself,WIZARD_HASTE)
     ReallyForceSpell(Myself,WIZARD_MINOR_GLOBE_OF_INVULNERABILITY)
 END
 
@@ -70,6 +81,9 @@ THEN
     ReallyForceSpell(Myself,WIZARD_HASTE)
     ReallyForceSpell(Myself,WIZARD_GHOST_ARMOR)
     ReallyForceSpell(Myself,WIZARD_STONESKIN)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    ReallyForceSpell(Myself,WIZARD_MINOR_GLOBE_OF_INVULNERABILITY)
 END
 
 IF
@@ -81,6 +95,7 @@ THEN
     SetGlobalTimer("US_Prepare","LOCALS",2400)
     ReallyForceSpell(Myself,WIZARD_HASTE)
     ReallyForceSpell(Myself,WIZARD_GHOST_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
 END
 
 IF

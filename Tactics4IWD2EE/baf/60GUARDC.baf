@@ -260,18 +260,21 @@ THEN
 END
 
 
+
+
 IF
   !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
 THEN
-  RESPONSE #100
-    SetGlobalTimer("I2TPA_PreBuff","LOCALS",24000)
+    RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
     IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
     ReallyForceSpell(Myself,WIZARD_ARMOR)
     IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
-    ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_EVIL)
-    IncrementGlobal("US_Sorcerer_Level_2","LOCALS",-1)
-    ReallyForceSpell(Myself,WIZARD_STRENGTH)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_NORMAL_MISSILES)
 END
+
 
 IF
   See(NearestEnemyOf(Myself),0)
@@ -288,10 +291,11 @@ THEN
     ReallyForceSpell(Myself,WIZARD_HASTE)
     ReallyForceSpell(Myself,WIZARD_STONESKIN)
     ReallyForceSpell(Myself,WIZARD_SEE_INVISIBILITY)
-    ReallyForceSpell(Myself,WIZARD_AEGIS)
-    // Tactics4IWD2EE: merged combat buffs
-    IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
-    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    // Tactics4IWD2EE: combat buffs
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
 END
 
 IF
@@ -308,9 +312,9 @@ THEN
     ReallyForceSpell(Myself,WIZARD_HASTE)
     ReallyForceSpell(Myself,WIZARD_STONESKIN)
     ReallyForceSpell(Myself,WIZARD_SEE_INVISIBILITY)
-    // Tactics4IWD2EE: merged combat buffs
-    IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
-    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    // Tactics4IWD2EE: combat buffs
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
 END
 
 IF
@@ -1164,4 +1168,3 @@ THEN
   RESPONSE #100
     MoveToObject(NearestPC)
 END
-

@@ -1,7 +1,4 @@
-// Shared by components 2 and 3: each can install its own spell and item
-// resources without relying on the other component's installation state.
-APPEND ~ACTION.IDS~ ~181 ReallyForceSpellRES(S:RES*,O:Target)~
-  UNLESS ~181 ReallyForceSpellRES(S:RES\*,O:Target)~
+// Potion spell and item resources used by the martial component.
 
 ACTION_FOR_EACH i2tpa_spell IN
   ~I2P002FX~ ~I2P003FX~ ~I2P019FX~ ~I2P021FX~ ~I2P022FX~

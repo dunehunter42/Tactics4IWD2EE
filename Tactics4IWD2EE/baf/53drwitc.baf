@@ -1,12 +1,14 @@
+
 IF
   !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
-THEN RESPONSE #100
-  SetGlobalTimer("I2TPA_PreBuff","LOCALS",24000)
-  ReallyForceSpell(Myself,WIZARD_ARMOR)
-  ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_EVIL)
-  ReallyForceSpell(Myself,WIZARD_STONESKIN)
-  ReallyForceSpell(Myself,WIZARD_STRENGTH)  // SPWI214.SPL (Ox's Fortitude)
+THEN
+    RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_NORMAL_MISSILES)
 END
+
 
 IF
   CreatureHidden(Myself)
@@ -26,9 +28,10 @@ THEN
     ReallyForceSpell(Myself,WIZARD_FIRESHIELD_RED)
     ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
     // Tactics4IWD2EE: merged combat buffs
-    ReallyForceSpell(Myself,WIZARD_SHIELD)
     ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
-    ReallyForceSpell(Myself,WIZARD_HASTE)
+    ReallyForceSpell(Myself,WIZARD_STONESKIN)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
     ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
 END
 
@@ -42,10 +45,10 @@ THEN
     ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
     ReallyForceSpell(Myself,WIZARD_FIRESHIELD_RED)
     // Tactics4IWD2EE: merged combat buffs
-    ReallyForceSpell(Myself,WIZARD_SHIELD)
     ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
     ReallyForceSpell(Myself,WIZARD_HASTE)
-    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
+    ReallyForceSpell(Myself,WIZARD_STONESKIN)
+    ReallyForceSpell(Myself,WIZARD_MINOR_GLOBE_OF_INVULNERABILITY)
 END
 
 IF

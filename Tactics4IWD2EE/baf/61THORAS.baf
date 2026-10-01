@@ -1,13 +1,16 @@
 IF
   !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
 THEN
-  RESPONSE #100
-    SetGlobalTimer("I2TPA_PreBuff","LOCALS",24000)
-    ReallyForceSpellRES("USPR156",Myself)
+    RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)
     ReallyForceSpell(Myself,WIZARD_STRENGTH)
     ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
+    ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
     ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
 END
+
+
 
 IF
   Global("CurrentForm","LOCALS",1)
@@ -61,12 +64,9 @@ THEN
     ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
     ReallyForceSpell(Myself,CLERIC_IMPERVIOUS_SANCTITY_OF_MIND)
     // Tactics4IWD2EE: merged combat buffs
-    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
     ReallyForceSpell(Myself,CLERIC_AID)
     ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
-    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
     ReallyForceSpellRES("USPR853",Myself)
-    ReallyForceSpell(Myself,WIZARD_AEGIS)
 END
 
 
@@ -86,12 +86,9 @@ THEN
     ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
     ReallyForceSpell(Myself,CLERIC_IMPERVIOUS_SANCTITY_OF_MIND)
     // Tactics4IWD2EE: merged combat buffs
-    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
     ReallyForceSpell(Myself,CLERIC_AID)
     ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
-    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
     ReallyForceSpellRES("USPR853",Myself)
-    ReallyForceSpell(Myself,WIZARD_AEGIS)
 END
 
 IF

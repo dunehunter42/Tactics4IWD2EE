@@ -1,11 +1,24 @@
+
+IF
+  LevelInClassGT(Myself,6,MAGE)
+  !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
+THEN
+    RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_NORMAL_MISSILES)
+END
+
 IF
   !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
-THEN RESPONSE #100
-  SetGlobalTimer("I2TPA_PreBuff","LOCALS",24000)
-  ReallyForceSpell(Myself,WIZARD_ARMOR)
-  ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_EVIL)
-  ReallyForceSpell(Myself,WIZARD_STRENGTH)  // SPWI214.SPL (Ox's Fortitude)
+THEN
+    RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
 END
+
 
 
 IF
@@ -75,6 +88,7 @@ THEN
 END
 
 
+
 IF
   See(NearestEnemyOf(Myself),0)
   !GlobalTimerNotExpired("I2TPA_Seen","LOCALS")
@@ -84,6 +98,7 @@ THEN RESPONSE #100
   ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
   ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
   ReallyForceSpell(Myself,WIZARD_HASTE)
+  ReallyForceSpell(Myself,WIZARD_STONESKIN)
   ReallyForceSpell(Myself,WIZARD_MINOR_GLOBE_OF_INVULNERABILITY)
 END
 IF

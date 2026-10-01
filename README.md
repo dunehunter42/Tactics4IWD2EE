@@ -1,4 +1,4 @@
-# Tactics4IWD2EE（v0.38-alpha）
+# Tactics4IWD2EE（v0.38）
 
 适用于已安装 IWD2EE Core 和 Creature Revisions 的《冰风谷 2》。本模组为指定敌人补充战前、战时加持，并为武斗类敌人增加药水效果和部分战斗脚本修复。它按具体生物和脚本处理，避免重复施放 IWD2EE 已有的加持。
 
@@ -8,13 +8,13 @@
 
 1. 施法者预加持。需要 IWD2EE Core（组件 1000）和 Creature Revisions（组件 5）。
 2. 武斗类敌人的药水加持、回血药与战斗脚本（Martial potion buffs, healing and combat scripts，WeiDU #1）。为指定 Boss 加入一次性药水效果和脚本引用；给非不死生物 Boss 按等级分配三瓶回血药及喝药逻辑，生命低于 75% 时使用。安装 `00POTN04/05/07.ITM`。
-3. 现有 CRE 修复与增强（Enhance/Fix existing creatures，WeiDU #2）。为指定的非施法者补足 Save feats，并在新增专长时同步提高对应基础豁免值。后续 CRE 修复与增强也放在这里。
+3. 现有 CRE 修复与增强（Enhance/Fix existing creatures，WeiDU #2）。为指定的非施法者补足 Save feats，并在新增专长时同步提高对应基础豁免值；为 Tilzen Ghaun（`63TILZEN`）加入 Improved Initiative 专长及其两条效果，也为其他已具备该专长但缺少效果的敌人补齐效果。目标见 `Improved Initiative CRE 审计.md`。组件 #2 还使用用户提供的完整逻辑重编 Madae 的 `63MADAEC.BCS` 与 Isair 的 `63ISAIRC.BCS`，并扩展 M’darfein 的 `62MDARFC.BCS` 以加入一次性 Time Stop；可不安装组件 #0 单独安装。后续 CRE 修复与增强也放在这里。
 
 通过 `WeiDU.log` 确认安装结果。卸载或升级时使用 WeiDU 安装器；先卸载旧版，再安装新版，不要手动删除 Override 中的资源。建议从尚未进入的区域测试，存档中已生成的生物可能保留旧脚本状态。
 
 ## 实现范围
 
-- 施法者：按角色及原脚本的已有法术，加入奥术或神术的低、中、高档加持。战前与战时各有独立的 `LOCALS` 计时器；Narinian 使用独立脚本，避免改动共享的 `USHDRBLU`。
+- 施法者：按角色及原脚本的已有法术，加入奥术、神术或自然的低、中、高档加持。战前与战时各有独立的 `LOCALS` 计时器；Narinian 使用独立脚本，避免改动共享的 `USHDRBLU`。
 - 武斗类敌人：按等级和职业使用一次性药水效果；第二组件负责战前药水加持、非不死生物 Boss 的回血药与战斗脚本；第三组件负责 Save feats 与对应基础豁免值。具体目标见 `非施法者药水脚本与物品栏审计.md`。
 - Tilzen 的 `00POTN07` 治疗分支在低于 75% 生命值、非隐形且治疗计时器结束时触发；同时按 `US_Cast`/`AURACLEANSING` 判断可行动时机，避免前一技能尚在执行时反复尝试喝药。
 - 安装器使用 WeiDU 备份和回退；部分区域与脚本槽改动会先检查审计过的原值，不匹配则中止安装。
@@ -23,88 +23,108 @@
 
 这是针对当前 IWD2EE 资源编排的 alpha 版。游戏内仍需逐遭遇验证触发时机、施法顺序和存档兼容性。具体目标和法术以 `Tactics4IWD2EE/baf`、`martial`、`martial_fixed` 及安装脚本为准。
 
-## 六档加持目标
+## 奥术、神术、自然、游侠、圣武士与吟游诗人加持目标
 
-下表是设计目标；每个 BCS 实际只加入原脚本尚未提供的法术。`WIZARD_STRENGTH` 为 `SPWI214`（Ox's Fortitude）。
+下表是模组新增加持的目标；原版/IWD2EE 战斗脚本已有的动作保留。`WIZARD_STRENGTH` 为 `SPWI214`（Ox's Fortitude），`WIZARD_PROTECTION_FROM_NORMAL_MISSILES` 是 Protection From Arrows，`WIZARD_IMPROVED_HASTE`（SPWI623）是 Mass Haste。战时 Minor Globe 和 Globe 都排在该加持分支的最后。
 
 | 档位 | 战前目标 | 战时目标 |
 |---|---|---|
-| Arcane low | Mage Armor；Protection from Evil；Ox's Fortitude | Shield；Mirror Image |
-| Arcane medium | Arcane low + Stoneskin | Shield；Mirror Image；Improved Invisibility；Haste；Minor Globe of Invulnerability |
-| Arcane high | Arcane medium + Mind Blank | Shield；Mirror Image；Improved Invisibility；Improved Haste；Globe of Invulnerability；Seven Eyes；Aegis；Fireshield Red / Blue |
-| Divine low | Lesser Entropy Shield (`USPR156`)；Protection from Evil；Ox's Fortitude | Armor of Faith；Aid |
-| Divine medium | Divine low + Death Ward；Iron Skins | Armor of Faith；Aid；Chaotic Commands；Free Action；Defensive Harmony |
-| Divine high | Divine medium + Mind Blank | Divine medium + Divine Shell；Unholy Aura (`USPR853`)；Aegis |
+| Arcane low | Mage Armor；Shield | Mirror Image |
+| Arcane medium | Arcane low + Protection From Arrows | Arcane low + Stoneskin；Improved Invisibility；Haste；Minor Globe of Invulnerability |
+| Arcane high | Arcane medium + Mind Blank | Arcane medium 中的 Haste → Mass Haste、Minor Globe → Globe of Invulnerability；另加 Seven Eyes |
+| Bard low（吟游诗人 <7） | Mage Armor；Blur | Mirror Image |
+| Bard medium（吟游诗人 7–14） | Bard low | Bard low + Emotion: Hope；Haste |
+| Bard high（吟游诗人 ≥15） | Bard medium | Bard medium 中的 Haste → Mass Haste |
+| Divine low | Protection from Evil；Ox's Fortitude | Aid |
+| Divine medium | Divine low + Death Ward；Iron Skins | Divine low + Chaotic Commands；Free Action |
+| Divine high | Divine medium + Mind Blank | Divine medium + Divine Shell；Unholy Aura (`USPR853`) |
+| Nature low（德鲁伊 ≥3） | Ox's Fortitude；Cat's Grace | Barkskin |
+| Nature medium（德鲁伊 ≥7） | Nature low + Death Ward | Nature low + Stoneskin；Storm Shell；Freedom of Movement |
+| Nature high（德鲁伊 ≥15） | Nature medium | Nature medium |
+| Ranger low（总等级 <7） | Ox's Fortitude；Cat's Grace | Barkskin |
+| Ranger medium（总等级 7–12） | Ranger low | Ranger low + Flame Shots (`USPR354`)；Haste |
+| Ranger high（总等级 ≥13） | Ranger medium | Ranger medium |
+| Paladin low（总等级 <7） | Ox's Fortitude；Eagle's Splendor | Draw Upon Holy Might |
+| Paladin medium（总等级 7–12） | Paladin low | Paladin low + Divine Shield (`USPR151`)；Holy Power |
+| Paladin high（总等级 ≥13） | Paladin medium | Paladin medium |
 
 Iyachtu Xvim 使用 Arcane high 与 Divine high 的去重并集。
+Aegis 只加入 M’darfein、Iyachtu Xvim、Isair、Madae、Tyrannar Brutai Mar 的加持分支；其他施法者不由本模组新增 Aegis。原脚本已有但不在新档位中的动作仍保留。
 
 ## 逐施法者加持审计
 
-下表保留原逐目标审计的「实际新增」列，并去掉原先的等级、旧方案和已有加持等辅助列。它记录的是原 v0.16 审计结果；当前版本新增或调整的脚本仍应以当前 BAF 为准，不能把旧表当成最新安装结果。
+下表保留人物、CRE、区域与实际脚本对应关系。L/M/H 分别指上方低/中/高档的**模组目标**；战前档位按实际 CRE 职业等级筛选，共用脚本照顾其所有目标，4 级及以下 Ranger／Paladin 杂兵不新增加持。只有一条战前区块的专用脚本省去等级判断；`40RANGRC` 因与低级杂兵共用脚本而保留 `>7` 限制。原版/IWD2EE 已有动作保留。各分支见 [Caster buff branch audit.md](Caster%20buff%20branch%20audit.md)。
 
-| 施法者 / CRE | 注入 BAF → BCS | 战前新增 | 战时新增 |
+| 施法者 / CRE | 注入 BAF → BCS | 战前加持档位 | 战时加持档位 |
 |---|---|---|---|
-| Phaen (`11PHAEN`, AR1106) | `Tactics4IWD2EE/baf/11phaen0.baf` → `11PHAEN0.BCS` | Mage Armor；Protection From Evil | Shield |
-| Phaen (`12PHAEN`, AR1200) | `Tactics4IWD2EE/baf/12phaen0.baf` → `12PHAEN0.BCS` | Mage Armor；Protection From Evil | Shield |
-| Caballus (`12CABALL`, AR1200) | `Tactics4IWD2EE/baf/12cabal0.baf` → `12CABAL0.BCS` | Protection From Evil；Ox's Fortitude (SPWI214) | Shield |
+| Phaen (`11PHAEN`, AR1106) | `Tactics4IWD2EE/baf/11phaen0.baf` → `11PHAEN0.BCS` | Arcane L：Mage Armor、Shield | L：Mirror Image |
+| Phaen (`12PHAEN`, AR1200) | `Tactics4IWD2EE/baf/12phaen0.baf` → `12PHAEN0.BCS` | Arcane L：Mage Armor、Shield | L：Mirror Image |
+| Caballus (`12CABALL`, AR1200) | `Tactics4IWD2EE/baf/12cabal0.baf` → `12CABAL0.BCS` | Arcane L：Mage Armor、Shield | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| Fallen Bladesinger (`62SPBLD`, AR6200；12 个实例) | `Tactics4IWD2EE/bard/62spbld.baf` → 原 `USBLADES.BCS` | Bard H：Mage Armor、Blur（2400） | Bard H：Mirror Image、Emotion: Hope、Mass Haste；原有 Cat’s Grace、Ghost Armor、Spirit Armor、Blink 保留 |
 | Xuki (`21XUKI`, AR2102) | 不注入（对话/特殊脚本） | —（不修改） | —（不修改） |
-| Xuki / 精灵法师 (`21XUKI` / `21ELFMGE`, AR2102) | `Tactics4IWD2EE/baf/21elfmg0.baf` → `21ELFMG0.BCS` | Protection From Evil；Ox's Fortitude (SPWI214) | Shield |
-| 兽人巫医 (`30ORCWD` / `31ORCWD2`) | `Tactics4IWD2EE/baf/30wchdr0.baf` → `30WCHDR0.BCS` | Mage Armor；Protection From Evil | Shield |
-| 兽人萨满 (`20ORCSHM` / `20ORCSHV`) | `Tactics4IWD2EE/baf/20orcsh1.baf` → `20ORCSH1.BCS` | Lesser Entropy Shield (USPR156)；Protection From Evil；Ox's Fortitude (SPWI214) | Armor Of Faith；Aid |
-| Trugnuuk (`30ORCTRU`) | `Tactics4IWD2EE/baf/30trugn0.baf` → `30TRUGN0.BCS` | Lesser Entropy Shield (USPR156)；Protection From Evil；Ox's Fortitude (SPWI214)；Death Ward；Iron Skins | Armor Of Faith；Aid；Chaotic Commands；Free Action；Defensive Harmony |
-| 兽人萨满 (`30ORCSH1` / `31ORCSH2`) | `Tactics4IWD2EE/baf/31orcsh0.baf` → `31ORCSH0.BCS` | Lesser Entropy Shield (USPR156)；Protection From Evil；Ox's Fortitude (SPWI214)；Death Ward；Iron Skins | Armor Of Faith；Aid；Chaotic Commands；Free Action；Defensive Harmony |
-| 冰神殿牧师 (`41CLERIF` / `41CLERIM`) | `Tactics4IWD2EE/baf/41cleric.baf` → `41CLERIC.BCS` | Lesser Entropy Shield (USPR156)；Protection From Evil；Ox's Fortitude (SPWI214)；Death Ward；Iron Skins | Aid；Chaotic Commands；Free Action；Defensive Harmony |
-| Lysara (`41LYSARA`) | `Tactics4IWD2EE/baf/41lysara.baf` → `41LYSARA.BCS` | Lesser Entropy Shield (USPR156)；Protection From Evil；Ox's Fortitude (SPWI214)；Death Ward；Iron Skins | Armor Of Faith；Aid；Chaotic Commands；Free Action；Defensive Harmony |
-| Rengar / Stormsister (`41RENGAR` / `USBIKNIG`) | `Tactics4IWD2EE/baf/41rengar.baf` → `41RENGAR.BCS` | Lesser Entropy Shield (USPR156)；Protection From Evil；Ox's Fortitude (SPWI214)；Death Ward；Iron Skins | Armor Of Faith；Aid；Chaotic Commands；Free Action；Defensive Harmony |
-| 地精术士 (`30GOBSOR` / `31GOBSOR` / `31GOBSO2`) | `Tactics4IWD2EE/baf/31gobsr0.baf` → `31GOBSR0.BCS` | Mage Armor；Protection From Evil；Stoneskin；Ox's Fortitude (SPWI214) | Improved Invisibility；Haste；Minor Globe Of Invulnerability |
-| 冰神殿死灵法师 (`41NECROM`) | `Tactics4IWD2EE/baf/41necrom.baf` → `41NECROM.BCS` | Mage Armor；Protection From Evil；Stoneskin；Ox's Fortitude (SPWI214) | Improved Invisibility；Haste；Minor Globe Of Invulnerability |
-| Sherincal (`41SHERI` / `41SHERI2`) | `Tactics4IWD2EE/baf/41sherin.baf` → `41SHERIN.BCS` | 分支 1：Mage Armor；Protection From Evil；Stoneskin；Ox's Fortitude (SPWI214)<br>分支 2：Mage Armor；Protection From Evil；Ox's Fortitude (SPWI214) | Mirror Image；Improved Invisibility；Haste；Minor Globe Of Invulnerability |
+| Xuki / 精灵法师 (`21XUKI` / `21ELFMGE`, AR2102) | `Tactics4IWD2EE/baf/21elfmg0.baf` → `21ELFMG0.BCS` | Xuki（法师 7）Arcane M：Mage Armor、Shield、Protection From Arrows；`21ELFMGE`（法师 5）Arcane L：Mage Armor、Shield | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| Kristian Deylore (`20KRIS`, AR2100) | `Tactics4IWD2EE/baf/21krisc.baf` → 原 `21KRISC.BCS`（Combat 槽） | Paladin M：Ox's Fortitude、Eagle's Splendor | Paladin M：Draw Upon Holy Might、Divine Shield、Holy Power |
+| 兽人巫医 (`30ORCWD` / `31ORCWD2`) | `Tactics4IWD2EE/baf/30wchdr0.baf` → `30WCHDR0.BCS` | Arcane L：Mage Armor、Shield | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| 兽人萨满 (`20ORCSHM` / `20ORCSHV`) | `Tactics4IWD2EE/baf/20orcsh1.baf` → `20ORCSH1.BCS` | Divine L：Protection From Evil、Ox’s Fortitude | L：Aid；M + Chaotic Commands、Free Action；H + Divine Shell、Unholy Aura |
+| Trugnuuk (`30ORCTRU`) | `Tactics4IWD2EE/baf/30trugn0.baf` → `30TRUGN0.BCS` | Divine M：Protection From Evil、Ox’s Fortitude、Death Ward、Iron Skins | L：Aid；M + Chaotic Commands、Free Action；H + Divine Shell、Unholy Aura |
+| 兽人萨满 (`30ORCSH1` / `31ORCSH2`) | `Tactics4IWD2EE/baf/31orcsh0.baf` → `31ORCSH0.BCS` | Divine L：Protection From Evil、Ox’s Fortitude | L：Aid；M + Chaotic Commands、Free Action；H + Divine Shell、Unholy Aura |
+| 冰神殿牧师 (`41CLERIF` / `41CLERIM`) | `Tactics4IWD2EE/baf/41cleric.baf` → `41CLERIC.BCS` | Divine M：Protection From Evil、Ox’s Fortitude、Death Ward、Iron Skins | L：Aid；M + Chaotic Commands、Free Action；H + Divine Shell、Unholy Aura |
+| Lysara (`41LYSARA`) | `Tactics4IWD2EE/baf/41lysara.baf` → `41LYSARA.BCS` | Divine M：Protection From Evil、Ox’s Fortitude、Death Ward、Iron Skins | L：Aid；M + Chaotic Commands、Free Action；H + Divine Shell、Unholy Aura |
+| Cathin (`41CATHIN`, AR4101) | `Tactics4IWD2EE/baf/41cathin.baf` → `41CATHIN.BCS` | Divine L：Protection From Evil、Ox’s Fortitude | L：Aid；M + Chaotic Commands、Free Action；H + Divine Shell、Unholy Aura |
+| Odea Winterthaw (`40ODEA`, AR4000) | `Tactics4IWD2EE/nature/40odea.baf` → `40ODEA.BCS`（原 Special 1 槽） | Ox's Fortitude；Cat's Grace；Death Ward（Nature medium） | 无新增；原脚本已有 Barkskin、Stoneskin、Storm Shell、Freedom of Movement，Stoneskin 保持战时施放 |
+| Illium Ar'Ghrenoir (`40ILIUM`, AR4000) | `Tactics4IWD2EE/baf/40illium.baf` → `40ILLIUM.BCS`（原 Race 槽） | Ranger M：Ox's Fortitude、Cat's Grace | 原 >10 准备分支加入 Flame Shots、Haste；原有 Barkskin 保留 |
+| Aurilite Ranger Commander (`40RANGRC`, AR4000) | `Tactics4IWD2EE/baf/40rangrc.baf` → 原 `40RANGRC.BCS`（Race 槽） | Ranger M：Ox's Fortitude、Cat's Grace（游侠 >7） | 原 >7、>16 准备分支加入 Flame Shots、Haste；原有 Barkskin 保留 |
+| Rengar / Black Ice Knight (`41RENGAR`, AR4100 / `USBIKNIG`, AR4101、AR4102) | `Tactics4IWD2EE/baf/41rengar.baf` → `41RENGAR.BCS` | Paladin M：Ox's Fortitude、Eagle's Splendor | Paladin M：Divine Shield、Holy Power；原脚本已有 Draw Upon Holy Might |
+| Slayer Knight of Xvim（`62SKXVM` 等 13 个 CRE；AR6300–6305、AR6501–6502、AR6600、AR6702–6703） | `Tactics4IWD2EE/baf/USSKXVIM.baf` → 共用 `USSKXVIM.BCS`（CRE Special 3 槽） | Paladin H：Ox's Fortitude、Eagle's Splendor | 原 >16、>19、>29 准备分支各加 Divine Shield；原有 Draw Upon Holy Might、Holy Power 保留 |
+| 地精术士 (`30GOBSOR` / `31GOBSOR` / `31GOBSO2`) | `Tactics4IWD2EE/baf/31gobsr0.baf` → `31GOBSR0.BCS` | Arcane L：Mage Armor、Shield | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| 冰神殿死灵法师 (`41NECROM`) | `Tactics4IWD2EE/baf/41necrom.baf` → `41NECROM.BCS` | Arcane M：Mage Armor、Shield、Protection From Arrows | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| Sherincal (`41SHERI` / `41SHERI2`) | `Tactics4IWD2EE/baf/41sherin.baf` → `41SHERIN.BCS` | `41SHERI`（法师 6）Arcane L：Mage Armor、Shield；`41SHERI2`（法师 8）Arcane M：再加 Protection From Arrows | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
 | Limha (`50LIMHA`, AR5002) | 不注入（对话/特殊脚本） | —（不修改） | —（不修改） |
-| Limha (`50LIMHA2`, AR5001) | `Tactics4IWD2EE/baf/50limha1.baf` → `50LIMHA1.BCS` | Mage Armor；Protection From Evil；Stoneskin；Ox's Fortitude (SPWI214) | Improved Invisibility；Minor Globe Of Invulnerability |
-| Harshom (`51HARSHO`) | `Tactics4IWD2EE/baf/51harsh0.baf` → `51HARSH0.BCS` | Protection From Evil；Stoneskin；Ox's Fortitude (SPWI214) | Improved Invisibility；Haste |
-| 卓尔法师奴仆 (`53DRWITH`) | `Tactics4IWD2EE/baf/53drwitc.baf` → `53DRWITC.BCS` | Mage Armor；Protection From Evil；Stoneskin；Ox's Fortitude (SPWI214) | Shield；Improved Invisibility；Haste；Minor Globe Of Invulnerability |
-| Sorcere 学徒 (`53SORAPP`) | `Tactics4IWD2EE/baf/53sorapc.baf` → `53SORAPC.BCS` | Mage Armor；Protection From Evil；Stoneskin；Ox's Fortitude (SPWI214) | Shield；Improved Invisibility；Haste；Minor Globe Of Invulnerability |
-| Imphraili (`53IMPHRA`) | `Tactics4IWD2EE/baf/53imphrc.baf` → `53IMPHRC.BCS` | Mage Armor；Protection From Evil；Stoneskin；Ox's Fortitude (SPWI214) | Shield；Improved Invisibility；Globe Of Invulnerability；Seven Eyes；Aegis |
-| Majrash (`53MAJRAS`) | `Tactics4IWD2EE/baf/53majrac.baf` → `53MAJRAC.BCS` | Protection From Evil；Ox's Fortitude (SPWI214) | Improved Invisibility；Improved Haste；Globe Of Invulnerability；Seven Eyes；Aegis；Fireshield Red；Fireshield Blue |
-| Malavon (`53MALAVO`) | `Tactics4IWD2EE/baf/53malavc.baf` → `53MALAVC.BCS` | Mage Armor；Protection From Evil；Stoneskin；Ox's Fortitude (SPWI214) | Shield；Improved Invisibility；Improved Haste；Globe Of Invulnerability |
-| Mirabel (`53MIRABE`) | `Tactics4IWD2EE/baf/53mirabc.baf` → `53MIRABC.BCS` | Mage Armor；Protection From Evil；Ox's Fortitude (SPWI214)；Mind Blank | Mirror Image；Improved Invisibility；Improved Haste；Globe Of Invulnerability；Aegis；Fireshield Red；Fireshield Blue |
-| Pureblood sorcerer (`60PBSORC`) | `Tactics4IWD2EE/baf/60pbsorc.baf` → `60PBSORC.BCS` | Mage Armor；Protection From Evil；Ox's Fortitude (SPWI214)；Mind Blank | Shield；Mirror Image；Improved Haste；Globe Of Invulnerability；Seven Eyes；Aegis；Fireshield Red；Fireshield Blue |
-| Yuan-ti sorcerer / Jezrael / halfbreed | `Tactics4IWD2EE/baf/60ytsorc.baf` → `60YTSORC.BCS` | Mage Armor；Protection From Evil；Ox's Fortitude (SPWI214)；Mind Blank | Improved Invisibility；Globe Of Invulnerability；Seven Eyes；Aegis；Fireshield Red；Fireshield Blue |
-| 高阶 Yuan-ti sorcerer (`61RYHSOR` / `61YHSORC`) | `Tactics4IWD2EE/baf/61yhsorc.baf` → `61YHSORC.BCS` | Mage Armor；Protection From Evil；Ox's Fortitude (SPWI214)；Mind Blank | Improved Invisibility；Globe Of Invulnerability；Seven Eyes；Aegis；Fireshield Red；Fireshield Blue |
-| M’darfein (`62MDARF`) | `Tactics4IWD2EE/baf/62mdarfc.baf` → `62MDARFC.BCS` | Mage Armor；Protection From Evil；Stoneskin；Ox's Fortitude (SPWI214)；Mind Blank | Spirit Armor；Improved Invisibility；Improved Haste；Globe Of Invulnerability；Seven Eyes；Aegis；Fireshield Red |
-| Red Wizards (`62REDWI3` / `62REDWIN`) | `Tactics4IWD2EE/baf/62redw3c.baf` → `62REDW3C.BCS` | Mage Armor；Protection From Evil；Stoneskin；Ox's Fortitude (SPWI214) | Improved Invisibility；Improved Haste；Globe Of Invulnerability；Seven Eyes；Aegis；Fireshield Blue |
-| Saablic Tan (`62SAABL2`) | `Tactics4IWD2EE/baf/62saab2c.baf` → `62SAAB2C.BCS` | Mage Armor；Protection From Evil；Stoneskin；Ox's Fortitude (SPWI214) | Improved Invisibility；Improved Haste；Globe Of Invulnerability；Seven Eyes；Aegis |
-| Buvai de’Naly (`63BUVAI`) | `Tactics4IWD2EE/baf/63buvaic.baf` → `63BUVAIC.BCS` | Mage Armor；Protection From Evil；Stoneskin；Ox's Fortitude (SPWI214) | Improved Invisibility；Improved Haste；Globe Of Invulnerability；Seven Eyes；Aegis；Fireshield Blue |
-| Isair（第一/二阶段：`63ISAIR` / `63ISAIR2`） | `Tactics4IWD2EE/baf/63isairc.baf` → `63ISAIRC.BCS` | Mage Armor；Protection From Evil；Stoneskin；Ox's Fortitude (SPWI214) | Improved Invisibility；Globe Of Invulnerability；Seven Eyes；Aegis |
-| Mourn (`63MOURN`) | `Tactics4IWD2EE/baf/63mournc.baf` → `63MOURNC.BCS` | Mage Armor；Protection From Evil；Stoneskin；Ox's Fortitude (SPWI214)；Mind Blank | Shield；Improved Invisibility；Improved Haste；Seven Eyes；Aegis；Fireshield Red；Fireshield Blue |
-| Vese Nejj (`63VESE`) | `Tactics4IWD2EE/baf/63vesec.baf` → `63VESEC.BCS` | Mage Armor；Protection From Evil；Stoneskin；Ox's Fortitude (SPWI214) | Improved Invisibility；Improved Haste；Globe Of Invulnerability；Seven Eyes；Aegis |
-| Iyachtu Xvim (`65IYTXM`) | `Tactics4IWD2EE/baf/65iyachc.baf` → `65IYACHC.BCS` | Mage Armor；Protection From Evil；Stoneskin；Ox's Fortitude (SPWI214)；Mind Blank；Lesser Entropy Shield (USPR156)；Death Ward；Iron Skins | Shield；Mirror Image；Improved Invisibility；Improved Haste；Globe Of Invulnerability；Seven Eyes；Aegis；Fireshield Red；Fireshield Blue；Armor Of Faith；Aid；Chaotic Commands；Free Action；Defensive Harmony；Divine Shell；Unholy Aura (USPR853) |
-| Hiepherus (`60HIEPHE`) | `Tactics4IWD2EE/baf/60hiephc.baf` → `60HIEPHC.BCS` | Lesser Entropy Shield (USPR156)；Protection From Evil；Ox's Fortitude (SPWI214)；Death Ward；Mind Blank | Armor Of Faith；Aid；Chaotic Commands；Free Action；Defensive Harmony；Aegis |
-| Yuan-ti priest / halfbreed | `Tactics4IWD2EE/baf/60ytpric.baf` → `60YTPRIC.BCS` | Lesser Entropy Shield (USPR156)；Protection From Evil；Ox's Fortitude (SPWI214)；Death Ward；Mind Blank | Armor Of Faith；Aid；Chaotic Commands；Defensive Harmony；Unholy Aura (USPR853)；Aegis |
-| 高阶 Yuan-ti priest | `Tactics4IWD2EE/baf/61yhprie.baf` → `61YHPRIE.BCS` | Lesser Entropy Shield (USPR156)；Ox's Fortitude (SPWI214)；Death Ward；Mind Blank | Armor Of Faith；Aid；Chaotic Commands；Defensive Harmony；Unholy Aura (USPR853)；Aegis |
-| Madae（第一/二阶段：`63MADAE` / `63MADAE2`） | `Tactics4IWD2EE/baf/63madaec.baf` → `63MADAEC.BCS` | Lesser Entropy Shield (USPR156)；Protection From Evil；Ox's Fortitude (SPWI214)；Death Ward；Mind Blank | Armor Of Faith；Aid；Chaotic Commands；Free Action；Defensive Harmony；Aegis |
-| Zilvar (`63ZILVAR`) | `Tactics4IWD2EE/baf/63zilvac.baf` → `63ZILVAC.BCS` | Lesser Entropy Shield (USPR156)；Ox's Fortitude (SPWI214)；Death Ward；Iron Skins；Mind Blank | Armor Of Faith；Aid；Chaotic Commands；Defensive Harmony；Unholy Aura (USPR853)；Aegis |
-| Tyrannar Brutai Mar (`65BRUTAI`) | `Tactics4IWD2EE/baf/65brutac.baf` → `65BRUTAC.BCS` | Lesser Entropy Shield (USPR156)；Protection From Evil；Ox's Fortitude (SPWI214)；Death Ward；Mind Blank | Armor Of Faith；Aid；Chaotic Commands；Free Action；Defensive Harmony；Aegis |
-| Narinian (`63SERAK`, AR6305) | `Tactics4IWD2EE/baf/i2tpsera.baf` → `I2TPSERA.BCS` | Protection From Evil；Ox's Fortitude (SPWI214) | Mirror Image；Improved Invisibility；Minor Globe Of Invulnerability |
+| Limha (`50LIMHA2`, AR5001) | `Tactics4IWD2EE/baf/50limha1.baf` → `50LIMHA1.BCS` | Arcane H：Mage Armor、Shield、Protection From Arrows、Mind Blank | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| Harshom (`51HARSHO`) | `Tactics4IWD2EE/baf/51harsh0.baf` → `51HARSH0.BCS` | Arcane H：Mage Armor、Shield、Protection From Arrows、Mind Blank | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| 卓尔法师奴仆 (`53DRWITH`) | `Tactics4IWD2EE/baf/53drwitc.baf` → `53DRWITC.BCS` | Arcane M：Mage Armor、Shield、Protection From Arrows | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| Sorcere 学徒 (`53SORAPP`) | `Tactics4IWD2EE/baf/53sorapc.baf` → `53SORAPC.BCS` | Arcane M：Mage Armor、Shield、Protection From Arrows | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| Imphraili (`53IMPHRA`) | `Tactics4IWD2EE/baf/53imphrc.baf` → `53IMPHRC.BCS` | Arcane H：Mage Armor、Shield、Protection From Arrows、Mind Blank | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| Majrash (`53MAJRAS`) | `Tactics4IWD2EE/baf/53majrac.baf` → `53MAJRAC.BCS` | Arcane H：Mage Armor、Shield、Protection From Arrows、Mind Blank | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| Malavon (`53MALAVO`) | `Tactics4IWD2EE/baf/53malavc.baf` → `53MALAVC.BCS` | Arcane H：Mage Armor、Shield、Protection From Arrows、Mind Blank | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| Mirabel (`53MIRABE`) | `Tactics4IWD2EE/baf/53mirabc.baf` → `53MIRABC.BCS` | Arcane H：Mage Armor、Shield、Protection From Arrows、Mind Blank | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| Pureblood sorcerer (`60PBSORC`) | `Tactics4IWD2EE/baf/60pbsorc.baf` → `60PBSORC.BCS` | Arcane M：Mage Armor、Shield、Protection From Arrows | L：Mirror Image；M + Stoneskin、Improved Invisibility、Minor Globe；Haste / Improved Haste 沿用原有分支；Globe 最后 |
+| Yuan-ti sorcerer / Jezrael / halfbreed | `Tactics4IWD2EE/baf/60ytsorc.baf` → `60YTSORC.BCS` | Arcane M：Mage Armor、Shield、Protection From Arrows | L：Mirror Image；M + Stoneskin、Improved Invisibility、Minor Globe；Haste / Improved Haste 沿用原有分支；Globe 最后 |
+| 高阶 Yuan-ti sorcerer (`61RYHSOR` / `61YHSORC`) | `Tactics4IWD2EE/baf/61yhsorc.baf` → `61YHSORC.BCS` | Arcane M：Mage Armor、Shield、Protection From Arrows | L：Mirror Image；M + Stoneskin、Improved Invisibility、Minor Globe；Haste / Improved Haste 沿用原有分支；Globe 最后 |
+| M’darfein (`62MDARF`, AR6200) | 组件 #0：`Tactics4IWD2EE/baf/62mdarfc.baf` → `62MDARFC.BCS`；组件 #2：`cre_fixes/scripts/62mdarf_time_stop.baf` → 同一 BCS | Arcane H：Mage Armor、Shield、Protection From Arrows、Mind Blank | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes + Aegis；Globe 最后 |
+| Red Wizards (`62REDWI3` / `62REDWIN`) | `Tactics4IWD2EE/baf/62redw3c.baf` → `62REDW3C.BCS` | Arcane M：Mage Armor、Shield、Protection From Arrows | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；Globe 最后 |
+| Saablic Tan (`62SAABL2`) | `Tactics4IWD2EE/baf/62saab2c.baf` → `62SAAB2C.BCS` | Arcane H：Mage Armor、Shield、Protection From Arrows、Mind Blank | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| Buvai de’Naly (`63BUVAI`) | `Tactics4IWD2EE/baf/63buvaic.baf` → `63BUVAIC.BCS` | Arcane H：Mage Armor、Shield、Protection From Arrows、Mind Blank | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| Isair（第一/二阶段：`63ISAIR` / `63ISAIR2`） | `Tactics4IWD2EE/baf/63isairc.baf` → `63ISAIRC.BCS` | Arcane H：Mage Armor、Shield、Protection From Arrows、Mind Blank | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes + Aegis；Globe 最后 |
+| Mourn (`63MOURN`) | `Tactics4IWD2EE/baf/63mournc.baf` → `63MOURNC.BCS` | Arcane H：Mage Armor、Shield、Protection From Arrows、Mind Blank | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| Vese Nejj (`63VESE`) | `Tactics4IWD2EE/baf/63vesec.baf` → `63VESEC.BCS` | Arcane H：Mage Armor、Shield、Protection From Arrows、Mind Blank | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| Iyachtu Xvim (`65IYTXM`) | `Tactics4IWD2EE/baf/65iyachc.baf` → `65IYACHC.BCS` | Arcane H + Divine H（按上表去重） | Arcane H + Divine H（按上表去重）+ Aegis；Globe 最后 |
+| Hiepherus (`60HIEPHE`) | `Tactics4IWD2EE/baf/60hiephc.baf` → `60HIEPHC.BCS` | Divine H：Protection From Evil、Ox’s Fortitude、Death Ward、Iron Skins、Mind Blank | L：Aid；M + Chaotic Commands、Free Action；H + Divine Shell、Unholy Aura |
+| Yuan-ti priest / halfbreed | `Tactics4IWD2EE/baf/60ytpric.baf` → `60YTPRIC.BCS` | Divine M：Protection From Evil、Ox’s Fortitude、Death Ward、Iron Skins | L：Aid；M + Chaotic Commands、Free Action |
+| 高阶 Yuan-ti priest | `Tactics4IWD2EE/baf/61yhprie.baf` → `61YHPRIE.BCS` | Divine M：Protection From Evil、Ox’s Fortitude、Death Ward、Iron Skins | L：Aid；M + Chaotic Commands、Free Action |
+| Madae（第一/二阶段：`63MADAE` / `63MADAE2`） | `Tactics4IWD2EE/baf/63madaec.baf` → `63MADAEC.BCS` | Divine H：Protection From Evil、Ox’s Fortitude、Death Ward、Iron Skins、Mind Blank | L：Aid；M + Chaotic Commands、Free Action；H + Divine Shell、Unholy Aura + Aegis |
+| Zilvar (`63ZILVAR`) | `Tactics4IWD2EE/baf/63zilvac.baf` → `63ZILVAC.BCS` | Divine H：Protection From Evil、Ox’s Fortitude、Death Ward、Iron Skins、Mind Blank | L：Aid；M + Chaotic Commands、Free Action；H + Divine Shell、Unholy Aura |
+| Tyrannar Brutai Mar (`65BRUTAI`) | `Tactics4IWD2EE/baf/65brutac.baf` → `65BRUTAC.BCS` | Divine H：Protection From Evil、Ox’s Fortitude、Death Ward、Iron Skins、Mind Blank | L：Aid；M + Chaotic Commands、Free Action；H + Divine Shell、Unholy Aura + Aegis |
+| Narinian (`63SERAK`, AR6305) | `Tactics4IWD2EE/baf/i2tpsera.baf` → `I2TPSERA.BCS` | Arcane M：Mage Armor、Shield、Protection From Arrows | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| Oria / Oria's Essence (`41ORIA` / `41ORIAES`, AR4102) | `41BORIA` | Oria（法师 9）Arcane M：Mage Armor、Shield、Protection From Arrows；Oria's Essence（法师 5）Arcane L：Mage Armor、Shield | Arcane M：Mirror Image、Stoneskin、Improved Invisibility、Haste、Minor Globe（最后）；Divine L：Aid；其他等级各自分档 |
+| Atalaclys (`60ATALA`, Holy Avenger；剧情生成，ARE 编号待核) | `60ATALA` | Arcane H：Mage Armor、Shield、Protection From Arrows、Mind Blank | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| Cedra (`60CEDRA`, AR6001) | `60CEDRAC` | Arcane H：Mage Armor、Shield、Protection From Arrows、Mind Blank | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| The Guardian (`60GUARDI`, AR6050) | `60GUARDC` | Arcane M：Mage Armor、Shield、Protection From Arrows | Stoneskin、Improved Invisibility；高阶分支以 Mass Haste 替换 Haste。不加 Mirror Image、Minor Globe、Globe、Seven Eyes |
+| Inhein-Who-Was-Taken (`60INHEIN`, Holy Avenger；剧情生成，ARE 编号待核) | `60INHEIN` | Divine H：Protection From Evil、Ox’s Fortitude、Death Ward、Iron Skins、Mind Blank | L：Aid；M + Chaotic Commands、Free Action；H + Divine Shell、Unholy Aura |
+| Izbelah (`61IZBEL2 / 61IZBELA`, AR6100 / AR6104) | `61IZBEL2` / `61IZBELA` | Arcane H：Mage Armor、Shield、Protection From Arrows、Mind Blank | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| Thorasskus (`61THORAS`, AR6103) | `61THORAS` | Divine H：Protection From Evil、Ox’s Fortitude、Death Ward、Iron Skins、Mind Blank | L：Aid；M + Chaotic Commands、Free Action；H + Divine Shell、Unholy Aura |
+| Kratuuk (`62KRATU`, AR6200) | `62KRATUC` | Divine H：Protection From Evil、Ox’s Fortitude、Death Ward、Iron Skins、Mind Blank | L：Aid；M + Chaotic Commands、Free Action；H + Divine Shell、Unholy Aura |
+| Ruinlord Mayzom Col (`65RUCOL`, AR6502) | `65MAYZOC` → `65RLORDC` | Divine H：Protection From Evil、Ox’s Fortitude、Death Ward、Iron Skins、Mind Blank | L：Aid；M + Chaotic Commands、Free Action；H + Divine Shell、Unholy Aura（Mayzom H，其他 Ruinlord M） |
+| Ruinlord (`65RUCOL2/3/4/6/7`, AR6501 / AR6503) | `65RLORDC` | Divine M：Protection From Evil、Ox’s Fortitude、Death Ward、Iron Skins | L：Aid；M + Chaotic Commands、Free Action；H + Divine Shell、Unholy Aura（Mayzom H，其他 Ruinlord M） |
+| Ruinlord (`65ORRUIN`, AR6302 / AR6501 / AR6502) | AR6302：`63RUINLC` + `65CLERPB`；AR6501：`62NORSHC` + Special 1 `65CLERPB`；AR6502：`65NORSHC` + `65CLERPB` | Divine M：Protection From Evil、Ox’s Fortitude、Death Ward、Iron Skins | L：Aid；M + Chaotic Commands、Free Action；H + Divine Shell、Unholy Aura |
+| Hatemaster (`65HTMST`, `65HTMST2/3/4/6/7`, AR6501 / AR6502) | `65HMSTRC` + `65CLERPB`; `65HTMST4` uses `65CLERPB` in Special 1 | Divine M：Protection From Evil、Ox’s Fortitude、Death Ward、Iron Skins | L：Aid；M + Chaotic Commands、Free Action；H + Divine Shell、Unholy Aura |
+| Undead Harshom (`66DHARSH`, AR6503) | `USDHARSH` | Arcane H：Mage Armor、Shield、Protection From Arrows、Mind Blank | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| Nalakora (`67NALAK`, AR6703) | `USNALAK` | Arcane H：Mage Armor、Shield、Protection From Arrows、Mind Blank | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
+| Vyxein (`66VYXEIN`, AR6603) | `USVYXEIN` | Arcane H：Mage Armor、Shield、Protection From Arrows、Mind Blank | L：Mirror Image；M + Stoneskin、Improved Invisibility、Haste、Minor Globe；H：Mass Haste 替换 Haste、Globe 替换 Minor Globe，+ Seven Eyes；Globe 最后 |
 
-### v0.37 新增施法脚本
+### 高等级分支核对
 
-人物、CRE 和区域来自当前 ARE actor 记录；剧情生成的两个 Lost Followers 据 [Holy Avenger 遭遇说明](https://www.gamebanshee.com/icewinddaleii/walkthrough/holyavenger.php)标注。以下加持从当前 BAF 的 `I2TPA_PreBuff`、`I2TPA_Seen` 和明确标记的 merged combat buffs 块提取，使用法术标识符以便直接和代码核对。`—` 表示这些块中没有可提取的新增动作；原脚本仍可能有其他加持。
-
-| 目标 | BAF | 战前新增动作 | 战时新增动作 |
-|---|---|---|---|
-| Oria (`41ORIA`, AR4102) | `41BORIA` | `WIZARD_ARMOR`, `WIZARD_PROTECTION_FROM_EVIL`, `WIZARD_STRENGTH`, `USPR156` | — |
-| Atalaclys (`60ATALA`, Holy Avenger；剧情生成，ARE 编号待核) | `60ATALA` | `WIZARD_PROTECTION_FROM_EVIL`, `WIZARD_STONESKIN`, `WIZARD_STRENGTH`, `WIZARD_MIND_BLANK` | `WIZARD_IMPROVED_INVISIBILITY`, `WIZARD_IMPROVED_HASTE`, `WIZARD_SEVEN_EYES`, `WIZARD_GLOBE_OF_INVULNERABILITY`, `WIZARD_SHIELD`, `WIZARD_AEGIS` |
-| Cedra (`60CEDRA`, AR6001) | `60CEDRAC` | `WIZARD_ARMOR`, `WIZARD_PROTECTION_FROM_EVIL`, `WIZARD_STRENGTH` | `WIZARD_IMPROVED_INVISIBILITY`, `WIZARD_SEVEN_EYES`, `WIZARD_AEGIS`, `WIZARD_GLOBE_OF_INVULNERABILITY` |
-| The Guardian (`60GUARDI`, AR6050) | `60GUARDC` | `WIZARD_ARMOR`, `WIZARD_PROTECTION_FROM_EVIL`, `WIZARD_STRENGTH` | `WIZARD_SHIELD` |
-| Inhein-Who-Was-Taken (`60INHEIN`, Holy Avenger；剧情生成，ARE 编号待核) | `60INHEIN` | `USPR156`, `CLERIC_PROTECTION_FROM_EVIL`, `WIZARD_STRENGTH`, `CLERIC_DEATH_WARD`, `WIZARD_MIND_BLANK` | `CLERIC_AID`, `CLERIC_CHAOTIC_COMMANDS`, `CLERIC_FREE_ACTION`, `CLERIC_DEFENSIVE_HARMONY`, `USPR853`, `WIZARD_AEGIS` |
-| Izbelah (`61IZBEL2 / 61IZBELA`, AR6100 / AR6104) | `61IZBELA` | `WIZARD_ARMOR`, `WIZARD_STRENGTH`, `WIZARD_STONESKIN`, `WIZARD_MIND_BLANK` | `WIZARD_SHIELD`, `WIZARD_MIRROR_IMAGE`, `WIZARD_IMPROVED_HASTE`, `WIZARD_GLOBE_OF_INVULNERABILITY` |
-| Thorasskus (`61THORAS`, AR6103) | `61THORAS` | `USPR156`, `WIZARD_STRENGTH`, `CLERIC_DEATH_WARD`, `WIZARD_MIND_BLANK` | `CLERIC_ARMOR_OF_FAITH`, `CLERIC_AID`, `CLERIC_CHAOTIC_COMMANDS`, `CLERIC_DEFENSIVE_HARMONY`, `USPR853`, `WIZARD_AEGIS` |
-| Kratuuk (`62KRATU`, AR6200) | `62KRATUC` | `USPR156`, `WIZARD_STRENGTH`, `CLERIC_DEATH_WARD`, `WIZARD_MIND_BLANK` | `CLERIC_ARMOR_OF_FAITH`, `CLERIC_AID`, `CLERIC_CHAOTIC_COMMANDS`, `CLERIC_FREE_ACTION`, `CLERIC_DEFENSIVE_HARMONY`, `USPR853`, `WIZARD_AEGIS` |
-| Ruinlord (`65RUCOL2/3/4/6/7`, AR6501 / AR6503) | `65RLORDC` | `USPR156`, `CLERIC_PROTECTION_FROM_EVIL`, `WIZARD_STRENGTH`, `CLERIC_DEATH_WARD` | — |
-| Undead Harshom (`66DHARSH`, AR6503) | `USDHARSH` | `WIZARD_STONESKIN`, `WIZARD_STRENGTH`, `WIZARD_MIND_BLANK` | — |
-| Nalakora (`67NALAK`, AR6703) | `USNALAK` | `WIZARD_PROTECTION_FROM_EVIL`, `WIZARD_STONESKIN`, `WIZARD_STRENGTH` | `WIZARD_IMPROVED_INVISIBILITY`, `WIZARD_IMPROVED_HASTE`, `WIZARD_SEVEN_EYES`, `WIZARD_GLOBE_OF_INVULNERABILITY`, `WIZARD_SHIELD`, `WIZARD_AEGIS` |
-| Vyxein (`66VYXEIN`, AR6603) | `USVYXEIN` | `WIZARD_PROTECTION_FROM_EVIL`, `WIZARD_STONESKIN`, `WIZARD_STRENGTH`, `WIZARD_MIND_BLANK` | `WIZARD_IMPROVED_INVISIBILITY`, `WIZARD_SEVEN_EYES`, `WIZARD_GLOBE_OF_INVULNERABILITY` |
+旧版逐分支“补入”表已随本轮分类调整失效。当前每个战前与战时分支的等级条件和施法动作已逐条列在 [Caster buff branch audit.md](Caster%20buff%20branch%20audit.md)；其中原脚本已有动作与模组新增动作共同呈现，不能仅凭这一列表认定每条都是新加的。
 
 ## Martial low / medium / high 加持目标
 
@@ -116,30 +136,32 @@ Iyachtu Xvim 使用 Arcane high 与 Divine high 的去重并集。
 | Martial medium | 7–12 | Martial low + Fish Lubricant（行动自由）；Treant Sap（树皮术）；Blood Nectar（六项属性 +2） | 沿用 low 的职业豁免差异 | `00POTN05` ×3 |
 | Martial high | ≥13 | Martial medium + Potion of Heroism；Musk Wine（力量 +6）；Potion of Clarity（心智防护） | 战士、盗贼及其他职业再加 Burning Syrup（先驱散、再加法术抗力）；武僧不加 Burning Syrup | `00POTN07` ×3 |
 
-实物回血药在生命低于 75% 且持有相应物品时使用；高档药在隐形时不喝。本批逐角色目标没有低档对象，不死生物和 Tsol 不配回血药。加持效果是 `ReallyForceSpellRES` 直接施加，不消耗背包中的回血药。
+实物回血药在生命低于 75% 且持有相应物品时使用；高档药在隐形时不喝。Torak 与活着的 Gaernat Sharptooth 各获得三瓶低档 `00POTN04`；不死生物和 Tsol 不配回血药。加持效果是 `ReallyForceSpellRES` 直接施加，不消耗背包中的回血药。
 
 ## 逐武斗角色加持审计
 
-下表按当前 BAF 与 TP2 的目标分配列出实际新增的一次性加持，效果按脚本顺序排列；编号 `076` 等是 `I2P076FX` 等 SPL 的简写。对应关系：`076` Burning Syrup、`033` Potion of Heroism、`081` Oil of Speed、`083` Bitter Tonic（强韧 +4）、`003` 反射 +4、`002` Brine Solution（意志 +4）、`019` Fish Lubricant、`070` Treant Sap、`025` Blood Nectar、`021` Musk Wine、`084` Potion of Clarity。下表不计喝回血药和 Save feats。
+下表按当前 BAF 与 TP2 的目标分配列出逐角色新增的 Martial 档位；具体效果以对应 BAF 为准。Torak 的战士低档新增 Oil of Speed、反射 +4、意志 +4；活着的 Gaernat 的盗贼低档新增 Oil of Speed、强韧 +4、意志 +4。下表不计喝回血药与 Save feats。
 
-| 角色（CRE，区域） | 注入 BAF → BCS | 实际新增效果 SPL（按顺序） |
+| 角色（CRE，区域） | 注入 BAF → BCS | 新增 Martial 档位 |
 |---|---|---|
-| BugGut (`31BUGGUT`, AR3101) | `I2PWMED` → `I2PBUGGU` | `081, 003, 002, 019, 070, 025` |
-| Kaervas’ Death’s Head (`60KAERVA`, Holy Avenger) | `I2PWHIGH` → `I2PKAERV` | `076, 033, 081, 003, 002, 019, 070, 025, 021, 084` |
-| Jaiger (`60JAIGER`, Holy Avenger) | `I2PWHIGH` → `I2PJAIGE` | `076, 033, 081, 003, 002, 019, 070, 025, 021, 084` |
-| Broken Khree (`60KHREE`, Holy Avenger) | `I2PMHIGH` → `I2PKHREE` | `033, 081, 083, 002, 019, 070, 025, 021, 084` |
-| Veddion Kairne (`60KAIRN`, Holy Avenger) | `I2PWHIGH` → `I2PKAIRN` | `076, 033, 081, 003, 002, 019, 070, 025, 021, 084` |
-| Pustule (`67PUSJU`, AR6701) | `I2PWHIGH` → `I2PWHIGH` | `076, 033, 081, 003, 002, 019, 070, 025, 021, 084` |
-| Harcourt Rustblade (`67HARC`, AR6701) | `I2PWHIGH` → `I2PHARC` | `076, 033, 081, 003, 002, 019, 070, 025, 021, 084` |
-| Morvyn (`66MORVYN`, AR6601) | `I2PMHIGH` → `I2PMHIGH` | `033, 081, 083, 002, 019, 070, 025, 021, 084` |
-| Eltob (`66ELTOB`, AR6601) | `I2PMHIGH` → `I2PMHIGH` | `033, 081, 083, 002, 019, 070, 025, 021, 084` |
-| Phaen Xyltin (`63PHAEN`, AR6305) | `I2PPHAE` → `I2PPHAEN` | `033, 081, 083, 002, 019, 070, 025, 021, 084` |
-| Tilzen Ghaun (`63TILZEN`, AR6305) | `I2PTILZE` → `I2PTILZE` | `076, 033, 081, 083, 002, 019, 070, 025, 021, 084` |
-| Puuk (`62PUUK`, AR6200) | `I2PWHIGH` → `62KRORCC` | `076, 033, 081, 003, 002, 019, 070, 025, 021, 084` |
-| Gorg (`62GORG`, AR6200) | `I2PWHIGH` → `62GORGC` | `076, 033, 081, 003, 002, 019, 070, 025, 021, 084` |
-| Pudu (`66PUDU`, AR6603) | `I2PWHIGH` → `USPUDU` | `076, 033, 081, 003, 002, 019, 070, 025, 021, 084` |
-| Undead Gaernat Sharptooth (`66DGAERN`, AR6503) | `I2PRHIGH` → `I2PDGAER` | `076, 033, 081, 083, 002, 019, 070, 025, 021, 084` |
-| Undead Guthma (`66DGUTH`, AR6503) | `I2PWMED` → `I2PDGUTH` | `081, 003, 002, 019, 070, 025` |
+| Torak (`20ORCCHF`, AR2001) | `I2PTORAK` → `I2PTORAK` | Martial low |
+| Gaernat Sharptooth (`21GAERNT`, AR2100) | `I2PGAERN` → `I2PGAERN` | Martial low |
+| BugGut (`31BUGGUT`, AR3101) | `I2PWMED` → `I2PBUGGU` | Martial medium |
+| Kaervas’ Death’s Head (`60KAERVA`, Holy Avenger) | `I2PWHIGH` → `I2PKAERV` | Martial high |
+| Jaiger (`60JAIGER`, Holy Avenger) | `I2PWHIGH` → `I2PJAIGE` | Martial high |
+| Broken Khree (`60KHREE`, Holy Avenger) | `I2PMHIGH` → `I2PKHREE` | Martial high |
+| Veddion Kairne (`60KAIRN`, Holy Avenger) | `I2PWHIGH` → `I2PKAIRN` | Martial high |
+| Pustule (`67PUSJU`, AR6701) | `I2PWHIGH` → `I2PWHIGH` | Martial high |
+| Harcourt Rustblade (`67HARC`, AR6701) | `I2PWHIGH` → `I2PHARC` | Martial high |
+| Morvyn (`66MORVYN`, AR6601) | `I2PMHIGH` → `I2PMHIGH` | Martial high |
+| Eltob (`66ELTOB`, AR6601) | `I2PMHIGH` → `I2PMHIGH` | Martial high |
+| Phaen Xyltin (`63PHAEN`, AR6305) | `I2PPHAE` → `I2PPHAEN` | Martial high |
+| Tilzen Ghaun (`63TILZEN`, AR6305) | `I2PTILZE` → `I2PTILZE` | Martial high |
+| Puuk (`62PUUK`, AR6200) | `I2PWHIGH` → `62KRORCC` | Martial high |
+| Gorg (`62GORG`, AR6200) | `I2PWHIGH` → `62GORGC` | Martial high |
+| Pudu (`66PUDU`, AR6603) | `I2PWHIGH` → `USPUDU` | Martial high |
+| Undead Gaernat Sharptooth (`66DGAERN`, AR6503) | `I2PRHIGH` → `I2PDGAER` | Martial high |
+| Undead Guthma (`66DGUTH`, AR6503) | `I2PWMED` → `I2PDGUTH` | Martial medium |
 
 Drow Assassin (`53DROAS`, AR5300) 只调整专属战斗与回血药逻辑，没有新增这类一次性药水加持。四份通用 Martial BAF 目前未分配，不能算作已安装角色的新增效果。
 
@@ -163,3 +185,5 @@ Drow Assassin (`53DROAS`, AR5300) 只调整专属战斗与回血药逻辑，没�
 | Gorg (`62GORG`, AR6200) | 无 | 强韧、反射、意志 |
 | Pudu (`66PUDU`, AR6603) | 强韧、反射、意志 | 无 |
 | Undead Gaernat Sharptooth (`66DGAERN`, AR6503) | 意志 | 强韧、反射 |
+
+组件 3 还为 Madae 的四份 CRE（`63MADAE`、`63MADAE2`、`63MADAN`、`63MADAN2`）补上游戏原有的 Spirit of Flame 专长；已有该专长时不重复修改。

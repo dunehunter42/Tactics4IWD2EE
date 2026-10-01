@@ -1,5 +1,14 @@
 IF
+  StateCheck(Myself,STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_Visible","LOCALS",1)
+    Continue()
+END
+
+IF
   TimerActive(50)
+  StateCheck(Myself,STATE_INVISIBLE)
 THEN
   RESPONSE #100
     RandomWalk()
@@ -36,19 +45,18 @@ IF
   Or(2)
     !CheckStat(Myself,0,AURACLEANSING)
     !GlobalTimerNotExpired("US_Cast","LOCALS")
-  !GlobalTimerNotExpired("I2TPA_Heal","LOCALS")
+  !GlobalTimerNotExpired("I2TPA_Visible","LOCALS")
   HasItem("00POTN05",Myself)  // Sour Draught
   HPPercentLT(Myself,75)
 THEN
   RESPONSE #100
     SetGlobalTimer("US_Cast","LOCALS",6)
-    SetGlobalTimer("I2TPA_Heal","LOCALS",12)
     UseItem("00POTN05",Myself)  // Sour Draught
 END
 
 IF
-  !TimerActive(50)
   StateCheck(Myself,STATE_INVISIBLE)
+  ActionListEmpty()
   See(WeakestOf(Myself),0)
   !StateCheck(WeakestOf(Myself),STATE_INVISIBLE)
 THEN
@@ -58,8 +66,8 @@ THEN
 END
 
 IF
-  !TimerActive(50)
   StateCheck(Myself,STATE_INVISIBLE)
+  ActionListEmpty()
   See(NearestEnemyOf(Myself),0)
 THEN
   RESPONSE #100

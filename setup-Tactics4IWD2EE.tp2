@@ -1,6 +1,6 @@
 BACKUP ~Tactics4IWD2EE/backup~
 AUTHOR ~Local compatibility layer for IWD2EE + Tactics4IWD2~
-VERSION ~v0.38-alpha~
+VERSION ~v0.38~
 
 DEFINE_ACTION_MACRO I2TPA_SET_ACTOR_SPECIAL1 BEGIN
   COPY_EXISTING ~%i2tpa_area%.ARE~ ~override~
@@ -185,13 +185,57 @@ DEFINE_ACTION_MACRO I2TPA_GIVE_HEALING BEGIN
 END
 
 BEGIN ~Tactics4IWD2EE: Caster prebuff script~
+DESIGNATED 0
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 
-APPEND ~ACTION.IDS~ ~181 ReallyForceSpellRES(S:RES*,O:Target)~
-  UNLESS ~181 ReallyForceSpellRES(S:RES\*,O:Target)~
-
 COMPILE ~Tactics4IWD2EE/baf~
+
+/* Odea's Special 1 script also starts her dialogue. Extend it in place so
+   the native dialogue and combat branches, including combat Stoneskin, stay intact. */
+EXTEND_TOP ~40ODEA.BCS~ ~Tactics4IWD2EE/nature/40odea.baf~
+
+/* USBLADES is currently used by 62SPBLD (Bard 16). Merge combat additions
+   into both native US_Prepare branches so the >23 branch cannot shadow them. */
+COPY_EXISTING ~USBLADES.BCS~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY EXACT_MATCH
+      ~ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    ReallyForceSpell(Myself,WIZARD_HASTE)~
+      ~ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_EMOTION_HOPE)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)~
+    REPLACE_TEXTUALLY EXACT_MATCH
+      ~ReallyForceSpell(Myself,WIZARD_BLINK)
+    ReallyForceSpell(Myself,WIZARD_HASTE)~
+      ~ReallyForceSpell(Myself,WIZARD_BLINK)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_EMOTION_HOPE)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)~
+  END
+BUT_ONLY_IF_IT_CHANGES
+EXTEND_TOP ~USBLADES.BCS~ ~Tactics4IWD2EE/bard/62spbld.baf~
+
+
+/* Mayzom's native combat script switches to 65RLORDC. The added prebuff
+   condition there covers his Cleric 20 level as well as the level 16 Ruinlords. */
+/* Merge the level-appropriate one-shot prebuff into these existing cleric
+   scripts. Hatemaster 65HTMST4 alone uses shared 00AATGN, so give that CRE
+   the compiled helper in its audited empty Special 1 slot. */
+EXTEND_TOP ~63RUINLC.BCS~ ~Tactics4IWD2EE/baf/65clerpb.baf~
+EXTEND_TOP ~65NORSHC.BCS~ ~Tactics4IWD2EE/baf/65clerpb.baf~
+EXTEND_TOP ~65HMSTRC.BCS~ ~Tactics4IWD2EE/baf/65clerpb.baf~
+COPY_EXISTING ~65HTMST4.CRE~ ~override~
+    READ_ASCII 0x1b4 i2tpa_old_special1 (8) NULL
+    PATCH_IF ((~%i2tpa_old_special1%~ STRING_EQUAL_CASE ~~) OR
+              (~%i2tpa_old_special1%~ STRING_EQUAL_CASE ~NONE~) OR
+              (~%i2tpa_old_special1%~ STRING_EQUAL_CASE ~65CLERPB~)) BEGIN
+      WRITE_ASCII 0x1b4 ~65CLERPB~ #8
+    END ELSE BEGIN
+      PATCH_FAIL ~Caster prebuff Special 1 slot is already occupied.~
+    END
+BUT_ONLY_IF_IT_CHANGES
 
 /* Only AR6305's 63SERAK/Narinian actor receives the private combat script. */
 COPY_EXISTING ~AR6305.ARE~ ~override~
@@ -200,17 +244,46 @@ COPY_EXISTING ~AR6305.ARE~ ~override~
   SET narinian_found = 0
   FOR (i = 0; i < actor_count; ++i) BEGIN
     SET actor_off = actor_base + (i * 0x110)
-    READ_ASCII (actor_off + 0x80) cre_ref (7)
+    READ_ASCII (actor_off + 0x80) cre_ref (8) NULL
     PATCH_IF (~%cre_ref%~ STRING_EQUAL_CASE ~63SERAK~) BEGIN
-      READ_ASCII (actor_off + 0x68) combat_ref (8)
-      PATCH_IF (~%combat_ref%~ STRING_EQUAL_CASE ~USHDRBLU~) BEGIN
+      READ_ASCII (actor_off + 0x68) combat_ref (8) NULL
+      PATCH_IF ((~%combat_ref%~ STRING_EQUAL_CASE ~USHDRBLU~) OR
+                (~%combat_ref%~ STRING_EQUAL_CASE ~I2TPSERA~)) BEGIN
         WRITE_ASCII (actor_off + 0x68) ~I2TPSERA~ #8
         SET narinian_found += 1
       END
     END
   END
   PATCH_IF (narinian_found != 1) BEGIN
-    PATCH_FAIL ~Expected exactly one AR6305 Narinian actor with combat script USHDRBLU.~
+    PATCH_FAIL ~Expected exactly one AR6305 Narinian actor with combat script USHDRBLU or I2TPSERA.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+/* AR6501's 65ORRUIN uses shared 62NORSHC, unlike the other Ruinlords.
+   Put the already compiled Divine medium helper in this actor's empty
+   Special 1 slot without changing that shared combat script. */
+COPY_EXISTING ~AR6501.ARE~ ~override~
+  READ_LONG 0x64 i2tpa_actor_base
+  READ_SHORT 0x68 i2tpa_actor_count
+  SET i2tpa_matches = 0
+  FOR (i2tpa_i = 0; i2tpa_i < i2tpa_actor_count; ++i2tpa_i) BEGIN
+    SET i2tpa_off = i2tpa_actor_base + i2tpa_i * 0x110
+    READ_ASCII (i2tpa_off + 0x80) i2tpa_cre_ref (8) NULL
+    PATCH_IF (~%i2tpa_cre_ref%~ STRING_EQUAL_CASE ~65ORRUIN~) BEGIN
+      READ_ASCII (i2tpa_off + 0x68) i2tpa_combat_ref (8) NULL
+      READ_ASCII (i2tpa_off + 0x90) i2tpa_special1_ref (8) NULL
+      PATCH_IF ((~%i2tpa_combat_ref%~ STRING_EQUAL_CASE ~62NORSHC~) AND
+                ((~%i2tpa_special1_ref%~ STRING_EQUAL_CASE ~~) OR
+                 (~%i2tpa_special1_ref%~ STRING_EQUAL_CASE ~65CLERPB~))) BEGIN
+        WRITE_ASCII (i2tpa_off + 0x90) ~65CLERPB~ #8
+        SET i2tpa_matches += 1
+      END ELSE BEGIN
+        PATCH_FAIL ~AR6501 Ruinlord scripts differ from audited values.~
+      END
+    END
+  END
+  PATCH_IF (i2tpa_matches != 1) BEGIN
+    PATCH_FAIL ~Expected exactly one AR6501 Ruinlord with 62NORSHC.~
   END
 BUT_ONLY_IF_IT_CHANGES
 
@@ -220,6 +293,41 @@ INCLUDE ~Tactics4IWD2EE/potion_spells.tpa~
 COPY ~Tactics4IWD2EE/potion_items/00POTN04.ITM~ ~override~
 COMPILE ~Tactics4IWD2EE/healing/I2PHHIGH.baf~
 COMPILE ~Tactics4IWD2EE/healing_special~
+/* Preserve Gaernat's existing Special 1 actions in a private script. */
+COPY_EXISTING ~00ADGPMC.BCS~ ~override/I2PGAERN.BCS~
+EXTEND_TOP ~I2PGAERN.BCS~ ~Tactics4IWD2EE/martial_fixed/I2PGAERN.baf~
+
+/* Only Torak's final encounter receives this dedicated low-tier script. */
+COMPILE ~Tactics4IWD2EE/martial_fixed/I2PTORAK.baf~
+
+OUTER_SPRINT i2tpa_cre ~21GAERNT~ OUTER_SPRINT i2tpa_new ~I2PGAERN~ LAUNCH_ACTION_MACRO I2TPA_SET_CRE_SPECIAL1
+OUTER_SPRINT i2tpa_area ~AR2100~ OUTER_SPRINT i2tpa_cre ~21GAERNT~ OUTER_SPRINT i2tpa_expected ~00ADGPMC~ OUTER_SPRINT i2tpa_new ~I2PGAERN~ LAUNCH_ACTION_MACRO I2TPA_SET_ACTOR_SPECIAL1
+
+/* AR2001 has two Torak actors. Only the final-battle actor uses 20TORAKC. */
+COPY_EXISTING ~AR2001.ARE~ ~override~
+  READ_LONG 0x64 i2tpa_actor_base
+  READ_SHORT 0x68 i2tpa_actor_count
+  SET i2tpa_matches = 0
+  FOR (i2tpa_i = 0; i2tpa_i < i2tpa_actor_count; ++i2tpa_i) BEGIN
+    SET i2tpa_off = i2tpa_actor_base + (i2tpa_i * 0x110)
+    READ_ASCII (i2tpa_off + 0x80) i2tpa_cre_ref (8) NULL
+    READ_ASCII (i2tpa_off + 0x68) i2tpa_combat_ref (8) NULL
+    PATCH_IF ((~%i2tpa_cre_ref%~ STRING_EQUAL_CASE ~20ORCCHF~) AND
+              (~%i2tpa_combat_ref%~ STRING_EQUAL_CASE ~20TORAKC~)) BEGIN
+      READ_ASCII (i2tpa_off + 0x90) i2tpa_old_slot (8) NULL
+      PATCH_IF ((~%i2tpa_old_slot%~ STRING_EQUAL_CASE ~~) OR
+                (~%i2tpa_old_slot%~ STRING_EQUAL_CASE ~I2PTORAK~)) BEGIN
+        WRITE_ASCII (i2tpa_off + 0x90) ~I2PTORAK~ #8
+        SET i2tpa_matches += 1
+      END ELSE BEGIN
+        PATCH_FAIL ~Torak final actor Special 1 differs from audited value.~
+      END
+    END
+  END
+  PATCH_IF (i2tpa_matches != 1) BEGIN
+    PATCH_FAIL ~Expected exactly one AR2001 final-battle Torak actor.~
+  END
+BUT_ONLY_IF_IT_CHANGES
 
 /* BugGut and Harcourt keep their private Special 1 scripts; Pudu keeps
    USPUDU Combat. Add healing there instead of assigning another BCS. */
@@ -245,8 +353,16 @@ OUTER_SPRINT i2tpa_cre ~53DROAS~ OUTER_SPRINT i2tpa_area ~AR5300~ OUTER_SPRINT i
 OUTER_SPRINT i2tpa_cre ~63PHAEN~ OUTER_SPRINT i2tpa_area ~AR6305~ OUTER_SPRINT i2tpa_old_combat ~63PHAENC~ OUTER_SPRINT i2tpa_new_combat ~I2PPHAEN~ LAUNCH_ACTION_MACRO I2TPA_SET_COMBAT
 OUTER_SPRINT i2tpa_cre ~63TILZEN~ OUTER_SPRINT i2tpa_area ~AR6305~ OUTER_SPRINT i2tpa_old_combat ~63TILZEC~ OUTER_SPRINT i2tpa_new_combat ~I2PTILZE~ LAUNCH_ACTION_MACRO I2TPA_SET_COMBAT
 
-/* Nine living noncaster bosses, each with a three-use stack.
+/* Eleven living noncaster bosses, each with a three-use stack.
    62TSOL and 62TSOLD are intentionally excluded: no healing item or script. */
+OUTER_SPRINT i2tpa_potion ~00POTN04~
+OUTER_SPRINT i2tpa_heal_script ~I2PGAERN~
+OUTER_SET i2tpa_assign_cre_override = 0
+OUTER_SET i2tpa_min_level = 0
+OUTER_SET i2tpa_max_level = 6
+OUTER_SPRINT i2tpa_cre ~20ORCCHF~ LAUNCH_ACTION_MACRO I2TPA_GIVE_HEALING
+OUTER_SPRINT i2tpa_cre ~21GAERNT~ LAUNCH_ACTION_MACRO I2TPA_GIVE_HEALING
+
 OUTER_SPRINT i2tpa_potion ~00POTN05~
 OUTER_SPRINT i2tpa_heal_script ~I2PHMED~
 OUTER_SET i2tpa_assign_cre_override = 1
@@ -329,6 +445,21 @@ OUTER_SPRINT i2tpa_area ~AR6503~ OUTER_SPRINT i2tpa_cre ~66DGUTH~ OUTER_SPRINT i
 
 BEGIN ~Tactics4IWD2EE: Enhance/Fix existing creatures~
 DESIGNATED 2
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+
+/* Compile the complete user-supplied scripts under the existing resource
+   names. Component #0 has its own sources and is not required here. */
+COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/63madaec.baf~
+COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/63isairc.baf~
+/* Replace the unchanged USES020 block with Time Stop followed by USES020.
+   This preserves every other block and works with or without component #0. */
+COPY_EXISTING ~62MDARFC.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/scripts/62mdarf_uses020.baf~
+                    ~Tactics4IWD2EE/cre_fixes/scripts/62mdarf_time_stop.baf~
+    ON_MISMATCH PATCH_FAIL ~62MDARFC USES020 block differs from audited script.~ END
+BUT_ONLY_IF_IT_CHANGES
+
 /* Audited Martial High enemies only. FEATS.2DA: Great Fortitude=26,
    Iron Will=34, Lightning Reflexes=35. Creature feat flags alone do not
    raise the displayed NPC saves: add +3 to the corresponding base save
@@ -361,3 +492,26 @@ BEGIN
     WRITE_LONG 0x1c4 i2tpa_feats2
   BUT_ONLY_IF_IT_CHANGES
 END
+
+/* Madae's four encounter variants all use the game's existing Spirit of Flame
+   feat (FEATS.2DA row 65, bit 1 of the third CRE feat field). */
+ACTION_FOR_EACH i2tpa_madae_cre IN ~63MADAE~ ~63MADAE2~ ~63MADAN~ ~63MADAN2~ BEGIN
+  COPY_EXISTING ~%i2tpa_madae_cre%.CRE~ ~override~
+    READ_LONG 0x1c8 i2tpa_feats3
+    PATCH_IF ((i2tpa_feats3 BAND 0x00000002) = 0) BEGIN
+      i2tpa_feats3 |= 0x00000002
+      WRITE_LONG 0x1c8 i2tpa_feats3
+    END
+  BUT_ONLY_IF_IT_CHANGES
+END
+
+/* Tilzen Ghaun's CRE is 63TILZEN; 63TILZEC is a combat script. */
+COPY_EXISTING ~63TILZEN.CRE~ ~override~
+  READ_LONG 0x1c4 i2tpa_tilzen_feats2
+  PATCH_IF ((i2tpa_tilzen_feats2 BAND 0x00000001) = 0) BEGIN
+    i2tpa_tilzen_feats2 |= 0x00000001
+    WRITE_LONG 0x1c4 i2tpa_tilzen_feats2
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/improved_initiative.tpa~

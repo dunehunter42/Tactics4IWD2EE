@@ -1,0 +1,947 @@
+IF
+    !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
+THEN
+        RESPONSE #100
+        SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
+        ReallyForceSpell(Myself,WIZARD_ARMOR)
+        ReallyForceSpell(Myself,WIZARD_SHIELD)
+        ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_NORMAL_MISSILES)
+        ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
+END
+
+
+
+IF
+    False()
+    Global("Pool_Tainted","GLOBAL",1)
+    Global("TeleportIsairMadaeHP33","MYAREA",0)
+    HPPercentGT(Myself,33)
+THEN
+    RESPONSE #100
+        MatchHP("Isair2",CURRENT_HP)
+        Continue()
+END
+
+IF
+    NumberOfTimesTalkedTo(0)
+THEN
+    RESPONSE #100
+END
+
+IF
+    !NumberOfTimesTalkedTo(0)
+THEN
+    RESPONSE #100
+        SetGlobal("62Saab2C_Talked_To_Player","MYAREA",1)
+        Continue()
+END
+
+IF
+    CreatureHidden(Myself)
+THEN
+    RESPONSE #100
+        NoAction()
+END
+
+IF
+    See(NearestEnemyOf(Myself),0)
+    LevelInClassGT(Myself,28,MAGE)
+    !GlobalTimerNotExpired("US_Prepare","LOCALS")
+    GlobalLT("Final_Battle_Progress","GLOBAL",2)
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Prepare","LOCALS",2400)
+        ReallyForceSpell(Myself,WIZARD_SHIELD)  // SPWI114.SPL (Shield)
+        ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)  // SPPR107.SPL (Protection from Evil)
+        ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)  // SPWI212.SPL (Mirror Image)
+        ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)  // SPWI623.SPL (Mass Haste)
+        ReallyForceSpell(Myself,WIZARD_FIRESHIELD_BLUE)  // SPWI426.SPL (Fire Shield (Blue))
+        ReallyForceSpell(Myself,WIZARD_FIRESHIELD_RED)  // SPWI427.SPL (Fire Shield (Red))
+        ReallyForceSpell(Myself,WIZARD_MIND_BLANK)  // SPWI804.SPL (Mind Blank)
+        ReallyForceSpell(Myself,WIZARD_SEE_INVISIBILITY)  // SPWI203.SPL (True Seeing)
+        ReallyForceSpellRES("USES004",Myself)  // Epic Mage Armor
+        SetGlobalTimer("US_Mantle","LOCALS",42)
+        ReallyForceSpellRES("USES003",Myself)  // Epic Warding
+        ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)  // SPWI405.SPL (Improved Invisibility)
+        ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)  // SPWI710.SPL (Seven Eyes)
+        ReallyForceSpell(Myself,WIZARD_AEGIS)  // SPWI909.SPL (Aegis)
+        ReallyForceSpell(Myself,WIZARD_STONESKIN)
+        ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)  // SPWI608.SPL (Globe of Invulnerability)
+END
+
+IF
+    See(NearestEnemyOf(Myself),0)
+    LevelInClassGT(Myself,19,MAGE)
+    !GlobalTimerNotExpired("US_Prepare","LOCALS")
+    GlobalLT("Final_Battle_Progress","GLOBAL",2)
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Prepare","LOCALS",2400)
+        ReallyForceSpell(Myself,WIZARD_SHIELD)  // SPWI114.SPL (Shield)
+        ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)  // SPPR107.SPL (Protection from Evil)
+        ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)  // SPWI212.SPL (Mirror Image)
+        ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)  // SPWI623.SPL (Mass Haste)
+        ReallyForceSpell(Myself,WIZARD_FIRESHIELD_BLUE)  // SPWI426.SPL (Fire Shield (Blue))
+        ReallyForceSpell(Myself,WIZARD_FIRESHIELD_RED)  // SPWI427.SPL (Fire Shield (Red))
+        ReallyForceSpell(Myself,WIZARD_MIND_BLANK)  // SPWI804.SPL (Mind Blank)
+        ReallyForceSpell(Myself,WIZARD_SEE_INVISIBILITY)  // SPWI203.SPL (True Seeing)
+        ReallyForceSpellRES("USES004",Myself)  // Epic Mage Armor
+        ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)  // SPWI405.SPL (Improved Invisibility)
+        ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)  // SPWI710.SPL (Seven Eyes)
+        ReallyForceSpell(Myself,WIZARD_AEGIS)  // SPWI909.SPL (Aegis)
+        ReallyForceSpell(Myself,WIZARD_STONESKIN)
+        ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)  // SPWI608.SPL (Globe of Invulnerability)
+END
+
+IF
+    See(NearestEnemyOf(Myself),0)
+    LevelInClassGT(Myself,16,MAGE)
+    !GlobalTimerNotExpired("US_Prepare","LOCALS")
+    GlobalLT("Final_Battle_Progress","GLOBAL",2)
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Prepare","LOCALS",2400)
+        ReallyForceSpell(Myself,WIZARD_SHIELD)  // SPWI114.SPL (Shield)
+        ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)  // SPPR107.SPL (Protection from Evil)
+        ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)  // SPWI212.SPL (Mirror Image)
+        ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)  // SPWI623.SPL (Mass Haste)
+        ReallyForceSpell(Myself,WIZARD_FIRESHIELD_BLUE)  // SPWI426.SPL (Fire Shield (Blue))
+        ReallyForceSpell(Myself,WIZARD_FIRESHIELD_RED)  // SPWI427.SPL (Fire Shield (Red))
+        ReallyForceSpell(Myself,WIZARD_MIND_BLANK)  // SPWI804.SPL (Mind Blank)
+        ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)  // SPWI405.SPL (Improved Invisibility)
+        ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)  // SPWI710.SPL (Seven Eyes)
+        ReallyForceSpell(Myself,WIZARD_AEGIS)  // SPWI909.SPL (Aegis)
+        ReallyForceSpell(Myself,WIZARD_STONESKIN)
+        ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)  // SPWI608.SPL (Globe of Invulnerability)
+END
+
+IF
+    See(NearestEnemyOf(Myself),0)
+    !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Prepare","LOCALS",2400)
+        ReallyForceSpell(Myself,WIZARD_SHIELD)  // SPWI114.SPL (Shield)
+        ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)  // SPPR107.SPL (Protection from Evil)
+        ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)  // SPWI212.SPL (Mirror Image)
+        ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)  // SPWI405.SPL (Improved Invisibility)
+        ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)  // SPWI710.SPL (Seven Eyes)
+        ReallyForceSpell(Myself,WIZARD_AEGIS)  // SPWI909.SPL (Aegis)
+        ReallyForceSpell(Myself,WIZARD_STONESKIN)
+        ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+        ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)  // SPWI608.SPL (Globe of Invulnerability)
+END
+
+IF
+    GlobalTimerNotExpired("US_Prepare","LOCALS")
+    HaveSpell(WIZARD_MIRROR_IMAGE)  // SPWI212.SPL (Mirror Image)
+    !StateCheck(Myself,STATE_MIRRORIMAGE)
+    LevelInClassGT(Myself,16,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        Spell(Myself,WIZARD_MIRROR_IMAGE)  // SPWI212.SPL (Mirror Image)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(NearestEnemyOf(Myself),0)
+    HaveSpellRES("USWI752")  // Mantle
+    LevelInClassGT(Myself,12,MAGE)
+    Or(2)
+        LevelInClassLT(Myself,20,MAGE)
+        LevelInClassGT(Myself,29,MAGE)
+    !GlobalTimerNotExpired("US_Mantle","LOCALS")
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SpellRES("USWI752",Myself)  // Mantle
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(FarthestEnemyOf(Myself),0)
+    LevelInClassGT(Myself,19,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Isair_Improved_Haste","GLOBAL")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Isair_Improved_Haste","GLOBAL",2400)
+        SpellNoDecRES("USES016",LastMarkedObject)  // Improved Haste
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(NearestEnemyOf(Myself),0)
+    !StateCheck(LastMarkedObject,STATE_BLIND)
+    !StateCheck(LastMarkedObject,STATE_CONFUSED)
+    !StateCheck(LastMarkedObject,STATE_HELPLESS)
+    !StateCheck(LastMarkedObject,STATE_STUNNED)
+    HaveSpell(WIZARD_POWER_WORD_BLIND)  // SPWI808.SPL (Power Word: Blind)
+    LevelInClassGT(Myself,14,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Blind","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Blind_Sync","GLOBAL")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Word_Blind","LOCALS",35)
+        SetGlobalTimer("US_Word_Blind_Sync","GLOBAL",14)
+        Spell(LastMarkedObject,WIZARD_POWER_WORD_BLIND)  // SPWI808.SPL (Power Word: Blind)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(SecondNearestEnemyOf(Myself),0)
+    !StateCheck(LastMarkedObject,STATE_BLIND)
+    !StateCheck(LastMarkedObject,STATE_CONFUSED)
+    !StateCheck(LastMarkedObject,STATE_HELPLESS)
+    !StateCheck(LastMarkedObject,STATE_STUNNED)
+    HaveSpell(WIZARD_POWER_WORD_BLIND)  // SPWI808.SPL (Power Word: Blind)
+    LevelInClassGT(Myself,14,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Blind","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Blind_Sync","GLOBAL")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Word_Blind","LOCALS",35)
+        SetGlobalTimer("US_Word_Blind_Sync","GLOBAL",14)
+        Spell(LastMarkedObject,WIZARD_POWER_WORD_BLIND)  // SPWI808.SPL (Power Word: Blind)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(ThirdNearestEnemyOf(Myself),0)
+    !StateCheck(LastMarkedObject,STATE_BLIND)
+    !StateCheck(LastMarkedObject,STATE_CONFUSED)
+    !StateCheck(LastMarkedObject,STATE_HELPLESS)
+    !StateCheck(LastMarkedObject,STATE_STUNNED)
+    HaveSpell(WIZARD_POWER_WORD_BLIND)  // SPWI808.SPL (Power Word: Blind)
+    LevelInClassGT(Myself,14,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Blind","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Blind_Sync","GLOBAL")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Word_Blind","LOCALS",35)
+        SetGlobalTimer("US_Word_Blind_Sync","GLOBAL",14)
+        Spell(LastMarkedObject,WIZARD_POWER_WORD_BLIND)  // SPWI808.SPL (Power Word: Blind)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(FarthestEnemyOf(Myself),0)
+    !General(LastMarkedObject,UNDEAD)
+    !CheckSpellState(LastMarkedObject,DEATH_WARD)
+    LevelInClassGT(Myself,17,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Isair_Woeful_Damnation","GLOBAL")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Isair_Woeful_Damnation","GLOBAL",2400)
+        SpellNoDecRES("USES017",LastMarkedObject)  // Isair's Woeful Damnation
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    False()
+    GlobalTimerNotExpired("US_Prepare","LOCALS")
+    HaveSpellRES("SPWI419")  // Emotion: Rage
+    LevelInClassGT(Myself,6,MAGE)
+    !GlobalTimerNotExpired("US_Emotion_Rage","LOCALS")
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Emotion_Rage","LOCALS",70)
+        SpellRES("SPWI419",Myself)  // Emotion: Rage
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    GlobalTimerNotExpired("US_Prepare","LOCALS")
+    HaveSpell(WIZARD_MORDENKAINENS_SWORD)  // SPWI704.SPL (Mordenkainen's Sword)
+    LevelInClassGT(Myself,12,MAGE)
+    Or(2)
+        LevelInClassLT(Myself,20,MAGE)
+        !HaveSpell(WIZARD_BLACK_BLADE_OF_DISASTER)  // SPWI907.SPL (Black Blade of Disaster)
+    !CheckSpellState(Myself,DESTRUCTION)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        Spell(Myself,WIZARD_MORDENKAINENS_SWORD)  // SPWI704.SPL (Mordenkainen's Sword)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    GlobalTimerNotExpired("US_Prepare","LOCALS")
+    HaveSpell(WIZARD_BLACK_BLADE_OF_DISASTER)  // SPWI907.SPL (Black Blade of Disaster)
+    LevelInClassGT(Myself,16,MAGE)
+    Or(2)
+        LevelInClassGT(Myself,19,MAGE)
+        GlobalGT("Final_Battle_Progress","GLOBAL",1)
+    !CheckSpellState(Myself,DESTRUCTION)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        Spell(Myself,WIZARD_BLACK_BLADE_OF_DISASTER)  // SPWI907.SPL (Black Blade of Disaster)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(NearestEnemyOf(Myself),0)
+    !StateCheck(Myself,STATE_IMPROVEDINVISIBILITY)
+    !StateCheck(Myself,STATE_INVISIBLE)
+    HaveSpellRES("USWI952")  // Perfect Invisibility
+    LevelInClassGT(Myself,16,MAGE)
+    Or(2)
+        LevelInClassGT(Myself,19,MAGE)
+        GlobalGT("Final_Battle_Progress","GLOBAL",1)
+    !GlobalTimerNotExpired("US_Perfect_Invisibility","LOCALS")
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Perfect_Invisibility","LOCALS",35)
+        SpellRES("USWI952",Myself)  // Perfect Invisibility
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(NearestEnemyOf(Myself),0)
+    !StateCheck(Myself,STATE_IMPROVEDINVISIBILITY)
+    !StateCheck(Myself,STATE_INVISIBLE)
+    HaveSpell(WIZARD_IMPROVED_INVISIBILITY)  // SPWI405.SPL (Improved Invisibility)
+    LevelInClassGT(Myself,6,MAGE)
+    Or(2)
+        LevelInClassLT(Myself,20,MAGE)
+        !HaveSpellRES("USWI952")  // Perfect Invisibility
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        Spell(Myself,WIZARD_IMPROVED_INVISIBILITY)  // SPWI405.SPL (Improved Invisibility)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(NearestEnemyOf(Myself),0)
+    !General(LastMarkedObject,UNDEAD)
+    HPLT(LastMarkedObject,100)
+    !CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+    !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+    !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+    !StateCheck(LastMarkedObject,STATE_CONFUSED)
+    !StateCheck(LastMarkedObject,STATE_HELPLESS)
+    !StateCheck(LastMarkedObject,STATE_STUNNED)
+    HaveSpell(WIZARD_POWER_WORD_STUN)  // SPWI705.SPL (Power Word: Stun)
+    LevelInClassGT(Myself,12,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Stun","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Stun_Sync","GLOBAL")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Word_Stun","LOCALS",21)
+        SetGlobalTimer("US_Word_Stun_Sync","GLOBAL",7)
+        Spell(LastMarkedObject,WIZARD_POWER_WORD_STUN)  // SPWI705.SPL (Power Word: Stun)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(SecondNearestEnemyOf(Myself),0)
+    !General(LastMarkedObject,UNDEAD)
+    HPLT(LastMarkedObject,100)
+    !CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+    !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+    !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+    !StateCheck(LastMarkedObject,STATE_CONFUSED)
+    !StateCheck(LastMarkedObject,STATE_HELPLESS)
+    !StateCheck(LastMarkedObject,STATE_STUNNED)
+    HaveSpell(WIZARD_POWER_WORD_STUN)  // SPWI705.SPL (Power Word: Stun)
+    LevelInClassGT(Myself,12,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Stun","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Stun_Sync","GLOBAL")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Word_Stun","LOCALS",21)
+        SetGlobalTimer("US_Word_Stun_Sync","GLOBAL",7)
+        Spell(LastMarkedObject,WIZARD_POWER_WORD_STUN)  // SPWI705.SPL (Power Word: Stun)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(ThirdNearestEnemyOf(Myself),0)
+    !General(LastMarkedObject,UNDEAD)
+    HPLT(LastMarkedObject,100)
+    !CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+    !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+    !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+    !StateCheck(LastMarkedObject,STATE_CONFUSED)
+    !StateCheck(LastMarkedObject,STATE_HELPLESS)
+    !StateCheck(LastMarkedObject,STATE_STUNNED)
+    HaveSpell(WIZARD_POWER_WORD_STUN)  // SPWI705.SPL (Power Word: Stun)
+    LevelInClassGT(Myself,12,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Stun","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Stun_Sync","GLOBAL")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Word_Stun","LOCALS",21)
+        SetGlobalTimer("US_Word_Stun_Sync","GLOBAL",7)
+        Spell(LastMarkedObject,WIZARD_POWER_WORD_STUN)  // SPWI705.SPL (Power Word: Stun)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(FourthNearestEnemyOf(Myself),0)
+    !General(LastMarkedObject,UNDEAD)
+    HPLT(LastMarkedObject,100)
+    !CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+    !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+    !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+    !StateCheck(LastMarkedObject,STATE_CONFUSED)
+    !StateCheck(LastMarkedObject,STATE_HELPLESS)
+    !StateCheck(LastMarkedObject,STATE_STUNNED)
+    HaveSpell(WIZARD_POWER_WORD_STUN)  // SPWI705.SPL (Power Word: Stun)
+    LevelInClassGT(Myself,12,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Stun","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Stun_Sync","GLOBAL")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Word_Stun","LOCALS",21)
+        SetGlobalTimer("US_Word_Stun_Sync","GLOBAL",7)
+        Spell(LastMarkedObject,WIZARD_POWER_WORD_STUN)  // SPWI705.SPL (Power Word: Stun)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(FifthNearestEnemyOf(Myself),0)
+    !General(LastMarkedObject,UNDEAD)
+    HPLT(LastMarkedObject,100)
+    !CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+    !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+    !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+    !StateCheck(LastMarkedObject,STATE_CONFUSED)
+    !StateCheck(LastMarkedObject,STATE_HELPLESS)
+    !StateCheck(LastMarkedObject,STATE_STUNNED)
+    HaveSpell(WIZARD_POWER_WORD_STUN)  // SPWI705.SPL (Power Word: Stun)
+    LevelInClassGT(Myself,12,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Stun","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Stun_Sync","GLOBAL")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Word_Stun","LOCALS",21)
+        SetGlobalTimer("US_Word_Stun_Sync","GLOBAL",7)
+        Spell(LastMarkedObject,WIZARD_POWER_WORD_STUN)  // SPWI705.SPL (Power Word: Stun)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(SixthNearestEnemyOf(Myself),0)
+    !General(LastMarkedObject,UNDEAD)
+    HPLT(LastMarkedObject,100)
+    !CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+    !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+    !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+    !StateCheck(LastMarkedObject,STATE_CONFUSED)
+    !StateCheck(LastMarkedObject,STATE_HELPLESS)
+    !StateCheck(LastMarkedObject,STATE_STUNNED)
+    HaveSpell(WIZARD_POWER_WORD_STUN)  // SPWI705.SPL (Power Word: Stun)
+    LevelInClassGT(Myself,12,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Stun","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Stun_Sync","GLOBAL")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Word_Stun","LOCALS",21)
+        SetGlobalTimer("US_Word_Stun_Sync","GLOBAL",7)
+        Spell(LastMarkedObject,WIZARD_POWER_WORD_STUN)  // SPWI705.SPL (Power Word: Stun)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(FarthestEnemyOf(Myself),0)
+    !General(LastMarkedObject,UNDEAD)
+    CheckStatLT(LastMarkedObject,60,MAGICDAMAGERESISTANCE)
+    LevelInClassGT(Myself,19,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Isair_Animus_Blast","GLOBAL")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Isair_Animus_Blast","GLOBAL",2400)
+        SpellNoDecRES("USES005",LastMarkedObject)  // Animus Blast
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(NearestEnemyOf(Myself),0)
+    CheckStatLT(LastMarkedObject,3,MAGICDAMAGERESISTANCE)
+    !CheckSpellState(LastMarkedObject,SHIELD)
+    HaveSpellRES("USWI652")  // Isaac's Greater Missile Storm
+    LevelInClassGT(Myself,10,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SpellRES("USWI652",LastMarkedObject)  // Isaac's Greater Missile Storm
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(NearestEnemyOf(Myself),0)
+    CheckStatLT(LastMarkedObject,1,MAGICDAMAGERESISTANCE)
+    !CheckSpellState(LastMarkedObject,SHIELD)
+    LevelInClassGT(Myself,29,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Isair_Many_Missiles","GLOBAL")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Isair_Many_Missiles","GLOBAL",2400)
+        SpellNoDecRES("USES014",LastMarkedObject)  // Many Missiles
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(SecondNearestEnemyOf(Myself),0)
+    !General(LastMarkedObject,UNDEAD)
+    !CheckSpellState(LastMarkedObject,DEATH_WARD)
+    HaveSpell(WIZARD_POWER_WORD_KILL)  // SPWI903.SPL (Power Word: Kill)
+    LevelInClassGT(Myself,16,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Kill","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Word_Kill","LOCALS",35)
+        Spell(LastMarkedObject,WIZARD_POWER_WORD_KILL)  // SPWI903.SPL (Power Word: Kill)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(ThirdNearestEnemyOf(Myself),0)
+    !General(LastMarkedObject,UNDEAD)
+    !CheckSpellState(LastMarkedObject,DEATH_WARD)
+    HaveSpell(WIZARD_POWER_WORD_KILL)  // SPWI903.SPL (Power Word: Kill)
+    LevelInClassGT(Myself,16,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Kill","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Word_Kill","LOCALS",35)
+        Spell(LastMarkedObject,WIZARD_POWER_WORD_KILL)  // SPWI903.SPL (Power Word: Kill)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(FourthNearestEnemyOf(Myself),0)
+    !General(LastMarkedObject,UNDEAD)
+    !CheckSpellState(LastMarkedObject,DEATH_WARD)
+    HaveSpell(WIZARD_POWER_WORD_KILL)  // SPWI903.SPL (Power Word: Kill)
+    LevelInClassGT(Myself,16,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Kill","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Word_Kill","LOCALS",35)
+        Spell(LastMarkedObject,WIZARD_POWER_WORD_KILL)  // SPWI903.SPL (Power Word: Kill)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(FifthNearestEnemyOf(Myself),0)
+    !General(LastMarkedObject,UNDEAD)
+    !CheckSpellState(LastMarkedObject,DEATH_WARD)
+    HaveSpell(WIZARD_POWER_WORD_KILL)  // SPWI903.SPL (Power Word: Kill)
+    LevelInClassGT(Myself,16,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Kill","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Word_Kill","LOCALS",35)
+        Spell(LastMarkedObject,WIZARD_POWER_WORD_KILL)  // SPWI903.SPL (Power Word: Kill)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(SixthNearestEnemyOf(Myself),0)
+    !General(LastMarkedObject,UNDEAD)
+    !CheckSpellState(LastMarkedObject,DEATH_WARD)
+    HaveSpell(WIZARD_POWER_WORD_KILL)  // SPWI903.SPL (Power Word: Kill)
+    LevelInClassGT(Myself,16,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Word_Kill","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Word_Kill","LOCALS",35)
+        Spell(LastMarkedObject,WIZARD_POWER_WORD_KILL)  // SPWI903.SPL (Power Word: Kill)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    !See(NearestEnemyOf(Myself),0)
+    GlobalTimerNotExpired("US_Prepare","LOCALS")
+    HaveSpell(WIZARD_IRON_BODY)  // SPWI807.SPL (Iron Body)
+    LevelInClassGT(Myself,14,MAGE)
+    !CheckSpellState(Myself,IRON_BODY)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        Spell(Myself,WIZARD_IRON_BODY)  // SPWI807.SPL (Iron Body)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    False()
+    See(NearestEnemyOf(Myself),0)
+    !General(LastMarkedObject,UNDEAD)
+    CheckSpellState(LastMarkedObject,DEATH_WARD)
+    HaveSpellRES("USWI352")  // Remove Magic
+    LevelInClassGT(Myself,4,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Dispel","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Dispel","LOCALS",21)
+        SpellRES("USWI352",LastMarkedObject)  // Remove Magic
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(FarthestEnemyOf(Myself),0)
+    !Range(LastMarkedObject,8,LESS_THAN)
+    HaveSpell(WIZARD_ACID_FOG)  // SPWI605.SPL (Death Fog)
+    LevelInClassGT(Myself,10,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        Spell(LastMarkedObject,WIZARD_ACID_FOG)  // SPWI605.SPL (Death Fog)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(NearestEnemyOf(Myself),0)
+    HaveSpell(WIZARD_DISINTEGRATE)  // SPWI607.SPL (Disintegrate)
+    LevelInClassGT(Myself,16,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        Spell(LastMarkedObject,WIZARD_DISINTEGRATE)  // SPWI607.SPL (Disintegrate)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(FarthestEnemyOf(Myself),0)
+    CheckStatLT(LastMarkedObject,10,RESISTACID)
+    !Range(LastMarkedObject,10,LESS_THAN)
+    HaveSpell(WIZARD_ACID_STORM)  // SPWI708.SPL (Acid Storm)
+    LevelInClassGT(Myself,12,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        Spell(LastMarkedObject,WIZARD_ACID_STORM)  // SPWI708.SPL (Acid Storm)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(SecondNearestEnemyOf(Myself),0)
+    Range(LastMarkedObject,5,LESS_THAN)
+    HaveSpell(WIZARD_PRISMATIC_SPRAY)  // SPWI706.SPL (Prismatic Spray)
+    LevelInClassGT(Myself,12,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        Spell(LastMarkedObject,WIZARD_PRISMATIC_SPRAY)  // SPWI706.SPL (Prismatic Spray)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(NearestEnemyOf(Myself),0)
+    CheckStatLT(LastMarkedObject,20,RESISTACID)
+    HaveSpell(WIZARD_VITRIOLIC_SPHERE)  // SPWI424.SPL (Vitriolic Sphere)
+    LevelInClassGT(Myself,6,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        Spell(LastMarkedObject,WIZARD_VITRIOLIC_SPHERE)  // SPWI424.SPL (Vitriolic Sphere)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(NearestEnemyOf(Myself),0)
+    CheckStatLT(LastMarkedObject,10,RESISTFIRE)
+    HaveSpell(WIZARD_FLAME_ARROW)  // SPWI303.SPL (Flame Arrow)
+    LevelInClassGT(Myself,4,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        Spell(LastMarkedObject,WIZARD_FLAME_ARROW)  // SPWI303.SPL (Flame Arrow)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(SecondNearestEnemyOf(Myself),0)
+    CheckStatLT(LastMarkedObject,10,RESISTFIRE)
+    HaveSpell(WIZARD_FLAME_ARROW)  // SPWI303.SPL (Flame Arrow)
+    LevelInClassGT(Myself,4,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        Spell(LastMarkedObject,WIZARD_FLAME_ARROW)  // SPWI303.SPL (Flame Arrow)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(ThirdNearestEnemyOf(Myself),0)
+    CheckStatLT(LastMarkedObject,10,RESISTFIRE)
+    HaveSpell(WIZARD_FLAME_ARROW)  // SPWI303.SPL (Flame Arrow)
+    LevelInClassGT(Myself,4,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        Spell(LastMarkedObject,WIZARD_FLAME_ARROW)  // SPWI303.SPL (Flame Arrow)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(NearestEnemyOf(Myself),0)
+    CheckStatLT(LastMarkedObject,5,RESISTACID)
+    HaveSpell(WIZARD_MELFS_ACID_ARROW)  // SPWI211.SPL (Melf's Acid Arrow)
+    LevelInClassGT(Myself,2,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        Spell(LastMarkedObject,WIZARD_MELFS_ACID_ARROW)  // SPWI211.SPL (Melf's Acid Arrow)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(NearestEnemyOf(Myself),0)
+    CheckStatLT(LastMarkedObject,3,MAGICDAMAGERESISTANCE)
+    !CheckSpellState(LastMarkedObject,SHIELD)
+    HaveSpell(WIZARD_MAGIC_MISSILE)  // SPWI112.SPL (Magic Missile)
+    LevelInClassGT(Myself,0,MAGE)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        Spell(LastMarkedObject,WIZARD_MAGIC_MISSILE)  // SPWI112.SPL (Magic Missile)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    See(NearestEnemyOf(Myself),0)
+    !Range(LastMarkedObject,6,LESS_THAN)
+THEN
+    RESPONSE #100
+        ReallyForceSpellRES("USMS001",LastMarkedObject)  // Teleport Without Error
+        EquipMostDamagingMelee()
+        AttackOneRound(LastMarkedObject)
+END
+
+IF
+    See(NearestEnemyOf(Myself),0)
+THEN
+    RESPONSE #100
+        EquipWeapon()
+        AttackOneRound(LastMarkedObject)
+END
+
+IF
+    !See(NearestEnemyOf(Myself),0)
+THEN
+    RESPONSE #100
+        MoveToObjectUntilSee(NearestPC)
+END
+
+IF
+THEN
+    RESPONSE #100
+        MoveToObject(NearestPC)
+END
+

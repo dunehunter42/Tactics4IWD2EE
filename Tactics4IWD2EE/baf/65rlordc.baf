@@ -1,16 +1,29 @@
-// Five Cleric 16 Ruinlords use this combat script in AR6501 and AR6503.
+// Five Cleric 16 Ruinlords and Mayzom use this combat script in AR6501-AR6503.
 IF
+  LevelInClassGT(Myself,16,CLERIC)
   !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
-  LevelInClassGT(Myself,12,CLERIC)
-  LevelInClassLT(Myself,17,CLERIC)
 THEN
-  RESPONSE #100
-    SetGlobalTimer("I2TPA_PreBuff","LOCALS",24000)
-    ReallyForceSpellRES("USPR156",Myself)  // Lesser Entropy Shield
+    RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
     ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)
-    ReallyForceSpell(Myself,WIZARD_STRENGTH)  // SPWI214.SPL (Ox's Fortitude)
+    ReallyForceSpell(Myself,WIZARD_STRENGTH)
     ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
+    ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
+    ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
 END
+
+IF
+  LevelInClassGT(Myself,12,CLERIC)
+  !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
+THEN
+    RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)
+    ReallyForceSpell(Myself,WIZARD_STRENGTH)
+    ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
+    ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
+END
+
 
 IF
   See(NearestEnemyOf(Myself),0)
@@ -25,6 +38,13 @@ THEN
     ReallyForceSpell(Myself,CLERIC_MAGIC_RESISTANCE)
     ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
     ReallyForceSpell(Myself,CLERIC_IMPERVIOUS_SANCTITY_OF_MIND)
+    // Divine high: complete the native combat preparation for Mayzom.
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_AID)
+    ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+    ReallyForceSpellRES("USPR853",Myself)  // Unholy Aura
 END
 
 IF
@@ -39,11 +59,9 @@ THEN
     ReallyForceSpell(Myself,CLERIC_MAGIC_RESISTANCE)
     ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
     // Tactics4IWD2EE: Divine medium difference after the native buffs.
-    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
     ReallyForceSpell(Myself,CLERIC_AID)
     ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
     ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
-    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
 END
 
 IF

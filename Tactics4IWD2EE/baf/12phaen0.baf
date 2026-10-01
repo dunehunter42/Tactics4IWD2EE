@@ -1,10 +1,10 @@
 IF
   !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
-THEN RESPONSE #100
-  SetGlobalTimer("I2TPA_PreBuff","LOCALS",24000)
-  ReallyForceSpell(Myself,WIZARD_ARMOR)
-  ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_EVIL)
-  // IWD2EE already casts WIZARD_STRENGTH (SPWI214, Ox's Fortitude).
+THEN
+    RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
 END
 
 IF
@@ -36,7 +36,6 @@ THEN
     ReallyForceSpell(Myself,WIZARD_STRENGTH)
     ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
     // Tactics4IWD2EE: merged combat buffs
-    ReallyForceSpell(Myself,WIZARD_SHIELD)
 END
 
 IF
@@ -49,7 +48,6 @@ THEN
     ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
     ReallyForceSpell(Myself,WIZARD_STRENGTH)
     // Tactics4IWD2EE: merged combat buffs
-    ReallyForceSpell(Myself,WIZARD_SHIELD)
 END
 
 IF

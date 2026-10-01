@@ -1,0 +1,23 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  !Global("I2TPA_MartialBuff","LOCALS",1)
+THEN
+  RESPONSE #100
+    SetGlobal("I2TPA_MartialBuff","LOCALS",1)
+    DisplayString(Myself,16233)  // Gulp!
+    ReallyForceSpellRES("I2P081FX",Myself)  // Oil of Speed
+    ReallyForceSpellRES("I2P083FX",Myself)  // +4 Fortitude
+    ReallyForceSpellRES("I2P002FX",Myself)  // +4 Will
+END
+
+IF
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  HasItem("00POTN04",Myself)  // Rainwater Brew
+  HPPercentLT(Myself,75)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    UseItem("00POTN04",Myself)  // Rainwater Brew
+END

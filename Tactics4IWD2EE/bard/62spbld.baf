@@ -1,0 +1,10 @@
+// Only 62SPBLD (Bard 16) uses USBLADES in the current game resources.
+// Combat buffs are merged into the native US_Prepare branch by the installer.
+IF
+    !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
+        ReallyForceSpell(Myself,WIZARD_ARMOR)  // Mage Armor
+        ReallyForceSpell(Myself,WIZARD_BLUR)
+END
