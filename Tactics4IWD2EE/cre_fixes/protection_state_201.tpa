@@ -1,0 +1,39 @@
+// Spell state 201 tracks one of the selected protections on the target.
+// Charge-based Mirror Image, Stoneskin and Iron Skins cannot use a copied 201
+// effect: its timer survives after the last image/skin is consumed.
+// The dispel BCS checks the live STONESKINS count for either skin spell.
+// Clone the actual protection effect so its timing, duration and dispel flag match.
+APPEND ~SPLSTATE.IDS~ ~201 I2TPA_ANY_PROTECTION~ UNLESS ~201 I2TPA_ANY_PROTECTION~
+
+DEFINE_ACTION_MACRO I2TPA_TAG_PROTECTION BEGIN
+  COPY_EXISTING ~%i2tpa_spell%.SPL~ ~override~
+    LPF CLONE_EFFECT INT_VAR
+      multi_match = 1
+      match_opcode = i2tpa_source_opcode
+      match_parameter2 = i2tpa_source_state
+      opcode = 288
+      parameter1 = 1
+      parameter2 = 201
+    END
+  BUT_ONLY_IF_IT_CHANGES
+END
+
+// Only the protections selected for Dispel Magic target detection.
+// Existing spell-state effects supply the marker's lifetime where available.
+OUTER_SPRINT i2tpa_spell ~SPPR429~ OUTER_SET i2tpa_source_opcode = 288 OUTER_SET i2tpa_source_state = 60 LAUNCH_ACTION_MACRO I2TPA_TAG_PROTECTION // Minor Globe
+OUTER_SPRINT i2tpa_spell ~SPPR424~ OUTER_SET i2tpa_source_opcode = 288 OUTER_SET i2tpa_source_state = 8 LAUNCH_ACTION_MACRO I2TPA_TAG_PROTECTION // Death Ward
+OUTER_SPRINT i2tpa_spell ~SPPR508~ OUTER_SET i2tpa_source_opcode = 288 OUTER_SET i2tpa_source_state = 41 LAUNCH_ACTION_MACRO I2TPA_TAG_PROTECTION // Chaotic Commands
+OUTER_SPRINT i2tpa_spell ~SPPR403~ OUTER_SET i2tpa_source_opcode = 288 OUTER_SET i2tpa_source_state = 29 LAUNCH_ACTION_MACRO I2TPA_TAG_PROTECTION // Freedom of Movement / Free Action
+OUTER_SPRINT i2tpa_spell ~SPWI804~ OUTER_SET i2tpa_source_opcode = 288 OUTER_SET i2tpa_source_state = 129 LAUNCH_ACTION_MACRO I2TPA_TAG_PROTECTION // Mind Blank
+OUTER_SPRINT i2tpa_spell ~SPWI712~ OUTER_SET i2tpa_source_opcode = 288 OUTER_SET i2tpa_source_state = 32 LAUNCH_ACTION_MACRO I2TPA_TAG_PROTECTION // Elemental Barrier
+OUTER_SPRINT i2tpa_spell ~USPR958~ OUTER_SET i2tpa_source_opcode = 288 OUTER_SET i2tpa_source_state = 32 LAUNCH_ACTION_MACRO I2TPA_TAG_PROTECTION // Elemental Absorption
+
+// These spells have no suitable native spell-state effect; clone the protection.
+OUTER_SPRINT i2tpa_spell ~SPWI406~ OUTER_SET i2tpa_source_opcode = 450 OUTER_SET i2tpa_source_state = (0 - 1) LAUNCH_ACTION_MACRO I2TPA_TAG_PROTECTION // Minor Globe
+OUTER_SPRINT i2tpa_spell ~SPWI608~ OUTER_SET i2tpa_source_opcode = 450 OUTER_SET i2tpa_source_state = (0 - 1) LAUNCH_ACTION_MACRO I2TPA_TAG_PROTECTION // Globe
+OUTER_SPRINT i2tpa_spell ~SPPR609~ OUTER_SET i2tpa_source_opcode = 421 OUTER_SET i2tpa_source_state = (0 - 1) LAUNCH_ACTION_MACRO I2TPA_TAG_PROTECTION // Divine Shell
+OUTER_SPRINT i2tpa_spell ~SPPR519~ OUTER_SET i2tpa_source_opcode = 166 OUTER_SET i2tpa_source_state = 1 LAUNCH_ACTION_MACRO I2TPA_TAG_PROTECTION // Spell Resistance
+OUTER_SPRINT i2tpa_spell ~USWI763~ OUTER_SET i2tpa_source_opcode = 502 OUTER_SET i2tpa_source_state = 9 LAUNCH_ACTION_MACRO I2TPA_TAG_PROTECTION // Spell Turning
+OUTER_SPRINT i2tpa_spell ~USWI856~ OUTER_SET i2tpa_source_opcode = 502 OUTER_SET i2tpa_source_state = 9 LAUNCH_ACTION_MACRO I2TPA_TAG_PROTECTION // Spell Trap
+OUTER_SPRINT i2tpa_spell ~SPWI909~ OUTER_SET i2tpa_source_opcode = 142 OUTER_SET i2tpa_source_state = 119 LAUNCH_ACTION_MACRO I2TPA_TAG_PROTECTION // Aegis
+

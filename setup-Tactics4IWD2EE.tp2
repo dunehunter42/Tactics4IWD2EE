@@ -1,7 +1,112 @@
 BACKUP ~Tactics4IWD2EE/backup~
 AUTHOR ~Local compatibility layer for IWD2EE + Tactics4IWD2~
-VERSION ~v0.38~
+VERSION ~v0.39~
 
+BEGIN ~Tactics4IWD2EE: Caster prebuff script~
+DESIGNATED 0
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+
+COMPILE ~Tactics4IWD2EE/baf~
+
+/* Odea's Special 1 script also starts her dialogue. Extend it in place so
+   the native dialogue and combat branches, including combat Stoneskin, stay intact. */
+EXTEND_TOP ~40ODEA.BCS~ ~Tactics4IWD2EE/nature/40odea.baf~
+
+/* USBLADES is currently used by 62SPBLD (Bard 16). Merge combat additions
+   into both native US_Prepare branches so the >23 branch cannot shadow them. */
+COPY_EXISTING ~USBLADES.BCS~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY EXACT_MATCH
+      ~ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    ReallyForceSpell(Myself,WIZARD_HASTE)~
+      ~ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_EMOTION_HOPE)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)~
+    REPLACE_TEXTUALLY EXACT_MATCH
+      ~ReallyForceSpell(Myself,WIZARD_BLINK)
+    ReallyForceSpell(Myself,WIZARD_HASTE)~
+      ~ReallyForceSpell(Myself,WIZARD_BLINK)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_EMOTION_HOPE)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)~
+  END
+BUT_ONLY_IF_IT_CHANGES
+EXTEND_TOP ~USBLADES.BCS~ ~Tactics4IWD2EE/bard/62spbld.baf~
+
+
+/* Mayzom's native combat script switches to 65RLORDC. The added prebuff
+   condition there covers his Cleric 20 level as well as the level 16 Ruinlords. */
+/* Merge the level-appropriate one-shot prebuff into these existing cleric
+   scripts. Hatemaster 65HTMST4 alone uses shared 00AATGN, so give that CRE
+   the compiled helper in its audited empty Special 1 slot. */
+EXTEND_TOP ~63RUINLC.BCS~ ~Tactics4IWD2EE/baf/65clerpb.baf~
+EXTEND_TOP ~65NORSHC.BCS~ ~Tactics4IWD2EE/baf/65clerpb.baf~
+EXTEND_TOP ~65HMSTRC.BCS~ ~Tactics4IWD2EE/baf/65clerpb.baf~
+COPY_EXISTING ~65HTMST4.CRE~ ~override~
+    READ_ASCII 0x1b4 i2tpa_old_special1 (8) NULL
+    PATCH_IF ((~%i2tpa_old_special1%~ STRING_EQUAL_CASE ~~) OR
+              (~%i2tpa_old_special1%~ STRING_EQUAL_CASE ~NONE~) OR
+              (~%i2tpa_old_special1%~ STRING_EQUAL_CASE ~65CLERPB~)) BEGIN
+      WRITE_ASCII 0x1b4 ~65CLERPB~ #8
+    END ELSE BEGIN
+      PATCH_FAIL ~Caster prebuff Special 1 slot is already occupied.~
+    END
+BUT_ONLY_IF_IT_CHANGES
+
+/* Only AR6305's 63SERAK/Narinian actor receives the private combat script. */
+COPY_EXISTING ~AR6305.ARE~ ~override~
+  READ_LONG 0x64 actor_base
+  READ_SHORT 0x68 actor_count
+  SET narinian_found = 0
+  FOR (i = 0; i < actor_count; ++i) BEGIN
+    SET actor_off = actor_base + (i * 0x110)
+    READ_ASCII (actor_off + 0x80) cre_ref (8) NULL
+    PATCH_IF (~%cre_ref%~ STRING_EQUAL_CASE ~63SERAK~) BEGIN
+      READ_ASCII (actor_off + 0x68) combat_ref (8) NULL
+      PATCH_IF ((~%combat_ref%~ STRING_EQUAL_CASE ~USHDRBLU~) OR
+                (~%combat_ref%~ STRING_EQUAL_CASE ~I2TPSERA~)) BEGIN
+        WRITE_ASCII (actor_off + 0x68) ~I2TPSERA~ #8
+        SET narinian_found += 1
+      END
+    END
+  END
+  PATCH_IF (narinian_found != 1) BEGIN
+    PATCH_FAIL ~Expected exactly one AR6305 Narinian actor with combat script USHDRBLU or I2TPSERA.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+/* AR6501's 65ORRUIN uses shared 62NORSHC, unlike the other Ruinlords.
+   Put the already compiled Divine medium helper in this actor's empty
+   Special 1 slot without changing that shared combat script. */
+COPY_EXISTING ~AR6501.ARE~ ~override~
+  READ_LONG 0x64 i2tpa_actor_base
+  READ_SHORT 0x68 i2tpa_actor_count
+  SET i2tpa_matches = 0
+  FOR (i2tpa_i = 0; i2tpa_i < i2tpa_actor_count; ++i2tpa_i) BEGIN
+    SET i2tpa_off = i2tpa_actor_base + i2tpa_i * 0x110
+    READ_ASCII (i2tpa_off + 0x80) i2tpa_cre_ref (8) NULL
+    PATCH_IF (~%i2tpa_cre_ref%~ STRING_EQUAL_CASE ~65ORRUIN~) BEGIN
+      READ_ASCII (i2tpa_off + 0x68) i2tpa_combat_ref (8) NULL
+      READ_ASCII (i2tpa_off + 0x90) i2tpa_special1_ref (8) NULL
+      PATCH_IF ((~%i2tpa_combat_ref%~ STRING_EQUAL_CASE ~62NORSHC~) AND
+                ((~%i2tpa_special1_ref%~ STRING_EQUAL_CASE ~~) OR
+                 (~%i2tpa_special1_ref%~ STRING_EQUAL_CASE ~65CLERPB~))) BEGIN
+        WRITE_ASCII (i2tpa_off + 0x90) ~65CLERPB~ #8
+        SET i2tpa_matches += 1
+      END ELSE BEGIN
+        PATCH_FAIL ~AR6501 Ruinlord scripts differ from audited values.~
+      END
+    END
+  END
+  PATCH_IF (i2tpa_matches != 1) BEGIN
+    PATCH_FAIL ~Expected exactly one AR6501 Ruinlord with 62NORSHC.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+BEGIN ~Tactics4IWD2EE: Martial potion buffs, healing and combat scripts~
+DESIGNATED 1
 DEFINE_ACTION_MACRO I2TPA_SET_ACTOR_SPECIAL1 BEGIN
   COPY_EXISTING ~%i2tpa_area%.ARE~ ~override~
     READ_LONG 0x64 i2tpa_actor_base
@@ -184,111 +289,6 @@ DEFINE_ACTION_MACRO I2TPA_GIVE_HEALING BEGIN
   BUT_ONLY_IF_IT_CHANGES
 END
 
-BEGIN ~Tactics4IWD2EE: Caster prebuff script~
-DESIGNATED 0
-REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
-REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
-
-COMPILE ~Tactics4IWD2EE/baf~
-
-/* Odea's Special 1 script also starts her dialogue. Extend it in place so
-   the native dialogue and combat branches, including combat Stoneskin, stay intact. */
-EXTEND_TOP ~40ODEA.BCS~ ~Tactics4IWD2EE/nature/40odea.baf~
-
-/* USBLADES is currently used by 62SPBLD (Bard 16). Merge combat additions
-   into both native US_Prepare branches so the >23 branch cannot shadow them. */
-COPY_EXISTING ~USBLADES.BCS~ ~override~
-  DECOMPILE_AND_PATCH BEGIN
-    REPLACE_TEXTUALLY EXACT_MATCH
-      ~ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
-    ReallyForceSpell(Myself,WIZARD_HASTE)~
-      ~ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
-    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
-    ReallyForceSpell(Myself,WIZARD_EMOTION_HOPE)
-    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)~
-    REPLACE_TEXTUALLY EXACT_MATCH
-      ~ReallyForceSpell(Myself,WIZARD_BLINK)
-    ReallyForceSpell(Myself,WIZARD_HASTE)~
-      ~ReallyForceSpell(Myself,WIZARD_BLINK)
-    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
-    ReallyForceSpell(Myself,WIZARD_EMOTION_HOPE)
-    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)~
-  END
-BUT_ONLY_IF_IT_CHANGES
-EXTEND_TOP ~USBLADES.BCS~ ~Tactics4IWD2EE/bard/62spbld.baf~
-
-
-/* Mayzom's native combat script switches to 65RLORDC. The added prebuff
-   condition there covers his Cleric 20 level as well as the level 16 Ruinlords. */
-/* Merge the level-appropriate one-shot prebuff into these existing cleric
-   scripts. Hatemaster 65HTMST4 alone uses shared 00AATGN, so give that CRE
-   the compiled helper in its audited empty Special 1 slot. */
-EXTEND_TOP ~63RUINLC.BCS~ ~Tactics4IWD2EE/baf/65clerpb.baf~
-EXTEND_TOP ~65NORSHC.BCS~ ~Tactics4IWD2EE/baf/65clerpb.baf~
-EXTEND_TOP ~65HMSTRC.BCS~ ~Tactics4IWD2EE/baf/65clerpb.baf~
-COPY_EXISTING ~65HTMST4.CRE~ ~override~
-    READ_ASCII 0x1b4 i2tpa_old_special1 (8) NULL
-    PATCH_IF ((~%i2tpa_old_special1%~ STRING_EQUAL_CASE ~~) OR
-              (~%i2tpa_old_special1%~ STRING_EQUAL_CASE ~NONE~) OR
-              (~%i2tpa_old_special1%~ STRING_EQUAL_CASE ~65CLERPB~)) BEGIN
-      WRITE_ASCII 0x1b4 ~65CLERPB~ #8
-    END ELSE BEGIN
-      PATCH_FAIL ~Caster prebuff Special 1 slot is already occupied.~
-    END
-BUT_ONLY_IF_IT_CHANGES
-
-/* Only AR6305's 63SERAK/Narinian actor receives the private combat script. */
-COPY_EXISTING ~AR6305.ARE~ ~override~
-  READ_LONG 0x64 actor_base
-  READ_SHORT 0x68 actor_count
-  SET narinian_found = 0
-  FOR (i = 0; i < actor_count; ++i) BEGIN
-    SET actor_off = actor_base + (i * 0x110)
-    READ_ASCII (actor_off + 0x80) cre_ref (8) NULL
-    PATCH_IF (~%cre_ref%~ STRING_EQUAL_CASE ~63SERAK~) BEGIN
-      READ_ASCII (actor_off + 0x68) combat_ref (8) NULL
-      PATCH_IF ((~%combat_ref%~ STRING_EQUAL_CASE ~USHDRBLU~) OR
-                (~%combat_ref%~ STRING_EQUAL_CASE ~I2TPSERA~)) BEGIN
-        WRITE_ASCII (actor_off + 0x68) ~I2TPSERA~ #8
-        SET narinian_found += 1
-      END
-    END
-  END
-  PATCH_IF (narinian_found != 1) BEGIN
-    PATCH_FAIL ~Expected exactly one AR6305 Narinian actor with combat script USHDRBLU or I2TPSERA.~
-  END
-BUT_ONLY_IF_IT_CHANGES
-
-/* AR6501's 65ORRUIN uses shared 62NORSHC, unlike the other Ruinlords.
-   Put the already compiled Divine medium helper in this actor's empty
-   Special 1 slot without changing that shared combat script. */
-COPY_EXISTING ~AR6501.ARE~ ~override~
-  READ_LONG 0x64 i2tpa_actor_base
-  READ_SHORT 0x68 i2tpa_actor_count
-  SET i2tpa_matches = 0
-  FOR (i2tpa_i = 0; i2tpa_i < i2tpa_actor_count; ++i2tpa_i) BEGIN
-    SET i2tpa_off = i2tpa_actor_base + i2tpa_i * 0x110
-    READ_ASCII (i2tpa_off + 0x80) i2tpa_cre_ref (8) NULL
-    PATCH_IF (~%i2tpa_cre_ref%~ STRING_EQUAL_CASE ~65ORRUIN~) BEGIN
-      READ_ASCII (i2tpa_off + 0x68) i2tpa_combat_ref (8) NULL
-      READ_ASCII (i2tpa_off + 0x90) i2tpa_special1_ref (8) NULL
-      PATCH_IF ((~%i2tpa_combat_ref%~ STRING_EQUAL_CASE ~62NORSHC~) AND
-                ((~%i2tpa_special1_ref%~ STRING_EQUAL_CASE ~~) OR
-                 (~%i2tpa_special1_ref%~ STRING_EQUAL_CASE ~65CLERPB~))) BEGIN
-        WRITE_ASCII (i2tpa_off + 0x90) ~65CLERPB~ #8
-        SET i2tpa_matches += 1
-      END ELSE BEGIN
-        PATCH_FAIL ~AR6501 Ruinlord scripts differ from audited values.~
-      END
-    END
-  END
-  PATCH_IF (i2tpa_matches != 1) BEGIN
-    PATCH_FAIL ~Expected exactly one AR6501 Ruinlord with 62NORSHC.~
-  END
-BUT_ONLY_IF_IT_CHANGES
-
-BEGIN ~Tactics4IWD2EE: Martial potion buffs, healing and combat scripts~
-DESIGNATED 1
 INCLUDE ~Tactics4IWD2EE/potion_spells.tpa~
 COPY ~Tactics4IWD2EE/potion_items/00POTN04.ITM~ ~override~
 COMPILE ~Tactics4IWD2EE/healing/I2PHHIGH.baf~
@@ -447,6 +447,19 @@ BEGIN ~Tactics4IWD2EE: Enhance/Fix existing creatures~
 DESIGNATED 2
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+
+ACTION_INCLUDE ~Tactics4IWD2EE/cre_fixes/protection_state_201.tpa~
+
+/* All four scripts share the same six Dispel Magic target rules.  Keep state
+   201 for timed protections, but read the live skin count for Stoneskin and
+   Iron Skins so an exhausted skin does not leave a false positive. */
+ACTION_FOR_EACH i2tpa_dispel_bcs IN ~00GLBE~ ~00SGLB~ ~63GLABPC~ ~63GLABRC~ BEGIN
+  COPY_EXISTING ~%i2tpa_dispel_bcs%.BCS~ ~override~
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/scripts/protection_dispel/dispel_before.baf~
+                      ~Tactics4IWD2EE/cre_fixes/scripts/protection_dispel/dispel_after.baf~
+      ON_MISMATCH PATCH_FAIL ~Dispel Magic protection-target blocks differ from audited script.~ END
+  BUT_ONLY_IF_IT_CHANGES
+END
 
 /* Compile the complete user-supplied scripts under the existing resource
    names. Component #0 has its own sources and is not required here. */

@@ -1,16 +1,20 @@
-# Tactics4IWD2EE（v0.38）
+# Tactics4IWD2EE（v0.39）
 
 适用于已安装 IWD2EE Core 和 Creature Revisions 的《冰风谷 2》。本模组为指定敌人补充战前、战时加持，并为武斗类敌人增加药水效果和部分战斗脚本修复。它按具体生物和脚本处理，避免重复施放 IWD2EE 已有的加持。
 
 ## 安装
 
-把 `setup-Tactics4IWD2EE.exe`、`setup-Tactics4IWD2EE.tp2` 和 `Tactics4IWD2EE` 文件夹一起放到游戏根目录，运行安装器。三个组件依次为：
+把 `setup-Tactics4IWD2EE.exe`、`setup-Tactics4IWD2EE.tp2` 和 `Tactics4IWD2EE` 文件夹一起放到游戏根目录，运行安装器。Tactics 有三个功能组件，安装器按 WeiDU 默认方式逐项询问。
 
-1. 施法者预加持。需要 IWD2EE Core（组件 1000）和 Creature Revisions（组件 5）。
-2. 武斗类敌人的药水加持、回血药与战斗脚本（Martial potion buffs, healing and combat scripts，WeiDU #1）。为指定 Boss 加入一次性药水效果和脚本引用；给非不死生物 Boss 按等级分配三瓶回血药及喝药逻辑，生命低于 75% 时使用。安装 `00POTN04/05/07.ITM`。
-3. 现有 CRE 修复与增强（Enhance/Fix existing creatures，WeiDU #2）。为指定的非施法者补足 Save feats，并在新增专长时同步提高对应基础豁免值；为 Tilzen Ghaun（`63TILZEN`）加入 Improved Initiative 专长及其两条效果，也为其他已具备该专长但缺少效果的敌人补齐效果。目标见 `Improved Initiative CRE 审计.md`。组件 #2 还使用用户提供的完整逻辑重编 Madae 的 `63MADAEC.BCS` 与 Isair 的 `63ISAIRC.BCS`，并扩展 M’darfein 的 `62MDARFC.BCS` 以加入一次性 Time Stop；可不安装组件 #0 单独安装。后续 CRE 修复与增强也放在这里。
+0. 施法者预加持（WeiDU #0）。需要 IWD2EE Core（组件 1000）和 Creature Revisions（组件 5）。
+1. 武斗类敌人的药水加持、回血药与战斗脚本（Martial potion buffs, healing and combat scripts，WeiDU #1）。为指定 Boss 加入一次性药水效果和脚本引用；给非不死生物 Boss 按等级分配三瓶回血药及喝药逻辑，生命低于 75% 时使用。安装 `00POTN04/05/07.ITM`。
+2. 现有 CRE 修复与增强（Enhance/Fix existing creatures，WeiDU #2）。为指定的非施法者补足 Save feats，并在新增专长时同步提高对应基础豁免值；为 Tilzen Ghaun（`63TILZEN`）加入 Improved Initiative 专长及其两条效果，也为其他已具备该专长但缺少效果的敌人补齐效果。目标见 `Improved Initiative CRE 审计.md`。组件 #2 还使用用户提供的完整逻辑重编 Madae 的 `63MADAEC.BCS` 与 Isair 的 `63ISAIRC.BCS`，并扩展 M’darfein 的 `62MDARFC.BCS` 以加入一次性 Time Stop；同时定义防护状态 201，供现有驱散脚本识别。可不安装组件 #0 单独安装。
 
-通过 `WeiDU.log` 确认安装结果。卸载或升级时使用 WeiDU 安装器；先卸载旧版，再安装新版，不要手动删除 Override 中的资源。建议从尚未进入的区域测试，存档中已生成的生物可能保留旧脚本状态。
+组件 #2 的状态 201 目前只标记这些防护：Minor Globe（`SPWI406`、`SPPR429`）、Globe（`SPWI608`）、Death Ward（`SPPR424`）、Chaotic Commands（`SPPR508`）、Free Action／Freedom of Movement（`SPPR403`）、Mind Blank（`SPWI804`）、Divine Shell（`SPPR609`）、Spell Resistance（`SPPR519`）、Spell Turning（`USWI763`）、Spell Trap（`USWI856`）、Elemental Barrier（`SPWI712`）、Aegis（`SPWI909`）和 Elemental Absorption（`USPR958`）。标记复制相应防护效果的持续时间和可驱散属性。Spell Turning 与 Spell Trap 由 IWD2EE 的 `EXSPLDEF` 管理，耗尽时会按来源移除效果；其新增 201 标记的实际耗尽行为仍需游戏内测试。
+
+Stoneskin 和 Iron Skins 不设置 201，因为复制的计时效果会在防护层数耗尽后残留。四个现有驱散脚本（`00GLBE`、`00SGLB`、`63GLABPC`、`63GLABRC`）同时检查状态 201 或实时 `STONESKINS > 0`；后者涵盖这两种皮肤，Stoneskin 已通过耗尽实测。Mirror Image 不在此名单，可由 Dispel Illusion／True Seeing 处理。
+
+通过 `WeiDU.log` 确认安装结果。从 v0.38 升级时组件编号不变，直接运行 v0.39 安装器并按需重装组件；不要手动删除 Override 中的资源。建议从尚未进入的区域测试，存档中已生成的生物可能保留旧脚本状态。
 
 ## 实现范围
 
@@ -167,7 +171,7 @@ Drow Assassin (`53DROAS`, AR5300) 只调整专属战斗与回血药逻辑，没�
 
 ## Save feats 增补对象
 
-组件 3（WeiDU #2）检查 Great Fortitude（强韧，26）、Lightning Reflexes（反射，35）、Iron Will（意志，34），只补缺少的专长。对应基础豁免值仅在新增专长时加 3。前四名在 [Holy Avenger 遭遇](https://www.gamebanshee.com/icewinddaleii/walkthrough/holyavenger.php)中剧情生成，精确 ARE 编号待核。
+组件 2（WeiDU #2）检查 Great Fortitude（强韧，26）、Lightning Reflexes（反射，35）、Iron Will（意志，34），只补缺少的专长。对应基础豁免值仅在新增专长时加 3。前四名在 [Holy Avenger 遭遇](https://www.gamebanshee.com/icewinddaleii/walkthrough/holyavenger.php)中剧情生成，精确 ARE 编号待核。
 
 | 目标 | 原有三项 | 本次新增 |
 |---|---|---|
