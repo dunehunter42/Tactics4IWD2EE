@@ -4,7 +4,7 @@ VERSION ~v0.59-batch-menu~
 BEGIN ~Choose how to install Tactics~
 DESIGNATED 0
 NO_LOG_RECORD
-PRINT ~1: Install all components
+PRINT ~1: Install/reinstall all components
 2: Select components first, then install them together
 3: Choose components normally (install each as you go)~
 ACTION_READLN i2t_mode
