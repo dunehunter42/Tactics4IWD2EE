@@ -21,7 +21,7 @@ Install IWD2EE first. Tactics requires **IWD2EE Core**; the creature, equipment,
 3. Close the game before installing or updating.
 4. Run `setup-Tactics4IWD2EE.exe` for the normal WeiDU installer. Choose which categories to display, then install the components you want.
 
-Alternatively, run **`Install-Tactics.cmd`** to install everything, select components before installing them together, or enter the normal installer. Batch selection does not uninstall existing gameplay components while you choose.
+Alternatively, run **`Install-Tactics.cmd`** for **Install/reinstall all components**, selecting components before installing them together, or entering the normal installer. Batch selection does not uninstall existing gameplay components while you choose.
 
 Install **Initialize Tactics components** before tactical enhancements. The combat AI, caster buffing, and martial potion components also require **Initialize AI enhancements component**. Other dependencies are checked by the installer. Components run in the supplied menu order.
 
