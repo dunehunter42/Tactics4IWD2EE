@@ -2,14 +2,14 @@ INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
 INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/ensure.tpa~
 INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/bindings.tpa~
 INCLUDE ~Tactics4IWD2EE/components/combat_ai/aurilite_ranger/ensure_combat.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/shared/argos_val/ensure_combat.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6303/argos_val/ensure_combat.tpa~
 INCLUDE ~Tactics4IWD2EE/components/encounters/shared/ruinlord_clerics/ensure_combat.tpa~
 // Compatibility when preparation is selected without encounter enhancements.
 INCLUDE ~Tactics4IWD2EE/components/encounters/ar6305/narinian/ensure_combat.tpa~
 INCLUDE ~Tactics4IWD2EE/components/preparation/shared/inject_scripts.tpa~
 // Preparation-only compatibility: bind the private caster script when encounters are absent.
 ACTION_IF NOT (i2te_mayzom) BEGIN
- INCLUDE ~Tactics4IWD2EE/components/encounters/ar6502/hatemaster/bindings.tpa~
+ INCLUDE ~Tactics4IWD2EE/components/encounters/ar6502/bindings.tpa~
 END
 INCLUDE ~Tactics4IWD2EE/components/preparation/scripts/I2TARGR/install.tpa~
 INCLUDE ~Tactics4IWD2EE/components/preparation/scripts/I2TARGSC/install.tpa~

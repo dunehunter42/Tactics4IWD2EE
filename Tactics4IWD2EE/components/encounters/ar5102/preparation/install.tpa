@@ -1,0 +1,6 @@
+// AR5102 owns the extra Animal Growth spell; no automatic buff is installed here.
+COPY ~Tactics4IWD2EE/components/encounters/ar5102/preparation/plans.lua~ ~override/I2TEHARS.lua~
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~I2TEPREP.2DA~ BEGIN
+ COPY ~Tactics4IWD2EE/components/encounters/shared/preparation_registry/empty.2da~ ~override/I2TEPREP.2DA~
+END
+APPEND ~I2TEPREP.2DA~ ~HARS Tactics4IWD2EE/components/encounters/ar5102/preparation/apply.tpa Tactics4IWD2EE/components/encounters/ar5102/preparation/restore.tpa~ UNLESS ~^HARS[ %TAB%]~

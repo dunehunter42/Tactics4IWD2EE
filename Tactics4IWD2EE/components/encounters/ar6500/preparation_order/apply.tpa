@@ -1,4 +1,0 @@
-// Preserve encounter story initialization before the area preparation scan.
-COPY_EXISTING ~AR6500.BCS~ ~override~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/encounters/ar6500/preparation_order/before.baf~ ~Tactics4IWD2EE/components/encounters/ar6500/preparation_order/after.baf~ ON_MISMATCH SET i2tep_order_already_applied_or_custom=1 END
-BUT_ONLY_IF_IT_CHANGES

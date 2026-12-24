@@ -1,4 +1,0 @@
-ACTION_IF NOT FILE_EXISTS_IN_GAME ~I2TEPREP.2DA~ BEGIN
- COPY ~Tactics4IWD2EE/components/encounters/shared/preparation_registry/empty.2da~ ~override/I2TEPREP.2DA~
-END
-APPEND ~I2TEPREP.2DA~ ~XVIM Tactics4IWD2EE/components/encounters/ar6500/preparation_order/apply.tpa Tactics4IWD2EE/components/encounters/ar6500/preparation_order/restore.tpa~ UNLESS ~^XVIM[ %TAB%]~

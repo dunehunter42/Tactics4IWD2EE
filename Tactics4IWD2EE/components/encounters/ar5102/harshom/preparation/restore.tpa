@@ -1,7 +1,0 @@
-// Encounter-specific automatic blocks only; safe on repeated coordinator rebuilds.
-ACTION_IF FILE_EXISTS_IN_GAME ~I2TEHARS.lua~ BEGIN
- COPY_EXISTING ~I2T51H01.BCS~ ~override~
-  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/encounters/ar5102/harshom/preparation/block_0_after.baf~ ~Tactics4IWD2EE/components/encounters/ar5102/harshom/preparation/block_0_before.baf~ ON_MISMATCH SET i2te_optional=1 END
-  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/encounters/ar5102/harshom/preparation/block_1_after.baf~ ~Tactics4IWD2EE/components/encounters/ar5102/harshom/preparation/block_1_before.baf~ ON_MISMATCH SET i2te_optional=1 END
- BUT_ONLY_IF_IT_CHANGES
-END

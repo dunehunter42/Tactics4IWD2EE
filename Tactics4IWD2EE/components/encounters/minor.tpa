@@ -1,0 +1,32 @@
+// Improved minor encounters
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+
+OUTER_SET i2te_minor=1
+
+OUTER_SET i2te_any=1
+
+// Original encounter operation O008.
+
+INCLUDE ~Tactics4IWD2EE/components/encounters/shared/ruinlord_clerics/ensure_combat.tpa~
+
+// Original encounter operation O085.
+
+COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2T65RLO.baf~
+
+// Original encounter operation O087.
+
+COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2T63RUI.baf~
+
+OUTER_SET i2t_alias_limit=1
+OUTER_SPRINT i2t_alias_cre_pattern ~~
+OUTER_SPRINT i2t_alias_are_pattern ~^\(AR6501\|AR6502\)\.ARE$~
+OUTER_SPRINT i2t_alias_bcs_pattern ~^\(I2T63RUI\|I2T65RLO\|I2TRUINC\)\.BCS$~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/after_encounters.tpa~
+OUTER_SET i2t_alias_limit=0
+
+// Additional encounters explicitly grouped by the user.
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar5300/drow_assassins.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6051/ashra.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6701/install.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar4100/rengar.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6051/jeszrael.tpa~

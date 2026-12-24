@@ -260,7 +260,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/xuki.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar2102/install.tpa~
 
 BEGIN ~Improved Sherincal~
 DESIGNATED 5
@@ -270,7 +270,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/sherincal.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar4100/sherincal.tpa~
 
 BEGIN ~Improved Limha~
 DESIGNATED 6
@@ -280,7 +280,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/limha.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar5001/install.tpa~
 
 BEGIN ~Improved Harshom encounter~
 DESIGNATED 7
@@ -290,7 +290,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/harshom.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar5102/install.tpa~
 
 BEGIN ~Improved Malavon~
 DESIGNATED 8
@@ -300,7 +300,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/malavon.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar5300/malavon.tpa~
 
 BEGIN ~Improved Elder Brain encounter~
 DESIGNATED 9
@@ -310,7 +310,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/elder_brain.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar5302/install.tpa~
 
 BEGIN ~Improved Mirabel~
 DESIGNATED 10
@@ -320,7 +320,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/mirabel.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar5303/install.tpa~
 
 BEGIN ~Improved Cedra and her companions~
 DESIGNATED 11
@@ -330,7 +330,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/cedra.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6001/install.tpa~
 
 BEGIN ~Improved Holy Avenger encounter~
 DESIGNATED 12
@@ -340,7 +340,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/holy_avenger.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6002/install.tpa~
 
 BEGIN ~Improved Chahopek the Guardian~
 DESIGNATED 13
@@ -350,7 +350,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/guardian.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6050/install.tpa~
 
 BEGIN ~Improved M'darfein~
 DESIGNATED 15
@@ -360,7 +360,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/mdarfein.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6200/install.tpa~
 
 BEGIN ~Improved Saablic Tan~
 DESIGNATED 16
@@ -370,7 +370,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/saablic.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6201/install.tpa~
 
 BEGIN ~Improved Yxbudur and Pfinik~
 DESIGNATED 18
@@ -380,7 +380,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/yxbudur.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6303/yxbudur.tpa~
 
 BEGIN ~Improved Ruinlord Argos Val~
 DESIGNATED 29
@@ -390,7 +390,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/argos_val.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6303/argos_val.tpa~
 
 BEGIN ~Improved Mayzom Col~
 DESIGNATED 20
@@ -400,7 +400,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/mayzom.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6502/install.tpa~
 
 BEGIN ~Improved Tyrannar Brutai Mar and the undead champions~
 DESIGNATED 21
@@ -410,7 +410,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/brutai.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6503/install.tpa~
 
 BEGIN ~Improved Pudu and Vyxein~
 DESIGNATED 22
@@ -420,7 +420,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/pudu.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6603/install.tpa~
 
 BEGIN ~Improved Nalakora and the Thayvian Archmages~
 DESIGNATED 24
@@ -430,7 +430,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/nalakora.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6703/install.tpa~
 
 BEGIN ~Improved Iyachtu Xvim encounter~
 DESIGNATED 19
@@ -440,7 +440,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/xvim.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6500/install.tpa~
 
 BEGIN ~Improved final battle~
 DESIGNATED 25
@@ -450,7 +450,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/final_battle.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6305/install.tpa~
 
 BEGIN ~Improved Battle Square~
 DESIGNATED 26
@@ -460,7 +460,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/battle_square.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar4102/install.tpa~
 
 BEGIN ~Improved minor encounters~
 DESIGNATED 17
@@ -470,7 +470,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTA
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
-INCLUDE ~Tactics4IWD2EE/components/encounters/selected/minor.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/minor.tpa~
 
 BEGIN ~Initialize AI enhancements component (required)~
 DESIGNATED 30

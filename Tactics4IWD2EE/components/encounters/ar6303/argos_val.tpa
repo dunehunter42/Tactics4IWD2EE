@@ -1,0 +1,17 @@
+// Improved Ruinlord Argos Val
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+
+OUTER_SET i2te_argos_val=1
+
+OUTER_SET i2te_any=1
+
+// Original encounter operation O007.
+
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6303/argos_val/ensure_combat.tpa~
+
+OUTER_SET i2t_alias_limit=1
+OUTER_SPRINT i2t_alias_cre_pattern ~~
+OUTER_SPRINT i2t_alias_are_pattern ~~
+OUTER_SPRINT i2t_alias_bcs_pattern ~^\(I2TARGSC\)\.BCS$~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/after_encounters.tpa~
+OUTER_SET i2t_alias_limit=0

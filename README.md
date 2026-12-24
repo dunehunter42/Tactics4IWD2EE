@@ -42,3 +42,5 @@ Version: **v0.60-fix-categories**. This is an actively developed mod; component 
 ## Source layout
 
 Caster preparation is grouped by character/script under `components/preparation/scripts/`; shared injection and registration code is under `components/preparation/shared/`. Martial potion and healing scripts are under `components/potions/`, with item and spell resources in `resources/items/` and `resources/spells/`. This organization does not change component IDs or gameplay.
+
+Encounter entry points and area-specific implementation are grouped together under `components/encounters/arXXXX/`. Separate encounters in one area keep separate entry files and independent installation choices. `minor.tpa` dispatches minor encounters; `shared/` contains common infrastructure.

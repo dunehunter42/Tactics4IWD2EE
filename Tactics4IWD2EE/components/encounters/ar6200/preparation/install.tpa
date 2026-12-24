@@ -1,0 +1,6 @@
+// AR6200 owns Mdarfein's special preparation additions. The preparation component consumes them.
+COPY ~Tactics4IWD2EE/components/encounters/ar6200/preparation/plans.lua~ ~override/I2TEMDAR.lua~
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~I2TEPREP.2DA~ BEGIN
+ COPY ~Tactics4IWD2EE/components/encounters/shared/preparation_registry/empty.2da~ ~override/I2TEPREP.2DA~
+END
+APPEND ~I2TEPREP.2DA~ ~MDAR Tactics4IWD2EE/components/encounters/ar6200/preparation/apply.tpa Tactics4IWD2EE/components/encounters/ar6200/preparation/restore.tpa~ UNLESS ~^MDAR[ %TAB%]~

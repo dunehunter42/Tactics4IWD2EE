@@ -1,0 +1,8 @@
+// Encounter-specific automatic blocks only; safe on repeated coordinator rebuilds.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TEMDAR.lua~ BEGIN
+ COPY_EXISTING ~I2T62MDA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/encounters/ar6200/preparation/block_0_after.baf~ ~Tactics4IWD2EE/components/encounters/ar6200/preparation/block_0_before.baf~ ON_MISMATCH SET i2te_optional=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/encounters/ar6200/preparation/block_1_after.baf~ ~Tactics4IWD2EE/components/encounters/ar6200/preparation/block_1_before.baf~ ON_MISMATCH SET i2te_optional=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/encounters/ar6200/preparation/block_2_after.baf~ ~Tactics4IWD2EE/components/encounters/ar6200/preparation/block_2_before.baf~ ON_MISMATCH SET i2te_optional=1 END
+ BUT_ONLY_IF_IT_CHANGES
+END
