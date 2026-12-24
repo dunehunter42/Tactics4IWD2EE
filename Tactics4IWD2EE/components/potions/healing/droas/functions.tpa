@@ -1,0 +1,19 @@
+// Healing integration only. Private smoke/movement/attack behavior belongs to AR5300.
+DEFINE_ACTION_FUNCTION I2T_DROAS_HEALING STR_VAR script=~~ mode=~~ BEGIN
+ OUTER_SET i2tdr_need_visibility=0
+ COPY_EXISTING ~%script%.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/potions/healing/droas/visibility.baf~ ~Tactics4IWD2EE/components/potions/healing/droas/visibility.baf~ ON_MISMATCH SET i2tdr_need_visibility=1 END
+  SET i2tdr_has_healing=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/potions/healing/droas/heal.baf~ ~Tactics4IWD2EE/components/potions/healing/droas/heal.baf~ ON_MISMATCH SET i2tdr_has_healing=0 END
+  PATCH_IF i2tdr_has_healing=0 BEGIN
+   PATCH_IF ~%mode%~ STRING_EQUAL ~native~ BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/potions/healing/droas/native_heal_before.baf~ ~Tactics4IWD2EE/components/potions/healing/droas/heal.baf~ ON_MISMATCH PATCH_FAIL ~AR5300 native healing block changed; preserve custom combat.~ END
+   END ELSE BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/potions/healing/droas/attack_anchor.baf~ ~Tactics4IWD2EE/components/potions/healing/droas/heal_and_attack.baf~ ON_MISMATCH PATCH_FAIL ~I2PDROAS attack anchor changed; preserve user order.~ END
+   END
+  END
+ BUT_ONLY_IF_IT_CHANGES
+ ACTION_IF i2tdr_need_visibility=1 BEGIN
+  EXTEND_TOP ~%script%.BCS~ ~Tactics4IWD2EE/components/potions/healing/droas/visibility.baf~
+ END
+END

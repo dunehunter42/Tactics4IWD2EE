@@ -1,4 +1,4 @@
-COMPILE ~Tactics4IWD2EE/martial_fixed/I2PTMLH.baf~
+COMPILE ~Tactics4IWD2EE/components/potions/martial/I2PTMLH.baf~
 // Tactics #1: common Warrior High preparation is already coordinator-registered.
 // Keep 00AATBN combat and 00ASTIVN default scripts untouched.
 COPY_EXISTING ~67TRMAL.CRE~ ~override~

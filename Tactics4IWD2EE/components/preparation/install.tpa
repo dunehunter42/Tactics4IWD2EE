@@ -21,7 +21,7 @@ INCLUDE ~Tactics4IWD2EE/caster_additions/tyrantfog/install.tpa~
 // Aurilite Ranger bindings are owned by the private combat factory above.
 
 // Jaiger is a unique Ranger 21, created by 60CHLYAV. Keep his native AI slots.
-COMPILE ~Tactics4IWD2EE/ranger/I2PJABUF.baf~
+COMPILE ~Tactics4IWD2EE/components/preparation/classes/ranger/I2PJABUF.baf~
 COPY_EXISTING ~60JAIGER.CRE~ ~override~
   READ_ASCII 0x27c i2tpa_jaiger_special2 (8) NULL
   PATCH_IF NOT ((~%i2tpa_jaiger_special2%~ STRING_EQUAL_CASE ~~) OR
@@ -44,7 +44,7 @@ INCLUDE ~Tactics4IWD2EE/caster_additions/neo_orog_priests/neo_orog_priests.tpa~
 
 /* Odea's Special 1 script also starts her dialogue. Extend it in place so
    the native dialogue and combat branches, including combat Stoneskin, stay intact. */
-EXTEND_TOP ~I2T40ODE.BCS~ ~Tactics4IWD2EE/nature/I2T40ODE.baf~
+EXTEND_TOP ~I2T40ODE.BCS~ ~Tactics4IWD2EE/components/preparation/classes/nature/I2T40ODE.baf~
 
 /* USBLADES is currently used by 62SPBLD (Bard 16). Merge combat additions
    into both native US_Prepare branches so the >23 branch cannot shadow them. */
@@ -66,7 +66,7 @@ COPY_EXISTING ~I2TUSBLA.BCS~ ~override~
     ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)~
   END
 BUT_ONLY_IF_IT_CHANGES
-EXTEND_TOP ~I2TUSBLA.BCS~ ~Tactics4IWD2EE/bard/62spbld.baf~
+EXTEND_TOP ~I2TUSBLA.BCS~ ~Tactics4IWD2EE/components/preparation/classes/bard/62spbld.baf~
 
 
 // AR6051: prebuff in native story scripts; combat additions remain in combat scripts.
@@ -76,7 +76,7 @@ EXTEND_TOP ~I2T60RIT.BCS~ ~Tactics4IWD2EE/caster_additions/ar6051/ojaiha_prebuff
 
 // Mirabel native combat preparation: instant, without consuming a spell.
 INCLUDE ~Tactics4IWD2EE/caster_additions/mirabel_instant.tpa~
-INCLUDE ~Tactics4IWD2EE/nature/high.tpa~
+INCLUDE ~Tactics4IWD2EE/components/preparation/classes/nature/high.tpa~
 
 INCLUDE ~Tactics4IWD2EE/caster_additions/buff_finalize/install.tpa~
 INCLUDE ~Tactics4IWD2EE/caster_additions/area_prebuff/install.tpa~

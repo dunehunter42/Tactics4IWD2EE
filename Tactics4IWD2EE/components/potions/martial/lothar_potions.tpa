@@ -1,6 +1,6 @@
 // USADELOT is solely used by AR6104's living King Lothar.
 // Extend the same native BCS so loaded save instances pick up the AI change.
-EXTEND_TOP ~I2TUSA01.BCS~ ~Tactics4IWD2EE/martial_fixed/lothar_potions.baf~
+EXTEND_TOP ~I2TUSA01.BCS~ ~Tactics4IWD2EE/components/potions/martial/lothar_potions.baf~
 OUTER_SPRINT i2tpa_cre ~61LOTHAR~
 OUTER_SPRINT i2tpa_potion ~00POTN07~
 OUTER_SPRINT i2tpa_heal_script ~I2TUSA01~

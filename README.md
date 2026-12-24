@@ -38,3 +38,7 @@ Creatures already generated in a save may retain their old stats, equipment, or 
 Open an issue with your IWD2EE version, selected Tactics components, `WeiDU.log`, and steps to reproduce the problem. For installation errors, include `SETUP-TACTICS4IWD2EE.DEBUG`.
 
 Version: **v0.60-fix-categories**. This is an actively developed mod; component availability and compatibility depend on your installed IWD2EE resources.
+
+## Source layout
+
+Caster buff templates are grouped under `components/preparation/classes/`. Martial potion and healing scripts are under `components/potions/`, with item and spell resources in `resources/items/` and `resources/spells/`. This organization does not change component IDs or gameplay.

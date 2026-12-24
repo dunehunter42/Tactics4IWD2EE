@@ -3,7 +3,7 @@
 ACTION_IF NOT FILE_EXISTS_IN_GAME ~I2PCEDN.BCS~ BEGIN
   COPY_EXISTING ~60ATKGMC.BCS~ ~override/I2PCEDN.BCS~
 END
-EXTEND_TOP ~I2PCEDN.BCS~ ~Tactics4IWD2EE/martial_fixed/general_potions.baf~
+EXTEND_TOP ~I2PCEDN.BCS~ ~Tactics4IWD2EE/components/potions/martial/general_potions.baf~
 COPY_EXISTING ~AR6001.ARE~ ~override~
   READ_LONG 0x64 i2pcg_base
   READ_SHORT 0x68 i2pcg_count

@@ -1,3 +1,0 @@
-// Component 2 resources. The generic martial BAFs remain source templates;
-// no CRE/ARE references their standalone BCS names, so do not compile them.
-INCLUDE ~Tactics4IWD2EE/potion_resources.tpa~

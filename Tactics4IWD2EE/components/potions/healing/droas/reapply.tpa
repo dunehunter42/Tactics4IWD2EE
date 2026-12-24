@@ -1,4 +1,4 @@
 ACTION_IF (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 33 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 33) BEGIN
- INCLUDE ~Tactics4IWD2EE/healing/droas/functions.tpa~
+ INCLUDE ~Tactics4IWD2EE/components/potions/healing/droas/functions.tpa~
  LAF I2T_DROAS_HEALING STR_VAR script=~I2PDROAS~ mode=~private~ END
 END
