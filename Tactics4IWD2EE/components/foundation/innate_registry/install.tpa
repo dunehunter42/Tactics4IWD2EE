@@ -1,0 +1,109 @@
+// Stable innate row positions, matching saves made before the component split.
+// Engine uses physical row positions, not the displayed 2DA row labels.
+// Reserve the existing Tactics abilities before individual components add them.
+// Reject unknown layouts instead of silently changing another mod's abilities.
+ACTION_CLEAR_ARRAY i2tir_new
+ACTION_CLEAR_ARRAY i2tir_map
+ACTION_CLEAR_ARRAY i2tir_seen
+COPY ~Tactics4IWD2EE/components/foundation/innate_registry/stable.2da~ ~Tactics4IWD2EE/components/foundation/innate_registry/stable.2da~
+ READ_2DA_ENTRIES_NOW i2tir_expected 2
+ FOR (i2tir_i=0;i2tir_i<277;++i2tir_i) BEGIN
+  READ_2DA_ENTRY (i2tir_i+1) 1 2 i2tir_res
+  SET $i2tir_new(~%i2tir_res%~)=i2tir_i
+  SET $i2tir_seen(~%i2tir_res%~)=0
+ END
+BUT_ONLY_IF_IT_CHANGES
+OUTER_SET i2tir_reindex=0
+OUTER_SET i2tir_bad_labels=0
+COPY_EXISTING ~LISTINNT.2DA~ ~override~
+ COUNT_2DA_ROWS 2 i2tir_rows
+ SET i2tir_rows = i2tir_rows - 1
+ PATCH_IF i2tir_rows<260 OR i2tir_rows>277 BEGIN
+  PATCH_FAIL ~Innate registry: unrecognized table length; refusing to renumber other mods.~
+ END
+ FOR (i2tir_i=0;i2tir_i<i2tir_rows;++i2tir_i) BEGIN
+  READ_2DA_ENTRY (i2tir_i+1) 0 2 i2tir_label
+  READ_2DA_ENTRY (i2tir_i+1) 1 2 i2tir_res
+  TO_UPPER i2tir_res
+  PATCH_IF NOT VARIABLE_IS_SET $i2tir_new(~%i2tir_res%~) BEGIN
+   PATCH_FAIL ~Innate registry: unknown ability %i2tir_res%; refusing automatic reordering.~
+  END
+  PATCH_IF $i2tir_seen(~%i2tir_res%~) BEGIN PATCH_FAIL ~Innate registry: duplicate ability %i2tir_res%.~ END
+  SET $i2tir_seen(~%i2tir_res%~)=1
+  SET i2tir_to=$i2tir_new(~%i2tir_res%~)
+  PATCH_IF i2tir_i<260 AND i2tir_to!=i2tir_i BEGIN
+   PATCH_FAIL ~Innate registry: base-game prefix changed; refusing automatic reordering.~
+  END
+  SET $i2tir_map(~%i2tir_i%~)=i2tir_to
+  PATCH_IF i2tir_to!=i2tir_i BEGIN SET i2tir_reindex=1 END
+  PATCH_IF i2tir_label!=i2tir_i BEGIN SET i2tir_bad_labels=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+DEFINE_PATCH_FUNCTION I2T_REINDEX_INNATES INT_VAR i2tir_base=0 STR_VAR i2tir_cre=~~ BEGIN
+ READ_ASCII i2tir_base i2tir_sig (8)
+ PATCH_IF ~%i2tir_sig%~ STRING_EQUAL ~CRE V2.2~ BEGIN
+  READ_LONG (i2tir_base+0x5fa) i2tir_ab
+  READ_LONG (i2tir_base+0x5fe) i2tir_count
+  FOR (i2tir_j=0;i2tir_j<i2tir_count;++i2tir_j) BEGIN
+   SET i2tir_at=i2tir_base+i2tir_ab+i2tir_j*16
+   READ_LONG i2tir_at i2tir_old
+   PATCH_IF i2tir_old<i2tir_rows BEGIN
+    SET i2tir_value=$i2tir_map(~%i2tir_old%~)
+    // Earlier breath installer used displayed labels. Repair only its known
+    // CRE owners and only the exact misplaced label belonging to that breath.
+    PATCH_IF i2tir_bad_labels AND ((~%i2tir_cre%~ STRING_EQUAL_CASE ~41SHERI.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~41SHERI2.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~41SHERI3.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~63GRDCOM.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~63SERAK.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~66DSHERI.CRE~)) BEGIN
+     FOR (i2tir_k=260;i2tir_k<i2tir_rows;++i2tir_k) BEGIN
+      READ_2DA_ENTRY_FORMER i2tir_original (i2tir_k+1) 1 i2tir_breath
+      READ_2DA_ENTRY_FORMER i2tir_original (i2tir_k+1) 0 i2tir_breath_label
+      PATCH_IF (~%i2tir_breath%~ STRING_EQUAL_CASE ~I2THDBU~) AND i2tir_old=i2tir_breath_label BEGIN
+       SET i2tir_value=$i2tir_new(~I2THDBU~)
+      END
+     END
+    END
+    PATCH_IF i2tir_bad_labels AND ((~%i2tir_cre%~ STRING_EQUAL_CASE ~62HADRR.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~65RHDR.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~66RHDR.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~66VYXEIN.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~673RHDR.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~67NALAK.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~67RHDR.CRE~)) BEGIN
+     FOR (i2tir_k=260;i2tir_k<i2tir_rows;++i2tir_k) BEGIN
+      READ_2DA_ENTRY_FORMER i2tir_original (i2tir_k+1) 1 i2tir_breath
+      READ_2DA_ENTRY_FORMER i2tir_original (i2tir_k+1) 0 i2tir_breath_label
+      PATCH_IF (~%i2tir_breath%~ STRING_EQUAL_CASE ~I2THDRD~) AND i2tir_old=i2tir_breath_label BEGIN
+       SET i2tir_value=$i2tir_new(~I2THDRD~)
+      END
+     END
+    END
+    PATCH_IF i2tir_bad_labels AND ((~%i2tir_cre%~ STRING_EQUAL_CASE ~62HADR.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~62HADR2.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~63BHDR.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~63DRACE.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~65BHDR.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~65BHDR2.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~67BHDR.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~67BHDR2.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~67BHDR3.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~67BHDR4.CRE~) OR (~%i2tir_cre%~ STRING_EQUAL_CASE ~67HADR.CRE~)) BEGIN
+     FOR (i2tir_k=260;i2tir_k<i2tir_rows;++i2tir_k) BEGIN
+      READ_2DA_ENTRY_FORMER i2tir_original (i2tir_k+1) 1 i2tir_breath
+      READ_2DA_ENTRY_FORMER i2tir_original (i2tir_k+1) 0 i2tir_breath_label
+      PATCH_IF (~%i2tir_breath%~ STRING_EQUAL_CASE ~I2THDBK~) AND i2tir_old=i2tir_breath_label BEGIN
+       SET i2tir_value=$i2tir_new(~I2THDBK~)
+      END
+     END
+    END
+    WRITE_LONG i2tir_at i2tir_value
+   END
+  END
+ END
+END
+// Cache the original rows before replacing them; never touch GAM/SAV files.
+COPY_EXISTING ~LISTINNT.2DA~ ~override~
+ READ_2DA_ENTRIES_NOW i2tir_original 2
+BUT_ONLY_IF_IT_CHANGES
+ACTION_IF i2tir_reindex BEGIN
+ COPY_EXISTING_REGEXP GLOB ~.*\.cre~ ~override~
+  LPF I2T_REINDEX_INNATES STR_VAR i2tir_cre=EVAL ~%SOURCE_FILE%~ END
+ BUT_ONLY_IF_IT_CHANGES
+ COPY_EXISTING_REGEXP GLOB ~.*\.are~ ~override~
+  READ_LONG 0x64 i2tir_actors
+  READ_SHORT 0x68 i2tir_actor_count
+  FOR (i2tir_actor_i=0;i2tir_actor_i<i2tir_actor_count;++i2tir_actor_i) BEGIN
+   SET i2tir_actor=i2tir_actors+i2tir_actor_i*0x110
+   READ_LONG (i2tir_actor+0x88) i2tir_embedded
+   READ_LONG (i2tir_actor+0x8c) i2tir_embedded_size
+   READ_ASCII (i2tir_actor+0x80) i2tir_actor_cre (8) NULL
+   PATCH_IF i2tir_embedded_size>0 AND i2tir_embedded>0 BEGIN
+    LPF I2T_REINDEX_INNATES INT_VAR i2tir_base=i2tir_embedded STR_VAR i2tir_cre=EVAL ~%i2tir_actor_cre%.CRE~ END
+   END
+  END
+ BUT_ONLY_IF_IT_CHANGES
+END
+COPY ~Tactics4IWD2EE/components/foundation/innate_registry/stable.2da~ ~override/LISTINNT.2DA~

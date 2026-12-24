@@ -1,17 +1,17 @@
 // Shared coordinator runtime. Empty registries perform no automatic preparation.
-COPY ~Tactics4IWD2EE/caster_additions/area_prebuff/visual_dedup.lua~ ~override/I2T_BuffVisuals.lua~
-COPY ~Tactics4IWD2EE/caster_additions/area_prebuff/buff_level.lua~ ~override/I2T_BuffLevel.lua~
-COPY ~Tactics4IWD2EE/caster_additions/area_prebuff/native_cast.lua~ ~override/I2T_BuffNative.lua~
-COPY ~Tactics4IWD2EE/caster_additions/area_prebuff/global_area.lua~ ~override/I2T_GlobalArea.lua~
-COPY ~Tactics4IWD2EE/caster_additions/area_prebuff/plans_header.lua~ ~override/I2T_GlobalPlans.lua~
-COPY ~Tactics4IWD2EE/caster_additions/area_prebuff/sorcerer_header.lua~ ~override/I2T_SorcererPlans.lua~
-COPY ~Tactics4IWD2EE/caster_additions/combat_buff/speed_dedup/plans.lua~ ~override/I2TCB_SpeedDedup.lua~
-COPY ~Tactics4IWD2EE/caster_additions/combat_buff/mental_dedup/plans.lua~ ~override/I2TCB_MentalDedup.lua~
-COPY ~Tactics4IWD2EE/caster_additions/combat_buff/dedup/plans.lua~ ~override/I2TCB_Dedup.lua~
-COPY ~Tactics4IWD2EE/caster_additions/combat_buff/enabled_header.lua~ ~override/I2TCB_Enabled.lua~
-COPY ~Tactics4IWD2EE/caster_additions/combat_buff/native_variants_header.lua~ ~override/I2TCB_NativeVariants.lua~
-COPY ~Tactics4IWD2EE/caster_additions/combat_buff/plans.lua~ ~override/I2TCB_Plans.lua~
-COPY ~Tactics4IWD2EE/caster_additions/combat_buff/runtime.lua~ ~override/I2TCB_Combat.lua~
+COPY ~Tactics4IWD2EE/components/coordinator/precombat/visual_dedup.lua~ ~override/I2T_BuffVisuals.lua~
+COPY ~Tactics4IWD2EE/components/coordinator/precombat/buff_level.lua~ ~override/I2T_BuffLevel.lua~
+COPY ~Tactics4IWD2EE/components/coordinator/precombat/native_cast.lua~ ~override/I2T_BuffNative.lua~
+COPY ~Tactics4IWD2EE/components/coordinator/precombat/global_area.lua~ ~override/I2T_GlobalArea.lua~
+COPY ~Tactics4IWD2EE/components/coordinator/precombat/plans_header.lua~ ~override/I2T_GlobalPlans.lua~
+COPY ~Tactics4IWD2EE/components/coordinator/precombat/sorcerer_header.lua~ ~override/I2T_SorcererPlans.lua~
+COPY ~Tactics4IWD2EE/components/coordinator/combat/speed_dedup/plans.lua~ ~override/I2TCB_SpeedDedup.lua~
+COPY ~Tactics4IWD2EE/components/coordinator/combat/mental_dedup/plans.lua~ ~override/I2TCB_MentalDedup.lua~
+COPY ~Tactics4IWD2EE/components/coordinator/combat/dedup/plans.lua~ ~override/I2TCB_Dedup.lua~
+COPY ~Tactics4IWD2EE/components/coordinator/combat/enabled_header.lua~ ~override/I2TCB_Enabled.lua~
+COPY ~Tactics4IWD2EE/components/coordinator/combat/native_variants_header.lua~ ~override/I2TCB_NativeVariants.lua~
+COPY ~Tactics4IWD2EE/components/coordinator/combat/plans.lua~ ~override/I2TCB_Plans.lua~
+COPY ~Tactics4IWD2EE/components/coordinator/combat/runtime.lua~ ~override/I2TCB_Combat.lua~
 APPEND ~I2TCB_Enabled.lua~ ~return enabled~
 APPEND ~I2TCB_NativeVariants.lua~ ~return native~
 COPY ~Tactics4IWD2EE/components/coordinator/empty_transform.lua~ ~override/I2TCB_ArcaneHighGhostform.lua~

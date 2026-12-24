@@ -1,0 +1,22 @@
+// Register after #0 plan generation and after #2 refresh. No shared loader edits.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T51HAR.BCS~ AND FILE_EXISTS_IN_GAME ~I2T_GlobalPlans.lua~ BEGIN
+ ACTION_FOR_EACH i2thp_script IN ~I2T51HAR~ ~51HARMG1~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%i2thp_script%.BCS~ BEGIN
+ COPY_EXISTING ~%i2thp_script%.BCS~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_INSENSITIVE ~I2TPA_PreBuff~)<0 BEGIN
+   SPRINT i2thp_pre ~~
+   INNER_PATCH_FILE ~Tactics4IWD2EE/components/encounters/ar5102/preparation/hosttower_prebuff.baf~ BEGIN
+    COMPILE_BAF_TO_BCS
+    SET i2thp_length=BUFFER_LENGTH - 6
+    READ_ASCII 3 i2thp_pre (i2thp_length)
+   END
+   SET i2thp_length=STRING_LENGTH ~%i2thp_pre%~
+   INSERT_BYTES 3 i2thp_length
+   WRITE_ASCIIE 3 ~%i2thp_pre%~ (i2thp_length)
+  END
+ BUT_ONLY_IF_IT_CHANGES
+  END
+ END
+ COPY ~Tactics4IWD2EE/components/encounters/ar5102/preparation/hosttower_plans.lua~ ~override/I2T_HosttowerPrebuff.lua~
+ APPEND ~I2T_GlobalPlans.lua~ ~dofile("override/I2T_HosttowerPrebuff.lua")~ UNLESS ~dofile("override/I2T_HosttowerPrebuff.lua")~
+END

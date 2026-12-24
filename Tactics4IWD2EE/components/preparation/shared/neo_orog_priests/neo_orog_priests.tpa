@@ -1,0 +1,14 @@
+// Divine high for the audited level-15+ Neo-Orog priests only.
+COPY_EXISTING ~I2T60NOR.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/neo_orog_priests/60norp1c_before.baf~
+                    ~Tactics4IWD2EE/components/preparation/shared/neo_orog_priests/60norp1c_after.baf~
+    ON_MISMATCH PATCH_FAIL ~Unexpected 60NORP1C preparation branch; review before changing.~ END
+BUT_ONLY_IF_IT_CHANGES
+EXTEND_TOP ~I2T60NOR.BCS~ ~Tactics4IWD2EE/components/preparation/shared/neo_orog_priests/60norp1c_pre.baf~
+COPY_EXISTING ~I2T60N01.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/neo_orog_priests/60norp2c_before.baf~
+                    ~Tactics4IWD2EE/components/preparation/shared/neo_orog_priests/60norp2c_after.baf~
+    ON_MISMATCH PATCH_FAIL ~Unexpected 60NORP2C preparation branch; review before changing.~ END
+BUT_ONLY_IF_IT_CHANGES
+EXTEND_TOP ~I2T60N01.BCS~ ~Tactics4IWD2EE/components/preparation/shared/neo_orog_priests/60norp2c_pre.baf~
+// Neo-Orog 62NORSHC is compiled as a complete dedicated script by #0.

@@ -1,0 +1,635 @@
+// Audited native sorcerer-use initialization: preserve all level branches.
+COPY ~Tactics4IWD2EE/components/coordinator/precombat/sorcerer_header.lua~ ~override/I2T_SorcererPlans.lua~
+ACTION_FOR_EACH i2tag_sorc_script IN ~I2T12CAB~ ~I2T31G01~ ~I2T50DRA~ ~I2T51DRA~ ~I2T60CED~ ~I2T60GUA~ ~I2T60P01~ ~I2T60YTS~ ~I2T61IZB~ ~I2T61YHS~ ~I2TUSADE~ BEGIN
+ ACTION_IF FILE_EXISTS_IN_GAME ~%i2tag_sorc_script%.BCS~ BEGIN
+  COPY_EXISTING ~%i2tag_sorc_script%.BCS~ ~override~
+   DECOMPILE_AND_PATCH BEGIN
+    COUNT_REGEXP_INSTANCES ~SetGlobalTimer("US_Sorcerer_Rest","LOCALS",~ i2tag_init_total
+    PATCH_IF i2tag_init_total!=20 BEGIN PATCH_FAIL ~Unexpected sorcerer initialization in %i2tag_sorc_script%.~ END
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,1,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",3)[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,1,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",3)
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,1,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",3)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,1,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",3)
+    Continue()
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,2,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",4)[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,2,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",4)
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,2,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",4)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,2,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",4)
+    Continue()
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,3,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,3,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",5)
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,3,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,3,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",5)
+    Continue()
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,4,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",3)[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,4,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",3)
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,4,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",3)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,4,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",3)
+    Continue()
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,5,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",4)[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,5,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",4)
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,5,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",4)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,5,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",4)
+    Continue()
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,6,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",3)[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,6,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",3)
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,6,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",3)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,6,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",3)
+    Continue()
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,7,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",4)[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,7,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",4)
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,7,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",4)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,7,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",4)
+    Continue()
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,8,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",3)[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,8,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",3)
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,8,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",3)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,8,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",3)
+    Continue()
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,9,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",4)[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,9,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",4)
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,9,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",4)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,9,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",4)
+    Continue()
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,10,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",3)[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,10,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",3)
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,10,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",3)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,10,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",3)
+    Continue()
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,11,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",4)[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,11,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",4)
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,11,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",4)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,11,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",4)
+    Continue()
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,12,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_6","LOCALS",3)[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,12,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",3)
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,12,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_6","LOCALS",3)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,12,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",3)
+    Continue()
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,13,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_6","LOCALS",4)[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,13,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",4)
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,13,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_6","LOCALS",4)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,13,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",4)
+    Continue()
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,14,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_6","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_7","LOCALS",3)[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,14,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",3)
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,14,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_6","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_7","LOCALS",3)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,14,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",3)
+    Continue()
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,15,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_6","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_7","LOCALS",4)[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,15,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",4)
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,15,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_6","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_7","LOCALS",4)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,15,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",4)
+    Continue()
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,16,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_6","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_7","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_8","LOCALS",3)[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,16,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_8","LOCALS",3)
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,16,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_6","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_7","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_8","LOCALS",3)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,16,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_8","LOCALS",3)
+    Continue()
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,17,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_6","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_7","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_8","LOCALS",4)[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,17,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_8","LOCALS",4)
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,17,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_6","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_7","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_8","LOCALS",4)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,17,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_8","LOCALS",4)
+    Continue()
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,18,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_6","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_7","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_8","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_9","LOCALS",3)[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,18,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_8","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_9","LOCALS",3)
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,18,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_6","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_7","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_8","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_9","LOCALS",3)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,18,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_8","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_9","LOCALS",3)
+    Continue()
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,19,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_6","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_7","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_8","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_9","LOCALS",4)[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,19,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_8","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_9","LOCALS",4)
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClass(Myself,19,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_6","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_7","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_8","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_9","LOCALS",4)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClass(Myself,19,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_8","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_9","LOCALS",4)
+    Continue()
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClassGT(Myself,19,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_6","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_7","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_8","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_9","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClassGT(Myself,19,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_8","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_9","LOCALS",5)
+END~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+LevelInClassGT(Myself,19,SORCERER)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_1","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_2","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_3","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_4","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_5","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_6","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_7","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_8","LOCALS",6)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("US_Sorcerer_Level_9","LOCALS",5)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~IF
+  LevelInClassGT(Myself,19,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_8","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_9","LOCALS",5)
+    Continue()
+END~
+    COUNT_REGEXP_INSTANCES ~!GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+Or(2)[ %TAB%%LNL%%MNL%%WNL%]+!IEex_LuaTrigger("return[ %TAB%%LNL%%MNL%%WNL%]+I2TAG_InScope()")[ %TAB%%LNL%%MNL%%WNL%]+Global("I2TAG_Init","MYAREA",2)~ i2tag_guarded
+    PATCH_IF i2tag_guarded!=20 BEGIN PATCH_FAIL ~Unrecognized sorcerer initialization in %i2tag_sorc_script%.~ END
+   END
+  BUT_ONLY_IF_IT_CHANGES
+  APPEND ~I2T_SorcererPlans.lua~ ~I2TAG_SorcererScripts["%i2tag_sorc_script%"] = true~
+ END
+END

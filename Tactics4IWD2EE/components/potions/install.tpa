@@ -361,7 +361,7 @@ END
 
 // Martial plans register with coordinator #30 without requiring caster buffs.
 ACTION_IF (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 32 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 32) BEGIN
- INCLUDE ~Tactics4IWD2EE/caster_additions/combat_buff/install.tpa~
+ INCLUDE ~Tactics4IWD2EE/components/preparation/shared/combat_registration/install.tpa~
 END ELSE BEGIN
  INCLUDE ~Tactics4IWD2EE/components/potions/coordinator_registration.tpa~
 END

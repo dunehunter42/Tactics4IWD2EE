@@ -1,6 +1,6 @@
 INCLUDE ~Tactics4IWD2EE/cre_fixes/xuki_split/scripts.tpa~
 INCLUDE ~Tactics4IWD2EE/cre_fixes/xuki_split/creature.tpa~
 INCLUDE ~Tactics4IWD2EE/cre_fixes/xuki_split/area_binding.tpa~
-INCLUDE ~Tactics4IWD2EE/caster_additions/xuki/register.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar2102/preparation/register.tpa~
 
 INCLUDE ~Tactics4IWD2EE/cre_fixes/xuki_split/extra_spells_book.tpa~

@@ -49,11 +49,11 @@ COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2T65IYA.baf~
 
 // Original encounter operation O127.
 
-INCLUDE ~Tactics4IWD2EE/caster_additions/xvim_combat_buffs/install.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6500/resources/buffs/install.tpa~
 
 // Original encounter operation O128.
 
-INCLUDE ~Tactics4IWD2EE/caster_additions/tyrantfog/install.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6500/tyrantfog/install.tpa~
 
 // Original encounter operation O129.
 

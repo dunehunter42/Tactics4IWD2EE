@@ -3,7 +3,7 @@ INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
 LAM IWD2_INDEX_LISTS
 // User-maintained independent combat script; do not restore removed living-Saablic blocks.
 COMPILE ~Tactics4IWD2EE/cre_fixes/undead_saablic/i2tdsaab.baf~
-INCLUDE ~Tactics4IWD2EE/caster_additions/undead_saablic/register.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6503/preparation/undead_saablic_register.tpa~
 
 COPY_EXISTING ~66DSAABL.CRE~ ~override~
  LPF SET_CLASS_LEVELS_IWD2 INT_VAR newlevelwizard=26 END

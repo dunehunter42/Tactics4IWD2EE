@@ -1,2 +1,0 @@
-// Rebuild canonical registration data, without reinstalling the coordinator runtime.
-COPY ~Tactics4IWD2EE/caster_additions/combat_buff/plans.lua~ ~override/I2TCB_Plans.lua~

@@ -1,0 +1,89 @@
+// Finalize readable native fallback after registration and full BAF replacements.
+DEFINE_PATCH_FUNCTION I2TF_RemoveBuff
+ INT_VAR i2tf_level=0
+ STR_VAR i2tf_pattern=~~
+ BEGIN
+ COUNT_REGEXP_INSTANCES ~%i2tf_pattern%~ i2tf_removed
+ REPLACE_TEXTUALLY ~%i2tf_pattern%~ ~~
+ SPRINT i2tf_increment ~IncrementGlobal("US_Sorcerer_Level_%i2tf_level%","LOCALS",-1)~
+ SET i2tf_increment_length=STRING_LENGTH ~%i2tf_increment%~
+ FOR (i2tf_remove_i=0;i2tf_remove_i<i2tf_removed;++i2tf_remove_i) BEGIN
+  SET i2tf_increment_pos=INDEX_BUFFER(~%i2tf_increment%~)
+  PATCH_IF i2tf_increment_pos>=0 BEGIN DELETE_BYTES i2tf_increment_pos i2tf_increment_length END
+ END
+END
+COPY_EXISTING_REGEXP ~^.+\.BCS$~ ~override~
+ SPRINT i2tf_script ~%SOURCE_RES%~
+ TO_UPPER i2tf_script
+ PATCH_IF FILE_EXISTS ~Tactics4IWD2EE/components/preparation/shared/finalize/rules/%i2tf_script%.tpp~ OR INDEX_BUFFER(~I2TAG_HitContingency\|I2TC_Setup\|I2TAG_PrepareContingency\|I2TPA_PreBuff~)>=0 BEGIN
+  PATCH_IF 1 BEGIN
+   SET i2tf_end=RINDEX_BUFFER(~^SC~)
+   SET i2tf_start=RINDEX_BUFFER(~^CR[%LNL%%MNL%]+CO~)
+   WHILE i2tf_start>=0 BEGIN
+    SET i2tf_size=i2tf_end - i2tf_start
+    READ_ASCII i2tf_start i2tf_old (i2tf_size)
+    SPRINT i2tf_new ~%i2tf_old%~
+    PATCH_IF INDEX(~US_Prepare\|I2TAG_HitContingency\|I2TC_Setup\|I2TAG_PrepareContingency\|I2TPA_PreBuff~ ~%i2tf_old%~)>=0 BEGIN
+    INNER_PATCH_SAVE i2tf_new ~SC%LNL%%i2tf_old%SC%LNL%~ BEGIN
+     DECOMPILE_BCS_TO_BAF
+     PATCH_IF 1 BEGIN
+     SET i2tf_then=INDEX_BUFFER(~^THEN~)
+     PATCH_IF i2tf_then>=0 BEGIN
+      READ_ASCII 0 i2tf_condition (i2tf_then)
+      INNER_PATCH_SAVE i2tf_condition ~%i2tf_condition%~ BEGIN
+       REPLACE_TEXTUALLY ~^IF~ ~~
+       REPLACE_TEXTUALLY ~[^%LNL%%MNL%]*IEex_LuaTrigger("return not I2TCB_Owns[^%LNL%%MNL%]*[%LNL%%MNL%]+~ ~~
+       REPLACE_TEXTUALLY ~[ %TAB%%LNL%%MNL%%WNL%]+~ ~~
+      END
+      TO_UPPER i2tf_condition
+      PATCH_IF FILE_EXISTS ~Tactics4IWD2EE/components/preparation/shared/finalize/rules/%i2tf_script%.tpp~ BEGIN
+       PATCH_INCLUDE ~Tactics4IWD2EE/components/preparation/shared/finalize/rules/%i2tf_script%.tpp~
+      END
+      // Arcane High inherits Medium's Nondetection; normalize the legacy native fallback.
+      PATCH_IF INDEX_BUFFER(~SetGlobalTimer("I2TPA_PreBuff","LOCALS",~)>=0 AND INDEX_BUFFER(~ReallyForceSpell(Myself,WIZARD_MIND_BLANK)~)>=0 BEGIN
+       REPLACE_TEXTUALLY EXACT_MATCH ~ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_NORMAL_MISSILES)~ ~ReallyForceSpell(Myself,WIZARD_NON_DETECTION)~
+      END
+      REPLACE_TEXTUALLY EXACT_MATCH ~IEex_Lua("if I2TAG_HitContingency then I2TAG_HitContingency() end")~ ~IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})")~
+      REPLACE_TEXTUALLY EXACT_MATCH ~I2TC_Setup(~ ~I2TAG_PrepareContingency(20,~
+      // Preserve the latest audited chain spell order from its complete BAF source.
+      PATCH_IF (~%i2tf_script%~ STRING_EQUAL_CASE ~I2T62MDA~) BEGIN
+       REPLACE_TEXTUALLY EXACT_MATCH ~I2TAG_PrepareContingency(20,3,6,{'USWI752','SPWI712','SPWI909'})~ ~I2TAG_PrepareContingency(20,3,6,{'SPWI712','USWI752','SPWI909'})~
+      END
+      // Upgrade existing native presets without changing normal Mirror Image casts.
+      REPLACE_TEXTUALLY EXACT_MATCH ~I2TAG_PrepareContingency(20,1,4,{'SPWI212'})~ ~I2TAG_PrepareContingency(20,1,4,{'SPWI405'})~
+      SET i2tf_responses=0
+      COUNT_REGEXP_INSTANCES ~RESPONSE #~ i2tf_responses
+      PATCH_IF i2tf_responses=1 BEGIN
+       SPRINT i2tf_calls ~~
+       REPLACE_EVALUATE ~IEex_Lua("I2TAG_PrepareContingency([^"%LNL%%MNL%]*)")~ BEGIN
+        SPRINT i2tf_calls ~%i2tf_calls%    %MATCH0%%WNL%~
+       END ~~
+       PATCH_IF NOT (~%i2tf_calls%~ STRING_EQUAL ~~) BEGIN
+        PATCH_IF INDEX_BUFFER(~Continue()[ %TAB%%LNL%%MNL%]+END~)>=0 BEGIN
+         REPLACE_TEXTUALLY ~[ ]*Continue()[ %TAB%%LNL%%MNL%]+END~ ~%i2tf_calls%    Continue()%WNL%END~
+        END ELSE BEGIN
+         REPLACE_TEXTUALLY ~^END~ ~%i2tf_calls%END~
+        END
+       END
+      END
+     END
+     END
+     COMPILE_BAF_TO_BCS
+     SET i2tf_inner_length=BUFFER_LENGTH - 6
+     READ_ASCII 3 i2tf_inner (i2tf_inner_length)
+    END
+    SPRINT i2tf_new ~%i2tf_inner%~
+    END
+    PATCH_IF NOT (~%i2tf_old%~ STRING_EQUAL ~%i2tf_new%~) BEGIN
+     DELETE_BYTES i2tf_start i2tf_size
+     SET i2tf_new_length=STRING_LENGTH ~%i2tf_new%~
+     INSERT_BYTES i2tf_start i2tf_new_length
+     WRITE_ASCIIE i2tf_start ~%i2tf_new%~ (i2tf_new_length)
+    END
+    SET i2tf_end=i2tf_start
+    PATCH_IF i2tf_start>0 BEGIN SET i2tf_start=RINDEX_BUFFER(~^CR[%LNL%%MNL%]+CO~ (i2tf_start - 1)) END
+    ELSE BEGIN SET i2tf_start = (0 - 1) END
+   END
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES

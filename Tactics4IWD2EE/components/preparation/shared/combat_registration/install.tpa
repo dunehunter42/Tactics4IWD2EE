@@ -1,0 +1,4 @@
+INCLUDE ~Tactics4IWD2EE/components/preparation/shared/combat_registration/stages/prepare_inputs.tpa~
+INCLUDE ~Tactics4IWD2EE/components/preparation/shared/combat_registration/stages/register_scripts.tpa~
+INCLUDE ~Tactics4IWD2EE/components/preparation/shared/combat_registration/stages/publish_runtime.tpa~
+INCLUDE ~Tactics4IWD2EE/components/preparation/shared/combat_registration/stages/reconcile_registrations.tpa~

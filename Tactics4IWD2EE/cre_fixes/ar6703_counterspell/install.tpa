@@ -31,7 +31,7 @@ ACTION_IF (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 32 OR MOD_IS_INSTALLED ~T
  INCLUDE ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/install.tpa~
 END
 
-INCLUDE ~Tactics4IWD2EE/caster_additions/ar6703_red/register.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6703/preparation/red_register.tpa~
 
 INCLUDE ~Tactics4IWD2EE/cre_fixes/ar6703_counterspell/opening_and_movement.tpa~
 

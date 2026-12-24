@@ -1,0 +1,24 @@
+// Refresh private plans after #0/#1/#2 regenerate the canonical tables.
+// A combat script without automatic preparations must not enable buff plans.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T67RWZ.BCS~ AND
+          FILE_CONTAINS_EVALUATED (~I2T67RWZ.BCS~ ~I2TPA_PreBuff~) BEGIN
+ COPY ~Tactics4IWD2EE/components/encounters/ar6703/preparation/red_buffs.lua~ ~override/I2T_RedWizardBuffs.lua~
+ ACTION_IF FILE_EXISTS_IN_GAME ~I2TCB_Plans.lua~ BEGIN
+  COPY_EXISTING ~I2TCB_Plans.lua~ ~override~
+   PATCH_IF INDEX_BUFFER(~I2TRW_MediumPlans~)<0 BEGIN
+    REPLACE_TEXTUALLY EXACT_MATCH ~local enabled=dofile("override/I2TCB_Enabled.lua")~ ~-- I2TRW_MediumPlans: apply after all shared canonical transforms.
+all=dofile("override/I2T_RedWizardBuffs.lua").combat(all)
+local enabled=dofile("override/I2TCB_Enabled.lua")~
+   END
+  BUT_ONLY_IF_IT_CHANGES
+  COPY_EXISTING ~I2TCB_Enabled.lua~ ~override~
+   PATCH_IF INDEX_BUFFER(~enabled["I2T67RWZ"]~)<0 BEGIN
+    REPLACE_TEXTUALLY EXACT_MATCH ~return enabled~ ~enabled["I2T67RWZ"]=true
+return enabled~
+   END
+  BUT_ONLY_IF_IT_CHANGES
+ END
+ ACTION_IF FILE_EXISTS_IN_GAME ~I2T_GlobalPlans.lua~ BEGIN
+  APPEND ~I2T_GlobalPlans.lua~ ~dofile("override/I2T_RedWizardBuffs.lua").pre()~ UNLESS ~dofile("override/I2T_RedWizardBuffs.lua").pre()~
+ END
+END

@@ -1,7 +1,7 @@
 // #2: preserve user AR6603 content and move the opening dialogue into a cutscene.
 COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/ar6603.baf~
 ACTION_IF (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 32 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 32) BEGIN
- EXTEND_TOP ~AR6603.BCS~ ~Tactics4IWD2EE/caster_additions/area_prebuff/area_init.baf~
+ EXTEND_TOP ~AR6603.BCS~ ~Tactics4IWD2EE/components/preparation/shared/precombat/area_init.baf~
 END
 EXTEND_BOTTOM ~AR6603.BCS~ ~Tactics4IWD2EE/cre_fixes/ar6603_intro/area_entry.baf~
 COMPILE ~Tactics4IWD2EE/cre_fixes/ar6603_intro/i2tpuin.baf~

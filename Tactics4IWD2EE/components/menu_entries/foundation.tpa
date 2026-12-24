@@ -4,7 +4,7 @@ CLEAR_IDS_MAP
 
 INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
 // Shared functions and resources; no encounter-specific CRE grants.
-INCLUDE ~Tactics4IWD2EE/foundation/install.tpa~
+INCLUDE ~Tactics4IWD2EE/components/foundation/install.tpa~
 
 // O001: components/creatures/install.tpa
 INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/ensure.tpa~
@@ -13,7 +13,7 @@ INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/ensure.tpa~
 INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/bindings.tpa~
 
 // O017: components/creatures/install.tpa
-COPY ~Tactics4IWD2EE/caster_additions/arcane_body_size.lua~ ~override/I2TPA_ArcaneSize.lua~
+COPY ~Tactics4IWD2EE/components/shared_runtime/arcane_body_size/runtime.lua~ ~override/I2TPA_ArcaneSize.lua~
 
 // O018: components/creatures/install.tpa
 APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2TPA_ArcaneSize.lua")~

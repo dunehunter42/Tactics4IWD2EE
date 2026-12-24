@@ -1,0 +1,383 @@
+// Restore audited input before #0 plan extraction or #1/#2 coordinator refresh. Reapply at the end.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T40RAN.BCS~ BEGIN
+COPY_EXISTING ~I2T40RAN.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/40RANGRC_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/40RANGRC_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/40RANGRC_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/40RANGRC_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/40RANGRC_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/40RANGRC_2_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/40RANGRC_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/40RANGRC_3_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/40RANGRC_4_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/40RANGRC_4_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/40RANGRC_5_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/40RANGRC_5_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/40RANGRC_6_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/40RANGRC_6_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/40RANGRC_7_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/40RANGRC_7_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/40RANGRC_8_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/40RANGRC_8_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/40RANGRC_9_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/40RANGRC_9_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41CLE.BCS~ BEGIN
+COPY_EXISTING ~I2T41CLE.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41CLERIC_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41CLERIC_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41CLERIC_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41CLERIC_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41CLERIC_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41CLERIC_2_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41CLERIC_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41CLERIC_3_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41CLERIC_4_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41CLERIC_4_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41CLERIC_5_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41CLERIC_5_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41NEC.BCS~ BEGIN
+COPY_EXISTING ~I2T41NEC.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41NECROM_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41NECROM_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41NECROM_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41NECROM_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41NECROM_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41NECROM_2_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41NECROM_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41NECROM_3_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41NECROM_4_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41NECROM_4_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41NECROM_5_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41NECROM_5_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41REN.BCS~ BEGIN
+COPY_EXISTING ~I2T41REN.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41RENGAR_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41RENGAR_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41RENGAR_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41RENGAR_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41RENGAR_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41RENGAR_2_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41RENGAR_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41RENGAR_3_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41RENGAR_4_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41RENGAR_4_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41RENGAR_5_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/41RENGAR_5_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T53DRW.BCS~ BEGIN
+COPY_EXISTING ~I2T53DRW.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53DRWITC_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53DRWITC_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53DRWITC_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53DRWITC_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53DRWITC_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53DRWITC_2_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53DRWITC_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53DRWITC_3_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53DRWITC_4_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53DRWITC_4_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53DRWITC_5_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53DRWITC_5_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T53SOR.BCS~ BEGIN
+COPY_EXISTING ~I2T53SOR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53SORAPC_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53SORAPC_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53SORAPC_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53SORAPC_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53SORAPC_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53SORAPC_2_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53SORAPC_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53SORAPC_3_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53SORAPC_4_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53SORAPC_4_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53SORAPC_5_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/53SORAPC_5_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T60NOR.BCS~ BEGIN
+COPY_EXISTING ~I2T60NOR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60NORP1C_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60NORP1C_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60NORP1C_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60NORP1C_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60NORP1C_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60NORP1C_2_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60NORP1C_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60NORP1C_3_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60NORP1C_4_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60NORP1C_4_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T60N01.BCS~ BEGIN
+COPY_EXISTING ~I2T60N01.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60NORP2C_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60NORP2C_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60NORP2C_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60NORP2C_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60NORP2C_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60NORP2C_2_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60NORP2C_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60NORP2C_3_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60NORP2C_4_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60NORP2C_4_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T60P01.BCS~ BEGIN
+COPY_EXISTING ~I2T60P01.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60PBSORC_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60PBSORC_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60PBSORC_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60PBSORC_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60PBSORC_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60PBSORC_2_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60PBSORC_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60PBSORC_3_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60PBSORC_4_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60PBSORC_4_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60PBSORC_5_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60PBSORC_5_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60PBSORC_6_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60PBSORC_6_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60PBSORC_7_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60PBSORC_7_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T60Y01.BCS~ BEGIN
+COPY_EXISTING ~I2T60Y01.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTPRIC_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTPRIC_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTPRIC_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTPRIC_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTPRIC_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTPRIC_2_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTPRIC_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTPRIC_3_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTPRIC_4_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTPRIC_4_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTPRIC_5_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTPRIC_5_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T60YTS.BCS~ BEGIN
+COPY_EXISTING ~I2T60YTS.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTSORC_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTSORC_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTSORC_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTSORC_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTSORC_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTSORC_2_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTSORC_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTSORC_3_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTSORC_4_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTSORC_4_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTSORC_5_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTSORC_5_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTSORC_6_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTSORC_6_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTSORC_7_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTSORC_7_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTSORC_8_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTSORC_8_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTSORC_9_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/60YTSORC_9_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T61YHP.BCS~ BEGIN
+COPY_EXISTING ~I2T61YHP.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHPRIE_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHPRIE_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHPRIE_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHPRIE_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHPRIE_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHPRIE_2_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHPRIE_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHPRIE_3_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHPRIE_4_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHPRIE_4_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHPRIE_5_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHPRIE_5_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T61YHS.BCS~ BEGIN
+COPY_EXISTING ~I2T61YHS.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHSORC_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHSORC_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHSORC_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHSORC_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHSORC_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHSORC_2_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHSORC_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHSORC_3_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHSORC_4_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHSORC_4_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHSORC_5_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHSORC_5_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHSORC_6_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHSORC_6_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHSORC_7_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHSORC_7_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHSORC_8_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHSORC_8_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHSORC_9_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/61YHSORC_9_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T62NOR.BCS~ BEGIN
+COPY_EXISTING ~I2T62NOR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62NORSHC_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62NORSHC_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62NORSHC_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62NORSHC_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62NORSHC_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62NORSHC_2_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62NORSHC_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62NORSHC_3_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T62RED.BCS~ BEGIN
+COPY_EXISTING ~I2T62RED.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62REDW3C_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62REDW3C_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62REDW3C_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62REDW3C_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62REDW3C_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62REDW3C_2_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62REDW3C_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62REDW3C_3_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62REDW3C_4_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62REDW3C_4_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62REDW3C_5_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62REDW3C_5_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62REDW3C_6_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62REDW3C_6_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62REDW3C_7_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62REDW3C_7_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62REDW3C_8_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62REDW3C_8_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62REDW3C_9_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/62REDW3C_9_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63RUI.BCS~ BEGIN
+COPY_EXISTING ~I2T63RUI.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/63RUINLC_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/63RUINLC_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/63RUINLC_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/63RUINLC_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/63RUINLC_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/63RUINLC_2_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/63RUINLC_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/63RUINLC_3_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/63RUINLC_4_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/63RUINLC_4_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/63RUINLC_5_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/63RUINLC_5_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/63RUINLC_6_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/63RUINLC_6_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/63RUINLC_7_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/63RUINLC_7_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T65HMS.BCS~ BEGIN
+COPY_EXISTING ~I2T65HMS.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65HMSTRC_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65HMSTRC_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65HMSTRC_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65HMSTRC_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65HMSTRC_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65HMSTRC_2_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65HMSTRC_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65HMSTRC_3_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65HMSTRC_4_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65HMSTRC_4_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65HMSTRC_5_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65HMSTRC_5_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T65RLO.BCS~ BEGIN
+COPY_EXISTING ~I2T65RLO.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65RLORDC_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65RLORDC_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65RLORDC_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65RLORDC_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65RLORDC_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65RLORDC_2_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65RLORDC_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65RLORDC_3_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65RLORDC_4_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65RLORDC_4_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65RLORDC_5_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65RLORDC_5_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65RLORDC_6_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65RLORDC_6_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65RLORDC_7_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65RLORDC_7_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65RLORDC_8_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65RLORDC_8_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65RLORDC_9_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/65RLORDC_9_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PCEDP.BCS~ BEGIN
+COPY_EXISTING ~I2PCEDP.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/I2PCEDP_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/I2PCEDP_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/I2PCEDP_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/I2PCEDP_1_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TRUINC.BCS~ BEGIN
+COPY_EXISTING ~I2TRUINC.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/I2TRUINC_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/I2TRUINC_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/I2TRUINC_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/I2TRUINC_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/I2TRUINC_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/I2TRUINC_2_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/I2TRUINC_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/I2TRUINC_3_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/I2TRUINC_4_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/I2TRUINC_4_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/I2TRUINC_5_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/I2TRUINC_5_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSBLA.BCS~ BEGIN
+COPY_EXISTING ~I2TUSBLA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USBLADES_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USBLADES_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USBLADES_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USBLADES_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USBLADES_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USBLADES_2_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSSKX.BCS~ BEGIN
+COPY_EXISTING ~I2TUSSKX.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USSKXVIM_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USSKXVIM_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USSKXVIM_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USSKXVIM_1_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USSKXVIM_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USSKXVIM_2_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USSKXVIM_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USSKXVIM_3_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USSKXVIM_4_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USSKXVIM_4_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USSKXVIM_5_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USSKXVIM_5_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USSKXVIM_6_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USSKXVIM_6_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USSKXVIM_7_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/mook_tiers/USSKXVIM_7_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END

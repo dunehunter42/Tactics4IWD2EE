@@ -1,0 +1,86 @@
+// Restore the exact registration input before #0/#1/#2 rebuild the shared coordinator.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T00HAD.BCS~ BEGIN
+COPY_EXISTING ~I2T00HAD.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/00HADRRD_0_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/00HADRRD_0_before.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41SHE.BCS~ BEGIN
+COPY_EXISTING ~I2T41SHE.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/41SHERIN_1_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/41SHERIN_1_before.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T60CED.BCS~ BEGIN
+COPY_EXISTING ~I2T60CED.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/60CEDRAC_2_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/60CEDRAC_2_before.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/60CEDRAC_3_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/60CEDRAC_3_before.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T60GUA.BCS~ BEGIN
+COPY_EXISTING ~I2T60GUA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/60GUARDC_4_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/60GUARDC_4_before.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63DRA.BCS~ BEGIN
+COPY_EXISTING ~I2T63DRA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/63DRACEC_5_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/63DRACEC_5_before.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63ISA.BCS~ BEGIN
+COPY_EXISTING ~I2T63ISA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/63ISAIRC_6_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/63ISAIRC_6_before.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/63ISAIRC_7_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/63ISAIRC_7_before.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/63ISAIRC_8_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/63ISAIRC_8_before.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/63ISAIRC_9_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/63ISAIRC_9_before.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T65IYA.BCS~ BEGIN
+COPY_EXISTING ~I2T65IYA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/65IYACHC_10_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/65IYACHC_10_before.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TPSERA.BCS~ BEGIN
+COPY_EXISTING ~I2TPSERA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/I2TPSERA_11_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/I2TPSERA_11_before.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/I2TPSERA_12_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/I2TPSERA_12_before.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TSGUAR.BCS~ BEGIN
+COPY_EXISTING ~I2TSGUAR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/I2TSGUAR_13_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/I2TSGUAR_13_before.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSBER.BCS~ BEGIN
+COPY_EXISTING ~I2TUSBER.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USBERED_14_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USBERED_14_before.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSHDR.BCS~ BEGIN
+COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USHDRBLU_15_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USHDRBLU_15_before.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USHDRBLU_16_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USHDRBLU_16_before.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSMAR.BCS~ BEGIN
+COPY_EXISTING ~I2TUSMAR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USMARILI_17_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USMARILI_17_before.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USMARILI_18_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USMARILI_18_before.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSNAL.BCS~ BEGIN
+COPY_EXISTING ~I2TUSNAL.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USNALAK_19_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USNALAK_19_before.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USNALAK_20_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USNALAK_20_before.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSSMA.BCS~ BEGIN
+COPY_EXISTING ~I2TUSSMA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USSMARIL_21_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USSMARIL_21_before.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USSMARIL_22_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USSMARIL_22_before.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSVYX.BCS~ BEGIN
+COPY_EXISTING ~I2TUSVYX.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USVYXEIN_23_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USVYXEIN_23_before.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USVYXEIN_24_after.baf~ ~Tactics4IWD2EE/components/preparation/shared/arcane_high_ghostform/USVYXEIN_24_before.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END

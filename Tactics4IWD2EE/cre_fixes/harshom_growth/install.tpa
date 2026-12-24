@@ -22,5 +22,5 @@ BUT_ONLY_IF_IT_CHANGES
 
 // Publish the encounter extension; automatic delivery belongs to preparation.
 INCLUDE ~Tactics4IWD2EE/components/encounters/ar5102/preparation/install.tpa~
-INCLUDE ~Tactics4IWD2EE/caster_additions/harshom_growth/receipt_log.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar5102/animal_growth/receipt_log.tpa~
 INCLUDE ~Tactics4IWD2EE/cre_fixes/harshom_growth/trace_filter.tpa~

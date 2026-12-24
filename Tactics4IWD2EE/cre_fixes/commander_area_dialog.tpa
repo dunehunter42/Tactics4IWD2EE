@@ -24,7 +24,7 @@ COPY_EXISTING ~AR6300.ARE~ ~override~
  PATCH_IF i2tgcin_found != 1 BEGIN PATCH_FAIL ~Expected exactly one Guard Commander in AR6300.~ END
 BUT_ONLY_IF_IT_CHANGES
 ACTION_IF NOT FILE_EXISTS_IN_GAME ~AR6300.BCS~ BEGIN
- COMPILE ~Tactics4IWD2EE/caster_additions/area_prebuff/empty/ar6300.baf~
+ COMPILE ~Tactics4IWD2EE/components/preparation/shared/precombat/empty/ar6300.baf~
 END
 COMPILE ~Tactics4IWD2EE/cre_fixes/i2tgcin.baf~
 OUTER_SET i2tgcin_extend=0

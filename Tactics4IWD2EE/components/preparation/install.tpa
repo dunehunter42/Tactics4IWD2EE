@@ -16,8 +16,8 @@ INCLUDE ~Tactics4IWD2EE/components/preparation/scripts/I2TARGSC/install.tpa~
 INCLUDE ~Tactics4IWD2EE/components/preparation/scripts/I2TRUINC/install.tpa~
 
 INCLUDE ~Tactics4IWD2EE/components/preparation/scripts/I2TPSERA/install.tpa~
-INCLUDE ~Tactics4IWD2EE/caster_additions/xvim_combat_buffs/install.tpa~
-INCLUDE ~Tactics4IWD2EE/caster_additions/tyrantfog/install.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6500/resources/buffs/install.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6500/tyrantfog/install.tpa~
 // Aurilite Ranger bindings are owned by the private combat factory above.
 
 // Jaiger is a unique Ranger 21, created by 60CHLYAV. Keep his native AI slots.
@@ -34,12 +34,12 @@ BUT_ONLY_IF_IT_CHANGES
 
 
 // The trigger helper is also loaded by #2, whose complete BAFs work independently.
-COPY ~Tactics4IWD2EE/caster_additions/arcane_body_size.lua~ ~override/I2TPA_ArcaneSize.lua~
+COPY ~Tactics4IWD2EE/components/shared_runtime/arcane_body_size/runtime.lua~ ~override/I2TPA_ArcaneSize.lua~
 APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2TPA_ArcaneSize.lua")~
   UNLESS ~dofile("override/I2TPA_ArcaneSize.lua")~
 
 
-INCLUDE ~Tactics4IWD2EE/caster_additions/neo_orog_priests/neo_orog_priests.tpa~
+INCLUDE ~Tactics4IWD2EE/components/preparation/shared/neo_orog_priests/neo_orog_priests.tpa~
 
 
 /* Odea's Special 1 script also starts her dialogue. Extend it in place so
@@ -70,32 +70,32 @@ EXTEND_TOP ~I2TUSBLA.BCS~ ~Tactics4IWD2EE/components/preparation/scripts/62SPBLD
 
 
 // AR6051: prebuff in native story scripts; combat additions remain in combat scripts.
-EXTEND_TOP ~I2T60INH.BCS~ ~Tactics4IWD2EE/caster_additions/ar6051/inhatri_prebuff.baf~
+EXTEND_TOP ~I2T60INH.BCS~ ~Tactics4IWD2EE/components/encounters/ar6051/preparation/inhatri_prebuff.baf~
 // Ojaiha: 60RITUAL has a blocking Wait loop above 60OJAIH2. Prebuff before it.
-EXTEND_TOP ~I2T60RIT.BCS~ ~Tactics4IWD2EE/caster_additions/ar6051/ojaiha_prebuff.baf~
+EXTEND_TOP ~I2T60RIT.BCS~ ~Tactics4IWD2EE/components/encounters/ar6051/preparation/ojaiha_prebuff.baf~
 
 // Mirabel native combat preparation: instant, without consuming a spell.
-INCLUDE ~Tactics4IWD2EE/caster_additions/mirabel_instant.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar5303/preparation/instant.tpa~
 INCLUDE ~Tactics4IWD2EE/components/preparation/shared/nature_high.tpa~
 
-INCLUDE ~Tactics4IWD2EE/caster_additions/buff_finalize/install.tpa~
-INCLUDE ~Tactics4IWD2EE/caster_additions/area_prebuff/install.tpa~
+INCLUDE ~Tactics4IWD2EE/components/preparation/shared/finalize/install.tpa~
+INCLUDE ~Tactics4IWD2EE/components/preparation/shared/precombat/install.tpa~
 INCLUDE ~Tactics4IWD2EE/components/encounters/shared/summoned_casters/ensure_combat.tpa~
 INCLUDE ~Tactics4IWD2EE/components/preparation/shared/summoned_casters.tpa~
-INCLUDE ~Tactics4IWD2EE/caster_additions/area_prebuff/sorcerer_initialization.tpa~
+INCLUDE ~Tactics4IWD2EE/components/preparation/shared/precombat/sorcerer_initialization.tpa~
 
 // Independent coordinator #30 owns runtime installation.
-INCLUDE ~Tactics4IWD2EE/caster_additions/arcane_armor.tpa~
+INCLUDE ~Tactics4IWD2EE/components/preparation/shared/arcane_armor.tpa~
 INCLUDE ~Tactics4IWD2EE/components/preparation/shared/named_install.tpa~
 // Existing combat actions are retained by direct buff injection.
 // Final coordinator registration runs after all producer changes below.
 
 
-INCLUDE ~Tactics4IWD2EE/caster_additions/ar6703_red/install.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6703/preparation/red_install.tpa~
 
-INCLUDE ~Tactics4IWD2EE/caster_additions/xuki/register.tpa~
-INCLUDE ~Tactics4IWD2EE/caster_additions/hosttower_prebuff/install.tpa~
-INCLUDE ~Tactics4IWD2EE/caster_additions/hosttower_alias/register.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar2102/preparation/register.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar5102/preparation/hosttower_install.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar5102/preparation/hosttower_alias_register.tpa~
 
 
 INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/bindings.tpa~
@@ -103,4 +103,4 @@ INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/bindings.tpa~
 INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/references.tpa~
 
 // Publish coordinator registrations from the completed caster scripts.
-INCLUDE ~Tactics4IWD2EE/caster_additions/combat_buff/install.tpa~
+INCLUDE ~Tactics4IWD2EE/components/preparation/shared/combat_registration/install.tpa~

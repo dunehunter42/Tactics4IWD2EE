@@ -1,0 +1,3 @@
+// Keep the public helper name for existing BCS and third-party compatibility.
+COPY ~Tactics4IWD2EE/components/foundation/spell_resource_availability.lua~ ~override/I2EEP_Spells.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2EEP_Spells.lua")~ UNLESS ~dofile("override/I2EEP_Spells.lua")~
