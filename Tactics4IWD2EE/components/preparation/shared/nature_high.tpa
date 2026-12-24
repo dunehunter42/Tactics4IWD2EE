@@ -1,0 +1,12 @@
+// Upgrade existing reachable Nature high preparations; keep native lower branches.
+COPY_EXISTING ~I2T31GOB.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/31GOBSH4/31GOBSH4_old.baf~ ~Tactics4IWD2EE/components/preparation/scripts/31GOBSH4/31GOBSH4_new.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2TUSSTR.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USSTROLS/USSTROLS_old.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USSTROLS/USSTROLS_new.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T40BFD.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/40BFDRU1/40BFDRU1_old.baf~ ~Tactics4IWD2EE/components/preparation/scripts/40BFDRU1/40BFDRU1_new.baf~
+BUT_ONLY_IF_IT_CHANGES

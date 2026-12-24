@@ -41,4 +41,4 @@ Version: **v0.60-fix-categories**. This is an actively developed mod; component 
 
 ## Source layout
 
-Caster buff templates are grouped under `components/preparation/classes/`. Martial potion and healing scripts are under `components/potions/`, with item and spell resources in `resources/items/` and `resources/spells/`. This organization does not change component IDs or gameplay.
+Caster preparation is grouped by character/script under `components/preparation/scripts/`; shared injection and registration code is under `components/preparation/shared/`. Martial potion and healing scripts are under `components/potions/`, with item and spell resources in `resources/items/` and `resources/spells/`. This organization does not change component IDs or gameplay.

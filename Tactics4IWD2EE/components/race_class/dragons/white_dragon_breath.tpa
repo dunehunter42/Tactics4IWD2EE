@@ -8,7 +8,7 @@ COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2T50DRA.baf~
 
 ACTION_IF (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 32 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 32) BEGIN
 
- INCLUDE ~Tactics4IWD2EE/components/preparation/approved_bodies/50DRAWY0/install.tpa~
+ INCLUDE ~Tactics4IWD2EE/components/preparation/scripts/50DRAWY0/variant_install.tpa~
 
 END
 COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2T51DRA.baf~

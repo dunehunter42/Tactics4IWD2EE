@@ -13,6 +13,6 @@ INCLUDE ~Tactics4IWD2EE/caster_additions/ar6703_red/register.tpa~
 INCLUDE ~Tactics4IWD2EE/caster_additions/xuki/register.tpa~
 INCLUDE ~Tactics4IWD2EE/caster_additions/hosttower_alias/register.tpa~
 
-INCLUDE ~Tactics4IWD2EE/components/preparation/encounter_extensions/apply.tpa~
+INCLUDE ~Tactics4IWD2EE/components/preparation/shared/encounter_extensions_apply.tpa~
 
 APPEND ~I2TCB_NativeVariants.lua~ ~return native~

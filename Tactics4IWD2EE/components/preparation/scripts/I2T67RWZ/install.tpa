@@ -1,0 +1,13 @@
+// Restore only the five automatic preparation groups, at their original priorities.
+COPY_EXISTING ~I2T67RWZ.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/slot_0.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/buff_0.baf~ ON_MISMATCH SET i2trw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/buff_0.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/buff_0.baf~ ON_MISMATCH PATCH_FAIL ~67RWZRDC: unknown automatic preparation slot 0.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/slot_1.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/buff_1.baf~ ON_MISMATCH SET i2trw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/buff_1.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/buff_1.baf~ ON_MISMATCH PATCH_FAIL ~67RWZRDC: unknown automatic preparation slot 1.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/slot_2.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/buff_2.baf~ ON_MISMATCH SET i2trw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/buff_2.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/buff_2.baf~ ON_MISMATCH PATCH_FAIL ~67RWZRDC: unknown automatic preparation slot 2.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/slot_3.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/buff_3.baf~ ON_MISMATCH SET i2trw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/buff_3.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/buff_3.baf~ ON_MISMATCH PATCH_FAIL ~67RWZRDC: unknown automatic preparation slot 3.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/slot_4.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/buff_4.baf~ ON_MISMATCH SET i2trw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/buff_4.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/buff_4.baf~ ON_MISMATCH PATCH_FAIL ~67RWZRDC: unknown automatic preparation slot 4.~ END
+BUT_ONLY_IF_IT_CHANGES

@@ -28,7 +28,7 @@ INCLUDE ~Tactics4IWD2EE/components/shared_runtime/counterspell/install.tpa~
 COMPILE ~Tactics4IWD2EE/components/encounters/ar6703/red_wizards/I2T67RWZ.baf~
 // Automatic preparations belong exclusively to the optional preparation component.
 ACTION_IF (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 32 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 32) BEGIN
- INCLUDE ~Tactics4IWD2EE/components/preparation/red_wizards/install.tpa~
+ INCLUDE ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/install.tpa~
 END
 
 INCLUDE ~Tactics4IWD2EE/caster_additions/ar6703_red/register.tpa~

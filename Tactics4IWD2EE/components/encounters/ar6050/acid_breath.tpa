@@ -1,6 +1,6 @@
 COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2T60GUA.baf~
 ACTION_IF (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 32 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 32) BEGIN
- INCLUDE ~Tactics4IWD2EE/components/preparation/approved_bodies/60GUARDC/install.tpa~
+ INCLUDE ~Tactics4IWD2EE/components/preparation/scripts/60GUARDC/variant_install.tpa~
 END
 
 // Guardian acid breath: user-tested casting time.

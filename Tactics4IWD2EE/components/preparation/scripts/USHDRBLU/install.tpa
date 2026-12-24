@@ -1,0 +1,79 @@
+// Injection only: remove recognized old automatic groups and add buff blocks at audited combat gaps.
+OUTER_SET i2ti_done=0
+COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+ SET i2ti_complete=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/payload_000.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/payload_000.baf~ ON_MISMATCH SET i2ti_complete=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/payload_001.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/payload_001.baf~ ON_MISMATCH SET i2ti_complete=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/payload_002.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/payload_002.baf~ ON_MISMATCH SET i2ti_complete=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/payload_003.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/payload_003.baf~ ON_MISMATCH SET i2ti_complete=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/payload_004.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/payload_004.baf~ ON_MISMATCH SET i2ti_complete=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/payload_005.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/payload_005.baf~ ON_MISMATCH SET i2ti_complete=0 END
+BUT_ONLY_IF_IT_CHANGES
+ACTION_IF i2ti_complete=1 BEGIN OUTER_SET i2ti_done=1 END
+ACTION_IF i2ti_done=0 BEGIN
+ COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+  SET i2ti_variant_complete=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_payload_000.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_payload_000.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_payload_001.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_payload_001.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_payload_002.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_payload_002.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_payload_003.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_payload_003.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_payload_004.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_payload_004.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_payload_005.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_payload_005.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+ BUT_ONLY_IF_IT_CHANGES
+ ACTION_IF i2ti_variant_complete=1 BEGIN OUTER_SET i2ti_done=1 END
+END
+ACTION_IF i2ti_done=0 BEGIN
+ COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+  SET i2ti_match=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_remove_000.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_remove_000.baf~ ON_MISMATCH SET i2ti_match=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_remove_001.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_remove_001.baf~ ON_MISMATCH SET i2ti_match=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_remove_002.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_remove_002.baf~ ON_MISMATCH SET i2ti_match=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_remove_003.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_remove_003.baf~ ON_MISMATCH SET i2ti_match=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_remove_004.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_remove_004.baf~ ON_MISMATCH SET i2ti_match=0 END
+ BUT_ONLY_IF_IT_CHANGES
+ ACTION_IF i2ti_match=1 BEGIN
+  COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_remove_000.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_empty.baf~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_remove_001.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_empty.baf~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_remove_002.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_empty.baf~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_remove_003.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_empty.baf~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_remove_004.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_empty.baf~
+  BUT_ONLY_IF_IT_CHANGES
+  EXTEND_TOP ~I2TUSHDR.BCS~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/combat_top.baf~
+  OUTER_SET i2ti_done=1
+ END
+END
+ACTION_IF i2ti_done=0 BEGIN
+ COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+  SET i2ti_variant_complete=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_payload_000.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_payload_000.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_payload_001.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_payload_001.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_payload_002.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_payload_002.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_payload_003.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_payload_003.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_payload_004.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_payload_004.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_payload_005.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_payload_005.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+ BUT_ONLY_IF_IT_CHANGES
+ ACTION_IF i2ti_variant_complete=1 BEGIN OUTER_SET i2ti_done=1 END
+END
+ACTION_IF i2ti_done=0 BEGIN
+ COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+  SET i2ti_match=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_remove_000.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_remove_000.baf~ ON_MISMATCH SET i2ti_match=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_remove_001.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_remove_001.baf~ ON_MISMATCH SET i2ti_match=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_remove_002.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_remove_002.baf~ ON_MISMATCH SET i2ti_match=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_remove_003.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_remove_003.baf~ ON_MISMATCH SET i2ti_match=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_remove_004.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_remove_004.baf~ ON_MISMATCH SET i2ti_match=0 END
+ BUT_ONLY_IF_IT_CHANGES
+ ACTION_IF i2ti_match=1 BEGIN
+  COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_remove_000.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_empty.baf~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_remove_001.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_empty.baf~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_remove_002.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_empty.baf~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_remove_003.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_empty.baf~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_remove_004.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_empty.baf~
+  BUT_ONLY_IF_IT_CHANGES
+  EXTEND_TOP ~I2TUSHDR.BCS~ ~Tactics4IWD2EE/components/preparation/scripts/USHDRBLU/native_top.baf~
+  OUTER_SET i2ti_done=1
+ END
+END
+ACTION_IF i2ti_done=0 BEGIN FAIL ~USHDRBLU: unrecognized automatic buff input; existing combat script was not replaced.~ END

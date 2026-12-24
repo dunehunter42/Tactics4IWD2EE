@@ -1,0 +1,9 @@
+// Restore only the exact source profile at its original slot; keep combat changes.
+COPY_EXISTING ~I2TSKXVM.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TSKXVM/I2TSKXVM_00_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TSKXVM/I2TSKXVM_00_full.baf~ ON_MISMATCH SET i2ts_optional_variant=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TSKXVM/I2TSKXVM_01_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TSKXVM/I2TSKXVM_01_full.baf~ ON_MISMATCH SET i2ts_optional_variant=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TSKXVM/I2TSKXVM_02_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TSKXVM/I2TSKXVM_02_full.baf~ ON_MISMATCH SET i2ts_optional_variant=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TSKXVM/I2TSKXVM_03_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TSKXVM/I2TSKXVM_03_full.baf~ ON_MISMATCH SET i2ts_optional_variant=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TSKXVM/I2TSKXVM_04_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TSKXVM/I2TSKXVM_04_full.baf~ ON_MISMATCH SET i2ts_optional_variant=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TSKXVM/I2TSKXVM_05_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TSKXVM/I2TSKXVM_05_full.baf~ ON_MISMATCH SET i2ts_optional_variant=1 END
+BUT_ONLY_IF_IT_CHANGES

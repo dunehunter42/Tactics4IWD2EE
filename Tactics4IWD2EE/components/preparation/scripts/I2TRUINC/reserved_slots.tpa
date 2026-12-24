@@ -1,0 +1,9 @@
+// Restore automatic preparations at their original positions, without compiling combat AI.
+COPY_EXISTING ~I2TRUINC.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TRUINC/000_buff_marker.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TRUINC/000_buff_payload.baf~
+    ON_MISMATCH PATCH_FAIL ~Missing I2TRUINC preparation slot I2TS_I2TRUINC_B0.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TRUINC/001_buff_marker.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TRUINC/001_buff_payload.baf~
+    ON_MISMATCH PATCH_FAIL ~Missing I2TRUINC preparation slot I2TS_I2TRUINC_B1.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TRUINC/002_buff_marker.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TRUINC/002_buff_payload.baf~
+    ON_MISMATCH PATCH_FAIL ~Missing I2TRUINC preparation slot I2TS_I2TRUINC_B2.~ END
+BUT_ONLY_IF_IT_CHANGES

@@ -1,4 +1,4 @@
-INCLUDE ~Tactics4IWD2EE/components/preparation/encounter_extensions/restore.tpa~
+INCLUDE ~Tactics4IWD2EE/components/preparation/shared/encounter_extensions_restore.tpa~
 INCLUDE ~Tactics4IWD2EE/caster_additions/arcane_high_ghostform/restore.tpa~
 ACTION_IF FILE_EXISTS_IN_GAME ~I2T_EquippedSpellWeapon.lua~ BEGIN
  INCLUDE ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/normalize.tpa~

@@ -1135,14 +1135,14 @@ COPY_EXISTING ~I2T41SHE.BCS~ ~override~
   PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
   // Undo only the exact audited guard before revalidating the original prefix.
   PATCH_IF i2tcb_was_guarded = 1 BEGIN
-    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/41SHERIN/templates/combat_buff_2f2fd19aa37f_5_after.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/41SHERIN/templates/combat_buff_2f2fd19aa37f_5_before.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/41SHERIN/templates/combat_buff_2f2fd19aa37f_6_after.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/41SHERIN/templates/combat_buff_2f2fd19aa37f_6_before.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/41SHERIN/templates/combat_buff_2f2fd19aa37f_7_after.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/41SHERIN/templates/combat_buff_2f2fd19aa37f_7_before.baf~
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/41SHERIN/variant_combat_buff_2f2fd19aa37f_5_after.baf~ ~Tactics4IWD2EE/components/preparation/scripts/41SHERIN/variant_combat_buff_2f2fd19aa37f_5_before.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/41SHERIN/variant_combat_buff_2f2fd19aa37f_6_after.baf~ ~Tactics4IWD2EE/components/preparation/scripts/41SHERIN/variant_combat_buff_2f2fd19aa37f_6_before.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/41SHERIN/variant_combat_buff_2f2fd19aa37f_7_after.baf~ ~Tactics4IWD2EE/components/preparation/scripts/41SHERIN/variant_combat_buff_2f2fd19aa37f_7_before.baf~
   END
   READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
-  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/41SHERIN/templates/combat_buff_2f2fd19aa37f_5_before.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/41SHERIN/templates/combat_buff_2f2fd19aa37f_5_after.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/41SHERIN/templates/combat_buff_2f2fd19aa37f_6_before.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/41SHERIN/templates/combat_buff_2f2fd19aa37f_6_after.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/41SHERIN/templates/combat_buff_2f2fd19aa37f_7_before.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/41SHERIN/templates/combat_buff_2f2fd19aa37f_7_after.baf~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/41SHERIN/variant_combat_buff_2f2fd19aa37f_5_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/41SHERIN/variant_combat_buff_2f2fd19aa37f_5_after.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/41SHERIN/variant_combat_buff_2f2fd19aa37f_6_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/41SHERIN/variant_combat_buff_2f2fd19aa37f_6_after.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/41SHERIN/variant_combat_buff_2f2fd19aa37f_7_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/41SHERIN/variant_combat_buff_2f2fd19aa37f_7_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
     INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2T41SHE"]=true~ END
@@ -1253,10 +1253,10 @@ COPY_EXISTING ~I2T50DRA.BCS~ ~override~
   PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
   // Undo only the exact audited guard before revalidating the original prefix.
   PATCH_IF i2tcb_was_guarded = 1 BEGIN
-    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/50DRAWY0/templates/combat_buff_d248d7deab30_50_after.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/50DRAWY0/templates/combat_buff_d248d7deab30_50_before.baf~
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/50DRAWY0/variant_combat_buff_d248d7deab30_50_after.baf~ ~Tactics4IWD2EE/components/preparation/scripts/50DRAWY0/variant_combat_buff_d248d7deab30_50_before.baf~
   END
   READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
-  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/50DRAWY0/templates/combat_buff_d248d7deab30_50_before.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/50DRAWY0/templates/combat_buff_d248d7deab30_50_after.baf~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/50DRAWY0/variant_combat_buff_d248d7deab30_50_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/50DRAWY0/variant_combat_buff_d248d7deab30_50_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
     INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2T50DRA"]=true~ END
@@ -1291,12 +1291,12 @@ COPY_EXISTING ~I2T50LIM.BCS~ ~override~
   PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
   // Undo only the exact audited guard before revalidating the original prefix.
   PATCH_IF i2tcb_was_guarded = 1 BEGIN
-    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/50LIMHA1/templates/combat_buff_649b9d552ef7_3_after.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/50LIMHA1/templates/combat_buff_649b9d552ef7_3_before.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/50LIMHA1/templates/combat_buff_649b9d552ef7_4_after.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/50LIMHA1/templates/combat_buff_649b9d552ef7_4_before.baf~
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/50LIMHA1/variant_combat_buff_649b9d552ef7_3_after.baf~ ~Tactics4IWD2EE/components/preparation/scripts/50LIMHA1/variant_combat_buff_649b9d552ef7_3_before.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/50LIMHA1/variant_combat_buff_649b9d552ef7_4_after.baf~ ~Tactics4IWD2EE/components/preparation/scripts/50LIMHA1/variant_combat_buff_649b9d552ef7_4_before.baf~
   END
   READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
-  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/50LIMHA1/templates/combat_buff_649b9d552ef7_3_before.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/50LIMHA1/templates/combat_buff_649b9d552ef7_3_after.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/50LIMHA1/templates/combat_buff_649b9d552ef7_4_before.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/50LIMHA1/templates/combat_buff_649b9d552ef7_4_after.baf~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/50LIMHA1/variant_combat_buff_649b9d552ef7_3_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/50LIMHA1/variant_combat_buff_649b9d552ef7_3_after.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/50LIMHA1/variant_combat_buff_649b9d552ef7_4_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/50LIMHA1/variant_combat_buff_649b9d552ef7_4_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
     INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2T50LIM"]=true~ END
@@ -2364,16 +2364,16 @@ COPY_EXISTING ~I2T62RED.BCS~ ~override~
   PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
   // Undo only the exact audited guard before revalidating the original prefix.
   PATCH_IF i2tcb_was_guarded = 1 BEGIN
-    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/combat_buff_88fe3cda3ef4_2_after.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/combat_buff_88fe3cda3ef4_2_before.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/combat_buff_88fe3cda3ef4_3_after.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/combat_buff_88fe3cda3ef4_3_before.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/combat_buff_88fe3cda3ef4_4_after.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/combat_buff_88fe3cda3ef4_4_before.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/combat_buff_88fe3cda3ef4_5_after.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/combat_buff_88fe3cda3ef4_5_before.baf~
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_combat_buff_88fe3cda3ef4_2_after.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_combat_buff_88fe3cda3ef4_2_before.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_combat_buff_88fe3cda3ef4_3_after.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_combat_buff_88fe3cda3ef4_3_before.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_combat_buff_88fe3cda3ef4_4_after.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_combat_buff_88fe3cda3ef4_4_before.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_combat_buff_88fe3cda3ef4_5_after.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_combat_buff_88fe3cda3ef4_5_before.baf~
   END
   READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
-  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/combat_buff_88fe3cda3ef4_2_before.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/combat_buff_88fe3cda3ef4_2_after.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/combat_buff_88fe3cda3ef4_3_before.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/combat_buff_88fe3cda3ef4_3_after.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/combat_buff_88fe3cda3ef4_4_before.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/combat_buff_88fe3cda3ef4_4_after.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/combat_buff_88fe3cda3ef4_5_before.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/combat_buff_88fe3cda3ef4_5_after.baf~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_combat_buff_88fe3cda3ef4_2_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_combat_buff_88fe3cda3ef4_2_after.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_combat_buff_88fe3cda3ef4_3_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_combat_buff_88fe3cda3ef4_3_after.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_combat_buff_88fe3cda3ef4_4_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_combat_buff_88fe3cda3ef4_4_after.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_combat_buff_88fe3cda3ef4_5_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_combat_buff_88fe3cda3ef4_5_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
     INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2T62RED"]=true~ END
@@ -2389,12 +2389,12 @@ COPY_EXISTING ~I2T62SAA.BCS~ ~override~
   PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
   // Undo only the exact audited guard before revalidating the original prefix.
   PATCH_IF i2tcb_was_guarded = 1 BEGIN
-    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/62SAAB2C/templates/combat_buff_a30a052dee6f_4_after.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/62SAAB2C/templates/combat_buff_a30a052dee6f_4_before.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/62SAAB2C/templates/combat_buff_a30a052dee6f_5_after.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/62SAAB2C/templates/combat_buff_a30a052dee6f_5_before.baf~
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62SAAB2C/variant_combat_buff_a30a052dee6f_4_after.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62SAAB2C/variant_combat_buff_a30a052dee6f_4_before.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62SAAB2C/variant_combat_buff_a30a052dee6f_5_after.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62SAAB2C/variant_combat_buff_a30a052dee6f_5_before.baf~
   END
   READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
-  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/62SAAB2C/templates/combat_buff_a30a052dee6f_4_before.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/62SAAB2C/templates/combat_buff_a30a052dee6f_4_after.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/62SAAB2C/templates/combat_buff_a30a052dee6f_5_before.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/62SAAB2C/templates/combat_buff_a30a052dee6f_5_after.baf~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62SAAB2C/variant_combat_buff_a30a052dee6f_4_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62SAAB2C/variant_combat_buff_a30a052dee6f_4_after.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62SAAB2C/variant_combat_buff_a30a052dee6f_5_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62SAAB2C/variant_combat_buff_a30a052dee6f_5_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
     INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2T62SAA"]=true~ END
@@ -2583,16 +2583,16 @@ COPY_EXISTING ~I2T63ISA.BCS~ ~override~
   PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
   // Undo only the exact audited guard before revalidating the original prefix.
   PATCH_IF i2tcb_was_guarded = 1 BEGIN
-    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/combat_buff_5729989a7a40_5_after.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/combat_buff_5729989a7a40_5_before.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/combat_buff_5729989a7a40_6_after.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/combat_buff_5729989a7a40_6_before.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/combat_buff_5729989a7a40_7_after.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/combat_buff_5729989a7a40_7_before.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/combat_buff_5729989a7a40_8_after.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/combat_buff_5729989a7a40_8_before.baf~
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_combat_buff_5729989a7a40_5_after.baf~ ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_combat_buff_5729989a7a40_5_before.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_combat_buff_5729989a7a40_6_after.baf~ ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_combat_buff_5729989a7a40_6_before.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_combat_buff_5729989a7a40_7_after.baf~ ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_combat_buff_5729989a7a40_7_before.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_combat_buff_5729989a7a40_8_after.baf~ ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_combat_buff_5729989a7a40_8_before.baf~
   END
   READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
-  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/combat_buff_5729989a7a40_5_before.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/combat_buff_5729989a7a40_5_after.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/combat_buff_5729989a7a40_6_before.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/combat_buff_5729989a7a40_6_after.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/combat_buff_5729989a7a40_7_before.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/combat_buff_5729989a7a40_7_after.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/combat_buff_5729989a7a40_8_before.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/combat_buff_5729989a7a40_8_after.baf~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_combat_buff_5729989a7a40_5_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_combat_buff_5729989a7a40_5_after.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_combat_buff_5729989a7a40_6_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_combat_buff_5729989a7a40_6_after.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_combat_buff_5729989a7a40_7_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_combat_buff_5729989a7a40_7_after.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_combat_buff_5729989a7a40_8_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_combat_buff_5729989a7a40_8_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
     INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2T63ISA"]=true~ END
@@ -2722,12 +2722,12 @@ COPY_EXISTING ~I2T65BRU.BCS~ ~override~
   PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
   // Undo only the exact audited guard before revalidating the original prefix.
   PATCH_IF i2tcb_was_guarded = 1 BEGIN
-    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/65BRUTAC/templates/combat_buff_e0fcd97035f4_2_after.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/65BRUTAC/templates/combat_buff_e0fcd97035f4_2_before.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/65BRUTAC/templates/combat_buff_e0fcd97035f4_3_after.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/65BRUTAC/templates/combat_buff_e0fcd97035f4_3_before.baf~
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/65BRUTAC/variant_combat_buff_e0fcd97035f4_2_after.baf~ ~Tactics4IWD2EE/components/preparation/scripts/65BRUTAC/variant_combat_buff_e0fcd97035f4_2_before.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/65BRUTAC/variant_combat_buff_e0fcd97035f4_3_after.baf~ ~Tactics4IWD2EE/components/preparation/scripts/65BRUTAC/variant_combat_buff_e0fcd97035f4_3_before.baf~
   END
   READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
-  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/65BRUTAC/templates/combat_buff_e0fcd97035f4_2_before.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/65BRUTAC/templates/combat_buff_e0fcd97035f4_2_after.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/65BRUTAC/templates/combat_buff_e0fcd97035f4_3_before.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/65BRUTAC/templates/combat_buff_e0fcd97035f4_3_after.baf~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/65BRUTAC/variant_combat_buff_e0fcd97035f4_2_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/65BRUTAC/variant_combat_buff_e0fcd97035f4_2_after.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/65BRUTAC/variant_combat_buff_e0fcd97035f4_3_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/65BRUTAC/variant_combat_buff_e0fcd97035f4_3_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
     INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2T65BRU"]=true~ END
@@ -3301,12 +3301,12 @@ COPY_EXISTING ~I2TUSDHA.BCS~ ~override~
   PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
   // Undo only the exact audited guard before revalidating the original prefix.
   PATCH_IF i2tcb_was_guarded = 1 BEGIN
-    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/USDHARSH/templates/combat_buff_07e3b342cde0_2_after.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/USDHARSH/templates/combat_buff_07e3b342cde0_2_before.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/USDHARSH/templates/combat_buff_07e3b342cde0_3_after.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/USDHARSH/templates/combat_buff_07e3b342cde0_3_before.baf~
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USDHARSH/variant_combat_buff_07e3b342cde0_2_after.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USDHARSH/variant_combat_buff_07e3b342cde0_2_before.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USDHARSH/variant_combat_buff_07e3b342cde0_3_after.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USDHARSH/variant_combat_buff_07e3b342cde0_3_before.baf~
   END
   READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
-  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/USDHARSH/templates/combat_buff_07e3b342cde0_2_before.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/USDHARSH/templates/combat_buff_07e3b342cde0_2_after.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/USDHARSH/templates/combat_buff_07e3b342cde0_3_before.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/USDHARSH/templates/combat_buff_07e3b342cde0_3_after.baf~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USDHARSH/variant_combat_buff_07e3b342cde0_2_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USDHARSH/variant_combat_buff_07e3b342cde0_2_after.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USDHARSH/variant_combat_buff_07e3b342cde0_3_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/USDHARSH/variant_combat_buff_07e3b342cde0_3_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
     INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2TUSDHA"]=true~ END

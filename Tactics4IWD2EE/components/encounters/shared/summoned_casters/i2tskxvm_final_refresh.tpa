@@ -2,38 +2,38 @@
 COPY_EXISTING ~I2TUSSKX.BCS~ ~override/I2TSKXVM.BCS~
  SET i2tsk_final_hits=0
  SET i2tsk_found=1
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/USSKXVIM/000_base.baf~ ~Tactics4IWD2EE/components/combat_ai/approved_bodies/native_empty.baf~ ON_MISMATCH SET i2tsk_found=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USSKXVIM/variant_000_base.baf~ ~Tactics4IWD2EE/components/combat_ai/approved_bodies/native_empty.baf~ ON_MISMATCH SET i2tsk_found=0 END
  PATCH_IF i2tsk_found=0 BEGIN
   SET i2tsk_found=1
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/USSKXVIM/000_buff.baf~ ~Tactics4IWD2EE/components/combat_ai/approved_bodies/native_empty.baf~ ON_MISMATCH SET i2tsk_found=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USSKXVIM/variant_000_buff.baf~ ~Tactics4IWD2EE/components/combat_ai/approved_bodies/native_empty.baf~ ON_MISMATCH SET i2tsk_found=0 END
  END
  i2tsk_final_hits += i2tsk_found
  SET i2tsk_found=1
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/USSKXVIM/001_base.baf~ ~Tactics4IWD2EE/components/combat_ai/approved_bodies/native_empty.baf~ ON_MISMATCH SET i2tsk_found=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USSKXVIM/variant_001_base.baf~ ~Tactics4IWD2EE/components/combat_ai/approved_bodies/native_empty.baf~ ON_MISMATCH SET i2tsk_found=0 END
  PATCH_IF i2tsk_found=0 BEGIN
   SET i2tsk_found=1
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/USSKXVIM/001_buff.baf~ ~Tactics4IWD2EE/components/combat_ai/approved_bodies/native_empty.baf~ ON_MISMATCH SET i2tsk_found=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USSKXVIM/variant_001_buff.baf~ ~Tactics4IWD2EE/components/combat_ai/approved_bodies/native_empty.baf~ ON_MISMATCH SET i2tsk_found=0 END
  END
  i2tsk_final_hits += i2tsk_found
  SET i2tsk_found=1
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/USSKXVIM/002_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSKXVM_03_base.baf~ ON_MISMATCH SET i2tsk_found=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USSKXVIM/variant_002_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TSKXVM/I2TSKXVM_03_base.baf~ ON_MISMATCH SET i2tsk_found=0 END
  PATCH_IF i2tsk_found=0 BEGIN
   SET i2tsk_found=1
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/USSKXVIM/002_buff.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSKXVM_03_base.baf~ ON_MISMATCH SET i2tsk_found=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USSKXVIM/variant_002_buff.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TSKXVM/I2TSKXVM_03_base.baf~ ON_MISMATCH SET i2tsk_found=0 END
  END
  i2tsk_final_hits += i2tsk_found
  SET i2tsk_found=1
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/USSKXVIM/003_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSKXVM_04_base.baf~ ON_MISMATCH SET i2tsk_found=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USSKXVIM/variant_003_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TSKXVM/I2TSKXVM_04_base.baf~ ON_MISMATCH SET i2tsk_found=0 END
  PATCH_IF i2tsk_found=0 BEGIN
   SET i2tsk_found=1
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/USSKXVIM/003_buff.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSKXVM_04_base.baf~ ON_MISMATCH SET i2tsk_found=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USSKXVIM/variant_003_buff.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TSKXVM/I2TSKXVM_04_base.baf~ ON_MISMATCH SET i2tsk_found=0 END
  END
  i2tsk_final_hits += i2tsk_found
  SET i2tsk_found=1
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/USSKXVIM/004_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSKXVM_05_base.baf~ ON_MISMATCH SET i2tsk_found=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USSKXVIM/variant_004_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TSKXVM/I2TSKXVM_05_base.baf~ ON_MISMATCH SET i2tsk_found=0 END
  PATCH_IF i2tsk_found=0 BEGIN
   SET i2tsk_found=1
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/USSKXVIM/004_buff.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSKXVM_05_base.baf~ ON_MISMATCH SET i2tsk_found=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/USSKXVIM/variant_004_buff.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TSKXVM/I2TSKXVM_05_base.baf~ ON_MISMATCH SET i2tsk_found=0 END
  END
  i2tsk_final_hits += i2tsk_found
  PATCH_IF i2tsk_final_hits!=5 BEGIN PATCH_FAIL ~Final summoned Knight: unknown automatic preparation profile; combat retained for review.~ END

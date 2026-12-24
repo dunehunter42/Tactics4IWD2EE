@@ -1,5 +1,5 @@
 // #0: private AR6703 Red Wizard preparation and combat script.
 // Both actual callers are Wizard17 (and their HoF version); High -> Medium.
 INCLUDE ~Tactics4IWD2EE/components/encounters/ar6703/red_wizards/ensure_combat.tpa~
-INCLUDE ~Tactics4IWD2EE/components/preparation/red_wizards/install.tpa~
+INCLUDE ~Tactics4IWD2EE/components/preparation/scripts/I2T67RWZ/install.tpa~
 INCLUDE ~Tactics4IWD2EE/caster_additions/ar6703_red/register.tpa~

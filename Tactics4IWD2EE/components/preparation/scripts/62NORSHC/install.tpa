@@ -1,0 +1,55 @@
+// Injection only: remove recognized old automatic groups and add buff blocks at audited combat gaps.
+OUTER_SET i2ti_done=0
+COPY_EXISTING ~I2T62NOR.BCS~ ~override~
+ SET i2ti_complete=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/payload_000.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/payload_000.baf~ ON_MISMATCH SET i2ti_complete=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/payload_001.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/payload_001.baf~ ON_MISMATCH SET i2ti_complete=0 END
+BUT_ONLY_IF_IT_CHANGES
+ACTION_IF i2ti_complete=1 BEGIN OUTER_SET i2ti_done=1 END
+ACTION_IF i2ti_done=0 BEGIN
+ COPY_EXISTING ~I2T62NOR.BCS~ ~override~
+  SET i2ti_variant_complete=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/combat_payload_000.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/combat_payload_000.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/combat_payload_001.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/combat_payload_001.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+ BUT_ONLY_IF_IT_CHANGES
+ ACTION_IF i2ti_variant_complete=1 BEGIN OUTER_SET i2ti_done=1 END
+END
+ACTION_IF i2ti_done=0 BEGIN
+ COPY_EXISTING ~I2T62NOR.BCS~ ~override~
+  SET i2ti_match=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/combat_remove_000.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/combat_remove_000.baf~ ON_MISMATCH SET i2ti_match=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/combat_anchor_002_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/combat_anchor_002_before.baf~ ON_MISMATCH SET i2ti_match=0 END
+ BUT_ONLY_IF_IT_CHANGES
+ ACTION_IF i2ti_match=1 BEGIN
+  COPY_EXISTING ~I2T62NOR.BCS~ ~override~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/combat_remove_000.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/combat_empty.baf~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/combat_anchor_002_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/combat_anchor_002_after.baf~
+  BUT_ONLY_IF_IT_CHANGES
+  EXTEND_TOP ~I2T62NOR.BCS~ ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/combat_top.baf~
+  OUTER_SET i2ti_done=1
+ END
+END
+ACTION_IF i2ti_done=0 BEGIN
+ COPY_EXISTING ~I2T62NOR.BCS~ ~override~
+  SET i2ti_variant_complete=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/native_payload_000.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/native_payload_000.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/native_payload_001.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/native_payload_001.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+ BUT_ONLY_IF_IT_CHANGES
+ ACTION_IF i2ti_variant_complete=1 BEGIN OUTER_SET i2ti_done=1 END
+END
+ACTION_IF i2ti_done=0 BEGIN
+ COPY_EXISTING ~I2T62NOR.BCS~ ~override~
+  SET i2ti_match=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/native_remove_000.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/native_remove_000.baf~ ON_MISMATCH SET i2ti_match=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/native_anchor_002_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/native_anchor_002_before.baf~ ON_MISMATCH SET i2ti_match=0 END
+ BUT_ONLY_IF_IT_CHANGES
+ ACTION_IF i2ti_match=1 BEGIN
+  COPY_EXISTING ~I2T62NOR.BCS~ ~override~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/native_remove_000.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/native_empty.baf~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/native_anchor_002_before.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/native_anchor_002_after.baf~
+  BUT_ONLY_IF_IT_CHANGES
+  EXTEND_TOP ~I2T62NOR.BCS~ ~Tactics4IWD2EE/components/preparation/scripts/62NORSHC/native_top.baf~
+  OUTER_SET i2ti_done=1
+ END
+END
+ACTION_IF i2ti_done=0 BEGIN FAIL ~62NORSHC: unrecognized automatic buff input; existing combat script was not replaced.~ END

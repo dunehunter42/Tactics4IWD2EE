@@ -122,7 +122,7 @@ END
 ACTION_IF FILE_EXISTS_IN_GAME ~I2T41SHE.BCS~ BEGIN
 COPY_EXISTING ~I2T41SHE.BCS~ ~override~
  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)<0 BEGIN
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/41SHERIN/templates/arcane_armor_e4943ff43ca2_5_old.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/41SHERIN/templates/arcane_armor_e4943ff43ca2_5_new.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/41SHERIN/variant_arcane_armor_e4943ff43ca2_5_old.baf~ ~Tactics4IWD2EE/components/preparation/scripts/41SHERIN/variant_arcane_armor_e4943ff43ca2_5_new.baf~
  END
 BUT_ONLY_IF_IT_CHANGES
 END
@@ -130,7 +130,7 @@ END
 ACTION_IF FILE_EXISTS_IN_GAME ~I2T50DRA.BCS~ BEGIN
 COPY_EXISTING ~I2T50DRA.BCS~ ~override~
  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)<0 BEGIN
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/50DRAWY0/templates/arcane_armor_fd0249ce86bd_50_old.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/50DRAWY0/templates/arcane_armor_fd0249ce86bd_50_new.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/50DRAWY0/variant_arcane_armor_fd0249ce86bd_50_old.baf~ ~Tactics4IWD2EE/components/preparation/scripts/50DRAWY0/variant_arcane_armor_fd0249ce86bd_50_new.baf~
  END
 BUT_ONLY_IF_IT_CHANGES
 END
@@ -138,8 +138,8 @@ END
 ACTION_IF FILE_EXISTS_IN_GAME ~I2T50LIM.BCS~ BEGIN
 COPY_EXISTING ~I2T50LIM.BCS~ ~override~
  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)<0 BEGIN
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/50LIMHA1/templates/arcane_armor_f2611e342468_3_old.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/50LIMHA1/templates/arcane_armor_f2611e342468_3_new.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/50LIMHA1/templates/arcane_armor_f2611e342468_4_old.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/50LIMHA1/templates/arcane_armor_f2611e342468_4_new.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/50LIMHA1/variant_arcane_armor_f2611e342468_3_old.baf~ ~Tactics4IWD2EE/components/preparation/scripts/50LIMHA1/variant_arcane_armor_f2611e342468_3_new.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/50LIMHA1/variant_arcane_armor_f2611e342468_4_old.baf~ ~Tactics4IWD2EE/components/preparation/scripts/50LIMHA1/variant_arcane_armor_f2611e342468_4_new.baf~
  END
 BUT_ONLY_IF_IT_CHANGES
 END
@@ -332,10 +332,10 @@ END
 ACTION_IF FILE_EXISTS_IN_GAME ~I2T62RED.BCS~ BEGIN
 COPY_EXISTING ~I2T62RED.BCS~ ~override~
  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)<0 BEGIN
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/arcane_armor_fd69f9f6283b_2_old.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/arcane_armor_fd69f9f6283b_2_new.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/arcane_armor_fd69f9f6283b_3_old.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/arcane_armor_fd69f9f6283b_3_new.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/arcane_armor_fd69f9f6283b_4_old.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/arcane_armor_fd69f9f6283b_4_new.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/arcane_armor_fd69f9f6283b_5_old.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/62REDW3C/templates/arcane_armor_fd69f9f6283b_5_new.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_arcane_armor_fd69f9f6283b_2_old.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_arcane_armor_fd69f9f6283b_2_new.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_arcane_armor_fd69f9f6283b_3_old.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_arcane_armor_fd69f9f6283b_3_new.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_arcane_armor_fd69f9f6283b_4_old.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_arcane_armor_fd69f9f6283b_4_new.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_arcane_armor_fd69f9f6283b_5_old.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62REDW3C/variant_arcane_armor_fd69f9f6283b_5_new.baf~
  END
 BUT_ONLY_IF_IT_CHANGES
 END
@@ -343,8 +343,8 @@ END
 ACTION_IF FILE_EXISTS_IN_GAME ~I2T62SAA.BCS~ BEGIN
 COPY_EXISTING ~I2T62SAA.BCS~ ~override~
  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)<0 BEGIN
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/62SAAB2C/templates/arcane_armor_cf7d11cd4251_4_old.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/62SAAB2C/templates/arcane_armor_cf7d11cd4251_4_new.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/62SAAB2C/templates/arcane_armor_cf7d11cd4251_5_old.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/62SAAB2C/templates/arcane_armor_cf7d11cd4251_5_new.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62SAAB2C/variant_arcane_armor_cf7d11cd4251_4_old.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62SAAB2C/variant_arcane_armor_cf7d11cd4251_4_new.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/62SAAB2C/variant_arcane_armor_cf7d11cd4251_5_old.baf~ ~Tactics4IWD2EE/components/preparation/scripts/62SAAB2C/variant_arcane_armor_cf7d11cd4251_5_new.baf~
  END
 BUT_ONLY_IF_IT_CHANGES
 END
@@ -384,10 +384,10 @@ END
 ACTION_IF FILE_EXISTS_IN_GAME ~I2T63ISA.BCS~ BEGIN
 COPY_EXISTING ~I2T63ISA.BCS~ ~override~
  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)<0 BEGIN
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/arcane_armor_7f4eebd16d98_5_old.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/arcane_armor_7f4eebd16d98_5_new.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/arcane_armor_7f4eebd16d98_6_old.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/arcane_armor_7f4eebd16d98_6_new.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/arcane_armor_7f4eebd16d98_7_old.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/arcane_armor_7f4eebd16d98_7_new.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/arcane_armor_7f4eebd16d98_8_old.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/63ISAIRC/templates/arcane_armor_7f4eebd16d98_8_new.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_arcane_armor_7f4eebd16d98_5_old.baf~ ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_arcane_armor_7f4eebd16d98_5_new.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_arcane_armor_7f4eebd16d98_6_old.baf~ ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_arcane_armor_7f4eebd16d98_6_new.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_arcane_armor_7f4eebd16d98_7_old.baf~ ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_arcane_armor_7f4eebd16d98_7_new.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_arcane_armor_7f4eebd16d98_8_old.baf~ ~Tactics4IWD2EE/components/preparation/scripts/63ISAIRC/variant_arcane_armor_7f4eebd16d98_8_new.baf~
  END
 BUT_ONLY_IF_IT_CHANGES
 END

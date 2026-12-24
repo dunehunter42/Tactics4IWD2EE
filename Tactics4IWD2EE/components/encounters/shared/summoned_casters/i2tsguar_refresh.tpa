@@ -1,15 +1,15 @@
 // The producer may already have separated automatic spells from combat.
 ACTION_IF FILE_CONTAINS_EVALUATED (~I2T60GUA.BCS~ ~I2TA_60GUARDC_0~) BEGIN
  COPY_EXISTING ~I2T60GUA.BCS~ ~override/I2TSGUAR.BCS~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/60GUARDC/000_base.baf~ ~Tactics4IWD2EE/components/combat_ai/approved_bodies/native_empty.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/60GUARDC/variant_000_base.baf~ ~Tactics4IWD2EE/components/combat_ai/approved_bodies/native_empty.baf~
  PATCH_IF INDEX_BUFFER(~I2T_GuardianChase~)>=0 BEGIN
   // Guardian pursuit has already moved from the area flag to LOCALS. Preserve
   // that completed change when deriving the final summon; never restore TEAM_5.
-  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/encounters/shared/summoned_casters/source_profiles/guardian_local_1_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_06_local_base.baf~ ON_MISMATCH PATCH_FAIL ~Unknown final Guardian preparation skeleton after pursuit conversion.~ END
-  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/encounters/shared/summoned_casters/source_profiles/guardian_local_2_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_07_local_base.baf~ ON_MISMATCH PATCH_FAIL ~Unknown final Guardian preparation skeleton after pursuit conversion.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/encounters/shared/summoned_casters/source_profiles/guardian_local_1_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TSGUAR/I2TSGUAR_06_local_base.baf~ ON_MISMATCH PATCH_FAIL ~Unknown final Guardian preparation skeleton after pursuit conversion.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/encounters/shared/summoned_casters/source_profiles/guardian_local_2_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TSGUAR/I2TSGUAR_07_local_base.baf~ ON_MISMATCH PATCH_FAIL ~Unknown final Guardian preparation skeleton after pursuit conversion.~ END
  END ELSE BEGIN
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/60GUARDC/001_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_06_base.baf~
- REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/60GUARDC/002_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_07_base.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/60GUARDC/variant_001_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TSGUAR/I2TSGUAR_06_base.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/60GUARDC/variant_002_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TSGUAR/I2TSGUAR_07_base.baf~
  END
 END ELSE BEGIN
 COPY_EXISTING ~I2T60GUA.BCS~ ~override/I2TSGUAR.BCS~

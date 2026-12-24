@@ -1,0 +1,105 @@
+COPY_EXISTING ~I2TJESZC.BCS~ ~override~
+  SET i2tn_restored=0
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/00_sorcerer_initialization_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/00_sorcerer_initialization_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/01_sorcerer_initialization_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/01_sorcerer_initialization_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/02_sorcerer_initialization_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/02_sorcerer_initialization_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/03_sorcerer_initialization_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/03_sorcerer_initialization_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/04_sorcerer_initialization_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/04_sorcerer_initialization_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/05_sorcerer_initialization_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/05_sorcerer_initialization_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/06_sorcerer_initialization_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/06_sorcerer_initialization_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/07_sorcerer_initialization_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/07_sorcerer_initialization_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/08_sorcerer_initialization_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/08_sorcerer_initialization_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/09_sorcerer_initialization_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/09_sorcerer_initialization_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/10_sorcerer_initialization_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/10_sorcerer_initialization_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/11_sorcerer_initialization_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/11_sorcerer_initialization_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/12_sorcerer_initialization_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/12_sorcerer_initialization_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/13_sorcerer_initialization_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/13_sorcerer_initialization_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/14_sorcerer_initialization_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/14_sorcerer_initialization_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/15_sorcerer_initialization_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/15_sorcerer_initialization_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/16_sorcerer_initialization_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/16_sorcerer_initialization_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/17_sorcerer_initialization_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/17_sorcerer_initialization_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/18_sorcerer_initialization_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/18_sorcerer_initialization_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/19_sorcerer_initialization_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/19_sorcerer_initialization_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/20_prebuff_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/20_prebuff_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/21_combat_buff_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/21_combat_buff_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/22_combat_buff_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/22_combat_buff_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/23_combat_buff_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/23_combat_buff_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  SET i2tn_this_slot=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/24_combat_buff_base.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/24_combat_buff_full.baf~ ON_MISMATCH SET i2tn_this_slot=0 END
+  SET i2tn_restored += i2tn_this_slot
+  PATCH_IF i2tn_restored=0 BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/00_sorcerer_initialization_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/00_sorcerer_initialization_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 0.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/01_sorcerer_initialization_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/01_sorcerer_initialization_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 1.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/02_sorcerer_initialization_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/02_sorcerer_initialization_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 2.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/03_sorcerer_initialization_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/03_sorcerer_initialization_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 3.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/04_sorcerer_initialization_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/04_sorcerer_initialization_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 4.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/05_sorcerer_initialization_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/05_sorcerer_initialization_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 5.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/06_sorcerer_initialization_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/06_sorcerer_initialization_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 6.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/07_sorcerer_initialization_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/07_sorcerer_initialization_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 7.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/08_sorcerer_initialization_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/08_sorcerer_initialization_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 8.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/09_sorcerer_initialization_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/09_sorcerer_initialization_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 9.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/10_sorcerer_initialization_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/10_sorcerer_initialization_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 10.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/11_sorcerer_initialization_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/11_sorcerer_initialization_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 11.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/12_sorcerer_initialization_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/12_sorcerer_initialization_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 12.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/13_sorcerer_initialization_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/13_sorcerer_initialization_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 13.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/14_sorcerer_initialization_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/14_sorcerer_initialization_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 14.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/15_sorcerer_initialization_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/15_sorcerer_initialization_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 15.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/16_sorcerer_initialization_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/16_sorcerer_initialization_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 16.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/17_sorcerer_initialization_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/17_sorcerer_initialization_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 17.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/18_sorcerer_initialization_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/18_sorcerer_initialization_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 18.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/19_sorcerer_initialization_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/19_sorcerer_initialization_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 19.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/20_prebuff_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/20_prebuff_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 20.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/21_combat_buff_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/21_combat_buff_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 21.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/22_combat_buff_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/22_combat_buff_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 22.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/23_combat_buff_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/23_combat_buff_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 23.~ END
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/24_combat_buff_full.baf~ ~Tactics4IWD2EE/components/preparation/scripts/I2TJESZC/24_combat_buff_full.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unknown preparation or rest profile at original block 24.~ END
+  END ELSE PATCH_IF i2tn_restored != 25 BEGIN PATCH_FAIL ~I2TJESZC: incomplete preparation restoration; combat retained.~ END
+BUT_ONLY_IF_IT_CHANGES

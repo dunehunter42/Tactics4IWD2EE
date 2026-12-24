@@ -1,8 +1,0 @@
-// Named automatic preparation and registrations only. Never replace a full combat body.
-INCLUDE ~Tactics4IWD2EE/components/encounters/shared/named_casters/ensure_combat.tpa~
-INCLUDE ~Tactics4IWD2EE/components/preparation/named_casters/I2TJESZC/install.tpa~
-INCLUDE ~Tactics4IWD2EE/components/preparation/named_casters/I2TRENGC/install.tpa~
-COPY ~Tactics4IWD2EE/components/preparation/named_casters/combatplans.lua~ ~override/I2TCB_Named.lua~
-COPY_EXISTING ~I2T_GlobalPlans.lua~ ~override~
- INSERT_FILE BUFFER_LENGTH ~Tactics4IWD2EE/components/preparation/named_casters/preplans.lua~
-APPEND ~I2T_SorcererPlans.lua~ ~I2TAG_SorcererScripts["I2TJESZC"]=true~ UNLESS ~I2TAG_SorcererScripts\["I2TJESZC"\]~
