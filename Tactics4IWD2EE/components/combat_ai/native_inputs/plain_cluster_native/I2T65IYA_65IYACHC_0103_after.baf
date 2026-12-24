@@ -1,0 +1,16 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("US_Xvim_Domain_6","LOCALS")
+  Or(2)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !CheckStat(Myself,0,AURACLEANSING)
+  IEex_LuaTrigger("return IEex_MatchAOE(2,150,{pconly=true,strict=true,spell='USIW605'})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_6","LOCALS",42)
+    SpellNoDecRES("USIW605",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

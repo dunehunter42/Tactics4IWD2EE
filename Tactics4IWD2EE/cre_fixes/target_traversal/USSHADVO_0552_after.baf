@@ -1,0 +1,89 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,30,RESISTCOLD)
+  GlobalGT("US_Ability_1_Count","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    IncrementGlobal("US_Ability_1_Count","LOCALS",-1)
+    ForceSpellRES("USIW612",LastMarkedObject)  // ~Otiluke's Freezing Sphere~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,30,RESISTCOLD)
+  GlobalGT("US_Ability_1_Count","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    IncrementGlobal("US_Ability_1_Count","LOCALS",-1)
+    ForceSpellRES("USIW612",LastMarkedObject)  // ~Otiluke's Freezing Sphere~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,30,RESISTCOLD)
+  GlobalGT("US_Ability_1_Count","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    IncrementGlobal("US_Ability_1_Count","LOCALS",-1)
+    ForceSpellRES("USIW612",LastMarkedObject)  // ~Otiluke's Freezing Sphere~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,30,RESISTCOLD)
+  GlobalGT("US_Ability_1_Count","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    IncrementGlobal("US_Ability_1_Count","LOCALS",-1)
+    ForceSpellRES("USIW612",LastMarkedObject)  // ~Otiluke's Freezing Sphere~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,30,RESISTCOLD)
+  GlobalGT("US_Ability_1_Count","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    IncrementGlobal("US_Ability_1_Count","LOCALS",-1)
+    ForceSpellRES("USIW612",LastMarkedObject)  // ~Otiluke's Freezing Sphere~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,30,RESISTCOLD)
+  GlobalGT("US_Ability_1_Count","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    IncrementGlobal("US_Ability_1_Count","LOCALS",-1)
+    ForceSpellRES("USIW612",LastMarkedObject)  // ~Otiluke's Freezing Sphere~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

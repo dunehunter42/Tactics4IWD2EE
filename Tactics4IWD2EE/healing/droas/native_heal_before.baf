@@ -1,0 +1,8 @@
+IF
+  HasItem("00potn04",Myself)  // ~Rainwater Brew~
+  HPPercentLT(Myself,33)
+THEN
+  RESPONSE #100
+    UseItem("00potn04",Myself)  // ~Rainwater Brew~
+END
+

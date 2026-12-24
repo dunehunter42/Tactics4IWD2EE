@@ -1,0 +1,13 @@
+// Match Burning Oil's potion category so native potion cases accept these oils.
+// All item abilities, effects, projectiles, charges and descriptions stay intact.
+COPY_EXISTING
+  ~00MISC31.ITM~ ~override~ // Lamp Oil
+  ~00MISC32.ITM~ ~override~ // Flaming Oil
+  ~USHFMC31.ITM~ ~override~ // HoF Lamp Oil
+  ~USHFMC32.ITM~ ~override~ // HoF Flaming Oil
+  READ_SHORT 0x1c i2poil_category
+  PATCH_IF i2poil_category!=0 AND i2poil_category!=9 BEGIN
+    PATCH_FAIL ~Unexpected item category for Lamp Oil / Flaming Oil.~
+  END
+  WRITE_SHORT 0x1c 9
+BUT_ONLY_IF_IT_CHANGES

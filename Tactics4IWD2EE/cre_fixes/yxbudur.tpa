@@ -1,0 +1,107 @@
+// Yxbudur-specific resources: do not alter other gelugons or pit fiends.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+LAM IWD2_INDEX_LISTS
+
+COPY_EXISTING ~USWI312D.SPL~ ~override/I2TYXSLO.SPL~
+  WRITE_LONG 0x34 0
+  READ_LONG 0x64 yx_h
+  WRITE_BYTE (yx_h + 0xc) 1
+  WRITE_SHORT (yx_h + 0x12) 0
+  WRITE_SHORT (yx_h + 0x26) 1
+  READ_LONG 0x6a yx_f
+  FOR (yx_e=yx_f; yx_e+48<=SOURCE_SIZE; yx_e+=48) BEGIN
+    WRITE_BYTE (yx_e+3) 0
+    READ_LONG (yx_e+14) yx_duration
+    PATCH_IF yx_duration>0 BEGIN WRITE_LONG (yx_e+14) 21 END
+  END
+
+ACTION_FOR_EACH yx_tier IN 1 2 3 4 BEGIN
+  ACTION_IF yx_tier=1 BEGIN OUTER_SPRINT yx_original ~00CWGLG1~ END
+  ACTION_IF yx_tier=2 BEGIN OUTER_SPRINT yx_original ~USCWGLG2~ END
+  ACTION_IF yx_tier=3 BEGIN OUTER_SPRINT yx_original ~USCWGLG3~ END
+  ACTION_IF yx_tier=4 BEGIN OUTER_SPRINT yx_original ~USCWGLG2~ END
+  OUTER_SET yx_slow_bonus=26
+  ACTION_IF yx_tier=3 OR yx_tier=4 BEGIN OUTER_SET yx_slow_bonus=38 END
+  COPY_EXISTING ~%yx_original%.ITM~ ~override/I2TYXW%yx_tier%.ITM~
+    WRITE_SHORT 0x1c 29 // Spear; preserve original enchantment and damage.
+    WRITE_ASCII 0x22 ~SP~ #2
+    READ_LONG 0x64 yx_h
+    READ_SHORT 0x68 yx_hc
+    FOR (yx_i=0; yx_i<yx_hc; ++yx_i) BEGIN
+      WRITE_SHORT (yx_h+yx_i*56+0xe) 3
+    END
+    READ_LONG 0x6a yx_f
+    FOR (yx_e=yx_f; yx_e+48<=SOURCE_SIZE; yx_e+=48) BEGIN
+      READ_SHORT yx_e yx_op
+      READ_ASCII (yx_e+20) yx_res (8) NULL
+      PATCH_IF yx_op=288 AND ~%yx_res%~ STRING_EQUAL_CASE ~USEQTYPE~ BEGIN
+        WRITE_LONG (yx_e+4) 29
+      END
+    END
+    // Native weapon DC = 10 + bonus. Save once, then apply the native Slow payload.
+    LPF ADD_ITEM_EFFECT INT_VAR type=1 opcode=402 target=2 timing=1
+      resist_dispel=2 probability1=100 probability2=0 savingthrow=4 savebonus=yx_slow_bonus
+      STR_VAR resource=~I2TYXSLO~ END
+END
+
+// Preserve the original Normal/HoF random-item upgrade route.
+APPEND ~RT_NORM.2DA~ ~I2TYXR1 I2TYXW1~ UNLESS ~I2TYXR1~
+APPEND ~RT_FURY.2DA~ ~I2TYXR1 I2TYXW4~ UNLESS ~I2TYXR1~
+APPEND ~RT_NORM.2DA~ ~I2TYXR2 I2TYXW2~ UNLESS ~I2TYXR2~
+APPEND ~RT_FURY.2DA~ ~I2TYXR2 I2TYXW3~ UNLESS ~I2TYXR2~
+
+COPY_EXISTING ~EFFFEAR.SPL~ ~override/I2TYXFA.SPL~
+  READ_LONG 0x6a yx_f
+  SET yx_count=0
+  FOR (yx_e=yx_f; yx_e+48<=SOURCE_SIZE; yx_e+=48) BEGIN
+    READ_SHORT yx_e yx_op
+    READ_ASCII (yx_e+20) yx_res (8) NULL
+    PATCH_IF yx_op=500 AND ~%yx_res%~ STRING_EQUAL_CASE ~MESPLSAV~ BEGIN
+      WRITE_LONG (yx_e+40) 22 // DC 10+22=32; remove level/2 scaling.
+      WRITE_LONG (yx_e+44) 0
+      SET yx_count+=1
+    END
+  END
+  PATCH_IF yx_count!=1 BEGIN PATCH_FAIL ~Unexpected fear aura save count.~ END
+COPY_EXISTING ~00CIPFND.ITM~ ~override/I2TYXFAR.ITM~
+  READ_LONG 0x6a yx_f
+  FOR (yx_e=yx_f; yx_e+48<=SOURCE_SIZE; yx_e+=48) BEGIN
+    READ_SHORT yx_e yx_op
+    PATCH_IF yx_op=417 BEGIN WRITE_ASCII (yx_e+20) ~I2TYXFA~ #8 END
+  END
+
+// Resolve aura DC from actual game mode, independently of the ARE spawn variant.
+COPY_EXISTING ~I2TYXFA.SPL~ ~override/I2TYXFB.SPL~
+  READ_LONG 0x6a yx_f
+  FOR (yx_e=yx_f; yx_e+48<=SOURCE_SIZE; yx_e+=48) BEGIN
+    READ_SHORT yx_e yx_op
+    READ_ASCII (yx_e+20) yx_res (8) NULL
+    PATCH_IF yx_op=500 AND ~%yx_res%~ STRING_EQUAL_CASE ~MESPLSAV~ BEGIN
+      WRITE_LONG (yx_e+40) 34 // Fixed Will DC44.
+    END
+  END
+COPY_EXISTING ~I2TYXFAR.ITM~ ~override/I2TYXFH.ITM~
+  READ_LONG 0x6a yx_f
+  FOR (yx_e=yx_f; yx_e+48<=SOURCE_SIZE; yx_e+=48) BEGIN
+    READ_SHORT yx_e yx_op
+    PATCH_IF yx_op=417 BEGIN WRITE_ASCII (yx_e+20) ~I2TYXFB~ #8 END
+  END
+APPEND ~RT_NORM.2DA~ ~I2TYXFR I2TYXFAR~ UNLESS ~I2TYXFR~
+APPEND ~RT_FURY.2DA~ ~I2TYXFR I2TYXFH~ UNLESS ~I2TYXFR~
+
+ACTION_FOR_EACH yx_cre IN ~63YXBU~ ~63YXBUN~ ~63YXBUH~ BEGIN
+  COPY_EXISTING ~%yx_cre%.CRE~ ~override~
+    WRITE_LONG 0x1c0 (THIS BOR 0x00000100) // Cleave present.
+    WRITE_BYTE 0x1e6 2 // Native second rank is Great Cleave.
+    LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=1 STR_VAR name=~ME_COMBAT_REFLEXES~ END
+    READ_LONG 0x616 yx_items
+    READ_LONG 0x61a yx_item_count
+    FOR (yx_i=0; yx_i<yx_item_count; ++yx_i) BEGIN
+      SET yx_p=yx_items+yx_i*20
+      READ_ASCII yx_p yx_item (8) NULL
+      PATCH_IF ~%yx_item%~ STRING_EQUAL_CASE ~USCWHFGE~ BEGIN WRITE_ASCII yx_p ~I2TYXR1~ #8 END
+      PATCH_IF ~%yx_item%~ STRING_EQUAL_CASE ~USCWHFGG~ BEGIN WRITE_ASCII yx_p ~I2TYXR2~ #8 END
+      PATCH_IF ~%yx_item%~ STRING_EQUAL_CASE ~00CIPFND~ BEGIN WRITE_ASCII yx_p ~I2TYXFR~ #8 END
+    END
+  BUT_ONLY_IF_IT_CHANGES
+END

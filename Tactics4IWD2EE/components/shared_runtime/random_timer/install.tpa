@@ -1,0 +1,20 @@
+// Tick-granularity random LOCALS timers for readable BCS actions.
+COPY ~Tactics4IWD2EE/components/shared_runtime/random_timer/runtime.lua~ ~override/I2T_RandomTimer.lua~
+// Append bytes at EOF; do not normalize or rewrite any existing loader text.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+ // Remove historical zero padding left by a fixed-length loader append.
+ INNER_PATCH_SAVE i2t_loader_zero ~x~ BEGIN WRITE_BYTE 0 0 END
+ SET i2t_loader_nul=INDEX_BUFFER(CASE_SENSITIVE ~%i2t_loader_zero%~)
+ WHILE i2t_loader_nul>=0 BEGIN
+  DELETE_BYTES i2t_loader_nul 1
+  SET i2t_loader_nul=INDEX_BUFFER(CASE_SENSITIVE ~%i2t_loader_zero%~)
+ END
+ PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~dofile("override/I2T_RandomTimer.lua")~)<0 BEGIN
+  SPRINT i2trt_append ~
+dofile("override/I2T_RandomTimer.lua")
+~
+  SET i2trt_end=BUFFER_LENGTH
+  INSERT_BYTES i2trt_end (STRING_LENGTH ~%i2trt_append%~)
+  WRITE_ASCIIE i2trt_end ~%i2trt_append%~
+ END
+BUT_ONLY_IF_IT_CHANGES

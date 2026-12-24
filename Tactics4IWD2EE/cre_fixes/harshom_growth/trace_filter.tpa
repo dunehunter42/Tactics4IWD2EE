@@ -1,0 +1,35 @@
+// Temporary diagnostics only: preserve native and Lua filtering return values.
+ACTION_IF FILE_EXISTS ~override/IEex_Opcode_State.lua~ BEGIN
+ COPY ~override/IEex_Opcode_State.lua~ ~override/IEex_Opcode_State.lua~
+ PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2THG_FilterTrace~)<0 BEGIN
+  REPLACE_TEXTUALLY EXACT_MATCH ~function IEex_Extern_OnCheckAddScreenEffectsHook(pEffect, pSprite)~ ~-- I2THG_FilterTrace: bounded passive logging at the existing filtering decisions.
+local i2thgTraceSeen={}
+local i2thgTraceCount=0
+local function I2THG_Trace(stage,label,e,p)
+ if i2thgTraceCount>=256 or not (IEex_ReadLString(e+0x90,8):upper()=="SPWI597") then return end
+ local source=IEex_ReadDword(e+0x10C)
+ local target=IEex_GetActorIDShare(p)
+ local op=IEex_ReadDword(e+0xC)
+ local res=IEex_ReadLString(e+0x2C,8)
+ local key=stage..':'..label..':'..source..':'..target..':'..op..':'..res
+ if i2thgTraceSeen[key] then return end
+ i2thgTraceSeen[key]=true;i2thgTraceCount=i2thgTraceCount+1
+ local f=io.open('I2T_AnimalGrowth_Trace.log','a')
+ if f then
+  f:write(string.format('%d %s filter=%s source=%d target=%d op=%d res=%s p1=%d p2=%d special=%d timing=%d duration=%d caster=%d done=%d CC=%X D4=%X\n',
+   IEex_GetGameTick(),stage,label,source,target,op,res,IEex_ReadDword(e+0x18),IEex_ReadDword(e+0x1C),
+   IEex_ReadDword(e+0x44),IEex_ReadDword(e+0x20),IEex_ReadDword(e+0x24),IEex_ReadDword(e+0xC4),
+   IEex_ReadDword(e+0x110),IEex_ReadDword(e+0xCC),IEex_ReadDword(e+0xD4)))
+  f:close()
+ end
+end
+function IEex_Extern_OnCheckAddScreenEffectsHook(pEffect, pSprite)~
+  REPLACE_TEXTUALLY EXACT_MATCH ~if func(pEffect, pSprite) then~ ~if func(pEffect, pSprite) then
+            I2THG_Trace("BLOCK_GLOBAL",func_name,pEffect,pSprite)~
+  REPLACE_TEXTUALLY EXACT_MATCH ~local screenList = IEex_Helper_GetBridge(IEex_AccessActorLuaStats(actorID), "screenEffects")~ ~I2THG_Trace("PASS_GLOBAL","actor_filters_next",pEffect,pSprite)
+	local screenList = IEex_Helper_GetBridge(IEex_AccessActorLuaStats(actorID), "screenEffects")~
+  REPLACE_TEXTUALLY EXACT_MATCH ~if immunityFunction and immunityFunction(IEex_Helper_GetBridge(screenList, i, "pOriginatingEffect"), pEffect, pSprite) then~ ~if immunityFunction and immunityFunction(IEex_Helper_GetBridge(screenList, i, "pOriginatingEffect"), pEffect, pSprite) then
+                I2THG_Trace("BLOCK_ACTOR",IEex_Helper_GetBridge(screenList,i,"functionName"),pEffect,pSprite)~
+ END
+ BUT_ONLY_IF_IT_CHANGES
+END

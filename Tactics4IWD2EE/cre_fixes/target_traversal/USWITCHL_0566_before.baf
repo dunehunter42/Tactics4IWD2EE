@@ -1,0 +1,43 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  CreatureHidden(Myself)
+  !TimerActive(5)
+  General(LastMarkedObject,HUMANOID)
+  LevelInClassGT(Myself,7,SORCERER)
+  !Global("US_Sorcerer_Level_4","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Suffocate","GLOBAL")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Suffocate","GLOBAL",42)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,TRUE)
+    HideCreature(Myself,FALSE)
+    SpellNoDec(LastMarkedObject,WIZARD_SUFFOCATE)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,FALSE)
+    HideCreature(Myself,TRUE)
+    StartRandomTimer(5,3,7)
+END
+
+IF
+  See(FarthestEnemyOf(Myself),0)
+  CreatureHidden(Myself)
+  !TimerActive(5)
+  General(LastMarkedObject,HUMANOID)
+  LevelInClassGT(Myself,7,SORCERER)
+  !Global("US_Sorcerer_Level_4","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Suffocate","GLOBAL")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Suffocate","GLOBAL",42)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,TRUE)
+    HideCreature(Myself,FALSE)
+    SpellNoDec(LastMarkedObject,WIZARD_SUFFOCATE)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,FALSE)
+    HideCreature(Myself,TRUE)
+    StartRandomTimer(5,3,7)
+END

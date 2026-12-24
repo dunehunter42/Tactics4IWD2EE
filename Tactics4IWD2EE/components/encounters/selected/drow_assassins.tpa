@@ -1,0 +1,9 @@
+// Minor encounters / AR5300: the seven Drow Assassin actors, not Malavon.
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar5300/droas/install.tpa~
+OUTER_SET i2t_alias_limit=1
+OUTER_SPRINT i2t_alias_cre_pattern ~^\(53DROAS\)\.CRE$~
+OUTER_SPRINT i2t_alias_are_pattern ~^\(AR5300\)\.ARE$~
+OUTER_SPRINT i2t_alias_bcs_pattern ~^\(I2PDROAS\)\.BCS$~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/after_encounters.tpa~
+OUTER_SET i2t_alias_limit=0

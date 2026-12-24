@@ -1,0 +1,6 @@
+// Low-tier control: Slow > Web > Grease; then Fireball and existing AOE damage.
+COPY_EXISTING ~I2TXUKIC.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/xuki_split/extra_spells_insert.baf~ ~Tactics4IWD2EE/cre_fixes/xuki_split/extra_spells_insert.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/xuki_split/extra_spells_anchor.baf~ ~Tactics4IWD2EE/cre_fixes/xuki_split/extra_spells_insert.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected Xuki Slow anchor; preserve user BCS edits.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES

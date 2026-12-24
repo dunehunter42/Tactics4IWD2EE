@@ -1,0 +1,19 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_MAGIC_MISSILE)
+  LevelInClassGT(Myself,0,MAGE)
+  CheckStatLT(LastMarkedObject,5,MAGICDAMAGERESISTANCE)
+  !CheckSpellState(LastMarkedObject,SHIELD)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Slow","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Slow","LOCALS",12)
+    Spell(LastMarkedObject,WIZARD_MAGIC_MISSILE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

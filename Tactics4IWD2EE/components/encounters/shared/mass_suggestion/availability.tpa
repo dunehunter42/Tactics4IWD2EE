@@ -1,0 +1,23 @@
+// Enemy-only Mass Suggestion: same availability policy as Auril's Blessing: keep the native index,
+// but do not offer the spell to any player class or specialist school.
+ACTION_FOR_EACH i2te_table IN LISTSPLL LISTMAGE BEGIN
+  COPY_EXISTING ~%i2te_table%.2DA~ ~override~
+    PATCH_IF ~%i2te_table%~ STRING_EQUAL_CASE ~LISTSPLL~ BEGIN
+      SET i2te_columns=9 SET i2te_rescol=8
+    END ELSE BEGIN
+      SET i2te_columns=10 SET i2te_rescol=9
+    END
+    COUNT_2DA_ROWS i2te_columns i2te_rows
+    SET i2te_found=0
+    FOR (i2te_row=0; i2te_row<i2te_rows; ++i2te_row) BEGIN
+      READ_2DA_ENTRY i2te_row i2te_rescol i2te_columns i2te_res
+      PATCH_IF (~%i2te_res%~ STRING_EQUAL_CASE ~I2PMSUGG~) BEGIN
+        SET i2te_found=i2te_found+1
+        FOR (i2te_col=1; i2te_col<i2te_rescol; ++i2te_col) BEGIN
+          SET_2DA_ENTRY i2te_row i2te_col i2te_columns ~0~
+        END
+      END
+    END
+    PATCH_IF i2te_found!=1 BEGIN PATCH_FAIL ~Enemy-only spell registration mismatch; expected one stable row.~ END
+  BUT_ONLY_IF_IT_CHANGES
+END

@@ -1,0 +1,30 @@
+IF
+  Global("BattleSquareState","MYAREA",3)
+  Global("BattleSquareLevel","MYAREA",30)
+THEN
+  RESPONSE #100
+    CreateCreature("41sAbgd","B_S_C",[2180.2580],4)  // ~Apocalyptic Boneguard~
+    SpellHitEffectPoint(Myself,[2180.2580],MONSTER_SUMMONING_CIRCLE,0)
+    SetGlobal("BattleSquareState","MYAREA",10)
+    Continue()
+  RESPONSE #100
+    CreateCreature("41sPitFi","B_S_C",[2180.2580],4)  // ~Gelugon~
+    SpellHitEffectPoint(Myself,[2180.2580],MONSTER_SUMMONING_CIRCLE,0)
+    SetGlobal("BattleSquareState","MYAREA",10)
+    Continue()
+  RESPONSE #100
+    CreateCreature("41sSglb","B_S_C",[2180.2580],4)  // ~Glabrezu~
+    SpellHitEffectPoint(Myself,[2180.2580],MONSTER_SUMMONING_CIRCLE,0)
+    SetGlobal("BattleSquareState","MYAREA",10)
+    Continue()
+  RESPONSE #100
+    CreateCreature("41sScrn","B_S_C",[2180.2580],4)  // ~Cornugon~
+    SpellHitEffectPoint(Myself,[2180.2580],MONSTER_SUMMONING_CIRCLE,0)
+    SetGlobal("BattleSquareState","MYAREA",10)
+    Continue()
+  RESPONSE #100
+    CreateCreature("41sFir24","B_S_C",[2180.2580],4)  // ~Elder Fire Elemental~
+    SpellHitEffectPoint(Myself,[2180.2580],MONSTER_SUMMONING_CIRCLE,0)
+    SetGlobal("BattleSquareState","MYAREA",10)
+    Continue()
+END

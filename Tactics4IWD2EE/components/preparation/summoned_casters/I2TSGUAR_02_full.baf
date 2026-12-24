@@ -1,0 +1,20 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,19,SORCERER)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    SetGlobal("TEAM_5","MYAREA",1)
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    IncrementGlobal("US_Sorcerer_Level_9","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_STONESKIN)
+    ReallyForceSpell(Myself,WIZARD_SEE_INVISIBILITY)
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_SPIRIT_ARMOR)
+END

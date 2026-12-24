@@ -1,0 +1,29 @@
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,CLERIC)
+  LevelInClassGT(Myself,16,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    ReallyForceSpell(Myself,WIZARD_DEATH_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_FIRESHIELD_BLUE)
+    ReallyForceSpellRES("USWI552",Myself)  // Ghostform
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)
+    ReallyForceSpell(Myself,CLERIC_IMPERVIOUS_SANCTITY_OF_MIND)
+    ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+    ReallyForceSpell(Myself,CLERIC_MAGIC_RESISTANCE)
+    ReallyForceSpell(Myself,CLERIC_SANCTUARY)
+    // Tactics4IWD2EE: Mage 17+ / Cleric 17+ buffs.
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpellRES("USPR853",Myself)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
+END

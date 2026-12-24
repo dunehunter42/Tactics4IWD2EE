@@ -1,0 +1,18 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_CLOUD_OF_PESTILENCE)
+  LevelInClassGT(Myself,6,CLERIC)
+  LevelInClass(LastMarkedObject,0,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  !General(LastMarkedObject,UNDEAD)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SpellRES("SPPR417",LastMarkedObject)  // ~Cloud of Pestilence~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

@@ -1,0 +1,52 @@
+// Active tail Grab for ordinary enemy Marilith; native Grapple DC plus size.
+COPY_EXISTING ~USGRAPP.SPL~ ~override/I2PMRGRB.SPL~
+  SAY NAME1 ~Improved Grab~
+  SAY NAME2 ~Improved Grab~
+  SAY 0x50 ~Improved Grab: active tail grapple. Uses the native Grapple Reflex DC, with +4 against a smaller target. Larger targets cannot be grabbed. On success, deals 4d6 plus half the Strength modifier crushing damage and immediately begins Constrict. Constrict deals 4d6 plus 1.5 times the Strength modifier crushing damage immediately and every round (7 seconds); Fortitude DC (10 + half total level, rounded down + Strength modifier) or unconscious for one round. The restraint and Constrict last until either participant dies or teleports. Cooldown: 9 seconds (18 in Heart of Fury).~
+  SAY 0x54 ~Improved Grab: active tail grapple. Uses the native Grapple Reflex DC, with +4 against a smaller target. Larger targets cannot be grabbed. On success, deals 4d6 plus half the Strength modifier crushing damage and immediately begins Constrict. Constrict deals 4d6 plus 1.5 times the Strength modifier crushing damage immediately and every round (7 seconds); Fortitude DC (10 + half total level, rounded down + Strength modifier) or unconscious for one round. The restraint and Constrict last until either participant dies or teleports. Cooldown: 9 seconds (18 in Heart of Fury).~
+  // This NPC ability is used by SpellNoDecRES; never remove/regrant the player's Grapple.
+  LPF ALTER_EFFECT INT_VAR check_globals=1 check_headers=1 match_opcode=500
+    STR_VAR match_resource=~MEGRAPPL~ resource=~I2PMRGR~ END
+  // Replace the spell-on-cast callback's packed original resource as well.
+  READ_LONG 0x6a i2pmrg_fx
+  FOR (i2pmrg_e=i2pmrg_fx; i2pmrg_e+48<=SOURCE_SIZE; i2pmrg_e+=48) BEGIN
+    READ_SHORT i2pmrg_e i2pmrg_op
+    READ_ASCII (i2pmrg_e+20) i2pmrg_res (8) NULL
+    PATCH_IF i2pmrg_op=171 OR i2pmrg_op=172 BEGIN WRITE_ASCII (i2pmrg_e+20) ~I2PMRGRB~ #8 END
+    PATCH_IF i2pmrg_op=500 AND ~%i2pmrg_res%~ STRING_EQUAL_CASE ~MEONCAST~ BEGIN
+      WRITE_ASCII (i2pmrg_e+4) ~I2PMRGRB~ #8
+    END
+  END
+
+COPY_EXISTING ~USGRAPPD.SPL~ ~override/I2PMRGD.SPL~
+  SAY NAME1 ~Improved Grab~
+  SAY NAME2 ~Improved Grab~
+  READ_LONG 0x6a i2pmrg_fx
+  FOR (i2pmrg_e=i2pmrg_fx; i2pmrg_e+48<=SOURCE_SIZE; i2pmrg_e+=48) BEGIN
+    READ_ASCII (i2pmrg_e+20) i2pmrg_res (8) NULL
+    READ_SHORT i2pmrg_e i2pmrg_op
+    PATCH_IF ~%i2pmrg_res%~ STRING_EQUAL_CASE ~USGRAPPD~ BEGIN WRITE_ASCII (i2pmrg_e+20) ~I2PMRGD~ #8 END
+    PATCH_IF ~%i2pmrg_res%~ STRING_EQUAL_CASE ~MEGRAPP2~ BEGIN WRITE_ASCII (i2pmrg_e+20) ~I2PMRNOH~ #8 END
+    PATCH_IF i2pmrg_op=54 OR i2pmrg_op=60 OR i2pmrg_op=176 OR i2pmrg_op=288 OR
+      (i2pmrg_op=500 AND ~%i2pmrg_res%~ STRING_EQUAL_CASE ~MEWINGBU~) BEGIN
+      PATCH_IF i2pmrg_op=500 BEGIN
+        READ_LONG (i2pmrg_e+36) i2pmrg_saveflags
+        WRITE_LONG (i2pmrg_e+36) (i2pmrg_saveflags BAND 0xffbfffff) // Release only on death/teleport, not a stunned source.
+      END
+      WRITE_BYTE (i2pmrg_e+12) 9
+      WRITE_LONG (i2pmrg_e+14) 0
+    END
+  END
+  // Append after the native marker; prevented Grapple never causes damage.
+  LPF ADD_SPELL_EFFECT INT_VAR opcode=500 target=2 timing=1 resist_dispel=2
+    STR_VAR resource=~I2PMRST~ END
+
+// Resource name for Constrict's dynamic DC save and physical damage log.
+COPY_EXISTING ~USGRAPPD.SPL~ ~override/I2PMRCON.SPL~
+  SAY NAME1 ~Constrict~
+  SAY NAME2 ~Constrict~
+  // This resource supplies the name only; it is never cast.
+
+COPY ~Tactics4IWD2EE/cre_fixes/marilith_grab.lua~ ~override/I2P_MarilithGrab.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2P_MarilithGrab.lua")~
+  UNLESS ~dofile("override/I2P_MarilithGrab.lua")~

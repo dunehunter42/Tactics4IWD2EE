@@ -1,0 +1,17 @@
+IF
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  LevelInClassGT(Myself,5,SORCERER)
+  !HasItem("MMMETEO",Myself)  // ~Melf's Minute Meteors~
+  !Global("US_Sorcerer_Level_3","LOCALS",0)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SpellNoDec(Myself,WIZARD_MELFS_MINUTE_METEORS)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

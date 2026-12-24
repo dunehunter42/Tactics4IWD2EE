@@ -1,0 +1,120 @@
+// #2: upper AR6500 Wight Lemures become private normal/HoF Cornugons.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+
+COPY_EXISTING ~SAVEWAR.2DA~ ~override~
+ COUNT_2DA_ROWS 4 i2tcn_rows
+ FOR (i2tcn_r=0;i2tcn_r<i2tcn_rows;++i2tcn_r) BEGIN
+  READ_2DA_ENTRY i2tcn_r 0 4 i2tcn_level
+  FOR (i2tcn_s=0;i2tcn_s<3;++i2tcn_s) BEGIN
+   READ_2DA_ENTRY i2tcn_r (i2tcn_s+1) 4 i2tcn_value
+   SET $i2tcn_war(~%i2tcn_level%~ ~%i2tcn_s%~)=i2tcn_value
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~SAVEWIZ.2DA~ ~override~
+ COUNT_2DA_ROWS 4 i2tcn_rows
+ FOR (i2tcn_r=0;i2tcn_r<i2tcn_rows;++i2tcn_r) BEGIN
+  READ_2DA_ENTRY i2tcn_r 0 4 i2tcn_level
+  FOR (i2tcn_s=0;i2tcn_s<3;++i2tcn_s) BEGIN
+   READ_2DA_ENTRY i2tcn_r (i2tcn_s+1) 4 i2tcn_value
+   SET $i2tcn_wiz(~%i2tcn_level%~ ~%i2tcn_s%~)=i2tcn_value
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~65CORN.CRE~ ~override~
+ READ_LONG 0x08 i2tcn_name
+ READ_LONG 0x0c i2tcn_shortname
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~63PFINN.CRE~ ~override/USCORNUG.CRE~
+              ~63PFINH.CRE~ ~override/USCORNGR.CRE~
+ SET i2tcn_target=9
+ PATCH_IF ~%DEST_RES%~ STRING_EQUAL_CASE ~USCORNGR~ BEGIN SET i2tcn_target=13 END
+ READ_BYTE 0x8f i2tcn_oldfighter
+ READ_BYTE 0x95 i2tcn_oldwizard
+ PATCH_IF i2tcn_oldfighter!=9 OR i2tcn_oldwizard!=9 BEGIN
+  PATCH_FAIL ~Cornugon blueprint is no longer Fighter 9 / Wizard 9.~
+ END
+ FOR (i2tcn_s=0;i2tcn_s<3;++i2tcn_s) BEGIN
+  READ_SBYTE (0x52+i2tcn_s) i2tcn_save
+  WRITE_BYTE (0x52+i2tcn_s) (i2tcn_save+$i2tcn_war(~%i2tcn_target%~ ~%i2tcn_s%~)+$i2tcn_wiz(~%i2tcn_target%~ ~%i2tcn_s%~)-$i2tcn_war(~9~ ~%i2tcn_s%~)-$i2tcn_wiz(~9~ ~%i2tcn_s%~))
+ END
+ LPF SET_CLASS_LEVELS_IWD2 INT_VAR newlevelfighter=i2tcn_target newlevelwizard=i2tcn_target STR_VAR updatehp=~max~ END
+ WRITE_LONG 0x08 i2tcn_name
+ WRITE_LONG 0x0c i2tcn_shortname
+ PATCH_IF i2tcn_target=13 BEGIN SAY NAME1 ~Greater Cornugon~ SAY NAME2 ~Greater Cornugon~ END
+ // Keep the blueprint's stats, feats, attacks and racial equipment.
+ // Remove the named NPC's script/dialogue identity; ARE supplies unique actor names.
+ WRITE_BYTE 0x29c 1
+ WRITE_BYTE 0x384 255
+ WRITE_ASCII 0x394 ~US_Cornugon~ #32
+ WRITE_ASCII 0x626 ~~ #8
+ PATCH_FOR_EACH i2tcn_slot IN 0x1ac 0x1b4 0x274 0x27c 0x284 0x28c 0x294 BEGIN
+  WRITE_ASCII i2tcn_slot ~~ #8
+ END
+ WRITE_ASCII 0x284 ~I2T6303C~ #8
+ PATCH_IF i2tcn_target=13 BEGIN
+  READ_LONG 0x616 i2tcn_items
+  READ_LONG 0x61a i2tcn_count
+  FOR (i2tcn_i=0;i2tcn_i<i2tcn_count;++i2tcn_i) BEGIN
+   READ_ASCII (i2tcn_items+i2tcn_i*20) i2tcn_item (8) NULL
+   PATCH_IF ~%i2tcn_item%~ STRING_EQUAL_CASE ~USAHFI9~ BEGIN
+    WRITE_ASCII (i2tcn_items+i2tcn_i*20) ~USAHFI13~ #8
+   END
+  END
+ END
+
+COPY_EXISTING ~AR6500.ARE~ ~override~
+ FOR (i2tcn_index=1;i2tcn_index<=2;++i2tcn_index) BEGIN
+  SPRINT i2tcn_original ~Wight_Lemure_%i2tcn_index%~
+  SPRINT i2tcn_hof ~US_Cornugon_HoF_%i2tcn_index%~
+  READ_LONG 0x64 i2tcn_actors
+  READ_SHORT 0x68 i2tcn_count
+  SET i2tcn_found=0
+  SET i2tcn_hof_found=0
+  FOR (i2tcn_i=0;i2tcn_i<i2tcn_count;++i2tcn_i) BEGIN
+   SET i2tcn_a=i2tcn_actors+i2tcn_i*0x110
+   READ_ASCII i2tcn_a i2tcn_dv (32) NULL
+   PATCH_IF ~%i2tcn_dv%~ STRING_EQUAL_CASE ~%i2tcn_original%~ BEGIN
+    SET i2tcn_found+=1
+    READ_LONG (i2tcn_a+0x8c) i2tcn_embedded
+    PATCH_IF i2tcn_embedded!=0 BEGIN PATCH_FAIL ~AR6500 upper Lemure is unexpectedly embedded.~ END
+    WRITE_ASCII (i2tcn_a+0x68) ~I2T6303C~ #8
+    WRITE_ASCII (i2tcn_a+0x80) ~USCORNUG~ #8
+    WRITE_ASCII (i2tcn_a+0x90) ~USHOFNOT~ #8
+    READ_ASCII i2tcn_a i2tcn_template (0x110)
+   END
+   PATCH_IF ~%i2tcn_dv%~ STRING_EQUAL_CASE ~%i2tcn_hof%~ BEGIN SET i2tcn_hof_found+=1 END
+  END
+  PATCH_IF i2tcn_found!=1 OR i2tcn_hof_found>1 BEGIN PATCH_FAIL ~Unexpected AR6500 Cornugon actor count.~ END
+  PATCH_IF i2tcn_hof_found=0 BEGIN
+   // Use WeiDU's area-structure relocation, then copy the complete original actor.
+   LPF fj_are_structure STR_VAR fj_structure_type=~actor~ fj_name=EVAL ~%i2tcn_hof%~ fj_cre_resref=~USCORNGR~ END
+  END
+  READ_LONG 0x64 i2tcn_actors
+  READ_SHORT 0x68 i2tcn_count
+  FOR (i2tcn_i=0;i2tcn_i<i2tcn_count;++i2tcn_i) BEGIN
+   SET i2tcn_a=i2tcn_actors+i2tcn_i*0x110
+   READ_ASCII i2tcn_a i2tcn_dv (32) NULL
+   PATCH_IF ~%i2tcn_dv%~ STRING_EQUAL_CASE ~%i2tcn_hof%~ BEGIN
+    WRITE_ASCIIE i2tcn_a ~%i2tcn_template%~
+    WRITE_ASCIIE i2tcn_a ~%i2tcn_hof%~ #32
+    WRITE_ASCII (i2tcn_a+0x80) ~USCORNGR~ #8
+    WRITE_ASCII (i2tcn_a+0x90) ~USHOFONL~ #8
+   END
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+ACTION_FOR_EACH i2tcn_scene IN ~65CIYAC0~ ~USSKP15B~ BEGIN
+ COPY_EXISTING ~%i2tcn_scene%.BCS~ ~override~
+  COUNT_REGEXP_INSTANCES ~US_Cornugon_HoF_1~ i2tcn_reveals
+ BUT_ONLY_IF_IT_CHANGES
+ ACTION_IF i2tcn_reveals=0 BEGIN
+  EXTEND_BOTTOM ~%i2tcn_scene%.BCS~ ~Tactics4IWD2EE/cre_fixes/ar6500_cornugons/%i2tcn_scene%_reveal.baf~
+ END ELSE ACTION_IF i2tcn_reveals!=1 BEGIN FAIL ~Unexpected Cornugon reveal block count.~ END
+END
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/ar6500_cornugons/activation_guard.tpa~
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/ar6500_cornugons/penetration.tpa~

@@ -1,0 +1,21 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  CreatureHidden(Myself)
+  !TimerActive(5)
+  LevelInClassGT(Myself,3,SORCERER)
+  !Global("US_Sorcerer_Level_2","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Horror","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(2,150,{pconly=true,strict=true,spell='SPWI205',target={{'not',{'general',4}},{'not',{'spellState',119}}}})")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_2","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Horror","LOCALS",56)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,TRUE)
+    HideCreature(Myself,FALSE)
+    SpellNoDec(LastMarkedObject,WIZARD_HORROR)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,FALSE)
+    HideCreature(Myself,TRUE)
+    StartRandomTimer(5,3,7)
+END

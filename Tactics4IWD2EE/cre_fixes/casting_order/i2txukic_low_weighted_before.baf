@@ -1,0 +1,102 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_SLOW)
+  LevelInClassGT(Myself,4,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(3,200,{pconly=true,strict=true,spell='SPWI312',target={{'not',{'spellState',29}},{'not',{'state',32}},{'not',{'state',65536}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_SLOW)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_WEB)
+  LevelInClassGT(Myself,2,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(2,150,{pconly=true,strict=true,spell='SPWI215',target={{'not',{'spellState',29}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_WEB)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_GREASE)
+  LevelInClassGT(Myself,0,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(2,50,{pconly=true,strict=true,spell='SPWI101'})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_GREASE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_FIREBALL)
+  LevelInClassGT(Myself,4,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(3,200,{pconly=true,strict=true,spell='SPWI304',target={{'stat',14,20,'lt'}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_FIREBALL)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_SUFFOCATE)
+  LevelInClassGT(Myself,6,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(2,120,{pconly=true,strict=true,spell='SPWI711',target={{'not',{'general',4}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_SUFFOCATE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,7,LESS_THAN)
+  !CheckSpellState(LastMarkedObject,DEAFENED)
+  HaveSpell(WIZARD_SHOUT)
+  LevelInClassGT(Myself,6,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_SHOUT)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

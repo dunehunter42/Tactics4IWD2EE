@@ -1,0 +1,30 @@
+IF
+  Global("BattleSquareState","MYAREA",3)
+  Global("BattleSquareLevel","MYAREA",29)
+THEN
+  RESPONSE #100
+    CreateCreature("41sShGlb","B_S_C",[2180.2580],4)  // ~Glabrezu~
+    SpellHitEffectPoint(Myself,[2180.2580],MONSTER_SUMMONING_CIRCLE,0)
+    SetGlobal("BattleSquareState","MYAREA",10)
+    Continue()
+  RESPONSE #100
+    CreateCreature("41sPitFi","B_S_C",[2180.2580],4)  // ~Gelugon~
+    SpellHitEffectPoint(Myself,[2180.2580],MONSTER_SUMMONING_CIRCLE,0)
+    SetGlobal("BattleSquareState","MYAREA",10)
+    Continue()
+  RESPONSE #100
+    CreateCreature("41sSrem","B_S_C",[2180.2580],4)  // ~Remorhaz~
+    SpellHitEffectPoint(Myself,[2180.2580],MONSTER_SUMMONING_CIRCLE,0)
+    SetGlobal("BattleSquareState","MYAREA",10)
+    Continue()
+  RESPONSE #100
+    CreateCreature("41sWat24","B_S_C",[2180.2580],4)  // ~Elder Water Elemental~
+    SpellHitEffectPoint(Myself,[2180.2580],MONSTER_SUMMONING_CIRCLE,0)
+    SetGlobal("BattleSquareState","MYAREA",10)
+    Continue()
+  RESPONSE #100
+    CreateCreature("41sFrGnt","B_S_C",[2180.2580],4)  // ~Frost Giant~
+    SpellHitEffectPoint(Myself,[2180.2580],MONSTER_SUMMONING_CIRCLE,0)
+    SetGlobal("BattleSquareState","MYAREA",10)
+    Continue()
+END

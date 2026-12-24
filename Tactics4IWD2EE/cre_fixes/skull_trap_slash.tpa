@@ -1,0 +1,23 @@
+COPY_EXISTING ~I2T00DDR.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/skull_trap_slash/00DDRW0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/skull_trap_slash/00DDRW0_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T41NEC.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/skull_trap_slash/41NECROM_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/skull_trap_slash/41NECROM_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+INCLUDE ~Tactics4IWD2EE/components/combat_ai/native_inputs/skull_trap/apply.tpa~
+
+COPY_EXISTING ~I2T53MIR.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/skull_trap_slash/53MIRABC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/skull_trap_slash/53MIRABC_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53S01.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/skull_trap_slash/53SORNC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/skull_trap_slash/53SORNC_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T60PBS.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/skull_trap_slash/60PBSO2C_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/skull_trap_slash/60PBSO2C_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+// 62MDARFC uses RESISTSLASHING directly in the latest #2 combat source.

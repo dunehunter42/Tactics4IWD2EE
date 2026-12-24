@@ -1,0 +1,18 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  !Range(LastMarkedObject,5,LESS_THAN)
+  !General(LastMarkedObject,UNDEAD)
+  LevelInClassGT(Myself,4,CLERIC)
+  !GlobalTimerNotExpired("US_Laduguer_Domain_3","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Despair_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Laduguer_Domain_3","LOCALS",2400)
+    SetGlobalTimer("US_Despair_Sync","GLOBAL",30)
+    SpellNoDecRES("USIW411",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

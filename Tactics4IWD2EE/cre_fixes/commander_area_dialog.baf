@@ -1,0 +1,17 @@
+IF
+  Global("I2T_GuardIntro","MYAREA",0)
+  Global("Happy_Commander","GLOBAL",0)
+  Global("SH_Need_Pass","GLOBAL",0)
+  Exists(Player1)
+  CurrentAreaIs(Player1,6300)
+  Exists("Guard_Commander")
+  !Dead("Guard_Commander")
+  !Allegiance("Guard_Commander",ENEMY)
+THEN
+  RESPONSE #100
+    SetGlobal("I2T_GuardIntro","MYAREA",1)
+    StartCutSceneMode()
+    ClearAllActions()
+    MultiPlayerSync()
+    StartCutScene("I2TGCIN")
+END

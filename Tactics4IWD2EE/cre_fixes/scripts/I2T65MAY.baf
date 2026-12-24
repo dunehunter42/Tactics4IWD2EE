@@ -1,0 +1,1029 @@
+
+IF
+  False()
+  Global("I2TA_65MAYZOC_0","LOCALS",1)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+
+IF
+  False()
+  Global("I2TA_65MAYZOC_1","LOCALS",1)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+
+IF
+  False()
+  Global("I2TA_65MAYZOC_2","LOCALS",1)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+
+IF
+  False()
+  Global("I2TA_65MAYZOC_3","LOCALS",1)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+
+IF
+  HPPercentLT(Myself,35)
+  HaveSpell(CLERIC_HEAL)
+  LevelInClassGT(Myself,10,CLERIC)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(Myself,CLERIC_HEAL)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  HPPercentLT(Myself,50)
+  HaveSpell(CLERIC_CURE_CRITICAL_WOUNDS)
+  LevelInClassGT(Myself,8,CLERIC)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(Myself,CLERIC_CURE_CRITICAL_WOUNDS)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,8,LESS_THAN)
+  !Alignment(LastMarkedObject,MASK_EVIL)
+  HaveSpell(CLERIC_UNHOLY_WORD)
+  LevelInClassGT(Myself,12,CLERIC)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Blasphemy","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Blasphemy","GLOBAL",35)
+    Spell(Myself,CLERIC_UNHOLY_WORD)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,8,LESS_THAN)
+  !Alignment(LastMarkedObject,MASK_EVIL)
+  HaveSpell(CLERIC_UNHOLY_WORD)
+  LevelInClassGT(Myself,12,CLERIC)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Blasphemy","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Blasphemy","GLOBAL",35)
+    Spell(Myself,CLERIC_UNHOLY_WORD)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,8,LESS_THAN)
+  !Alignment(LastMarkedObject,MASK_EVIL)
+  HaveSpell(CLERIC_UNHOLY_WORD)
+  LevelInClassGT(Myself,12,CLERIC)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Blasphemy","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Blasphemy","GLOBAL",35)
+    Spell(Myself,CLERIC_UNHOLY_WORD)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelGT(LastMarkedObject,16)
+  LevelInClassGT(Myself,28,CLERIC)
+  !GlobalTimerNotExpired("US_Epic_Greater_Ruin","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Epic_Greater_Ruin","LOCALS",2400)
+    SpellNoDecRES("USES002",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  LevelGT(LastMarkedObject,16)
+  LevelInClassGT(Myself,28,CLERIC)
+  !GlobalTimerNotExpired("US_Epic_Greater_Ruin","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Epic_Greater_Ruin","LOCALS",2400)
+    SpellNoDecRES("USES002",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  LevelGT(LastMarkedObject,16)
+  LevelInClassGT(Myself,28,CLERIC)
+  !GlobalTimerNotExpired("US_Epic_Greater_Ruin","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Epic_Greater_Ruin","LOCALS",2400)
+    SpellNoDecRES("USES002",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  LevelGT(LastMarkedObject,16)
+  LevelInClassGT(Myself,28,CLERIC)
+  !GlobalTimerNotExpired("US_Epic_Greater_Ruin","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Epic_Greater_Ruin","LOCALS",2400)
+    SpellNoDecRES("USES002",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  LevelGT(LastMarkedObject,16)
+  LevelInClassGT(Myself,28,CLERIC)
+  !GlobalTimerNotExpired("US_Epic_Greater_Ruin","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Epic_Greater_Ruin","LOCALS",2400)
+    SpellNoDecRES("USES002",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  LevelGT(LastMarkedObject,16)
+  LevelInClassGT(Myself,28,CLERIC)
+  !GlobalTimerNotExpired("US_Epic_Greater_Ruin","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Epic_Greater_Ruin","LOCALS",2400)
+    SpellNoDecRES("USES002",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelGT(LastMarkedObject,16)
+  LevelInClassGT(Myself,24,CLERIC)
+  !GlobalTimerNotExpired("US_Epic_Ruin","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Epic_Ruin","LOCALS",2400)
+    SpellNoDecRES("USES001",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  LevelGT(LastMarkedObject,16)
+  LevelInClassGT(Myself,24,CLERIC)
+  !GlobalTimerNotExpired("US_Epic_Ruin","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Epic_Ruin","LOCALS",2400)
+    SpellNoDecRES("USES001",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  LevelGT(LastMarkedObject,16)
+  LevelInClassGT(Myself,24,CLERIC)
+  !GlobalTimerNotExpired("US_Epic_Ruin","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Epic_Ruin","LOCALS",2400)
+    SpellNoDecRES("USES001",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  LevelGT(LastMarkedObject,16)
+  LevelInClassGT(Myself,24,CLERIC)
+  !GlobalTimerNotExpired("US_Epic_Ruin","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Epic_Ruin","LOCALS",2400)
+    SpellNoDecRES("USES001",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  LevelGT(LastMarkedObject,16)
+  LevelInClassGT(Myself,24,CLERIC)
+  !GlobalTimerNotExpired("US_Epic_Ruin","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Epic_Ruin","LOCALS",2400)
+    SpellNoDecRES("USES001",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  LevelGT(LastMarkedObject,16)
+  LevelInClassGT(Myself,24,CLERIC)
+  !GlobalTimerNotExpired("US_Epic_Ruin","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Epic_Ruin","LOCALS",2400)
+    SpellNoDecRES("USES001",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  HPGT(LastMarkedObject,15)
+  LevelInClassGT(Myself,16,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_9","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Mass_Harm_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_9","LOCALS",2400)
+    SetGlobalTimer("US_Mass_Harm_Sync","GLOBAL",6)
+    SpellNoDecRES("USIP952",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  HPGT(LastMarkedObject,15)
+  LevelInClassGT(Myself,16,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_9","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Mass_Harm_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_9","LOCALS",2400)
+    SetGlobalTimer("US_Mass_Harm_Sync","GLOBAL",6)
+    SpellNoDecRES("USIP952",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  HPGT(LastMarkedObject,15)
+  LevelInClassGT(Myself,16,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_9","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Mass_Harm_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_9","LOCALS",2400)
+    SetGlobalTimer("US_Mass_Harm_Sync","GLOBAL",6)
+    SpellNoDecRES("USIP952",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FarthestEnemyOf(Myself),0)
+  CheckSpellState(Myself,PROTECTION_FROM_EVIL)
+  HaveSpell(WIZARD_GATE)
+  LevelInClassGT(Myself,16,CLERIC)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_GATE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !StateCheck(LastMarkedObject,STATE_BERSERK)
+  !CheckSpellState(LastMarkedObject,EXALTATION)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  LevelInClassGT(Myself,14,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_8","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_8","LOCALS",2400)
+    SpellNoDecRES("USIP851",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  !StateCheck(LastMarkedObject,STATE_BERSERK)
+  !CheckSpellState(LastMarkedObject,EXALTATION)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  LevelInClassGT(Myself,14,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_8","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_8","LOCALS",2400)
+    SpellNoDecRES("USIP851",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  !StateCheck(LastMarkedObject,STATE_BERSERK)
+  !CheckSpellState(LastMarkedObject,EXALTATION)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  LevelInClassGT(Myself,14,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_8","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_8","LOCALS",2400)
+    SpellNoDecRES("USIP851",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_SYMBOL_OF_DEATH)
+  LevelInClassGT(Myself,14,CLERIC)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_SYMBOL_OF_DEATH)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,10,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_6","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_6","LOCALS",2400)
+    SpellNoDecRES("USIW605",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,10,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_6","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_6","LOCALS",2400)
+    SpellNoDecRES("USIW605",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,10,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_6","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_6","LOCALS",2400)
+    SpellNoDecRES("USIW605",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FarthestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,20,RESISTACID)
+  LevelInClassGT(Myself,12,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_7","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_7","LOCALS",2400)
+    SpellNoDecRES("USIW708",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,20,RESISTACID)
+  LevelInClassGT(Myself,12,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_7","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_7","LOCALS",2400)
+    SpellNoDecRES("USIW708",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,20,RESISTACID)
+  LevelInClassGT(Myself,12,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_7","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_7","LOCALS",2400)
+    SpellNoDecRES("USIW708",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,20,RESISTACID)
+  LevelInClassGT(Myself,12,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_7","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_7","LOCALS",2400)
+    SpellNoDecRES("USIW708",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_DESTRUCTION)
+  LevelInClassGT(Myself,12,CLERIC)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  !CheckSpellState(Myself,DESTRUCTION)
+  Global("US_Spell_Revisions_Installed","GLOBAL",0)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(Myself,CLERIC_DESTRUCTION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_DESTRUCTION)
+  LevelInClassGT(Myself,12,CLERIC)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  !CheckSpellState(Myself,DESTRUCTION)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_DESTRUCTION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_DESTRUCTION)
+  LevelInClassGT(Myself,12,CLERIC)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  !CheckSpellState(Myself,DESTRUCTION)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_DESTRUCTION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_DESTRUCTION)
+  LevelInClassGT(Myself,12,CLERIC)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  !CheckSpellState(Myself,DESTRUCTION)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_DESTRUCTION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_DESTRUCTION)
+  LevelInClassGT(Myself,12,CLERIC)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  !CheckSpellState(Myself,DESTRUCTION)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_DESTRUCTION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_DESTRUCTION)
+  LevelInClassGT(Myself,12,CLERIC)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  !CheckSpellState(Myself,DESTRUCTION)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_DESTRUCTION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_DESTRUCTION)
+  LevelInClassGT(Myself,12,CLERIC)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  !CheckSpellState(Myself,DESTRUCTION)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_DESTRUCTION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  See([0.UNDEAD],0)
+  Allegiance(LastMarkedObject,GOODCUTOFF)
+  Range(LastMarkedObject,10,LESS_THAN)
+  LevelInClassGT(Myself,0,CLERIC)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  GlobalLT("US_Turn_Undead_Used","LOCALS",3)
+  !GlobalTimerNotExpired("US_Turn_Undead_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    IncrementGlobal("US_Turn_Undead_Used","LOCALS",1)
+    SetGlobalTimer("US_Turn_Undead_Sync","GLOBAL",21)
+    ForceSpell(Myself,INNATE_TURN_UNDEAD)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  !StateCheck(LastMarkedObject,STATE_BERSERK)
+  !CheckSpellState(LastMarkedObject,EXALTATION)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  LevelInClassGT(Myself,8,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_5","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Chaos_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_5","LOCALS",2400)
+    SetGlobalTimer("US_Chaos_Sync","GLOBAL",6)
+    SpellNoDecRES("USIW509",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  !StateCheck(LastMarkedObject,STATE_BERSERK)
+  !CheckSpellState(LastMarkedObject,EXALTATION)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  LevelInClassGT(Myself,8,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_5","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Chaos_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_5","LOCALS",2400)
+    SetGlobalTimer("US_Chaos_Sync","GLOBAL",6)
+    SpellNoDecRES("USIW509",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  !StateCheck(LastMarkedObject,STATE_BERSERK)
+  !CheckSpellState(LastMarkedObject,EXALTATION)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  LevelInClassGT(Myself,8,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_5","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Chaos_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_5","LOCALS",2400)
+    SetGlobalTimer("US_Chaos_Sync","GLOBAL",6)
+    SpellNoDecRES("USIW509",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_CLOUD_OF_PESTILENCE)
+  LevelInClassGT(Myself,6,CLERIC)
+  LevelInClass(LastMarkedObject,0,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  !General(LastMarkedObject,UNDEAD)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_CLOUD_OF_PESTILENCE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,15,RESISTACID)
+  LevelInClassGT(Myself,6,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_4","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_4","LOCALS",2400)
+    SpellNoDecRES("USIW424",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,15,RESISTACID)
+  LevelInClassGT(Myself,6,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_4","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_4","LOCALS",2400)
+    SpellNoDecRES("USIW424",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,15,RESISTACID)
+  LevelInClassGT(Myself,6,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_4","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_4","LOCALS",2400)
+    SpellNoDecRES("USIW424",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,15,RESISTACID)
+  LevelInClassGT(Myself,6,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_4","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_4","LOCALS",2400)
+    SpellNoDecRES("USIW424",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,15,RESISTACID)
+  LevelInClassGT(Myself,6,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_4","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_4","LOCALS",2400)
+    SpellNoDecRES("USIW424",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,15,RESISTACID)
+  LevelInClassGT(Myself,6,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_4","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_4","LOCALS",2400)
+    SpellNoDecRES("USIW424",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,5,RESISTACID)
+  LevelInClassGT(Myself,2,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_2","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_2","LOCALS",2400)
+    SpellNoDecRES("USIW211",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,5,RESISTACID)
+  LevelInClassGT(Myself,2,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_2","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_2","LOCALS",2400)
+    SpellNoDecRES("USIW211",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,5,RESISTACID)
+  LevelInClassGT(Myself,2,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_2","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_2","LOCALS",2400)
+    SpellNoDecRES("USIW211",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,5,RESISTACID)
+  LevelInClassGT(Myself,2,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_2","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_2","LOCALS",2400)
+    SpellNoDecRES("USIW211",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,5,RESISTACID)
+  LevelInClassGT(Myself,2,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_2","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_2","LOCALS",2400)
+    SpellNoDecRES("USIW211",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,5,RESISTACID)
+  LevelInClassGT(Myself,2,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_2","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_2","LOCALS",2400)
+    SpellNoDecRES("USIW211",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastSeenBy(Myself))
+END
+

@@ -1,0 +1,18 @@
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,90,MAGICDAMAGERESISTANCE)
+  LevelInClassGT(Myself,24,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Epic_Animus_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Epic_Animus_Blast","LOCALS",2400)
+    SpellNoDecRES("USES005",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

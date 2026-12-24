@@ -1,0 +1,5 @@
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+COPY_EXISTING ~60CEDRA.CRE~ ~override~
+  LPF IWD2_ADD_CRE_ITEM INT_VAR cq1=4 equip=0 STR_VAR item=~00POTN07~ slot=~inv~ flags=~identified~ END
+BUT_ONLY_IF_IT_CHANGES
+EXTEND_TOP ~I2T60CED.BCS~ ~Tactics4IWD2EE/martial_fixed/cedra_drink.baf~

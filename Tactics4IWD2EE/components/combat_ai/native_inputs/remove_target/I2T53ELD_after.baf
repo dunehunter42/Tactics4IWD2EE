@@ -1,0 +1,14 @@
+IF
+  Global("Alert_Teams","LOCALS",0)
+  Allegiance(Myself,ENEMY)
+THEN
+  RESPONSE #100
+    SetGlobal("Alert_Teams","LOCALS",1)
+    SetGlobal("TEAM_4","MYAREA",1)
+    SetGlobal("TEAM_8","MYAREA",1)
+    SetGlobal("TEAM_9","MYAREA",1)
+    SetGlobal("TEAM_10","MYAREA",1)
+    SetGlobal("TEAM_11","MYAREA",1)
+    SetGlobal("TEAM_13","MYAREA",1)
+    Continue()
+END

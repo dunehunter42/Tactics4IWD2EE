@@ -1,0 +1,7 @@
+IF
+  False()
+  Global("I2TA_USVYXEIN_0","LOCALS",1)
+THEN
+  RESPONSE #100
+    NoAction()
+END

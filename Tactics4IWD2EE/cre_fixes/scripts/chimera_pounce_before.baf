@@ -1,0 +1,13 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  IEex_LuaTrigger("return IEex_CheckHeightBelow(1)")
+  Range(LastMarkedObject,5,GREATER_THAN)
+  !GlobalTimerNotExpired("US_Chimera_Pounce","LOCALS")
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    EquipWeapon()
+    SetGlobalTimer("US_Chimera_Pounce","LOCALS",24)
+    SpellNoDecRES("USMS042",LastMarkedObject)
+END
+

@@ -1,0 +1,15 @@
+// Keep existing private combat policies when preparation is installed later.
+// Exact legacy snapshot migration only; changed or newly generated AI is retained.
+ACTION_IF (NOT FILE_EXISTS_IN_GAME ~I2TARGSC.BCS~) OR
+          (FILE_EXISTS ~override/I2TARGSC.BCS~ AND FILE_MD5 ~override/I2TARGSC.BCS~ ~f68753ee81daf4393c60cfb0fd634c40~) BEGIN
+  COMPILE ~Tactics4IWD2EE/components/encounters/shared/argos_val/I2TARGSC.baf~
+END
+
+COPY_EXISTING ~USSTSHRL.CRE~ ~override~
+  READ_ASCII 0x284 i2ts_old (8) NULL
+  PATCH_IF NOT ((~%i2ts_old%~ STRING_EQUAL_CASE ~I2T62NOR~) OR
+                (~%i2ts_old%~ STRING_EQUAL_CASE ~I2TARGSC~)) BEGIN
+    PATCH_FAIL ~Unexpected Argos Val combat binding.~
+  END
+  WRITE_ASCII 0x284 ~I2TARGSC~ #8
+BUT_ONLY_IF_IT_CHANGES

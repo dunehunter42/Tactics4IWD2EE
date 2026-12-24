@@ -1,0 +1,45 @@
+// Greater enemy Marilith only. Ordinary enemy gear has already been copied above.
+// Preserve the shared original weapons for summoned variants before adjusting them.
+COPY_EXISTING ~USCWMAR2.ITM~ ~override/I2PMSW2.ITM~
+              ~USCWMAR3.ITM~ ~override/I2PMSW3.ITM~
+APPEND ~RT_NORM.2DA~ ~I2PMSMR USCWMAR1~ UNLESS ~I2PMSMR~
+APPEND ~RT_FURY.2DA~ ~I2PMSMR I2PMSW2~ UNLESS ~I2PMSMR~
+APPEND ~RT_NORM.2DA~ ~I2PMSGR I2PMSW2~ UNLESS ~I2PMSGR~
+APPEND ~RT_FURY.2DA~ ~I2PMSGR I2PMSW3~ UNLESS ~I2PMSGR~
+COPY_EXISTING ~USSMARIL.CRE~ ~override~
+  LPF IWD2_ADD_CRE_ITEM INT_VAR equip=0 STR_VAR item=~I2PMSMR~ slot=~weapon1~ mode=~replace~ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~USSMARGR.CRE~ ~override~
+  LPF IWD2_ADD_CRE_ITEM INT_VAR equip=0 STR_VAR item=~I2PMSGR~ slot=~weapon1~ mode=~replace~ END
+BUT_ONLY_IF_IT_CHANGES
+
+// A single additive APR effect per weapon; main and offhand are read separately.
+COPY_EXISTING ~USCWMAR2.ITM~ ~override~
+              ~USCWMAR3.ITM~ ~override~
+  LPF DELETE_EFFECT INT_VAR check_globals=1 check_headers=0 match_opcode=1 match_parameter2=0 END
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=1 target=1 timing=2 parameter1=1 parameter2=0 resist_dispel=0 END
+
+// Keep the original Greater demon DR, with the same equipped +5 Other AB as normal Marilith.
+COPY_EXISTING ~USDEMON3.ITM~ ~override/I2PGMD1.ITM~
+              ~USDEMON4.ITM~ ~override/I2PGMD2.ITM~
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=54 target=1 timing=2 parameter1=5 parameter2=0 resist_dispel=0 END
+APPEND ~RT_NORM.2DA~ ~I2PGMDR I2PGMD1~ UNLESS ~I2PGMDR~
+APPEND ~RT_FURY.2DA~ ~I2PGMDR I2PGMD2~ UNLESS ~I2PGMDR~
+
+COPY_EXISTING ~USMARIGR.CRE~ ~override~
+  READ_LONG 0x1c0 i2pgm_f1
+  READ_LONG 0x1c4 i2pgm_f2
+  READ_LONG 0x1c8 i2pgm_f3
+  WRITE_LONG 0x1c0 (i2pgm_f1 BOR 2) // Ambidexterity.
+  WRITE_LONG 0x1c4 (i2pgm_f2 BOR 0x800) // Martial Large Sword.
+  WRITE_LONG 0x1c8 (i2pgm_f3 BOR 0x40) // Two-Weapon Fighting.
+  WRITE_BYTE 0x1e2 5
+  WRITE_BYTE 0x51 4 // Four main-hand base attacks, before per-weapon extra attacks and buffs.
+  LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=2 STR_VAR name=~ME_IMPROVED_TWO_WEAPON_FIGHTING~ END
+  READ_LONG 0x612 i2pgm_slots
+  READ_SHORT (i2pgm_slots+20) i2pgm_offhand
+  PATCH_IF i2pgm_offhand != 0xffff BEGIN PATCH_FAIL ~Greater Marilith offhand unexpectedly occupied.~ END
+  LPF IWD2_ADD_CRE_ITEM INT_VAR equip=0 STR_VAR item=~USCWHFMG~ slot=~weapon1~ mode=~replace~ END
+  LPF IWD2_ADD_CRE_ITEM INT_VAR equip=0 STR_VAR item=~USCWHFMG~ slot=~shield1~ mode=~replace~ END
+  LPF IWD2_ADD_CRE_ITEM INT_VAR equip=0 STR_VAR item=~I2PGMDR~ slot=~rring~ mode=~replace~ END
+BUT_ONLY_IF_IT_CHANGES

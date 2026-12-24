@@ -1,0 +1,10 @@
+// Tactics #2: scope initial hostility to AR6703 actors, not shared CREs.
+COPY_EXISTING ~AR6703.BCS~ ~override~
+ COUNT_REGEXP_INSTANCES ~I2T6703_Enemy~ i2t6703_hostile_refs
+ PATCH_IF i2t6703_hostile_refs!=0 AND i2t6703_hostile_refs!=2 BEGIN
+  PATCH_FAIL ~Unexpected partial AR6703 initial-hostility block.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+ACTION_IF i2t6703_hostile_refs=0 BEGIN
+ EXTEND_TOP ~AR6703.BCS~ ~Tactics4IWD2EE/cre_fixes/ar6703_hostile/initial.baf~
+END

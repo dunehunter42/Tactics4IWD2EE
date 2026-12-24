@@ -1,0 +1,406 @@
+// Register only the martial producer; do not run caster normalization or inject caster buffs.
+COPY ~Tactics4IWD2EE/caster_additions/combat_buff/enabled_header.lua~ ~override/I2TCB_Enabled.lua~
+COPY ~Tactics4IWD2EE/caster_additions/combat_buff/native_variants_header.lua~ ~override/I2TCB_NativeVariants.lua~
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T21KRI.BCS~ BEGIN
+ COPY_EXISTING ~I2T21KRI.BCS~ ~override~
+ PATCH_IF INDEX_BUFFER(~I2TPA_MartialBuff~)>=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/21KRISC_potion_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/21KRISC_potion_after.baf~ ON_MISMATCH PATCH_FAIL ~Martial-only potion header differs in I2T21KRI.~ END
+  INNER_ACTION BEGIN
+   APPEND ~I2TCB_NativeVariants.lua~ ~native["I2T21KRI"]={{["gate"]={["kind"]="flag",["name"]="I2TPA_MartialBuff",["value"]=1},["condition"]="!CreatureHidden(Myself)\n  Allegiance(Myself,ENEMY)\n  See(NearestEnemyOf(Myself),0)\n  !Global(\"I2TPA_MartialBuff\",\"LOCALS\",1)",["hint"]=0,["index"]=0,["seconds"]=0,["blockers"]={},["actions"]={{["op"]="display",["strref"]=16233},{["op"]="spell",["res"]="I2P081FX"},{["op"]="spell",["res"]="I2P003FX"},{["op"]="spell",["res"]="I2P002FX"},{["op"]="spell",["res"]="I2P019FX"},{["op"]="spell",["res"]="I2P070FX"},{["op"]="spell",["res"]="I2P025FX"}},["phase"]=0}}~
+   APPEND ~I2TCB_Enabled.lua~ ~enabled["I2T21KRI"]=true~
+  END
+ END
+ BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T40ILL.BCS~ BEGIN
+ COPY_EXISTING ~I2T40ILL.BCS~ ~override~
+ PATCH_IF INDEX_BUFFER(~I2TPA_MartialBuff~)>=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/40ILLIUM_potion_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/40ILLIUM_potion_after.baf~ ON_MISMATCH PATCH_FAIL ~Martial-only potion header differs in I2T40ILL.~ END
+  INNER_ACTION BEGIN
+   APPEND ~I2TCB_NativeVariants.lua~ ~native["I2T40ILL"]={{["gate"]={["kind"]="flag",["name"]="I2TPA_MartialBuff",["value"]=1},["condition"]="!CreatureHidden(Myself)\n  Allegiance(Myself,ENEMY)\n  See(NearestEnemyOf(Myself),0)\n  !Global(\"I2TPA_MartialBuff\",\"LOCALS\",1)",["hint"]=0,["index"]=0,["seconds"]=0,["blockers"]={},["actions"]={{["op"]="display",["strref"]=16233},{["op"]="spell",["res"]="I2P081FX"},{["op"]="spell",["res"]="I2P003FX"},{["op"]="spell",["res"]="I2P002FX"},{["op"]="spell",["res"]="I2P019FX"},{["op"]="spell",["res"]="I2P070FX"},{["op"]="spell",["res"]="I2P025FX"}},["phase"]=0}}~
+   APPEND ~I2TCB_Enabled.lua~ ~enabled["I2T40ILL"]=true~
+  END
+ END
+ BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T60VIF.BCS~ BEGIN
+COPY_EXISTING ~I2T60VIF.BCS~ ~override~
+ PATCH_IF INDEX_BUFFER(~I2TPA_MartialBuff~)>=0 BEGIN
+  SET i2tcb_was_guarded = 0
+  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
+  // Undo only the exact audited guard before revalidating the original prefix.
+  PATCH_IF i2tcb_was_guarded = 1 BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/60VIFNGC_after.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/60VIFNGC_before.baf~
+  END
+  READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/60VIFNGC_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/60VIFNGC_after.baf~
+  READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
+  PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
+    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2T60VIF"]=true~ END
+  END ELSE BEGIN
+    PATCH_WARN ~Combat preparation 60VIFNGC: prefix differs; retained native BCS.~
+  END
+ END // potion preparation exists; otherwise leave the original script untouched.
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T62GOR.BCS~ BEGIN
+COPY_EXISTING ~I2T62GOR.BCS~ ~override~
+ PATCH_IF INDEX_BUFFER(~I2TPA_MartialBuff~)>=0 BEGIN
+  SET i2tcb_was_guarded = 0
+  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
+  // Undo only the exact audited guard before revalidating the original prefix.
+  PATCH_IF i2tcb_was_guarded = 1 BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/62GORGC_after.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/62GORGC_before.baf~
+  END
+  READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/62GORGC_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/62GORGC_after.baf~
+  READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
+  PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
+    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2T62GOR"]=true~ END
+  END ELSE BEGIN
+    PATCH_WARN ~Combat preparation 62GORGC: prefix differs; retained native BCS.~
+  END
+ END // potion preparation exists; otherwise leave the original script untouched.
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T62KRO.BCS~ BEGIN
+COPY_EXISTING ~I2T62KRO.BCS~ ~override~
+ PATCH_IF INDEX_BUFFER(~I2TPA_MartialBuff~)>=0 BEGIN
+  SET i2tcb_was_guarded = 0
+  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
+  // Undo only the exact audited guard before revalidating the original prefix.
+  PATCH_IF i2tcb_was_guarded = 1 BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/62KRORCC_after.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/62KRORCC_before.baf~
+  END
+  READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/62KRORCC_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/62KRORCC_after.baf~
+  READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
+  PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
+    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2T62KRO"]=true~ END
+  END ELSE BEGIN
+    PATCH_WARN ~Combat preparation 62KRORCC: prefix differs; retained native BCS.~
+  END
+ END // potion preparation exists; otherwise leave the original script untouched.
+BUT_ONLY_IF_IT_CHANGES
+END
+
+// Match preparation independently of unrelated story/movement prefix blocks.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PBUGGU.BCS~ BEGIN
+COPY_EXISTING ~I2PBUGGU.BCS~ ~override~
+  SET i2tcb_was_guarded = 0
+  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
+  // Undo only the exact audited guard before revalidating the original prefix.
+  PATCH_IF i2tcb_was_guarded = 1 BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PBUGGU_after.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PBUGGU_before.baf~
+  END
+  READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PBUGGU_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PBUGGU_after.baf~
+  READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
+  PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
+    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PBUGGU"]=true~ END
+  END ELSE BEGIN
+    PATCH_WARN ~Combat preparation I2PBUGGU: prefix differs; retained native BCS.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+// I2PCEDN also exists without the optional martial-potion component.
+// Register only its actual potion prefix, including during #2 installation.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PCEDN.BCS~ AND
+          FILE_CONTAINS_EVALUATED (~I2PCEDN.BCS~ ~I2TPA_MartialBuff~) BEGIN
+COPY_EXISTING ~I2PCEDN.BCS~ ~override~
+  SET i2tcb_was_guarded = 0
+  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
+  // Undo only the exact audited guard before revalidating the original prefix.
+  PATCH_IF i2tcb_was_guarded = 1 BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PCEDN_after.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PCEDN_before.baf~
+  END
+  READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PCEDN_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PCEDN_after.baf~
+  READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
+  PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
+    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PCEDN"]=true~ END
+  END ELSE BEGIN
+    PATCH_WARN ~Combat preparation I2PCEDN: prefix differs; retained native BCS.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PDGAER.BCS~ BEGIN
+COPY_EXISTING ~I2PDGAER.BCS~ ~override~
+  SET i2tcb_was_guarded = 0
+  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
+  // Undo only the exact audited guard before revalidating the original prefix.
+  PATCH_IF i2tcb_was_guarded = 1 BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PDGAER_after.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PDGAER_before.baf~
+  END
+  READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PDGAER_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PDGAER_after.baf~
+  READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
+  PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
+    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PDGAER"]=true~ END
+  END ELSE BEGIN
+    PATCH_WARN ~Combat preparation I2PDGAER: prefix differs; retained native BCS.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PDGUTH.BCS~ BEGIN
+COPY_EXISTING ~I2PDGUTH.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PDGUTH_legacy_after.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PDGUTH_before.baf~ ON_MISMATCH END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PDGUTH_legacy_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PDGUTH_before.baf~ ON_MISMATCH END
+  SET i2tcb_was_guarded = 0
+  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
+  // Undo only the exact audited guard before revalidating the original prefix.
+  PATCH_IF i2tcb_was_guarded = 1 BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PDGUTH_after.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PDGUTH_before.baf~
+  END
+  READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PDGUTH_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PDGUTH_after.baf~
+  READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
+  PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
+    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PDGUTH"]=true~ END
+  END ELSE BEGIN
+    PATCH_WARN ~Combat preparation I2PDGUTH: prefix differs; retained native BCS.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PGAERN.BCS~ BEGIN
+COPY_EXISTING ~I2PGAERN.BCS~ ~override~
+  SET i2tcb_was_guarded = 0
+  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
+  // Undo only the exact audited guard before revalidating the original prefix.
+  PATCH_IF i2tcb_was_guarded = 1 BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PGAERN_after.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PGAERN_before.baf~
+  END
+  READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PGAERN_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PGAERN_after.baf~
+  READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
+  PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
+    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PGAERN"]=true~ END
+  END ELSE BEGIN
+    PATCH_WARN ~Combat preparation I2PGAERN: prefix differs; retained native BCS.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PHARC.BCS~ BEGIN
+COPY_EXISTING ~I2PHARC.BCS~ ~override~
+  SET i2tcb_was_guarded = 0
+  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
+  // Undo only the exact audited guard before revalidating the original prefix.
+  PATCH_IF i2tcb_was_guarded = 1 BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PHARC_after.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PHARC_before.baf~
+  END
+  READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PHARC_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PHARC_after.baf~
+  READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
+  PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
+    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PHARC"]=true~ END
+  END ELSE BEGIN
+    PATCH_WARN ~Combat preparation I2PHARC: prefix differs; retained native BCS.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PJAIGE.BCS~ BEGIN
+COPY_EXISTING ~I2PJAIGE.BCS~ ~override~
+  SET i2tcb_was_guarded = 0
+  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
+  // Undo only the exact audited guard before revalidating the original prefix.
+  PATCH_IF i2tcb_was_guarded = 1 BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PJAIGE_after.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PJAIGE_before.baf~
+  END
+  READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PJAIGE_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PJAIGE_after.baf~
+  READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
+  PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
+    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PJAIGE"]=true~ END
+  END ELSE BEGIN
+    PATCH_WARN ~Combat preparation I2PJAIGE: prefix differs; retained native BCS.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PKAERV.BCS~ BEGIN
+COPY_EXISTING ~I2PKAERV.BCS~ ~override~
+  SET i2tcb_was_guarded = 0
+  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
+  // Undo only the exact audited guard before revalidating the original prefix.
+  PATCH_IF i2tcb_was_guarded = 1 BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PKAERV_after.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PKAERV_before.baf~
+  END
+  READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PKAERV_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PKAERV_after.baf~
+  READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
+  PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
+    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PKAERV"]=true~ END
+  END ELSE BEGIN
+    PATCH_WARN ~Combat preparation I2PKAERV: prefix differs; retained native BCS.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PKAIRN.BCS~ BEGIN
+COPY_EXISTING ~I2PKAIRN.BCS~ ~override~
+  SET i2tcb_was_guarded = 0
+  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
+  // Undo only the exact audited guard before revalidating the original prefix.
+  PATCH_IF i2tcb_was_guarded = 1 BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PKAIRN_after.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PKAIRN_before.baf~
+  END
+  READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PKAIRN_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PKAIRN_after.baf~
+  READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
+  PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
+    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PKAIRN"]=true~ END
+  END ELSE BEGIN
+    PATCH_WARN ~Combat preparation I2PKAIRN: prefix differs; retained native BCS.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PKHREE.BCS~ BEGIN
+COPY_EXISTING ~I2PKHREE.BCS~ ~override~
+  SET i2tcb_was_guarded = 0
+  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
+  // Undo only the exact audited guard before revalidating the original prefix.
+  PATCH_IF i2tcb_was_guarded = 1 BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PKHREE_after.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PKHREE_before.baf~
+  END
+  READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PKHREE_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PKHREE_after.baf~
+  READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
+  PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
+    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PKHREE"]=true~ END
+  END ELSE BEGIN
+    PATCH_WARN ~Combat preparation I2PKHREE: prefix differs; retained native BCS.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PMHIGH.BCS~ BEGIN
+COPY_EXISTING ~I2PMHIGH.BCS~ ~override~
+  SET i2tcb_was_guarded = 0
+  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
+  // Undo only the exact audited guard before revalidating the original prefix.
+  PATCH_IF i2tcb_was_guarded = 1 BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PMHIGH_after.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PMHIGH_before.baf~
+  END
+  READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PMHIGH_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PMHIGH_after.baf~
+  READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
+  PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
+    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PMHIGH"]=true~ END
+  END ELSE BEGIN
+    PATCH_WARN ~Combat preparation I2PMHIGH: prefix differs; retained native BCS.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+// The combat body may exist without optional potions; register only installed preparations.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PPHAEN.BCS~ AND
+          FILE_CONTAINS_EVALUATED (~I2PPHAEN.BCS~ ~I2TPA_MartialBuff~) BEGIN
+COPY_EXISTING ~I2PPHAEN.BCS~ ~override~
+  SET i2tcb_was_guarded = 0
+  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
+  // Undo only the exact audited guard before revalidating the original prefix.
+  PATCH_IF i2tcb_was_guarded = 1 BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PPHAEN_after.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PPHAEN_before.baf~
+  END
+  READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PPHAEN_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PPHAEN_after.baf~
+  READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
+  PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
+    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PPHAEN"]=true~ END
+  END ELSE BEGIN
+    PATCH_WARN ~Combat preparation I2PPHAEN: prefix differs; retained native BCS.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+// The combat body may exist without optional potions; register only installed preparations.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PTILZE.BCS~ AND
+          FILE_CONTAINS_EVALUATED (~I2PTILZE.BCS~ ~I2TPA_MartialBuff~) BEGIN
+COPY_EXISTING ~I2PTILZE.BCS~ ~override~
+  SET i2tcb_was_guarded = 0
+  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
+  // Undo only the exact audited guard before revalidating the original prefix.
+  PATCH_IF i2tcb_was_guarded = 1 BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PTILZE_after.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PTILZE_before.baf~
+  END
+  READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PTILZE_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PTILZE_after.baf~
+  READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
+  PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
+    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PTILZE"]=true~ END
+  END ELSE BEGIN
+    PATCH_WARN ~Combat preparation I2PTILZE: prefix differs; retained native BCS.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PTORAK.BCS~ BEGIN
+COPY_EXISTING ~I2PTORAK.BCS~ ~override~
+  SET i2tcb_was_guarded = 0
+  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
+  // Undo only the exact audited guard before revalidating the original prefix.
+  PATCH_IF i2tcb_was_guarded = 1 BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PTORAK_after.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PTORAK_before.baf~
+  END
+  READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PTORAK_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PTORAK_after.baf~
+  READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
+  PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
+    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PTORAK"]=true~ END
+  END ELSE BEGIN
+    PATCH_WARN ~Combat preparation I2PTORAK: prefix differs; retained native BCS.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PWHIGH.BCS~ BEGIN
+COPY_EXISTING ~I2PWHIGH.BCS~ ~override~
+  SET i2tcb_was_guarded = 0
+  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
+  // Undo only the exact audited guard before revalidating the original prefix.
+  PATCH_IF i2tcb_was_guarded = 1 BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PWHIGH_after.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PWHIGH_before.baf~
+  END
+  READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/I2PWHIGH_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/I2PWHIGH_after.baf~
+  READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
+  PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
+    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PWHIGH"]=true~ END
+  END ELSE BEGIN
+    PATCH_WARN ~Combat preparation I2PWHIGH: prefix differs; retained native BCS.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSPUD.BCS~ BEGIN
+COPY_EXISTING ~I2TUSPUD.BCS~ ~override~
+ PATCH_IF INDEX_BUFFER(~I2TPA_MartialBuff~)>=0 BEGIN
+  SET i2tcb_was_guarded = 0
+  PATCH_IF INDEX_BUFFER(~I2TCB_Owns~)>=0 BEGIN SET i2tcb_was_guarded = 1 END
+  // Undo only the exact audited guard before revalidating the original prefix.
+  PATCH_IF i2tcb_was_guarded = 1 BEGIN
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/USPUDU_after.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/USPUDU_before.baf~
+  END
+  READ_ASCII 0 i2tcb_before (BUFFER_LENGTH)
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/caster_additions/combat_buff/USPUDU_before.baf~ ~Tactics4IWD2EE/caster_additions/combat_buff/USPUDU_after.baf~
+  READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
+  PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
+    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2TUSPUD"]=true~ END
+  END ELSE BEGIN
+    PATCH_WARN ~Combat preparation USPUDU: prefix differs; retained native BCS.~
+  END
+ END // potion preparation exists; otherwise leave the original script untouched.
+BUT_ONLY_IF_IT_CHANGES
+END
+
+APPEND ~I2TCB_Enabled.lua~ ~return enabled~
+APPEND ~I2TCB_NativeVariants.lua~ ~return native~

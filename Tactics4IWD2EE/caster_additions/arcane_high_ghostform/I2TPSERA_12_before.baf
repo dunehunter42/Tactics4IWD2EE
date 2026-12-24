@@ -1,0 +1,19 @@
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2TPSERA')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    ReallyForceSpell(Myself,WIZARD_CATS_GRACE)
+    ReallyForceSpell(Myself,WIZARD_SPIRIT_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_STONESKIN)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+    ReallyForceSpell(Myself,WIZARD_EXECUTIONERS_EYES)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
+END

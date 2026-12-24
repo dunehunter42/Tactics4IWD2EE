@@ -1,0 +1,65 @@
+IF
+  !GlobalTimerNotExpired("US_Acid_Breath","LOCALS")
+  See(NearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,80,RESISTACID)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Acid_Breath","LOCALS",42)
+    ReallyForceSpell(LastSeenBy(Myself),INNATE_GUARDIAN_ACID_BREATH)
+    Wait(1)
+END
+
+IF
+  !GlobalTimerNotExpired("US_Acid_Breath","LOCALS")
+  See(SecondNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,80,RESISTACID)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Acid_Breath","LOCALS",42)
+    ReallyForceSpell(LastSeenBy(Myself),INNATE_GUARDIAN_ACID_BREATH)
+    Wait(1)
+END
+
+IF
+  !GlobalTimerNotExpired("US_Acid_Breath","LOCALS")
+  See(ThirdNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,80,RESISTACID)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Acid_Breath","LOCALS",42)
+    ReallyForceSpell(LastSeenBy(Myself),INNATE_GUARDIAN_ACID_BREATH)
+    Wait(1)
+END
+
+IF
+  !GlobalTimerNotExpired("US_Acid_Breath","LOCALS")
+  See(FourthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,80,RESISTACID)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Acid_Breath","LOCALS",42)
+    ReallyForceSpell(LastSeenBy(Myself),INNATE_GUARDIAN_ACID_BREATH)
+    Wait(1)
+END
+
+IF
+  !GlobalTimerNotExpired("US_Acid_Breath","LOCALS")
+  See(FifthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,80,RESISTACID)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Acid_Breath","LOCALS",42)
+    ReallyForceSpell(LastSeenBy(Myself),INNATE_GUARDIAN_ACID_BREATH)
+    Wait(1)
+END
+
+IF
+  !GlobalTimerNotExpired("US_Acid_Breath","LOCALS")
+  See(SixthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,80,RESISTACID)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Acid_Breath","LOCALS",42)
+    ReallyForceSpell(LastSeenBy(Myself),INNATE_GUARDIAN_ACID_BREATH)
+    Wait(1)
+END

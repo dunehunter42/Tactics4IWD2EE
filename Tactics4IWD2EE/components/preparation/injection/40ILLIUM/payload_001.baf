@@ -1,0 +1,16 @@
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,10,RANGER)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_STONESKIN)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,CLERIC_BARKSKIN)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_FIRE)
+    // Tactics4IWD2EE: Ranger medium combat buffs.
+    ReallyForceSpellRES("USPR354",Myself)
+    ReallyForceSpell(Myself,WIZARD_HASTE)
+END

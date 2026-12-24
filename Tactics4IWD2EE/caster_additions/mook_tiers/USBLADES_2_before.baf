@@ -1,0 +1,16 @@
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2TUSBLA')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,15,BARD)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_CATS_GRACE)
+    ReallyForceSpell(Myself,WIZARD_GHOST_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_SPIRIT_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_BLINK)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_EMOTION_HOPE)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+END

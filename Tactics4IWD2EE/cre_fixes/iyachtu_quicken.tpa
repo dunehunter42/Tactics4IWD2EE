@@ -1,0 +1,23 @@
+// Tactics #2: Xvim no longer has the Quicken Spell feat.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+LAM IWD2_INDEX_LISTS
+COPY_EXISTING ~65IYTXM.CRE~ ~override~
+ WRITE_BYTE (0x1a8+89) 0
+ WRITE_LONG 0x1c8 (THIS BAND 0xfdffffff)
+ LPF IWD2_CRE_ABILITY INT_VAR num=0 STR_VAR resource=~USMM007~ END
+ READ_LONG 0x61e i2txq_fx
+ READ_LONG 0x622 i2txq_count
+ FOR (i2txq_i = i2txq_count - 1; i2txq_i >= 0; --i2txq_i) BEGIN
+  SET i2txq_e=i2txq_fx+i2txq_i*264
+  READ_LONG(i2txq_e+8) i2txq_op
+  READ_ASCII(i2txq_e+160) i2txq_var (32) NULL
+  READ_ASCII(i2txq_e+140) i2txq_parent (8) NULL
+  PATCH_IF (i2txq_op=187 AND ~%i2txq_var%~ STRING_EQUAL_CASE ~ME_QUICKEN_SPELL~)
+    OR ~%i2txq_parent%~ STRING_EQUAL_CASE ~FE_89_1~ BEGIN
+   DELETE_BYTES i2txq_e 264
+   SET i2txq_count -= 1
+  END
+ END
+ WRITE_LONG 0x622 i2txq_count
+BUT_ONLY_IF_IT_CHANGES
+

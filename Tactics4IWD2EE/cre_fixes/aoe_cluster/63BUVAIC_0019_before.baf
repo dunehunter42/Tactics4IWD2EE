@@ -1,0 +1,19 @@
+IF
+  See(FarthestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,60,RESISTFIRE)
+  Or(2)
+    !Range(LastMarkedObject,10,LESS_THAN)
+    StateCheck(Myself,STATE_MIRRORIMAGE)
+  HaveSpell(WIZARD_METEOR_SWARM)
+  LevelInClassGT(Myself,23,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_METEOR_SWARM)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

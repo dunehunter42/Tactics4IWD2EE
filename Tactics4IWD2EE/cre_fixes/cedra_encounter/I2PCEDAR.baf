@@ -1,0 +1,178 @@
+IF
+  Global("6001_Fight","GLOBAL",1)
+  Global("I2PCED_Phase","MYAREA",0)
+  !InCutsceneMode()
+THEN
+  RESPONSE #100
+    SetGlobal("I2PCED_Phase","MYAREA",1)
+    SetGlobalTimer("I2PCED_Reinforce","MYAREA",7)
+    HideCreature("Black_Neo_Orog1",FALSE)
+    ChangeEnemyAlly("Black_Neo_Orog1",ENEMY)
+    HideCreature("Black_Neo_Orog2",FALSE)
+    ChangeEnemyAlly("Black_Neo_Orog2",ENEMY)
+    HideCreature("Black_Neo_Orog3",FALSE)
+    ChangeEnemyAlly("Black_Neo_Orog3",ENEMY)
+    HideCreature("Black_Neo_Orog4",FALSE)
+    ChangeEnemyAlly("Black_Neo_Orog4",ENEMY)
+    HideCreature("Black_Neo_Orog7",FALSE)
+    ChangeEnemyAlly("Black_Neo_Orog7",ENEMY)
+    HideCreature("Black_Neo_Orog8",FALSE)
+    ChangeEnemyAlly("Black_Neo_Orog8",ENEMY)
+    HideCreature("Black_Neo_Orog9",FALSE)
+    ChangeEnemyAlly("Black_Neo_Orog9",ENEMY)
+    HideCreature("Black_Neo_Orog10",FALSE)
+    ChangeEnemyAlly("Black_Neo_Orog10",ENEMY)
+    Continue()
+END
+
+IF
+  Global("6001_Fight","GLOBAL",1)
+  Global("I2PCED_Phase","MYAREA",1)
+  GlobalTimerExpired("I2PCED_Reinforce","MYAREA")
+  !InCutsceneMode()
+THEN
+  RESPONSE #100
+    SetGlobal("I2PCED_Phase","MYAREA",2)
+    HideCreature("Harpy1",FALSE)
+    ChangeEnemyAlly("Harpy1",ENEMY)
+    HideCreature("Harpy2",FALSE)
+    ChangeEnemyAlly("Harpy2",ENEMY)
+    HideCreature("Harpy3",FALSE)
+    ChangeEnemyAlly("Harpy3",ENEMY)
+    HideCreature("Harpy4",FALSE)
+    ChangeEnemyAlly("Harpy4",ENEMY)
+    HideCreature("Harpy5",FALSE)
+    ChangeEnemyAlly("Harpy5",ENEMY)
+    Continue()
+END
+
+IF
+  Global("6001_Fight","GLOBAL",1)
+  GlobalGT("I2PCED_Travel","MYAREA",0)
+  Dead("Cedra")
+THEN
+  RESPONSE #100
+    SetGlobal("I2PCED_Travel","MYAREA",0)
+    Continue()
+END
+
+IF
+  Global("6001_Fight","GLOBAL",1)
+  !InCutsceneMode()
+  Global("I2PCED_Wave","MYAREA",0)
+  Global("I2PCED_Travel","MYAREA",0)
+  Global("6001_Dead_BattleGroup","MYAREA",1)
+  Global("6001_Dead_BattleGroup0","MYAREA",1)
+THEN
+  RESPONSE #100
+    SetGlobal("I2PCED_Wave","MYAREA",1)
+    SetGlobal("I2PCED_Travel","MYAREA",1)
+    SetGlobal("I2PCED_Hurt","MYAREA",0)
+    ClearActions("Cedra")
+END
+
+IF
+  Global("6001_Fight","GLOBAL",1)
+  !InCutsceneMode()
+  Global("I2PCED_Wave","MYAREA",0)
+  Global("I2PCED_Travel","MYAREA",0)
+  !Dead("Cedra")
+  Global("I2PCED_Hurt","MYAREA",1)
+  HPPercentLT("Cedra",66)
+THEN
+  RESPONSE #100
+    SetGlobal("I2PCED_Wave","MYAREA",1)
+    SetGlobal("I2PCED_Travel","MYAREA",1)
+    SetGlobal("I2PCED_Hurt","MYAREA",0)
+    ClearActions("Cedra")
+END
+
+IF
+  Global("6001_Fight","GLOBAL",1)
+  !InCutsceneMode()
+  Global("I2PCED_Wave","MYAREA",1)
+  Global("I2PCED_Travel","MYAREA",0)
+  Global("6001_Dead_BattleGroup1","MYAREA",1)
+THEN
+  RESPONSE #100
+    SetGlobal("I2PCED_Wave","MYAREA",2)
+    SetGlobal("I2PCED_Travel","MYAREA",2)
+    SetGlobal("I2PCED_Hurt","MYAREA",0)
+    ClearActions("Cedra")
+END
+
+IF
+  Global("6001_Fight","GLOBAL",1)
+  !InCutsceneMode()
+  Global("I2PCED_Wave","MYAREA",1)
+  Global("I2PCED_Travel","MYAREA",0)
+  !Dead("Cedra")
+  Global("I2PCED_Hurt","MYAREA",1)
+  HPPercentLT("Cedra",66)
+THEN
+  RESPONSE #100
+    SetGlobal("I2PCED_Wave","MYAREA",2)
+    SetGlobal("I2PCED_Travel","MYAREA",2)
+    SetGlobal("I2PCED_Hurt","MYAREA",0)
+    ClearActions("Cedra")
+END
+
+IF
+  Global("6001_Fight","GLOBAL",1)
+  !InCutsceneMode()
+  Global("I2PCED_Wave","MYAREA",2)
+  Global("I2PCED_Travel","MYAREA",0)
+  Global("6001_Dead_BattleGroup2","MYAREA",1)
+THEN
+  RESPONSE #100
+    SetGlobal("I2PCED_Wave","MYAREA",3)
+    SetGlobal("I2PCED_Travel","MYAREA",3)
+    SetGlobal("I2PCED_Hurt","MYAREA",0)
+    ClearActions("Cedra")
+END
+
+IF
+  Global("6001_Fight","GLOBAL",1)
+  !InCutsceneMode()
+  Global("I2PCED_Wave","MYAREA",2)
+  Global("I2PCED_Travel","MYAREA",0)
+  !Dead("Cedra")
+  Global("I2PCED_Hurt","MYAREA",1)
+  HPPercentLT("Cedra",66)
+THEN
+  RESPONSE #100
+    SetGlobal("I2PCED_Wave","MYAREA",3)
+    SetGlobal("I2PCED_Travel","MYAREA",3)
+    SetGlobal("I2PCED_Hurt","MYAREA",0)
+    ClearActions("Cedra")
+END
+
+IF
+  Global("6001_Fight","GLOBAL",1)
+  !InCutsceneMode()
+  Global("I2PCED_Wave","MYAREA",3)
+  Global("I2PCED_Travel","MYAREA",0)
+  Global("6001_Dead_BattleGroup3","MYAREA",1)
+THEN
+  RESPONSE #100
+    SetGlobal("I2PCED_Wave","MYAREA",4)
+    SetGlobal("I2PCED_Travel","MYAREA",4)
+    SetGlobal("I2PCED_Hurt","MYAREA",0)
+    ClearActions("Cedra")
+END
+
+IF
+  Global("6001_Fight","GLOBAL",1)
+  !InCutsceneMode()
+  Global("I2PCED_Wave","MYAREA",3)
+  Global("I2PCED_Travel","MYAREA",0)
+  !Dead("Cedra")
+  Global("I2PCED_Hurt","MYAREA",1)
+  HPPercentLT("Cedra",66)
+THEN
+  RESPONSE #100
+    SetGlobal("I2PCED_Wave","MYAREA",4)
+    SetGlobal("I2PCED_Travel","MYAREA",4)
+    SetGlobal("I2PCED_Hurt","MYAREA",0)
+    ClearActions("Cedra")
+END

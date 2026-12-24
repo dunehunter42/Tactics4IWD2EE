@@ -1,0 +1,20 @@
+// Same party-clearing spell as IWD2EE AR6305's final-battle opening.
+// Run after both the normal and skipped Holy Avenger cutscene have revealed the foes.
+IF
+  Global("Start_Cutscene","MYAREA",1)
+  Global("All_Dead","MYAREA",0)
+  Global("I2PHA_Dispelled","MYAREA",0)
+  Exists("60Kaerva")
+  !CreatureHidden("60Kaerva")
+  !InCutsceneMode()
+THEN
+  RESPONSE #100
+    SetGlobal("I2PHA_Dispelled","MYAREA",1)
+    ActionOverride(Player1,ReallyForceSpellRES("USDISPEA",Player1))
+    ActionOverride(Player2,ReallyForceSpellRES("USDISPEA",Player2))
+    ActionOverride(Player3,ReallyForceSpellRES("USDISPEA",Player3))
+    ActionOverride(Player4,ReallyForceSpellRES("USDISPEA",Player4))
+    ActionOverride(Player5,ReallyForceSpellRES("USDISPEA",Player5))
+    ActionOverride(Player6,ReallyForceSpellRES("USDISPEA",Player6))
+    Continue()
+END

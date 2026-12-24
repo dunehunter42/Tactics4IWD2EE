@@ -1,0 +1,16 @@
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,6,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_CLOAK_OF_FEAR)
+    ReallyForceSpell(Myself,CLERIC_MINOR_ELEMENTAL_BARRIER)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_FIRE)
+    SetGlobalTimer("US_Laduguer_Domain_1","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_SPIRITUAL_HAMMER)
+    SetGlobalTimer("US_Laduguer_Domain_2","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_STRENGTH)
+END

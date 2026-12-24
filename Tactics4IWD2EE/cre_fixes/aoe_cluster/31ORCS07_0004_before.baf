@@ -1,0 +1,16 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_WEB)
+  !CheckSpellState(LastMarkedObject,FREE_ACTION)
+  LevelInClassGT(Myself,2,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_WEB)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

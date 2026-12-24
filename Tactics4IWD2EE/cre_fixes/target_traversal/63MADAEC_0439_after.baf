@@ -1,0 +1,75 @@
+IF
+  See(FarthestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,40,RESISTFIRE)
+  HaveSpell(CLERIC_FIRE_STORM)
+  LevelInClassGT(Myself,14,CLERIC)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Fire_Storm","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Fire_Storm","LOCALS",56)
+    Spell(LastMarkedObject,CLERIC_FIRE_STORM)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,40,RESISTFIRE)
+  HaveSpell(CLERIC_FIRE_STORM)
+  LevelInClassGT(Myself,14,CLERIC)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Fire_Storm","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Fire_Storm","LOCALS",56)
+    Spell(LastMarkedObject,CLERIC_FIRE_STORM)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,40,RESISTFIRE)
+  HaveSpell(CLERIC_FIRE_STORM)
+  LevelInClassGT(Myself,14,CLERIC)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Fire_Storm","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Fire_Storm","LOCALS",56)
+    Spell(LastMarkedObject,CLERIC_FIRE_STORM)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,40,RESISTFIRE)
+  HaveSpell(CLERIC_FIRE_STORM)
+  LevelInClassGT(Myself,14,CLERIC)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Fire_Storm","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Fire_Storm","LOCALS",56)
+    Spell(LastMarkedObject,CLERIC_FIRE_STORM)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

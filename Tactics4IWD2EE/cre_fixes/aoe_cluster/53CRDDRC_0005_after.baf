@@ -1,0 +1,18 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_SYMBOL_OF_HOPELESSNESS)
+  LevelInClassGT(Myself,14,CLERIC)
+  Or(2)
+  !CheckStat(Myself,0,AURACLEANSING)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Symbol_Hopelessness","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(4,300,{pconly=true,strict=true,spell='SPPR715',target={{'not',{'state',32}},{'not',{'state',8}},{'not',{'general',4}},{'not',{'spellState',41}},{'not',{'spellState',129}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Symbol_Hopelessness","LOCALS",18)
+    Spell(LastMarkedObject,CLERIC_SYMBOL_OF_HOPELESSNESS)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

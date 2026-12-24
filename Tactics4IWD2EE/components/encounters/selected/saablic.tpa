@@ -1,0 +1,27 @@
+// Improved Saablic Tan
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+
+OUTER_SET i2te_saablic=1
+
+OUTER_SET i2te_any=1
+
+// Original encounter operation O044.
+
+COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2T62SAA.baf~
+
+// Original encounter operation O049.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/saablic_support.tpa~
+
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/saablic_quicken.tpa~
+
+// Original encounter operation O113.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/ar6201_hostile.tpa~
+
+OUTER_SET i2t_alias_limit=1
+OUTER_SPRINT i2t_alias_cre_pattern ~^\(62SAABL2\|I2S62NEO\|I2S62ORO\|I2S62RED\|I2S62WAN\|I2S63GRD\|I2S67DEK\)\.CRE$~
+OUTER_SPRINT i2t_alias_are_pattern ~^\(AR6201\)\.ARE$~
+OUTER_SPRINT i2t_alias_bcs_pattern ~^\(I2T62SAA\)\.BCS$~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/after_encounters.tpa~
+OUTER_SET i2t_alias_limit=0

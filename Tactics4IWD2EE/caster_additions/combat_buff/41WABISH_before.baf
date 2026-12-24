@@ -1,0 +1,25 @@
+IF
+  CurrentAreaIs(Myself,4101)
+  !Allegiance(Myself,GOODCUTOFF)
+  Global("41XhaanMindQuest","GLOBAL",3)
+  Or(2)
+    OpenState("AR4101_Door14",TRUE)  // AR4101_Door14
+    OpenState("AR4101_Door16",TRUE)  // AR4101_Door16
+THEN
+  RESPONSE #100
+    SpellHitEffectSprite(Myself,Myself,DIMENSION_DOOR_ORIGIN,0)
+    Wait(1)
+    DestroySelf()
+    ChangeCurrentScript("")
+END
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,0,SORCERER)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+END

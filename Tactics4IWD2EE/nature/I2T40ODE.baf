@@ -1,0 +1,46 @@
+// Nature medium and high share these prebuffs. Odea is level 12.
+// Stoneskin stays in native combat logic.
+IF
+  !GlobalTimerNotExpired("I2TPA_NaturePre","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_NaturePre","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_STRENGTH)
+    ReallyForceSpell(Myself,WIZARD_CATS_GRACE)
+    ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
+END
+
+// The native level-13+ branch already gives Aura of Vitality, Barkskin,
+// Free Action and Stoneskin; only its missing Storm Shell goes here.
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,14,DRUID)
+  !GlobalTimerNotExpired("I2TPA_NatureCombat","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_NatureCombat","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_STORM_SHELL)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,12,DRUID)
+  LevelInClassLT(Myself,15,DRUID)
+  !GlobalTimerNotExpired("I2TPA_NatureCombat","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_NatureCombat","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_STORM_SHELL)
+END
+
+// Below level 7 the native script has no preparation branch.
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,2,DRUID)
+  LevelInClassLT(Myself,7,DRUID)
+  !GlobalTimerNotExpired("I2TPA_NatureCombat","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_NatureCombat","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_BARKSKIN)
+END

@@ -1,0 +1,24 @@
+IF
+  Allegiance(Myself,ENEMY)
+  See(ThirdNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,EXALTATION)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  LevelGT(Myself,19)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Confusion","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Confusion","LOCALS",48)
+    SpellNoDec(LastMarkedObject,WIZARD_CHAOS)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

@@ -1,0 +1,12 @@
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,PALADIN)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+  Global("I2TS_I2TSKXVM_B5","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    SetGlobal("US_Animate_Dead_Count","LOCALS",1)
+    SetGlobal("US_Smite_Count","LOCALS",2)
+END

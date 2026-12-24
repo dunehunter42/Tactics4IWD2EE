@@ -1,0 +1,273 @@
+// #2 final Remove Magic target checks only; preserve spell order, actions and disabled blocks.
+COPY_EXISTING ~I2T51HAR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/0_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/0_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/0_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/0_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T53ELD.BCS~ ~override~
+ SET i2t_native_dispatch=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/1_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/1_old.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/1_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/1_new.baf~ ON_MISMATCH SET i2t_native_dispatch=0 END
+ END
+ PATCH_IF i2t_native_dispatch=1 BEGIN
+
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/1_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/1_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/1_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/1_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/2_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/2_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/2_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/2_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/3_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/3_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/3_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/3_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/4_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/4_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/4_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/4_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/5_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/5_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/5_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/5_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/6_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/6_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/6_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/6_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/7_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/7_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/7_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/7_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/8_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/8_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/8_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/8_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/9_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/9_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/9_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/9_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/10_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/10_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/10_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/10_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/11_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/11_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/11_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/11_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/12_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/12_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/12_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/12_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+
+ END ELSE BEGIN
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2T53ELD_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2T53ELD_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2T53ELD_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2T53ELD_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced compatibility profile.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T60GUA.BCS~ ~override~
+ SET i2t_native_dispatch=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/13_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/13_old.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/13_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/13_new.baf~ ON_MISMATCH SET i2t_native_dispatch=0 END
+ END
+ PATCH_IF i2t_native_dispatch=1 BEGIN
+
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/13_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/13_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/13_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/13_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/14_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/14_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/14_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/14_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/15_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/15_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/15_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/15_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+
+ END ELSE BEGIN
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2T60GUA_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2T60GUA_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2T60GUA_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2T60GUA_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced compatibility profile.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T61RAK.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/16_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/16_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/16_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/16_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T62RED.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/17_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/17_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/17_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/17_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T63BUV.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/18_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/18_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/18_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/18_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T63CED.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/19_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/19_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/19_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/19_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~63ISAIC1.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/20_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/20_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/20_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/20_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T63ISA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/21_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/21_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/21_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/21_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T63THA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/22_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/22_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/22_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/22_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T63VES.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/23_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/23_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/23_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/23_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T63ZIL.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/24_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/24_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/24_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/24_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T65IYA.BCS~ ~override~
+ SET i2t_native_dispatch=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/25_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/25_old.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/25_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/25_new.baf~ ON_MISMATCH SET i2t_native_dispatch=0 END
+ END
+ PATCH_IF i2t_native_dispatch=1 BEGIN
+
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/25_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/25_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/25_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/25_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/26_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/26_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/26_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/26_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/27_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/27_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/27_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/27_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/28_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/28_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/28_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/28_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/29_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/29_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/29_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/29_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/30_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/30_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/30_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/30_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/31_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/31_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/31_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/31_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/32_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/32_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/32_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/32_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/33_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/33_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/33_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/33_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/34_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/34_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/34_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/34_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/35_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/35_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/35_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/35_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/36_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/36_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/36_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/36_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+
+ END ELSE BEGIN
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2T65IYA_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2T65IYA_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2T65IYA_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2T65IYA_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced compatibility profile.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T67RWZ.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/37_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/37_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/37_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/37_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+// Optional encounter-owned resource; never create its encounter here.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TSGUAR.BCS~ BEGIN
+// E summon combat inherits the final Guardian body after B; do not patch
+// an intermediate clone with assumptions from a different preparation stage.
+ACTION_IF NOT (i2te_guardian) BEGIN
+COPY_EXISTING ~I2TSGUAR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/38_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/38_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/38_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/38_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/39_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/39_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/39_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/39_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/40_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/40_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/40_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/40_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+END
+COPY_EXISTING ~I2TXUKIC.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/41_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/41_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/41_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/41_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2TUSBER.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/42_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/42_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/42_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/42_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/43_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/43_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/43_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/43_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/44_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/44_new.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/44_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/44_new.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Remove Magic protection check input.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2TUSPIT.BCS~ ~override~
+ SET i2t_native_dispatch=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/45_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/45_old.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/45_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/45_new.baf~ ON_MISMATCH SET i2t_native_dispatch=0 END
+ END
+ PATCH_IF i2t_native_dispatch=1 BEGIN
+
+ SET i2tw_variant=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/223_USPITFIE_before.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/223_USPITFIE_after.baf~ ON_MISMATCH SET i2tw_variant=0 END
+  PATCH_IF i2tw_variant=0 BEGIN
+   SET i2tw_verified=1
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/223_USPITFIE_after.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/223_USPITFIE_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+   PATCH_IF i2tw_verified=0 BEGIN
+    SET i2tw_legacy_done=1
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/45_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/45_new.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+    PATCH_IF i2tw_legacy_done=0 BEGIN
+     REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/45_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/45_new.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: audited casting variant differs (223); refusing to overwrite current BCS.~ END
+    END
+   END
+  END
+ SET i2tw_variant=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/224_USPITFIE_before.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/224_USPITFIE_after.baf~ ON_MISMATCH SET i2tw_variant=0 END
+  PATCH_IF i2tw_variant=0 BEGIN
+   SET i2tw_verified=1
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/224_USPITFIE_after.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/224_USPITFIE_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+   PATCH_IF i2tw_verified=0 BEGIN
+    SET i2tw_legacy_done=1
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/46_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/46_new.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+    PATCH_IF i2tw_legacy_done=0 BEGIN
+     REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/46_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/46_new.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: audited casting variant differs (224); refusing to overwrite current BCS.~ END
+    END
+   END
+  END
+ SET i2tw_variant=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/225_USPITFIE_before.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/225_USPITFIE_after.baf~ ON_MISMATCH SET i2tw_variant=0 END
+  PATCH_IF i2tw_variant=0 BEGIN
+   SET i2tw_verified=1
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/225_USPITFIE_after.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/225_USPITFIE_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+   PATCH_IF i2tw_verified=0 BEGIN
+    SET i2tw_legacy_done=1
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/47_new.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/47_new.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+    PATCH_IF i2tw_legacy_done=0 BEGIN
+     REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_target/47_old.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_target/47_new.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: audited casting variant differs (225); refusing to overwrite current BCS.~ END
+    END
+   END
+  END
+
+ END ELSE BEGIN
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2TUSPIT_0_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2TUSPIT_0_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2TUSPIT_0_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2TUSPIT_0_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Pit Fiend Remove Magic guard.~ END
+ END
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2TUSPIT_1_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2TUSPIT_1_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2TUSPIT_1_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2TUSPIT_1_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Pit Fiend Remove Magic guard.~ END
+ END
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2TUSPIT_2_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2TUSPIT_2_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2TUSPIT_2_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_target/I2TUSPIT_2_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Pit Fiend Remove Magic guard.~ END
+ END
+
+ END
+BUT_ONLY_IF_IT_CHANGES

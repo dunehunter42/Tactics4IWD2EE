@@ -1,0 +1,11 @@
+IF
+  LevelInClassGT(Myself,14,CLERIC)
+  !GlobalTimerNotExpired("I2TPA_DivinePre","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_DivinePre","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)
+    ReallyForceSpell(Myself,CLERIC_BLESS)
+    ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
+    ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
+END

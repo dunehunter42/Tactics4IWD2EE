@@ -7,4 +7,5 @@ THEN
         SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
         ReallyForceSpell(Myself,WIZARD_ARMOR)  // Mage Armor
         ReallyForceSpell(Myself,WIZARD_BLUR)
+        IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
 END

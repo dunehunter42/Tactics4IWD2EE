@@ -1,0 +1,16 @@
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  IEex_LuaTrigger("return I2EEP_HaveSpellRES('USPR952')")
+  LevelInClassGT(Myself,16,CLERIC)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SpellRES("USPR952",LastMarkedObject)  // ~Mass Harm~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

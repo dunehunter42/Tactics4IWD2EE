@@ -1,0 +1,26 @@
+// Dedicated to 60JAIGER (Ranger 21); no speculative lower-tier branches.
+IF
+  !CreatureHidden(Myself)
+  !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_STRENGTH)  // Ox's Fortitude
+    ReallyForceSpell(Myself,WIZARD_CATS_GRACE)
+    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
+    Continue()
+END
+
+IF
+  !CreatureHidden(Myself)
+  Allegiance(Myself,ENEMY)
+  See(NearestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_BARKSKIN)
+    ReallyForceSpellRES("USPR354",Myself)  // Flame Shots
+    ReallyForceSpell(Myself,WIZARD_HASTE)
+    Continue()
+END

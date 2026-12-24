@@ -1,0 +1,24 @@
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,EXALTATION)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  HaveSpell(WIZARD_CHAOS)
+  LevelInClassGT(Myself,10,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Chaos_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Chaos_Sync","GLOBAL",35)
+    Spell(LastMarkedObject,WIZARD_CHAOS)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

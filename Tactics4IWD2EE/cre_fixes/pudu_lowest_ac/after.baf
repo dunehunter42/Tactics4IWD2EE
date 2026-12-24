@@ -1,0 +1,27 @@
+IF
+  IEex_LuaTrigger("return I2T_MarkLowestACVisibleEnemy()")
+  See(LastMarkedObject,0)
+  !Range(LastMarkedObject,6,LESS_THAN)
+  HPPercentLT(Myself,75)
+THEN
+  RESPONSE #100
+    EquipRanged()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  IEex_LuaTrigger("return I2T_MarkLowestACVisibleEnemy()")
+  See(LastMarkedObject,0)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END

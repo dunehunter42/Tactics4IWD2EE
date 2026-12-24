@@ -1,0 +1,18 @@
+// #2: permanent Freedom of Movement for normal / HoF Xvim.
+// Copy all mechanical effects and portrait icon from installed SPPR403; omit duration scaling and log text.
+ACTION_FOR_EACH i2txf_item IN ~USCIXVIM~ ~USHFCIXV~ BEGIN
+ COPY_EXISTING ~%i2txf_item%.ITM~ ~override~
+  LPF DELETE_EFFECT INT_VAR check_globals=1 check_headers=0 STR_VAR match_resource=~I2TXFREE~ END
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=288 target=1 timing=2 parameter1=1 parameter2=201 resist_dispel=2 probability1=100 STR_VAR resource=~I2TXFREE~ END
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=288 target=1 timing=2 parameter1=0 parameter2=29 resist_dispel=2 probability1=100 STR_VAR resource=~I2TXFREE~ END
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=261 target=1 timing=2 parameter1=0 parameter2=40 resist_dispel=2 probability1=100 STR_VAR resource=~I2TXFREE~ END
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=261 target=1 timing=2 parameter1=0 parameter2=109 resist_dispel=2 probability1=100 STR_VAR resource=~I2TXFREE~ END
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=261 target=1 timing=2 parameter1=0 parameter2=126 resist_dispel=2 probability1=100 STR_VAR resource=~I2TXFREE~ END
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=261 target=1 timing=2 parameter1=0 parameter2=154 resist_dispel=2 probability1=100 STR_VAR resource=~I2TXFREE~ END
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=261 target=1 timing=2 parameter1=0 parameter2=157 resist_dispel=2 probability1=100 STR_VAR resource=~I2TXFREE~ END
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=261 target=1 timing=2 parameter1=0 parameter2=158 resist_dispel=2 probability1=100 STR_VAR resource=~I2TXFREE~ END
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=261 target=1 timing=2 parameter1=0 parameter2=176 resist_dispel=2 probability1=100 STR_VAR resource=~I2TXFREE~ END
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=261 target=1 timing=2 parameter1=0 parameter2=424 resist_dispel=2 probability1=100 STR_VAR resource=~I2TXFREE~ END
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=142 target=1 timing=2 parameter1=0 parameter2=19 resist_dispel=2 probability1=100 STR_VAR resource=~I2TXFREE~ END
+ BUT_ONLY_IF_IT_CHANGES
+END

@@ -1,0 +1,17 @@
+
+IF
+  LevelInClassGT(Myself,6,CLERIC)
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,4,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_BLESS)
+    ReallyForceSpell(Myself,CLERIC_CHANT)
+    ReallyForceSpell(Myself,CLERIC_STRENGTH_OF_ONE)
+    // Tactics4IWD2EE: merged combat buffs
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+END

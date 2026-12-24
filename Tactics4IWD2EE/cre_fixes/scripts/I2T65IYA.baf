@@ -1,0 +1,2033 @@
+
+IF
+  False()
+  Global("I2TA_65IYACHC_0","LOCALS",1)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+
+IF
+  !TimerActive(21)
+  HPPercentGT(Myself,10)
+THEN
+  RESPONSE #80
+    FloatMessage(Myself,33959)  // ~"I'll eat your soul!"~
+    StartRandomTimer(21,5,10)
+    Continue()
+  RESPONSE #80
+    FloatMessage(Myself,33960)  // ~"Embrace my darkness so you may relish in my minions nipping at your tender flesh!"~
+    StartRandomTimer(21,5,10)
+    Continue()
+  RESPONSE #80
+    FloatMessage(Myself,33961)  // ~"Each cut I dig into you feeds my skin!"~
+    StartRandomTimer(21,5,10)
+    Continue()
+  RESPONSE #60
+    StartRandomTimer(21,5,10)
+    Continue()
+END
+
+IF
+  False()
+  Global("I2TA_65IYACHC_1","LOCALS",1)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+
+IF
+  False()
+  Global("I2TA_65IYACHC_2","LOCALS",1)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  Global("I2T_FrightfulPresence","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("I2T_FrightfulPresence","LOCALS",1)
+    ReallyForceSpellRES("I2TXVFP",Myself)  // ~Frightful Presence~
+    Continue()
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  !GlobalTimerNotExpired("US_Xvim_Ability_Reset","LOCALS")
+  Global("US_Xvim_Ability_Cycle","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",21)
+    SetGlobal("US_Xvim_Ability","LOCALS",2)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",21)
+    SetGlobal("US_Xvim_Ability","LOCALS",4)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",21)
+    SetGlobal("US_Xvim_Ability","LOCALS",7)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  !GlobalTimerNotExpired("US_Xvim_Ability_Reset","LOCALS")
+  Global("US_Xvim_Ability_Cycle","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",14)
+    SetGlobal("US_Xvim_Ability","LOCALS",2)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",14)
+    SetGlobal("US_Xvim_Ability","LOCALS",4)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",14)
+    SetGlobal("US_Xvim_Ability","LOCALS",7)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",21)
+    SetGlobal("US_Xvim_Ability","LOCALS",10)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  !GlobalTimerNotExpired("US_Xvim_Ability_Reset","LOCALS")
+  Global("US_Xvim_Ability_Cycle","LOCALS",1)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",21)
+    SetGlobal("US_Xvim_Ability","LOCALS",1)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",21)
+    SetGlobal("US_Xvim_Ability","LOCALS",3)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",21)
+    SetGlobal("US_Xvim_Ability","LOCALS",11)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  !GlobalTimerNotExpired("US_Xvim_Ability_Reset","LOCALS")
+  Global("US_Xvim_Ability_Cycle","LOCALS",1)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",14)
+    SetGlobal("US_Xvim_Ability","LOCALS",1)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",14)
+    SetGlobal("US_Xvim_Ability","LOCALS",3)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",14)
+    SetGlobal("US_Xvim_Ability","LOCALS",11)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  Or(2)
+    !CheckSpellState(Myself,I2T_SOULEATING_WEAPON)
+    !IEex_LuaTrigger("return I2T_DivineShieldActive(IEex_Lua_ActorID)")
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  !GlobalTimerNotExpired("US_Xvim_Ability_Reset","LOCALS")
+  Global("US_Xvim_Ability_Cycle","LOCALS",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",21)
+    SetGlobal("US_Xvim_Ability","LOCALS",12)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",21)
+    SetGlobal("US_Xvim_Ability","LOCALS",13)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  Or(2)
+    !CheckSpellState(Myself,I2T_SOULEATING_WEAPON)
+    !IEex_LuaTrigger("return I2T_DivineShieldActive(IEex_Lua_ActorID)")
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  !GlobalTimerNotExpired("US_Xvim_Ability_Reset","LOCALS")
+  Global("US_Xvim_Ability_Cycle","LOCALS",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",14)
+    SetGlobal("US_Xvim_Ability","LOCALS",12)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",14)
+    SetGlobal("US_Xvim_Ability","LOCALS",13)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  !CheckSpellState(Myself,I2T_SOULEATING_WEAPON)
+  IEex_LuaTrigger("return I2T_DivineShieldActive(IEex_Lua_ActorID)")
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  !GlobalTimerNotExpired("US_Xvim_Ability_Reset","LOCALS")
+  Global("US_Xvim_Ability_Cycle","LOCALS",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",21)
+    SetGlobal("US_Xvim_Ability","LOCALS",12)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  !CheckSpellState(Myself,I2T_SOULEATING_WEAPON)
+  IEex_LuaTrigger("return I2T_DivineShieldActive(IEex_Lua_ActorID)")
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  !GlobalTimerNotExpired("US_Xvim_Ability_Reset","LOCALS")
+  Global("US_Xvim_Ability_Cycle","LOCALS",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",14)
+    SetGlobal("US_Xvim_Ability","LOCALS",12)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  CheckSpellState(Myself,I2T_SOULEATING_WEAPON)
+  !IEex_LuaTrigger("return I2T_DivineShieldActive(IEex_Lua_ActorID)")
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  !GlobalTimerNotExpired("US_Xvim_Ability_Reset","LOCALS")
+  Global("US_Xvim_Ability_Cycle","LOCALS",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",21)
+    SetGlobal("US_Xvim_Ability","LOCALS",13)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  CheckSpellState(Myself,I2T_SOULEATING_WEAPON)
+  !IEex_LuaTrigger("return I2T_DivineShieldActive(IEex_Lua_ActorID)")
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  !GlobalTimerNotExpired("US_Xvim_Ability_Reset","LOCALS")
+  Global("US_Xvim_Ability_Cycle","LOCALS",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",14)
+    SetGlobal("US_Xvim_Ability","LOCALS",13)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+END
+
+IF
+  CheckSpellState(Myself,I2T_SOULEATING_WEAPON)
+  IEex_LuaTrigger("return I2T_DivineShieldActive(IEex_Lua_ActorID)")
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  !GlobalTimerNotExpired("US_Xvim_Ability_Reset","LOCALS")
+  Global("US_Xvim_Ability_Cycle","LOCALS",2)
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+    Continue()
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  !GlobalTimerNotExpired("US_Xvim_Ability_Reset","LOCALS")
+  Global("US_Xvim_Ability_Cycle","LOCALS",3)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",21)
+    SetGlobal("US_Xvim_Ability","LOCALS",5)
+    SetGlobal("US_Xvim_Ability_Cycle","LOCALS",0)
+    Continue()
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",21)
+    SetGlobal("US_Xvim_Ability","LOCALS",6)
+    SetGlobal("US_Xvim_Ability_Cycle","LOCALS",0)
+    Continue()
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  !GlobalTimerNotExpired("US_Xvim_Ability_Reset","LOCALS")
+  Global("US_Xvim_Ability_Cycle","LOCALS",3)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",14)
+    SetGlobal("US_Xvim_Ability","LOCALS",5)
+    SetGlobal("US_Xvim_Ability_Cycle","LOCALS",0)
+    Continue()
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",14)
+    SetGlobal("US_Xvim_Ability","LOCALS",6)
+    SetGlobal("US_Xvim_Ability_Cycle","LOCALS",0)
+    Continue()
+END
+
+IF
+  False()
+  IsHeartOfFuryModeOn()
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  !GlobalTimerNotExpired("US_Xvim_Ability_Reset","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",14)
+    SetGlobal("US_Xvim_Ability","LOCALS",1)
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",14)
+    SetGlobal("US_Xvim_Ability","LOCALS",2)
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",14)
+    SetGlobal("US_Xvim_Ability","LOCALS",3)
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",14)
+    SetGlobal("US_Xvim_Ability","LOCALS",4)
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",21)
+    SetGlobal("US_Xvim_Ability","LOCALS",5)
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",21)
+    SetGlobal("US_Xvim_Ability","LOCALS",6)
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",14)
+    SetGlobal("US_Xvim_Ability","LOCALS",7)
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",21)
+    SetGlobal("US_Xvim_Ability","LOCALS",10)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  !StateCheck(Myself,STATE_HASTED)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Improved_Haste","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Improved_Haste","GLOBAL",35)
+    SpellNoDecRES("I2TXBF01",Myself)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  !CheckSpellState(Myself,IMPROVED_HASTE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Improved_Haste","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Improved_Haste","GLOBAL",35)
+    SpellNoDecRES("I2TXBF02",Myself)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !CheckSpellState(Myself,DRAW_UPON_HOLY_MIGHT)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Holy_Might","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Holy_Might","LOCALS",35)
+    SpellNoDecRES("I2TXBF04",Myself)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !IEex_LuaTrigger("return I2T_HasTrueSeeing()")
+  Or(2)
+    CheckSpellState(LastMarkedObject,MIRROR_IMAGE)
+    StateCheck(LastMarkedObject,STATE_IMPROVEDINVISIBILITY)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_TrueSeeing","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_TrueSeeing","LOCALS",35)
+    SpellNoDecRES("I2TXBF03",Myself)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  !IEex_LuaTrigger("return I2T_HasTrueSeeing()")
+  Or(2)
+    CheckSpellState(LastMarkedObject,MIRROR_IMAGE)
+    StateCheck(LastMarkedObject,STATE_IMPROVEDINVISIBILITY)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_TrueSeeing","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_TrueSeeing","LOCALS",35)
+    SpellNoDecRES("I2TXBF03",Myself)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  !IEex_LuaTrigger("return I2T_HasTrueSeeing()")
+  Or(2)
+    CheckSpellState(LastMarkedObject,MIRROR_IMAGE)
+    StateCheck(LastMarkedObject,STATE_IMPROVEDINVISIBILITY)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_TrueSeeing","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_TrueSeeing","LOCALS",35)
+    SpellNoDecRES("I2TXBF03",Myself)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  !IEex_LuaTrigger("return I2T_HasTrueSeeing()")
+  Or(2)
+    CheckSpellState(LastMarkedObject,MIRROR_IMAGE)
+    StateCheck(LastMarkedObject,STATE_IMPROVEDINVISIBILITY)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_TrueSeeing","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_TrueSeeing","LOCALS",35)
+    SpellNoDecRES("I2TXBF03",Myself)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  !IEex_LuaTrigger("return I2T_HasTrueSeeing()")
+  Or(2)
+    CheckSpellState(LastMarkedObject,MIRROR_IMAGE)
+    StateCheck(LastMarkedObject,STATE_IMPROVEDINVISIBILITY)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_TrueSeeing","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_TrueSeeing","LOCALS",35)
+    SpellNoDecRES("I2TXBF03",Myself)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  !IEex_LuaTrigger("return I2T_HasTrueSeeing()")
+  Or(2)
+    CheckSpellState(LastMarkedObject,MIRROR_IMAGE)
+    StateCheck(LastMarkedObject,STATE_IMPROVEDINVISIBILITY)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_TrueSeeing","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_TrueSeeing","LOCALS",35)
+    SpellNoDecRES("I2TXBF03",Myself)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  CheckSpellState(LastMarkedObject,I2EEP_ANY_PROTECTION)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",28)
+    SpellNoDecRES("I2PW352",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  CheckSpellState(LastMarkedObject,I2EEP_ANY_PROTECTION)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",21)
+    SpellNoDecRES("I2PW352",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(SecondNearestEnemyOf(Myself),0)
+  CheckSpellState(LastMarkedObject,I2EEP_ANY_PROTECTION)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",28)
+    SpellNoDecRES("I2PW352",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(SecondNearestEnemyOf(Myself),0)
+  CheckSpellState(LastMarkedObject,I2EEP_ANY_PROTECTION)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",21)
+    SpellNoDecRES("I2PW352",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(ThirdNearestEnemyOf(Myself),0)
+  CheckSpellState(LastMarkedObject,I2EEP_ANY_PROTECTION)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",28)
+    SpellNoDecRES("I2PW352",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(ThirdNearestEnemyOf(Myself),0)
+  CheckSpellState(LastMarkedObject,I2EEP_ANY_PROTECTION)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",21)
+    SpellNoDecRES("I2PW352",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(FourthNearestEnemyOf(Myself),0)
+  CheckSpellState(LastMarkedObject,I2EEP_ANY_PROTECTION)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",28)
+    SpellNoDecRES("I2PW352",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(FourthNearestEnemyOf(Myself),0)
+  CheckSpellState(LastMarkedObject,I2EEP_ANY_PROTECTION)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",21)
+    SpellNoDecRES("I2PW352",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(FifthNearestEnemyOf(Myself),0)
+  CheckSpellState(LastMarkedObject,I2EEP_ANY_PROTECTION)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",28)
+    SpellNoDecRES("I2PW352",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(FifthNearestEnemyOf(Myself),0)
+  CheckSpellState(LastMarkedObject,I2EEP_ANY_PROTECTION)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",21)
+    SpellNoDecRES("I2PW352",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(SixthNearestEnemyOf(Myself),0)
+  CheckSpellState(LastMarkedObject,I2EEP_ANY_PROTECTION)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",28)
+    SpellNoDecRES("I2PW352",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(SixthNearestEnemyOf(Myself),0)
+  CheckSpellState(LastMarkedObject,I2EEP_ANY_PROTECTION)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",21)
+    SpellNoDecRES("I2PW352",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,NEGATIVE_ENERGY_PROTECTION)
+  Global("US_Xvim_Ability","LOCALS",7)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES009",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,NEGATIVE_ENERGY_PROTECTION)
+  Global("US_Xvim_Ability","LOCALS",7)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES009",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,NEGATIVE_ENERGY_PROTECTION)
+  Global("US_Xvim_Ability","LOCALS",7)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES009",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,NEGATIVE_ENERGY_PROTECTION)
+  Global("US_Xvim_Ability","LOCALS",7)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES009",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,NEGATIVE_ENERGY_PROTECTION)
+  Global("US_Xvim_Ability","LOCALS",7)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES009",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,NEGATIVE_ENERGY_PROTECTION)
+  Global("US_Xvim_Ability","LOCALS",7)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES009",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FarthestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,80,RESISTCOLD)
+  Global("US_Xvim_Ability","LOCALS",2)
+  IsHeartOfFuryModeOn()
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES013",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,80,RESISTCOLD)
+  Global("US_Xvim_Ability","LOCALS",2)
+  IsHeartOfFuryModeOn()
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES013",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,80,RESISTCOLD)
+  Global("US_Xvim_Ability","LOCALS",2)
+  IsHeartOfFuryModeOn()
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES013",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,80,RESISTCOLD)
+  Global("US_Xvim_Ability","LOCALS",2)
+  IsHeartOfFuryModeOn()
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES013",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FarthestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,60,RESISTCOLD)
+  Global("US_Xvim_Ability","LOCALS",2)
+  !IsHeartOfFuryModeOn()
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES005",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,60,RESISTCOLD)
+  Global("US_Xvim_Ability","LOCALS",2)
+  !IsHeartOfFuryModeOn()
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES005",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,60,RESISTCOLD)
+  Global("US_Xvim_Ability","LOCALS",2)
+  !IsHeartOfFuryModeOn()
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES005",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,60,RESISTCOLD)
+  Global("US_Xvim_Ability","LOCALS",2)
+  !IsHeartOfFuryModeOn()
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES005",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,20,RESISTACID)
+  Global("US_Xvim_Ability","LOCALS",4)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES008",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,20,RESISTACID)
+  Global("US_Xvim_Ability","LOCALS",4)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES008",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,20,RESISTACID)
+  Global("US_Xvim_Ability","LOCALS",4)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES008",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  Global("US_Xvim_Ability","LOCALS",10)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES007",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  Global("US_Xvim_Ability","LOCALS",10)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES007",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  Global("US_Xvim_Ability","LOCALS",10)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES007",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  Global("US_Xvim_Ability","LOCALS",10)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES007",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  Global("US_Xvim_Ability","LOCALS",10)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES007",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  Global("US_Xvim_Ability","LOCALS",10)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES007",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,80,MAGICDAMAGERESISTANCE)
+  Global("US_Xvim_Ability","LOCALS",1)
+  IsHeartOfFuryModeOn()
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES002",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,80,MAGICDAMAGERESISTANCE)
+  Global("US_Xvim_Ability","LOCALS",1)
+  IsHeartOfFuryModeOn()
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES002",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,80,MAGICDAMAGERESISTANCE)
+  Global("US_Xvim_Ability","LOCALS",1)
+  IsHeartOfFuryModeOn()
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES002",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,80,MAGICDAMAGERESISTANCE)
+  Global("US_Xvim_Ability","LOCALS",1)
+  IsHeartOfFuryModeOn()
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES002",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,80,MAGICDAMAGERESISTANCE)
+  Global("US_Xvim_Ability","LOCALS",1)
+  IsHeartOfFuryModeOn()
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES002",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,80,MAGICDAMAGERESISTANCE)
+  Global("US_Xvim_Ability","LOCALS",1)
+  IsHeartOfFuryModeOn()
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES002",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,80,MAGICDAMAGERESISTANCE)
+  Global("US_Xvim_Ability","LOCALS",1)
+  !IsHeartOfFuryModeOn()
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES001",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,80,MAGICDAMAGERESISTANCE)
+  Global("US_Xvim_Ability","LOCALS",1)
+  !IsHeartOfFuryModeOn()
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES001",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,80,MAGICDAMAGERESISTANCE)
+  Global("US_Xvim_Ability","LOCALS",1)
+  !IsHeartOfFuryModeOn()
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES001",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,80,MAGICDAMAGERESISTANCE)
+  Global("US_Xvim_Ability","LOCALS",1)
+  !IsHeartOfFuryModeOn()
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES001",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,80,MAGICDAMAGERESISTANCE)
+  Global("US_Xvim_Ability","LOCALS",1)
+  !IsHeartOfFuryModeOn()
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES001",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,80,MAGICDAMAGERESISTANCE)
+  Global("US_Xvim_Ability","LOCALS",1)
+  !IsHeartOfFuryModeOn()
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES001",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  Global("US_Xvim_Ability","LOCALS",11)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("I2TDVBLS",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  Global("US_Xvim_Ability","LOCALS",11)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("I2TDVBLS",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  Global("US_Xvim_Ability","LOCALS",11)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("I2TDVBLS",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  Global("US_Xvim_Ability","LOCALS",11)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("I2TDVBLS",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  Global("US_Xvim_Ability","LOCALS",11)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("I2TDVBLS",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  Global("US_Xvim_Ability","LOCALS",11)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("I2TDVBLS",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  Global("US_Xvim_Ability","LOCALS",3)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES006",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  Global("US_Xvim_Ability","LOCALS",3)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES006",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  Global("US_Xvim_Ability","LOCALS",3)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES006",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  Global("US_Xvim_Ability","LOCALS",3)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES006",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  Global("US_Xvim_Ability","LOCALS",3)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES006",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  Global("US_Xvim_Ability","LOCALS",3)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES006",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  Global("US_Xvim_Ability","LOCALS",12)
+  !CheckSpellState(Myself,I2T_SOULEATING_WEAPON)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES015",Myself)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  Global("US_Xvim_Ability","LOCALS",13)
+  !IEex_LuaTrigger("return I2T_DivineShieldActive(IEex_Lua_ActorID)")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("I2TDVSHD",Myself)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  Global("US_Xvim_Ability","LOCALS",5)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USMS002",Myself)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  Global("US_Xvim_Ability","LOCALS",6)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USMS003",Myself)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,8,LESS_THAN)
+  !Alignment(LastMarkedObject,MASK_EVIL)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Blasphemy","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Blasphemy","GLOBAL",35)
+    SpellNoDec(Myself,CLERIC_UNHOLY_WORD)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,8,LESS_THAN)
+  !Alignment(LastMarkedObject,MASK_EVIL)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Blasphemy","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Blasphemy","GLOBAL",35)
+    SpellNoDec(Myself,CLERIC_UNHOLY_WORD)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,8,LESS_THAN)
+  !Alignment(LastMarkedObject,MASK_EVIL)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Blasphemy","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Blasphemy","GLOBAL",35)
+    SpellNoDec(Myself,CLERIC_UNHOLY_WORD)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  StateCheck(LastMarkedObject,STATE_SUMMONED_CREATURE)
+  !GlobalTimerNotExpired("US_Banishment","LOCALS")
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Banishment","LOCALS",28)
+    SpellNoDec(LastMarkedObject,WIZARD_BANISHMENT)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  StateCheck(LastMarkedObject,STATE_SUMMONED_CREATURE)
+  !GlobalTimerNotExpired("US_Banishment","LOCALS")
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Banishment","LOCALS",28)
+    SpellNoDec(LastMarkedObject,WIZARD_BANISHMENT)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  StateCheck(LastMarkedObject,STATE_SUMMONED_CREATURE)
+  !GlobalTimerNotExpired("US_Banishment","LOCALS")
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Banishment","LOCALS",28)
+    SpellNoDec(LastMarkedObject,WIZARD_BANISHMENT)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  StateCheck(LastMarkedObject,STATE_SUMMONED_CREATURE)
+  !GlobalTimerNotExpired("US_Banishment","LOCALS")
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Banishment","LOCALS",28)
+    SpellNoDec(LastMarkedObject,WIZARD_BANISHMENT)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  StateCheck(LastMarkedObject,STATE_SUMMONED_CREATURE)
+  !GlobalTimerNotExpired("US_Banishment","LOCALS")
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Banishment","LOCALS",28)
+    SpellNoDec(LastMarkedObject,WIZARD_BANISHMENT)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  StateCheck(LastMarkedObject,STATE_SUMMONED_CREATURE)
+  !GlobalTimerNotExpired("US_Banishment","LOCALS")
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Banishment","LOCALS",28)
+    SpellNoDec(LastMarkedObject,WIZARD_BANISHMENT)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !GlobalTimerNotExpired("US_Xvim_Domain_9","LOCALS")
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_9","LOCALS",70)
+    SpellNoDecRES("USIP952",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !GlobalTimerNotExpired("US_Xvim_Domain_9","LOCALS")
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_9","LOCALS",70)
+    SpellNoDecRES("USIP952",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !GlobalTimerNotExpired("US_Xvim_Domain_9","LOCALS")
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_9","LOCALS",70)
+    SpellNoDecRES("USIP952",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("US_Xvim_Domain_6","LOCALS")
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_6","LOCALS",42)
+    SpellNoDecRES("USIW605",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),6,LESS_THAN)
+  Alignment(LastSeenBy(Myself),MASK_GOOD)
+  CheckStatLT(LastSeenBy(Myself),25,RESISTACID)
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  LevelInClassGT(Myself,1,PALADIN)
+  !GlobalTimerNotExpired("US_Smite_Good","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Smite_Good","LOCALS",21)
+    SpellNoDecRES("USMS013",Myself)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+    Continue()
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),6,LESS_THAN)
+  Alignment(LastSeenBy(Myself),MASK_GOOD)
+  CheckStatLT(LastSeenBy(Myself),25,RESISTACID)
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  LevelInClassGT(Myself,1,PALADIN)
+  !GlobalTimerNotExpired("US_Smite_Good","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Smite_Good","LOCALS",21)
+    SpellNoDecRES("USMS013",Myself)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+    Continue()
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),6,LESS_THAN)
+  Alignment(LastSeenBy(Myself),MASK_GOOD)
+  CheckStatLT(LastSeenBy(Myself),25,RESISTACID)
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  LevelInClassGT(Myself,1,PALADIN)
+  !GlobalTimerNotExpired("US_Smite_Good","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Smite_Good","LOCALS",21)
+    SpellNoDecRES("USMS013",Myself)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+    Continue()
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("US_Xvim_Domain_6","LOCALS")
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_6","LOCALS",42)
+    SpellNoDecRES("USIW605",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("US_Xvim_Domain_6","LOCALS")
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_6","LOCALS",42)
+    SpellNoDecRES("USIW605",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  !IEex_LuaTrigger("return I2T_CanReachMeleeTarget()")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",21)
+    SetGlobal("US_Xvim_Ability","LOCALS",1)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",21)
+    SetGlobal("US_Xvim_Ability","LOCALS",11)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  !IEex_LuaTrigger("return I2T_CanReachMeleeTarget()")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",14)
+    SetGlobal("US_Xvim_Ability","LOCALS",1)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+  RESPONSE #100
+    SetGlobalTimer("US_Xvim_Ability_Reset","LOCALS",14)
+    SetGlobal("US_Xvim_Ability","LOCALS",11)
+    IncrementGlobal("US_Xvim_Ability_Cycle","LOCALS",1)
+END
+
+IF
+  IEex_LuaTrigger("return I2T_MarkLowestACVisibleEnemy()")
+  See(LastMarkedObject,0)
+  !Range(LastMarkedObject,6,LESS_THAN)
+THEN
+  RESPONSE #100
+    ReallyForceSpellRES("USMS001",LastMarkedObject)  // ~Teleport Without Error~
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !Range(LastMarkedObject,6,LESS_THAN)
+THEN
+  RESPONSE #100
+    ReallyForceSpellRES("USMS001",LastMarkedObject)  // ~Teleport Without Error~
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  IEex_LuaTrigger("return I2T_MarkLowestACVisibleEnemy()")
+  See(LastMarkedObject,0)
+  Range(LastMarkedObject,6,LESS_THAN)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,LESS_THAN)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+

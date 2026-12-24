@@ -1,0 +1,6 @@
+// Dragon copies are compiled by wing_buffet.tpa; patch the shared Chimera in place.
+COPY_EXISTING ~I2T00CHI.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/scripts/chimera_pounce_before.baf~
+                    ~Tactics4IWD2EE/cre_fixes/scripts/chimera_pounce_after.baf~
+    ON_MISMATCH PATCH_FAIL ~00CHIMRA Pounce block differs from the audited script.~ END
+BUT_ONLY_IF_IT_CHANGES

@@ -1,0 +1,22 @@
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/teleport_field_sr.lua~ ~override/I2P_TeleportFieldSR.lua~
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~-- I2PTF: preserve the field's original spell-penetration bonus.~) < 0 BEGIN
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~lingeringAOEList\[areaRES .. aoeRES .. constantID\] = {visualEffectIndex, aoeRES, thesavingthrow, theinternalFlags, thesourceID, thesourceX, thesourceY, thetargetX, thetargetY, thecasterlvl}~) < 0 BEGIN
+      PATCH_FAIL ~Expected lingering-area metadata layout was not found.~
+    END
+    REPLACE_TEXTUALLY CASE_SENSITIVE
+      ~\["resource"\] = aoeRES,~
+      ~["resource"] = aoeRES,
+["spell_penetration"] = aoeRES == "USWI451D" and IEex_ReadDword(effectData + 0xC8) or 0,~
+    REPLACE_TEXTUALLY CASE_SENSITIVE
+      ~lingeringAOEList\[areaRES .. aoeRES .. constantID\] = {visualEffectIndex, aoeRES, thesavingthrow, theinternalFlags, thesourceID, thesourceX, thesourceY, thetargetX, thetargetY, thecasterlvl}~
+      ~-- I2PTF: preserve the field's original spell-penetration bonus.
+					lingeringAOEList[areaRES .. aoeRES .. constantID] = {visualEffectIndex, aoeRES, thesavingthrow, theinternalFlags, thesourceID, thesourceX, thesourceY, thetargetX, thetargetY, thecasterlvl, IEex_ReadDword(eData + 0xCC)}~
+    REPLACE_TEXTUALLY CASE_SENSITIVE
+      ~\["casterlvl"\] = v\[10\],~
+      ~["casterlvl"] = v[10],
+["spell_penetration"] = v[2] == "USWI451D" and v[11] or 0,~
+  END
+BUT_ONLY_IF_IT_CHANGES
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2P_TeleportFieldSR.lua")~ UNLESS ~I2P_TeleportFieldSR.lua~
+

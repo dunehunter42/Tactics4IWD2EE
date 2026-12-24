@@ -1,0 +1,12 @@
+// Restore this dependency without rewriting any existing shared-loader byte.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T_EquippedSpellWeapon.lua~ AND FILE_EXISTS_IN_GAME ~I2T_WeaponSpellItems.lua~ BEGIN
+ COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2T_EquippedSpellWeapon.lua~)<0 BEGIN
+   SET i2tew_eof=BUFFER_LENGTH
+   INSERT_BYTES i2tew_eof 48
+   WRITE_ASCII i2tew_eof ~
+dofile("override/I2T_EquippedSpellWeapon.lua")
+~
+  END
+ BUT_ONLY_IF_IT_CHANGES
+END

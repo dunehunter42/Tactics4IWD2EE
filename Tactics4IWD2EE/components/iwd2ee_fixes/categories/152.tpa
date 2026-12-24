@@ -1,0 +1,8 @@
+// Former optional component #122
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/charmed_party_ai.tpa~
+// Former optional component #134
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/force_spell_signed_time.tpa~
+// Former optional component #139
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/farthest_enemy.tpa~
+// Former optional component #144
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/kai_state_alias.tpa~

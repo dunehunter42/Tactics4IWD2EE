@@ -1,0 +1,15 @@
+IF
+  !IsHeartOfFuryModeOn()
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T65IYA')")
+  See(NearestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+    ReallyForceSpell(Myself,WIZARD_SEE_INVISIBILITY)
+    ReallyForceSpell(Myself,CLERIC_DRAW_UPON_HOLY_MIGHT)
+    ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+    ReallyForceSpellRES("USPR853",Myself)  // ~Unholy Aura~
+    ReallyForceSpell(Myself,WIZARD_AEGIS)
+END

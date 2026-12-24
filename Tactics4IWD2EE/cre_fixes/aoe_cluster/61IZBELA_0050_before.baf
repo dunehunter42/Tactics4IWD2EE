@@ -1,0 +1,24 @@
+IF
+  See(FarthestEnemyOf(Myself),0)
+  Or(2)
+    !Range(LastMarkedObject,7,LESS_THAN)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+  CheckStatLT(LastMarkedObject,7,RESISTPOISON)
+  !General(LastMarkedObject,UNDEAD)
+  LevelInClassGT(Myself,9,SORCERER)
+  LevelInClassLT(Myself,22,SORCERER)
+  !Global("US_Sorcerer_Level_5","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cloudkill","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_5","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Cloudkill","LOCALS",70)
+    SpellNoDec(LastMarkedObject,WIZARD_CLOUDKILL)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

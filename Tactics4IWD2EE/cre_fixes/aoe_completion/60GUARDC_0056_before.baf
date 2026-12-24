@@ -1,0 +1,26 @@
+IF
+  False()
+  See(NearestEnemyOf(Myself),0)
+  General(LastMarkedObject,HUMANOID)
+  !StateCheck(LastMarkedObject,STATE_PANIC)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !CheckSpellState(LastMarkedObject,FREE_ACTION)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  LevelInClassGT(Myself,5,SORCERER)
+  !Global("US_Sorcerer_Level_3","LOCALS",0)
+  !GlobalTimerNotExpired("US_Hold_Person","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Hold_Person","LOCALS",28)
+    SpellNoDec(LastMarkedObject,WIZARD_HOLD_PERSON)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

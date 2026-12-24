@@ -1,0 +1,56 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,5,LESS_THAN)
+  CheckStatLT(LastMarkedObject,30,RESISTFIRE)
+  Allegiance(Myself,ENEMY)
+  LevelGT(Myself,27)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Fireball","LOCALS")
+  IEex_LuaTrigger("return I2T_AlliesInRangeAtMost(6,2)")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Fireball","LOCALS",24)
+    SpellNoDec(Myself,WIZARD_SUNFIRE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,5,LESS_THAN)
+  CheckStatLT(LastMarkedObject,30,RESISTFIRE)
+  Allegiance(Myself,ENEMY)
+  LevelGT(Myself,27)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Fireball","LOCALS")
+  IEex_LuaTrigger("return I2T_AlliesInRangeAtMost(6,2)")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Fireball","LOCALS",24)
+    SpellNoDec(Myself,WIZARD_SUNFIRE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,5,LESS_THAN)
+  CheckStatLT(LastMarkedObject,30,RESISTFIRE)
+  Allegiance(Myself,ENEMY)
+  LevelGT(Myself,27)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Fireball","LOCALS")
+  IEex_LuaTrigger("return I2T_AlliesInRangeAtMost(6,2)")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Fireball","LOCALS",24)
+    SpellNoDec(Myself,WIZARD_SUNFIRE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

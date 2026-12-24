@@ -1,0 +1,222 @@
+COPY ~Tactics4IWD2EE/cre_fixes/I2PCOMEN.BAM~ ~override/I2PCOMEN.BAM~
+// Private tentacle swing BAM (native Entangle vine art).
+COPY ~Tactics4IWD2EE/cre_fixes/I2PVINE.BAM~ ~override/I2PVINE.BAM~
+// Elder Brain (53ELDERB): creature stats and a private Ultrablast variant.
+COPY_EXISTING ~SPIN219.SPL~ ~override/SPIN219D.SPL~
+  READ_LONG 0x64 i2p_eb_headers
+  READ_SHORT 0x68 i2p_eb_header_count
+  READ_LONG 0x6a i2p_eb_fx
+  PATCH_IF i2p_eb_header_count != 2 BEGIN
+    PATCH_FAIL ~Elder Brain: expected two Ultrablast level headers.~
+  END
+  FOR (i2p_eb_h = 0; i2p_eb_h < 2; ++i2p_eb_h) BEGIN
+    SET i2p_eb_header = i2p_eb_headers + i2p_eb_h * 0x28
+    READ_SHORT (i2p_eb_header + 0x1e) i2p_eb_count
+    READ_SHORT (i2p_eb_header + 0x20) i2p_eb_first
+    SET i2p_eb_save_count = 0
+    FOR (i2p_eb_j = i2p_eb_first; i2p_eb_j < i2p_eb_first + i2p_eb_count; ++i2p_eb_j) BEGIN
+      SET i2p_eb_e = i2p_eb_fx + i2p_eb_j * 0x30
+      READ_SHORT i2p_eb_e i2p_eb_opcode
+      READ_LONG (i2p_eb_e + 0x24) i2p_eb_save
+      PATCH_IF (i2p_eb_opcode = 45 OR i2p_eb_opcode = 233 OR i2p_eb_opcode = 500) AND i2p_eb_save != 0 BEGIN
+        PATCH_IF i2p_eb_h = 0 BEGIN WRITE_LONG (i2p_eb_e + 0x28) 22 END
+        ELSE BEGIN WRITE_LONG (i2p_eb_e + 0x28) 34 END
+        SET i2p_eb_save_count += 1
+      END
+    END
+    PATCH_IF i2p_eb_save_count != 3 BEGIN PATCH_FAIL ~Unexpected Ultrablast save effect count.~ END
+  END
+
+// Reuse target-side native Grapple effects, without reserving the caster's hands.
+COPY_EXISTING ~USGRAPPD.SPL~ ~override/I2PEBGRP.SPL~
+  READ_LONG 0x6a i2p_eb_grapple_fx
+  FOR (i2p_eb_grapple_e = i2p_eb_grapple_fx; i2p_eb_grapple_e + 0x30 <= SOURCE_SIZE; i2p_eb_grapple_e += 0x30) BEGIN
+    READ_ASCII (i2p_eb_grapple_e + 0x14) i2p_eb_grapple_res (8) NULL
+    PATCH_IF ~%i2p_eb_grapple_res%~ STRING_EQUAL_CASE ~MEGRAPP2~ BEGIN
+      WRITE_ASCII (i2p_eb_grapple_e + 0x14) ~I2PEBGR2~ #8
+    END
+  END
+
+OUTER_SET i2p_eb_devour_strref = RESOLVE_STR_REF (~Intelligence Drained by Elder Brain (Brain Devour)~)
+COPY ~Tactics4IWD2EE/cre_fixes/elder_brain.lua~ ~override/I2P_ElderBrain.lua~
+  EVALUATE_BUFFER
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2P_ElderBrain.lua")~
+  UNLESS ~dofile("override/I2P_ElderBrain.lua")~
+COPY ~Tactics4IWD2EE/cre_fixes/elder_brain_grapple_patch.lua~ ~override/I2P_EB_Grapple_Patch.lua~
+APPEND ~IEex_Creature_Patch.lua~ ~dofile("override/I2P_EB_Grapple_Patch.lua")~
+  UNLESS ~dofile("override/I2P_EB_Grapple_Patch.lua")~
+
+COPY_EXISTING ~53ELDERB.CRE~ ~override~
+  WRITE_BYTE 0x50 9 // Preserve native mage BAB.
+  WRITE_BYTE 0x51 2 // Two main-hand attacks; dual wield supplies two off-hand attacks.
+  WRITE_SHORT 0x46 30 // Armor Class.
+  WRITE_BYTE 0x266 13 // Strength.
+  WRITE_BYTE 0x268 25 // Wisdom, not Will save.
+  WRITE_BYTE 0x269 13 // Dexterity.
+  WRITE_BYTE 0x26a 38 // Constitution.
+  WRITE_BYTE 0x26b 28 // Charisma.
+  WRITE_BYTE 0x5c 15 // Slashing resistance.
+  WRITE_BYTE 0x5d 15 // Crushing resistance.
+  WRITE_BYTE 0x5e 15 // Piercing resistance.
+  WRITE_BYTE 0x5f 15 // Missile resistance.
+  READ_BYTE 0x33 i2p_eb_fx_version
+  READ_LONG 0x61e i2p_eb_fx_offset
+  READ_LONG 0x622 i2p_eb_fx_count
+  PATCH_IF i2p_eb_fx_version != 1 OR i2p_eb_fx_offset + i2p_eb_fx_count * 0x108 != SOURCE_SIZE BEGIN
+    PATCH_FAIL ~Elder Brain: unsupported CRE effect layout.~
+  END
+  SET i2p_eb_regen_count = 0
+  FOR (i2p_eb_i = 0; i2p_eb_i < i2p_eb_fx_count; ++i2p_eb_i) BEGIN
+    READ_ASCII (i2p_eb_fx_offset + i2p_eb_i * 0x108 + 0x8c) i2p_eb_parent (8) NULL
+    PATCH_IF ~%i2p_eb_parent%~ STRING_EQUAL_CASE ~I2PEBREG~ BEGIN SET i2p_eb_regen_count += 1 END
+  END
+  PATCH_IF i2p_eb_regen_count = 0 BEGIN
+    SET i2p_eb_e = SOURCE_SIZE
+    INSERT_BYTES i2p_eb_e 0x108
+    WRITE_ASCII i2p_eb_e ~EFF V2.0~ #8
+    WRITE_LONG (i2p_eb_e + 0x08) 98
+    WRITE_LONG (i2p_eb_e + 0x0c) 2
+    WRITE_LONG (i2p_eb_e + 0x14) 10
+    WRITE_LONG (i2p_eb_e + 0x18) 4
+    WRITE_LONG (i2p_eb_e + 0x1c) 9
+    WRITE_LONG (i2p_eb_e + 0x20) 6
+    WRITE_SHORT (i2p_eb_e + 0x24) 100
+    WRITE_ASCII (i2p_eb_e + 0x8c) ~I2PEBREG~ #8
+    WRITE_LONG (i2p_eb_e + 0x78) 0xffffffff
+    WRITE_LONG (i2p_eb_e + 0x7c) 0xffffffff
+    WRITE_LONG (i2p_eb_e + 0x80) 0xffffffff
+    WRITE_LONG 0x622 (i2p_eb_fx_count + 1)
+  END ELSE PATCH_IF i2p_eb_regen_count != 1 BEGIN
+    PATCH_FAIL ~Elder Brain: conflicting regeneration effects.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+// The equipped USCIHFEB alias already supplies opcode 193 in both normal/HoF modes.
+COPY_EXISTING ~I2T53ELD.BCS~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY EXACT_MATCH ~ForceSpell(LastSeenBy(Myself),INNATE_ULTRABLAST)~
+      ~ForceSpellRES("SPIN219D",LastSeenBy(Myself))~
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+// Natural tentacle: the generic creature weapon carries no mind-flayer debuff.
+COPY_EXISTING ~00SWDS01.ITM~ ~override/I2PEBTEN.ITM~
+  SAY NAME1 ~Elder Brain Tentacle~
+  SAY NAME2 ~Elder Brain Tentacle~
+  READ_LONG 0x64 i2p_eb_weapon_headers
+  READ_SHORT 0x68 i2p_eb_weapon_count
+  PATCH_IF i2p_eb_weapon_count != 1 BEGIN PATCH_FAIL ~Unexpected natural weapon header count.~ END
+  WRITE_SHORT 0x1c 17 // Mace/Blunt category supplies native blunt weapon sounds.
+  WRITE_ASCII 0x22 ~  ~ #2 // Natural tentacles have no sword overlay.
+  SAY 0x50 ~Elder Brain Tentacle: a melee natural weapon. Range 5; 2d8 crushing damage. Each hit attempts Grapple (Reflex DC equal to this attack's attack bonus, +4 against smaller targets; larger targets cannot be grappled). Hits against controlled targets trigger Brain Devour, draining 20 Intelligence. While equipped, dual wield provides two main-hand and two off-hand attacks.~
+  SAY 0x54 ~Elder Brain Tentacle: a melee natural weapon. Range 5; 2d8 crushing damage. Each hit attempts Grapple (Reflex DC equal to this attack's attack bonus, +4 against smaller targets; larger targets cannot be grappled). Hits against controlled targets trigger Brain Devour, draining 20 Intelligence. While equipped, dual wield provides two main-hand and two off-hand attacks.~
+  WRITE_BYTE i2p_eb_weapon_headers 1
+  WRITE_SHORT (i2p_eb_weapon_headers + 0x0e) 5
+  WRITE_SHORT (i2p_eb_weapon_headers + 0x16) 8 // d8.
+  WRITE_SHORT (i2p_eb_weapon_headers + 0x18) 2 // Two dice.
+  WRITE_SHORT (i2p_eb_weapon_headers + 0x1a) 0 // No flat damage bonus.
+  WRITE_SHORT (i2p_eb_weapon_headers + 0x1c) 2 // Crushing.
+  WRITE_LONG 0x60 1 // Normal: +1 for overcoming weapon immunities; attack bonus remains +17.
+  LPF ADD_ITEM_EFFECT INT_VAR type=1 opcode=500 target=2 timing=0 probability1=100
+    STR_VAR resource=~I2PEBHIT~ END
+  WRITE_SHORT (i2p_eb_weapon_headers + 0x14) 17 // BAB9 + STR1 + weapon17 - dual2 =25 before Iron Body.
+  READ_LONG 0x18 i2p_eb_weapon_flags
+  WRITE_LONG 0x18 ((i2p_eb_weapon_flags BOR 0x20) BAND 0xfffffffb)
+  READ_LONG 0x6a i2p_eb_item_fx
+  // IWD2EE replaces natural weapon damage with EXDAMAGE: synchronize its dice too.
+  READ_LONG 0x64 i2p_eb_weapon_headers
+  READ_SHORT (i2p_eb_weapon_headers + 0x1e) i2p_eb_hit_count
+  READ_SHORT (i2p_eb_weapon_headers + 0x20) i2p_eb_hit_first
+  FOR (i2p_eb_k = i2p_eb_hit_first; i2p_eb_k < i2p_eb_hit_first + i2p_eb_hit_count; ++i2p_eb_k) BEGIN
+    SET i2p_eb_e = i2p_eb_item_fx + i2p_eb_k * 0x30
+    READ_ASCII (i2p_eb_e + 0x14) i2p_eb_effect_res (8) NULL
+    PATCH_IF ~%i2p_eb_effect_res%~ STRING_EQUAL_CASE ~EXDAMAGE~ BEGIN
+      WRITE_LONG (i2p_eb_e + 0x04) 0x20800 // 2d8, no flat bonus.
+      WRITE_LONG (i2p_eb_e + 0x08) 0       // Crushing.
+    END
+  END
+
+// Resolve both equipped tentacles by game mode when the creature is spawned.
+COPY_EXISTING ~I2PEBTEN.ITM~ ~override/I2PEBTHF.ITM~
+  WRITE_LONG 0x60 5 // HoF: +5 for overcoming weapon immunities.
+APPEND ~RT_NORM.2DA~ ~I2PEBTNR I2PEBTEN~ UNLESS ~I2PEBTNR~
+APPEND ~RT_FURY.2DA~ ~I2PEBTNR I2PEBTHF~ UNLESS ~I2PEBTNR~
+
+COPY_EXISTING ~53ELDERB.CRE~ ~override~
+  READ_LONG 0x612 i2p_eb_slots
+  READ_LONG 0x616 i2p_eb_items
+  READ_SHORT (i2p_eb_slots + 18) i2p_eb_weapon // IWD2 weapon1: slot 9.
+  PATCH_IF i2p_eb_weapon = 0xffff BEGIN
+    LPF IWD2_ADD_CRE_ITEM INT_VAR equip=1 STR_VAR item=~I2PEBTNR~ slot=~weapon1~ mode=~replace~ END
+  END ELSE BEGIN
+    READ_ASCII (i2p_eb_items + i2p_eb_weapon * 0x14) i2p_eb_weapon_res (8) NULL
+    PATCH_IF NOT ~%i2p_eb_weapon_res%~ STRING_EQUAL_CASE ~I2PEBTNR~ BEGIN
+      PATCH_FAIL ~Elder Brain weapon1 slot conflict.~
+    END
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~53ELDERB.CRE~ ~override~
+  WRITE_BYTE 0x1e0 1 // Blunt (Simple Mace) proficiency.
+  READ_LONG 0x1c4 i2p_eb_blunt_feats
+  WRITE_LONG 0x1c4 (i2p_eb_blunt_feats BOR 0x400000) // SIMPLE_MACE, feat 54.
+  READ_LONG 0x1c0 i2p_eb_f1
+  READ_LONG 0x1c8 i2p_eb_f3
+  WRITE_LONG 0x1c0 (i2p_eb_f1 BOR 2) // Ambidexterity.
+  WRITE_LONG 0x1c8 (i2p_eb_f3 BOR 0x40) // Two-Weapon Fighting.
+  LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=1 STR_VAR name=~ME_IMPROVED_TWO_WEAPON_FIGHTING~ END
+  READ_LONG 0x612 i2p_eb_slots
+  READ_SHORT (i2p_eb_slots + 20) i2p_eb_offhand
+  PATCH_IF i2p_eb_offhand != 0xffff BEGIN PATCH_FAIL ~Elder Brain shield1 slot conflict.~ END
+  LPF IWD2_ADD_CRE_ITEM INT_VAR equip=0 STR_VAR item=~I2PEBTNR~ slot=~shield1~ mode=~replace~ END
+BUT_ONLY_IF_IT_CHANGES
+
+EXTEND_BOTTOM ~I2T53ELD.BCS~ ~Tactics4IWD2EE/cre_fixes/scripts/elder_brain_attack.baf~
+
+// User placement: after opening dialogue, before combat actions.
+COPY_EXISTING ~I2T53ELD.BCS~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    COUNT_REGEXP_INSTANCES ~\(SetDialogueRange(300)[ %TAB%%LNL%%MNL%%WNL%]+Dialogue(LastMarkedObject)[ %TAB%%LNL%%MNL%%WNL%]+END\)~ i2p_eb_dialogue_blocks
+    PATCH_IF i2p_eb_dialogue_blocks != 1 BEGIN PATCH_FAIL ~Elder Brain: expected one opening dialogue block for Iron Body insertion.~ END
+    REPLACE_TEXTUALLY ~\(SetDialogueRange(300)[ %TAB%%LNL%%MNL%%WNL%]+Dialogue(LastMarkedObject)[ %TAB%%LNL%%MNL%%WNL%]+END\)~ ~\1
+
+IF
+    See(NearestEnemyOf(Myself),0)
+    !CheckSpellState(Myself,IRON_BODY)
+    !GlobalTimerNotExpired("I2PEB_IronBody","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("I2PEB_IronBody","LOCALS",2400)
+        ReallyForceSpell(Myself,WIZARD_IRON_BODY)
+END~
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/grapple_cleanup.tpa~
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/mind_flayer_teleport.tpa~
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/mass_suggestion.tpa~
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/elder_brain_guards.tpa~
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/telekinesis/telekinesis.tpa~
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/elder_brain_cast_cadence.tpa~
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/elder_brain_self_immunity.tpa~
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/elder_brain_opening.tpa~
+
+COPY_EXISTING ~I2T53ELD.BCS~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY EXACT_MATCH ~!CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)~
+      ~!CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+    !CheckSpellState(LastSeenBy(Myself),PROTECTION_FROM_EVIL)~
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/elder_brain_six_targets.tpa~
+
+// Temporary all-controlled attack diagnostics; no gameplay actions.
+EXTEND_TOP ~I2T53ELD.BCS~ ~Tactics4IWD2EE/cre_fixes/scripts/elder_brain_diag.baf~

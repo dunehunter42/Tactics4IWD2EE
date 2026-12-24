@@ -1,0 +1,11 @@
+// #2: actual 51HARMG0 users are 51HSTMU actors in AR5102.
+// Normal/HoF share the CRE. Keep the original prepared spellbook unchanged.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+LAM IWD2_INDEX_LISTS
+COPY_EXISTING ~51HSTMU.CRE~ ~override~
+ READ_BYTE (0x1a8+98) i2thc_rank
+ PATCH_IF i2thc_rank<1 BEGIN
+  SET thecurrenteffectoffset=0
+  LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=1 STR_VAR name=~ME_COUNTERSPELL~ END
+ END
+BUT_ONLY_IF_IT_CHANGES

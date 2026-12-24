@@ -1,0 +1,140 @@
+// Private NPC equipment: do not modify player tower shields, arrows, or shared fists.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+DEFINE_PATCH_FUNCTION I2PHA_LOCK_GEAR
+  INT_VAR i2pha_cursed=1
+BEGIN
+  READ_LONG 0x18 i2pha_itemflags
+  SET i2pha_itemflags=(i2pha_itemflags BAND 0xffffffeb)
+  PATCH_IF i2pha_cursed!=0 BEGIN i2pha_itemflags |= 0x10 END
+  WRITE_LONG 0x18 i2pha_itemflags // Not droppable; curse is optional.
+  READ_LONG 0x6a i2pha_ge_fxoff
+  READ_SHORT 0x6e i2pha_ge_first
+  READ_SHORT 0x70 i2pha_ge_count
+  FOR (i2pha_ge_i=0; i2pha_ge_i<i2pha_ge_count; ++i2pha_ge_i) BEGIN
+    SET i2pha_ge_fx=i2pha_ge_fxoff+(i2pha_ge_first+i2pha_ge_i)*0x30
+    READ_SHORT i2pha_ge_fx i2pha_ge_op
+    READ_LONG (i2pha_ge_fx+8) i2pha_ge_p2
+    READ_ASCII (i2pha_ge_fx+0x14) i2pha_ge_res (8) NULL
+    PATCH_IF (i2pha_ge_op=288 AND i2pha_ge_p2=241 AND
+              ~%i2pha_ge_res%~ STRING_EQUAL_CASE ~USEQTYPE~) BEGIN
+      WRITE_LONG (i2pha_ge_fx+0x24) ((i2pha_itemflags BAND 0xffff) * 65536)
+    END
+  END
+END
+
+COPY_EXISTING ~USSHLD47.ITM~ ~override/USCWKS.ITM~
+  LPF I2PHA_LOCK_GEAR END
+
+COPY_EXISTING ~USAROW49.ITM~ ~override/USCWJA.ITM~
+  LPF I2PHA_LOCK_GEAR INT_VAR i2pha_cursed=0 END
+
+COPY_EXISTING ~001D20C.ITM~ ~override/USCWKF.ITM~
+  WRITE_LONG 0x60 5 // Treated as +5; no attack or damage bonus is added.
+  READ_LONG 0x18 i2pha_fistflags
+  WRITE_LONG 0x18 (i2pha_fistflags BOR 0x40)
+
+COPY_EXISTING ~60KAERVA.CRE~ ~override~
+  LPF IWD2_ADD_CRE_ITEM INT_VAR equip=0 STR_VAR item=~USCWKS~ slot=~shield1~ mode=~replace~ flags=~undroppable unstealable~ END
+  LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=2 STR_VAR name=~ME_SHIELD_FOCUS~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~60KHREE.CRE~ ~override~
+  LPF IWD2_ADD_CRE_ITEM INT_VAR equip=1 STR_VAR item=~USCWKF~ slot=~weapon1~ mode=~replace~ flags=~undroppable unstealable~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~60JAIGER.CRE~ ~override~
+  LPF IWD2_ADD_CRE_ITEM INT_VAR equip=1 cq1=1 STR_VAR item=~USCWJA~ slot=~quiver1~ mode=~replace~ flags=~undroppable unstealable~ END
+BUT_ONLY_IF_IT_CHANGES
+
+// Jaiger is the only CRE using this bow. Use the actual bow-launcher route.
+COPY_EXISTING ~USCWJAI1.ITM~ ~override~
+  READ_LONG 0x64 i2pha_bow_head
+  WRITE_BYTE i2pha_bow_head 4 // Launcher (was self-contained ranged attack, type 2).
+  WRITE_SHORT (i2pha_bow_head+0x18) 0 // Damage dice now come from the arrow.
+  WRITE_SHORT (i2pha_bow_head+0x2a) 1 // Native bow launcher projectile field.
+  // Converted launcher must not retain the old ranged weapon's generic hit callbacks.
+  // The equipped arrow already supplies both callbacks once per hit.
+  LPF DELETE_EFFECT INT_VAR check_headers=1 check_globals=0 match_opcode=500 STR_VAR match_resource=~MEONHIT~ END
+  LPF DELETE_EFFECT INT_VAR check_headers=1 check_globals=0 match_opcode=500 STR_VAR match_resource=~EXDAMAGE~ END
+
+  READ_LONG 0x6a i2pha_bow_fxoff
+  READ_SHORT 0x6e i2pha_bow_first
+  READ_SHORT 0x70 i2pha_bow_count
+  FOR (i2pha_bow_i=0; i2pha_bow_i<i2pha_bow_count; ++i2pha_bow_i) BEGIN
+    SET i2pha_bow_fx=i2pha_bow_fxoff+(i2pha_bow_first+i2pha_bow_i)*0x30
+    READ_SHORT i2pha_bow_fx i2pha_bow_op
+    READ_LONG (i2pha_bow_fx+8) i2pha_bow_p2
+    READ_ASCII (i2pha_bow_fx+0x14) i2pha_bow_res (8) NULL
+    PATCH_IF (i2pha_bow_op=288 AND i2pha_bow_p2=241 AND
+              ~%i2pha_bow_res%~ STRING_EQUAL_CASE ~USEQTYPE~) BEGIN
+      WRITE_LONG (i2pha_bow_fx+0x2c) 7 // Launcher classification, not ranged weapon.
+    END
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+// Copy the exact existing melee hammer knockdown; only probability changes.
+COPY_EXISTING ~USCWKAI1.ITM~ ~override~
+  READ_LONG 0x64 i2pha_kn_head
+  READ_LONG 0x6a i2pha_kn_fxoff
+  READ_SHORT (i2pha_kn_head+0x1e) i2pha_kn_count
+  READ_SHORT (i2pha_kn_head+0x20) i2pha_kn_first
+  SET i2pha_kn_found=0
+  FOR (i2pha_kn_i=0; i2pha_kn_i<i2pha_kn_count; ++i2pha_kn_i) BEGIN
+    SET i2pha_kn_fx=i2pha_kn_fxoff+(i2pha_kn_first+i2pha_kn_i)*0x30
+    READ_SHORT i2pha_kn_fx i2pha_kn_op
+    PATCH_IF i2pha_kn_op=419 BEGIN
+      READ_ASCII i2pha_kn_fx i2pha_kn_bytes (0x30)
+      i2pha_kn_found+=1
+    END
+  END
+  PATCH_IF i2pha_kn_found!=1 BEGIN PATCH_FAIL ~Expected one melee hammer knockdown.~ END
+  INNER_ACTION BEGIN
+    COPY_EXISTING ~USCWKAI2.ITM~ ~override~
+      WRITE_ASCII 0x22 ~WH~ #2 // Test held warhammer appearance on Veddion.
+      READ_LONG 0x64 i2pha_throw_head
+      READ_LONG 0x6a i2pha_throw_fxoff
+      READ_SHORT (i2pha_throw_head+0x1e) i2pha_throw_count
+      READ_SHORT (i2pha_throw_head+0x20) i2pha_throw_first
+      SET i2pha_throw_insert=i2pha_throw_fxoff+(i2pha_throw_first+i2pha_throw_count)*0x30
+      INSERT_BYTES i2pha_throw_insert 0x30
+      WRITE_ASCIIE i2pha_throw_insert ~%i2pha_kn_bytes%~
+      WRITE_BYTE (i2pha_throw_insert+0x12) 24 // Native probability range 0..24 = 25%.
+      WRITE_BYTE (i2pha_throw_insert+0x13) 0
+      WRITE_SHORT (i2pha_throw_head+0x1e) (i2pha_throw_count+1)
+    BUT_ONLY_IF_IT_CHANGES
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+// Both giant hammer abilities need a displayable weapon, not just the WH code.
+COPY_EXISTING ~USCWKAI1.ITM~ ~override~ ~USCWKAI2.ITM~ ~override~
+  READ_LONG 0x18 i2pha_hammer_flags
+  WRITE_LONG 0x18 (i2pha_hammer_flags BOR 0x8)
+  READ_LONG 0x6a i2pha_hammer_fx
+  READ_SHORT 0x6e i2pha_hammer_first
+  READ_SHORT 0x70 i2pha_hammer_count
+  FOR (i2pha_hammer_i=0; i2pha_hammer_i<i2pha_hammer_count; ++i2pha_hammer_i) BEGIN
+    SET i2pha_hammer_e=i2pha_hammer_fx+(i2pha_hammer_first+i2pha_hammer_i)*48
+    READ_SHORT i2pha_hammer_e i2pha_hammer_op
+    READ_ASCII (i2pha_hammer_e+20) i2pha_hammer_res (8) NULL
+    PATCH_IF i2pha_hammer_op=500 AND ~%i2pha_hammer_res%~ STRING_EQUAL_CASE ~USEQTYPE~ BEGIN
+      READ_LONG (i2pha_hammer_e+36) i2pha_hammer_packed
+      WRITE_LONG (i2pha_hammer_e+36) (i2pha_hammer_packed BOR 0x80000)
+    END
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+// Keep the throwing header, but classify the held weapon as a hammer instead of a dart.
+COPY_EXISTING ~USCWKAI2.ITM~ ~override~
+  WRITE_SHORT 0x1c 21
+  READ_LONG 0x6a i2pha_throw_fx
+  READ_SHORT 0x6e i2pha_throw_first
+  READ_SHORT 0x70 i2pha_throw_count
+  FOR (i2pha_throw_i=0; i2pha_throw_i<i2pha_throw_count; ++i2pha_throw_i) BEGIN
+    SET i2pha_throw_e=i2pha_throw_fx+(i2pha_throw_first+i2pha_throw_i)*48
+    READ_SHORT i2pha_throw_e i2pha_throw_op
+    READ_ASCII (i2pha_throw_e+20) i2pha_throw_res (8) NULL
+    PATCH_IF i2pha_throw_op=500 AND ~%i2pha_throw_res%~ STRING_EQUAL_CASE ~USEQTYPE~ BEGIN
+      WRITE_LONG (i2pha_throw_e+4) 21
+    END
+  END
+BUT_ONLY_IF_IT_CHANGES

@@ -1,0 +1,20 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  General(LastMarkedObject,HUMANOID)
+  CreatureHidden(Myself)
+  !TimerActive(5)
+  CheckStatLT(LastMarkedObject,10,MAGICDAMAGERESISTANCE)
+  LevelInClassGT(Myself,0,SORCERER)
+  !Global("US_Sorcerer_Level_1","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,TRUE)
+    HideCreature(Myself,FALSE)
+    SpellNoDec(LastMarkedObject,WIZARD_LARLOCHS_MINOR_DRAIN)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,FALSE)
+    HideCreature(Myself,TRUE)
+    StartRandomTimer(5,3,7)
+END

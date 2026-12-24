@@ -1,0 +1,14 @@
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2TUSBLA')")
+  
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,23,BARD)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+  LevelInClassGT(Myself,14,BARD)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpellRES("SPWI212",Myself)
+    ReallyForceSpellRES("SPWI421",Myself)
+    ReallyForceSpellRES("SPWI305",Myself)
+END

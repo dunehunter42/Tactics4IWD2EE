@@ -1,0 +1,11 @@
+IF
+  CreatureHidden(Myself)
+  GlobalGT("I2PCED_Wave","MYAREA",2)
+THEN
+  RESPONSE #100
+    Enemy()
+    SpellHitEffectSprite(Myself,Myself,DIMENSION_DOOR_DESTINATION,0)
+    HideCreature(Myself,FALSE)
+    HideCreature(Myself,FALSE)
+    Continue()
+END

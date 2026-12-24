@@ -1,0 +1,16 @@
+COPY_EXISTING ~I2T50LIM.BCS~ ~override~
+ SET I2TSkullNative=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/skull_trap/I2T50LIM_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/skull_trap/I2T50LIM_after.baf~ ON_MISMATCH SET I2TSkullNative=0 END
+ PATCH_IF I2TSkullNative=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/skull_trap/I2T50LIM_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/skull_trap/I2T50LIM_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced Skull Trap profile; preserve current BCS.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T62MDA.BCS~ ~override~
+ SET I2TSkullNative=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/skull_trap/I2T62MDA_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/skull_trap/I2T62MDA_after.baf~ ON_MISMATCH SET I2TSkullNative=0 END
+ PATCH_IF I2TSkullNative=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/skull_trap/I2T62MDA_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/skull_trap/I2T62MDA_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced Skull Trap profile; preserve current BCS.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+

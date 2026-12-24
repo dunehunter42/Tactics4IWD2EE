@@ -1,0 +1,30 @@
+IF
+  Global("BattleSquareState","MYAREA",3)
+  Global("BattleSquareLevel","MYAREA",19)
+THEN
+  RESPONSE #100
+    CreateCreature("41sFdnd","B_S_C",[2180.2580],4)  // ~Festering Drowned Dead~
+    SpellHitEffectPoint(Myself,[2180.2580],MONSTER_SUMMONING_CIRCLE,0)
+    SetGlobal("BattleSquareState","MYAREA",10)
+    Continue()
+  RESPONSE #100
+    CreateCreature("41sSdw19","B_S_C",[2180.2580],4)  // ~Greater Shadow~
+    SpellHitEffectPoint(Myself,[2180.2580],MONSTER_SUMMONING_CIRCLE,0)
+    SetGlobal("BattleSquareState","MYAREA",10)
+    Continue()
+  RESPONSE #100
+    CreateCreature("41sGwWlf","B_S_C",[2180.2580],4)  // ~Greater Werewolf~
+    SpellHitEffectPoint(Myself,[2180.2580],MONSTER_SUMMONING_CIRCLE,0)
+    SetGlobal("BattleSquareState","MYAREA",10)
+    Continue()
+  RESPONSE #100
+    CreateCreature("41sRem","B_S_C",[2180.2580],4)  // ~Remorhaz~
+    SpellHitEffectPoint(Myself,[2180.2580],MONSTER_SUMMONING_CIRCLE,0)
+    SetGlobal("BattleSquareState","MYAREA",10)
+    Continue()
+  RESPONSE #100
+    CreateCreature("41sDnd","B_S_C",[2180.2580],4)  // ~Drowned Dead~
+    SpellHitEffectPoint(Myself,[2180.2580],MONSTER_SUMMONING_CIRCLE,0)
+    SetGlobal("BattleSquareState","MYAREA",10)
+    Continue()
+END

@@ -1,0 +1,47 @@
+// Tactics #2: normal spells, two wearer-only perks, no damage augmentation.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+COPY ~Tactics4IWD2EE/cre_fixes/I2PMGEAR.ITM~ ~override/I2PMGEAR.ITM~
+ LPF DELETE_EFFECT INT_VAR check_globals=1 check_headers=0 match_opcode=502 match_parameter2=13
+   STR_VAR match_resource=~I2PMIMM~ END
+ LPF ADD_ITEM_EQEFFECT INT_VAR opcode=502 target=1 timing=2 parameter2=13
+   resist_dispel=2 probability1=100 STR_VAR resource=~I2PMIMM~ END
+ SAY NAME1 ~Malavon's Focus~
+ SAY NAME2 ~Malavon's Focus~
+ SAY DESC ~Personal focus. Malavon's Rage gains a short knockback on a failed Reflex save. Malavon's Corrosive Fog has its casting time reduced by 9. Damage is unchanged.~
+ SAY IDENTIFIED_DESC ~Personal focus. Malavon's Rage gains a short knockback on a failed Reflex save. Malavon's Corrosive Fog has its casting time reduced by 9. Damage is unchanged.~
+COPY ~Tactics4IWD2EE/cre_fixes/malavon_spells.lua~ ~override/I2PM_Gear.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2PM_Gear.lua")~
+ UNLESS ~dofile("override/I2PM_Gear.lua")~
+COPY_EXISTING ~53MALAVO.CRE~ ~override~
+ READ_LONG 0x612 i2tmg_slots
+ READ_LONG 0x616 i2tmg_items
+ READ_LONG 0x61a i2tmg_count
+ SET i2tmg_found=0
+ FOR (i2tmg_i=0;i2tmg_i<i2tmg_count;++i2tmg_i) BEGIN
+  READ_ASCII (i2tmg_items+i2tmg_i*0x14) i2tmg_res (8) NULL
+  PATCH_IF ~%i2tmg_res%~ STRING_EQUAL_CASE ~I2PMGEAR~ BEGIN i2tmg_found+=1 END
+ END
+ PATCH_IF i2tmg_found>1 BEGIN PATCH_FAIL ~Duplicate Malavon focus.~ END
+ PATCH_IF i2tmg_found=0 BEGIN
+  SET i2tmg_selected=(0 - 1)
+  PATCH_FOR_EACH i2tmg_try IN 7 4 5 6 3 21 8 BEGIN
+   READ_SHORT (i2tmg_slots+2*i2tmg_try) i2tmg_index
+   PATCH_IF i2tmg_selected<0 AND i2tmg_index=0xffff BEGIN SET i2tmg_selected=i2tmg_try END
+  END
+  PATCH_IF i2tmg_selected<0 BEGIN PATCH_FAIL ~No empty equipment slot for Malavon's focus.~ END
+  PATCH_IF i2tmg_selected=7 BEGIN SPRINT i2tmg_slot ~belt~ END
+  PATCH_IF i2tmg_selected=4 BEGIN SPRINT i2tmg_slot ~lring~ END
+  PATCH_IF i2tmg_selected=5 BEGIN SPRINT i2tmg_slot ~rring~ END
+  PATCH_IF i2tmg_selected=6 BEGIN SPRINT i2tmg_slot ~amulet~ END
+  PATCH_IF i2tmg_selected=3 BEGIN SPRINT i2tmg_slot ~gloves~ END
+  PATCH_IF i2tmg_selected=21 BEGIN SPRINT i2tmg_slot ~cloak~ END
+  PATCH_IF i2tmg_selected=8 BEGIN SPRINT i2tmg_slot ~boots~ END
+  LPF IWD2_ADD_CRE_ITEM INT_VAR equip=1 STR_VAR item=~I2PMGEAR~ slot=EVAL ~%i2tmg_slot%~ flags=~identified undroppable unstealable~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+// Use the existing shared availability check; normal SpellRES consumes its slot.
+COPY_EXISTING ~I2T53MAL.BCS~ ~override~
+ DECOMPILE_AND_PATCH BEGIN
+  REPLACE_TEXTUALLY EXACT_MATCH ~HaveSpellRES("USWI955")~ ~IEex_LuaTrigger("return I2TPA_HaveSpellRES('USWI955')")~
+ END
+BUT_ONLY_IF_IT_CHANGES

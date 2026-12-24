@@ -1,0 +1,17 @@
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,NEGATIVE_ENERGY_PROTECTION)
+  Global("US_Xvim_Ability","LOCALS",7)
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES009",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

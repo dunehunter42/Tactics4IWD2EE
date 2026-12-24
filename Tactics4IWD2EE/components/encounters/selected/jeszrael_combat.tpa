@@ -1,0 +1,27 @@
+ACTION_IF (NOT FILE_EXISTS_IN_GAME ~I2TJESZC.BCS~) OR
+ (FILE_EXISTS ~override/I2TJESZC.BCS~ AND FILE_MD5 ~override/I2TJESZC.BCS~ ~c716a9ee6415383395d41207b339355f~) BEGIN
+ COMPILE ~Tactics4IWD2EE/components/encounters/shared/named_casters/I2TJESZC.baf~
+END
+COPY_EXISTING ~60JESZRA.CRE~ ~override~
+ FOR (i2tn_s=0;i2tn_s<7;++i2tn_s) BEGIN
+  SET i2tn_off=0x274+i2tn_s*8
+  PATCH_IF i2tn_s=5 BEGIN SET i2tn_off=0x1ac END
+  PATCH_IF i2tn_s=6 BEGIN SET i2tn_off=0x1b4 END
+  READ_ASCII i2tn_off i2tn_old (8) NULL
+  PATCH_IF ~%i2tn_old%~ STRING_EQUAL_CASE ~I2T60YTS~ BEGIN WRITE_ASCII i2tn_off ~I2TJESZC~ #8 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING_REGEXP GLOB ~^.+\.ARE$~ ~override~
+ READ_LONG 0x64 i2tn_base
+ READ_SHORT 0x68 i2tn_count
+ FOR (i2tn_i=0;i2tn_i<i2tn_count;++i2tn_i) BEGIN
+  SET i2tn_a=i2tn_base+i2tn_i*0x110
+  READ_ASCII (i2tn_a+0x80) i2tn_cre (8) NULL
+  PATCH_IF ~%i2tn_cre%~ STRING_EQUAL_CASE ~60JESZRA~ BEGIN
+   PATCH_FOR_EACH i2tn_s IN 0x50 0x58 0x60 0x68 0x70 0x78 0x90 BEGIN
+    READ_ASCII (i2tn_a+i2tn_s) i2tn_old (8) NULL
+    PATCH_IF ~%i2tn_old%~ STRING_EQUAL_CASE ~I2T60YTS~ BEGIN WRITE_ASCII (i2tn_a+i2tn_s) ~I2TJESZC~ #8 END
+   END
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES

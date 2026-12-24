@@ -1,0 +1,125 @@
+IF
+  !CheckSpellState(Myself,EXECUTIONERS_EYES)
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_DESTRUCTION)
+  LevelInClassGT(Myself,12,CLERIC)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  !CheckSpellState(Myself,DESTRUCTION)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_DESTRUCTION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  !CheckSpellState(Myself,EXECUTIONERS_EYES)
+  See(SecondNearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_DESTRUCTION)
+  LevelInClassGT(Myself,12,CLERIC)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  !CheckSpellState(Myself,DESTRUCTION)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_DESTRUCTION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  !CheckSpellState(Myself,EXECUTIONERS_EYES)
+  See(ThirdNearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_DESTRUCTION)
+  LevelInClassGT(Myself,12,CLERIC)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  !CheckSpellState(Myself,DESTRUCTION)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_DESTRUCTION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  !CheckSpellState(Myself,EXECUTIONERS_EYES)
+  See(FourthNearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_DESTRUCTION)
+  LevelInClassGT(Myself,12,CLERIC)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  !CheckSpellState(Myself,DESTRUCTION)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_DESTRUCTION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  !CheckSpellState(Myself,EXECUTIONERS_EYES)
+  See(FifthNearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_DESTRUCTION)
+  LevelInClassGT(Myself,12,CLERIC)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  !CheckSpellState(Myself,DESTRUCTION)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_DESTRUCTION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  !CheckSpellState(Myself,EXECUTIONERS_EYES)
+  See(SixthNearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_DESTRUCTION)
+  LevelInClassGT(Myself,12,CLERIC)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  !CheckSpellState(Myself,DESTRUCTION)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_DESTRUCTION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

@@ -1,0 +1,28 @@
+// Shared Finger of Death targeting; preserve each native branch position/actions.
+COPY_EXISTING ~I2T41NEC.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/finger_of_death/41NECROM_before.baf~ ~Tactics4IWD2EE/cre_fixes/finger_of_death/41NECROM_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T41SHE.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/finger_of_death/41SHERIN_before.baf~ ~Tactics4IWD2EE/cre_fixes/finger_of_death/41SHERIN_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T62MDA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/finger_of_death/62MDARFC_before.baf~ ~Tactics4IWD2EE/cre_fixes/finger_of_death/62MDARFC_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63DRA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/finger_of_death/63DRACEC_before.baf~ ~Tactics4IWD2EE/cre_fixes/finger_of_death/63DRACEC_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+// Optional encounter-owned Narinian copy.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TPSERA.BCS~ BEGIN
+COPY_EXISTING ~I2TPSERA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/finger_of_death/I2TPSERA_before.baf~ ~Tactics4IWD2EE/cre_fixes/finger_of_death/I2TPSERA_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+END
+
+COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/finger_of_death/USHDRBLU_before.baf~ ~Tactics4IWD2EE/cre_fixes/finger_of_death/USHDRBLU_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+

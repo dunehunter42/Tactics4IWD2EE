@@ -1,0 +1,7 @@
+// Compatibility only: never clear the combat slot with ChangeCurrentScript.
+IF
+ CreatureHidden(Myself)
+THEN
+ RESPONSE #100
+  NoAction()
+END

@@ -1,0 +1,22 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,14,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_EXALTATION)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_FIRE)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)
+END
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,2,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+END

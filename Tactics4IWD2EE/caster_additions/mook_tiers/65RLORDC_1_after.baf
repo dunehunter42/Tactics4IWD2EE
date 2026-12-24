@@ -1,0 +1,31 @@
+IF
+  LevelInClassGT(Myself,12,CLERIC)
+  !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+  LevelInClassLT(Myself,15,CLERIC)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
+    ReallyForceSpellRES("SPPR107",Myself)
+    ReallyForceSpellRES("SPPR101",Myself)
+    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
+END
+
+IF
+  LevelInClassGT(Myself,12,CLERIC)
+  !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+  LevelInClassGT(Myself,14,CLERIC)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
+    ReallyForceSpellRES("SPPR107",Myself)
+    ReallyForceSpellRES("SPPR101",Myself)
+    ReallyForceSpellRES("SPPR424",Myself)
+    ReallyForceSpellRES("SPPR520",Myself)
+    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
+END

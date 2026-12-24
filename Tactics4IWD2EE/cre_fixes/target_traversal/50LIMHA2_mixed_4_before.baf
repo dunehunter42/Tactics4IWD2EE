@@ -1,0 +1,15 @@
+IF
+  !Global("LIMHA_LAST_CAST","MYAREA",1)
+  HaveSpell(WIZARD_VITRIOLIC_SPHERE)
+  Or(2)
+    See([PC],0)
+    See(NearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_VITRIOLIC_SPHERE,0)
+THEN
+  RESPONSE #100
+    SetGlobal("LIMHA_LAST_CAST","MYAREA",1)
+    Spell(LastMarkedObject,WIZARD_VITRIOLIC_SPHERE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

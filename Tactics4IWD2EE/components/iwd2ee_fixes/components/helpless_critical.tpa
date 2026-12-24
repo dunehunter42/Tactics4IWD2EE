@@ -1,0 +1,2 @@
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/helpless_critical_patch.lua~ ~override/I2P_HelplessCritical_Patch.lua~
+APPEND ~IEex_MiscFixes_Patch.lua~ ~dofile("override/I2P_HelplessCritical_Patch.lua")~ UNLESS ~I2P_HelplessCritical_Patch.lua~

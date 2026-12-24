@@ -1,0 +1,19 @@
+IF
+  True()
+THEN
+  RESPONSE #100
+    CutSceneId("TyrannarBrutaiMar")  // 
+    Explore()
+    MultiPlayerSync()
+    Wait(1)
+    OpenDoor("AR6503_Door1")
+    OpenDoor("AR6503_Door2")
+    OpenDoor("AR6503_Door3")
+    OpenDoor("AR6503_Door4")
+    Unlock("AR6503_Door5")
+    OpenDoor("AR6503_Door5")
+    OpenDoor("AR6503_Door6")
+    Wait(1)
+    SetGlobal("TEAM_2","MYAREA",1)
+    MultiPlayerSync()
+END

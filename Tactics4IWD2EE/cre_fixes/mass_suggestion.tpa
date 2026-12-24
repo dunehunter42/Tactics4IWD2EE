@@ -1,0 +1,161 @@
+// Mass Suggestion: Greater Command effects, arcane level 6.
+COPY_EXISTING ~SPPR518.SPL~ ~override/I2PMSUGG.SPL~
+  SAY NAME1 ~Mass Suggestion~
+  SAY NAME2 ~Mass Suggestion~
+  SAY 0x50 ~Mass Suggestion 
+(Enchantment) 
+Level: Sor/Wiz 6
+Range: Sight of Caster 
+Duration: 1 round/level
+Casting Time: 1
+Area of Effect: 20-foot radius
+Saving Throw: Will negates
+Similar to the first level spell 'Command', this spell enables the caster to command all enemy creatures within the area of effect to "die" (sleep).  They are allowed a Will save to negate the effects.  Sleeping creatures that take damage will be awakened from their catatonic state and return to normal.~
+  SAY 0x54 ~Mass Suggestion 
+(Enchantment) 
+Level: Sor/Wiz 6
+Range: Sight of Caster 
+Duration: 1 round/level
+Casting Time: 1
+Area of Effect: 20-foot radius
+Saving Throw: Will negates
+Similar to the first level spell 'Command', this spell enables the caster to command all enemy creatures within the area of effect to "die" (sleep).  They are allowed a Will save to negate the effects.  Sleeping creatures that take damage will be awakened from their catatonic state and return to normal.~
+  WRITE_SHORT 0x1c 1
+  WRITE_LONG 0x34 6
+  READ_LONG 0x6a i2pms_fx
+  FOR (i2pms_e=i2pms_fx; i2pms_e+0x30<=SOURCE_SIZE; i2pms_e+=0x30) BEGIN
+    READ_ASCII (i2pms_e+0x14) i2pms_res (8) NULL
+    PATCH_IF ~%i2pms_res%~ STRING_EQUAL_CASE ~MEONCAST~ BEGIN
+      WRITE_LONG (i2pms_e+4) 1297101385
+      WRITE_LONG (i2pms_e+8) 1195857235
+    END
+  END
+COPY_EXISTING ~LISTSPLL.2DA~ ~override~
+  COUNT_2DA_COLS i2pms_cols
+  COUNT_2DA_ROWS i2pms_cols i2pms_rows
+  SET i2pms_next=0
+  FOR (i2pms_row=0; i2pms_row<i2pms_rows; ++i2pms_row) BEGIN
+    READ_2DA_ENTRY i2pms_row 0 i2pms_cols i2pms_label
+    PATCH_IF IS_AN_INT i2pms_label BEGIN
+      PATCH_IF i2pms_label>=i2pms_next BEGIN SET i2pms_next=i2pms_label+1 END
+    END
+  END
+  READ_BYTE (SOURCE_SIZE - 1) i2tir_last_byte
+  PATCH_IF i2tir_last_byte!=10 BEGIN INSERT_BYTES SOURCE_SIZE 1 WRITE_BYTE (SOURCE_SIZE - 1) 10 END
+  SET i2pms_end=SOURCE_SIZE
+  INSERT_BYTES i2pms_end (STRING_LENGTH ~%i2pms_next% 0 0 0 0 0 6 6 I2PMSUGG%WNL%~)
+  WRITE_ASCIIE i2pms_end ~%i2pms_next% 0 0 0 0 0 6 6 I2PMSUGG%WNL%~
+BUT_ONLY_IF_IT_CHANGES
+  UNLESS ~I2PMSUGG~
+
+COPY_EXISTING ~LISTMAGE.2DA~ ~override~
+  COUNT_2DA_COLS i2pms_cols
+  COUNT_2DA_ROWS i2pms_cols i2pms_rows
+  SET i2pms_next=0
+  FOR (i2pms_row=0; i2pms_row<i2pms_rows; ++i2pms_row) BEGIN
+    READ_2DA_ENTRY i2pms_row 0 i2pms_cols i2pms_label
+    PATCH_IF IS_AN_INT i2pms_label BEGIN
+      PATCH_IF i2pms_label>=i2pms_next BEGIN SET i2pms_next=i2pms_label+1 END
+    END
+  END
+  READ_BYTE (SOURCE_SIZE - 1) i2tir_last_byte
+  PATCH_IF i2tir_last_byte!=10 BEGIN INSERT_BYTES SOURCE_SIZE 1 WRITE_BYTE (SOURCE_SIZE - 1) 10 END
+  SET i2pms_end=SOURCE_SIZE
+  INSERT_BYTES i2pms_end (STRING_LENGTH ~%i2pms_next% 6 6 6 6 6 6 6 6 I2PMSUGG%WNL%~)
+  WRITE_ASCIIE i2pms_end ~%i2pms_next% 6 6 6 6 6 6 6 6 I2PMSUGG%WNL%~
+BUT_ONLY_IF_IT_CHANGES
+  UNLESS ~I2PMSUGG~
+APPEND ~IEex_IWD2_State.lua~ ~ex_listspll["I2PMSUGG"] = {0,0,0,0,0,6,6}~
+  UNLESS ~ex_listspll\["I2PMSUGG"\]~
+
+// Hide enemy-only learning entries at resource creation, keeping indices stable.
+INCLUDE ~Tactics4IWD2EE/components/encounters/shared/mass_suggestion/availability.tpa~
+
+// Dedicated Mass Domination: casting time 3, with hostile-only filtering.
+COPY_EXISTING ~SPIN220.SPL~ ~override/I2PEBDOM.SPL~
+  READ_LONG 0x64 i2pmd_h
+  READ_SHORT 0x68 i2pmd_count
+  FOR (i2pmd_i=0; i2pmd_i<i2pmd_count; ++i2pmd_i) BEGIN
+    WRITE_SHORT (i2pmd_h+i2pmd_i*0x28+0x12) 3
+  END
+  READ_LONG 0x6a i2pmd_fx
+  FOR (i2pmd_e=i2pmd_fx; i2pmd_e+0x30<=SOURCE_SIZE; i2pmd_e+=0x30) BEGIN
+    READ_ASCII (i2pmd_e+0x14) i2pmd_res (8) NULL
+    PATCH_IF ~%i2pmd_res%~ STRING_EQUAL_CASE ~MEONCAST~ BEGIN
+      WRITE_LONG (i2pmd_e+4) 1162883657
+      WRITE_LONG (i2pmd_e+8) 1297040450
+      WRITE_LONG (i2pmd_e+0x2c) 3
+    END
+  END
+  LPF ADD_SPELL_EFFECT INT_VAR insert_point=0 opcode=500 target=2 timing=0
+    resist_dispel=2 STR_VAR resource=~I2PMDPR~ END
+APPEND ~IEex_IWD2_State.lua~ ~ex_source_spell["I2PEBDOM"] = "SPIN220"~
+  UNLESS ~ex_source_spell\["I2PEBDOM"\]~
+COPY_EXISTING ~53ELDERB.CRE~ ~override~
+  WRITE_BYTE 0x1e8 2 // Core multi-rank Spell Focus: Enchantment field.
+  READ_LONG 0x1c4 i2pms_f2
+  WRITE_LONG 0x1c4 (i2pms_f2 BOR 0x10000000)
+  LPF IWD2_ADD_CRE_EFFECT INT_VAR opcode=288 target=2 timing=9 parameter1=2 parameter2=193
+    STR_VAR effsource=~I2PEBSPD~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53ELD.BCS~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    COUNT_REGEXP_INSTANCES ~\(SetGlobalTimer("US_Mass_Domination","LOCALS",18)[ %TAB%%LNL%%MNL%%WNL%]+ForceSpell(LastSeenBy(Myself),INNATE_MASS_DOMINATE)[ %TAB%%LNL%%MNL%%WNL%]+END\)\([ %TAB%%LNL%%MNL%%WNL%]+IF[ %TAB%%LNL%%MNL%%WNL%]+!IsHeartOfFuryModeOn()[ %TAB%%LNL%%MNL%%WNL%]+See(NearestEnemyOf(Myself),0)\)~ i2pms_boundaries
+    PATCH_IF i2pms_boundaries != 1 BEGIN PATCH_FAIL ~Expected one Mass Domination / Ultrablast boundary for Mass Suggestion.~ END
+    REPLACE_TEXTUALLY ~\(SetGlobalTimer("US_Mass_Domination","LOCALS",18)[ %TAB%%LNL%%MNL%%WNL%]+ForceSpell(LastSeenBy(Myself),INNATE_MASS_DOMINATE)[ %TAB%%LNL%%MNL%%WNL%]+END\)\([ %TAB%%LNL%%MNL%%WNL%]+IF[ %TAB%%LNL%%MNL%%WNL%]+!IsHeartOfFuryModeOn()[ %TAB%%LNL%%MNL%%WNL%]+See(NearestEnemyOf(Myself),0)\)~ ~\1
+
+IF
+    !IsHeartOfFuryModeOn()
+    See(NearestEnemyOf(Myself),0)
+    LevelInClassGT(Myself,10,MAGE)
+    !StateCheck(LastMarkedObject,STATE_HELPLESS)
+    !StateCheck(LastMarkedObject,STATE_STUNNED)
+    !StateCheck(LastMarkedObject,STATE_SLEEPING)
+    !General(LastMarkedObject,UNDEAD)
+    !CheckSpellState(LastMarkedObject,EXALTATION)
+    !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+    !CheckSpellState(LastMarkedObject,MIND_BLANK)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Greater_Command","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Greater_Command","LOCALS",60)
+        ForceSpellRES("I2PMSUGG",LastMarkedObject)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+
+IF
+    IsHeartOfFuryModeOn()
+    See(NearestEnemyOf(Myself),0)
+    LevelInClassGT(Myself,10,MAGE)
+    !StateCheck(LastMarkedObject,STATE_HELPLESS)
+    !StateCheck(LastMarkedObject,STATE_STUNNED)
+    !StateCheck(LastMarkedObject,STATE_SLEEPING)
+    !General(LastMarkedObject,UNDEAD)
+    !CheckSpellState(LastMarkedObject,EXALTATION)
+    !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+    !CheckSpellState(LastMarkedObject,MIND_BLANK)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Greater_Command","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Greater_Command","LOCALS",18)
+        ForceSpellRES("I2PMSUGG",LastMarkedObject)
+        WaitAnimation(Myself,WALK)
+        WaitAnimation(Myself,CONJURE)
+        WaitAnimation(Myself,CAST)
+END
+\2~
+    REPLACE_TEXTUALLY EXACT_MATCH ~ForceSpell(LastSeenBy(Myself),INNATE_MASS_DOMINATE)~
+      ~ForceSpellRES("I2PEBDOM",LastSeenBy(Myself))~
+  END
+BUT_ONLY_IF_IT_CHANGES

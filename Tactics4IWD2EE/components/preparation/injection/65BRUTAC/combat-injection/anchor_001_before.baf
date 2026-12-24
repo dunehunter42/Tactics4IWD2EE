@@ -1,0 +1,12 @@
+
+IF
+  See([PC],0)
+  Global("65Party_Teleported","GLOBAL",0)
+  NumberOfTimesTalkedTo(0)
+THEN
+  RESPONSE #100
+    SetGlobal("65Party_Teleported","GLOBAL",1)
+    FaceObject(LastSeenBy(Myself))
+    SetDialogueRange(300)
+    Dialogue(LastSeenBy(Myself))
+END

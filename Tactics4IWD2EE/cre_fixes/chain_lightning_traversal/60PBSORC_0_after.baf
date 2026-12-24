@@ -1,0 +1,59 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,30,RESISTELECTRICITY)
+  LevelInClassGT(Myself,11,SORCERER)
+  !Global("US_Sorcerer_Level_6","LOCALS",0)
+  !GlobalTimerNotExpired("US_Chain_Lightning","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Chain_Lightning","LOCALS",12)
+    SpellNoDec(LastMarkedObject,WIZARD_CHAIN_LIGHTNING)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,30,RESISTELECTRICITY)
+  LevelInClassGT(Myself,11,SORCERER)
+  !Global("US_Sorcerer_Level_6","LOCALS",0)
+  !GlobalTimerNotExpired("US_Chain_Lightning","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Chain_Lightning","LOCALS",12)
+    SpellNoDec(LastMarkedObject,WIZARD_CHAIN_LIGHTNING)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,30,RESISTELECTRICITY)
+  LevelInClassGT(Myself,11,SORCERER)
+  !Global("US_Sorcerer_Level_6","LOCALS",0)
+  !GlobalTimerNotExpired("US_Chain_Lightning","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Chain_Lightning","LOCALS",12)
+    SpellNoDec(LastMarkedObject,WIZARD_CHAIN_LIGHTNING)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

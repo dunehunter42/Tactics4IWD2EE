@@ -1,0 +1,37 @@
+// Improved Harshom encounter
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+
+OUTER_SET i2te_harshom=1
+
+OUTER_SET i2te_any=1
+
+// Original encounter operation O105.
+
+COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2T51H01.baf~
+
+// Original encounter operation O201.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/harshom_growth/install.tpa~
+
+// Original encounter operation O203.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/ar5102_behavior/install.tpa~
+
+// Original encounter operation O204.
+
+COMPILE ~Tactics4IWD2EE/cre_fixes/casting_order/I2T51HAR.baf~
+
+// Original encounter operation O205.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/hosttower_counterspell/install.tpa~
+
+// Original encounter operation O217.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/hosttower_split/install.tpa~
+
+OUTER_SET i2t_alias_limit=1
+OUTER_SPRINT i2t_alias_cre_pattern ~^\(51HARSHO\|51HNTMN\)\.CRE$~
+OUTER_SPRINT i2t_alias_are_pattern ~^\(AR5102\)\.ARE$~
+OUTER_SPRINT i2t_alias_bcs_pattern ~^\(51HARMG1\|I2T51H01\|I2T51HAR\)\.BCS$~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/after_encounters.tpa~
+OUTER_SET i2t_alias_limit=0

@@ -1,0 +1,7 @@
+IF
+  !HaveSpell(WIZARD_MORDENKAINENS_SWORD)
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    AttackOneRound(LastMarkedObject)
+END

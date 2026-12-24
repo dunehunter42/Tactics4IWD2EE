@@ -1,0 +1,21 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_CONFUSION)
+  LevelInClassGT(Myself,6,BARD)
+  Or(2)
+  !CheckStat(Myself,0,AURACLEANSING)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Confusion","LOCALS")
+  !GlobalTimerNotExpired("US_Confusion_Sync","GLOBAL")
+  !GlobalTimerNotExpired("US_Bladesinging","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(4,300,{pconly=true,strict=true,spell='SPWI401',target={{'general',1},{'not',{'spellState',104}},{'not',{'spellState',41}},{'not',{'spellState',129}},{'not',{'state',2147483648}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Confusion","LOCALS",28)
+    SetGlobalTimer("US_Confusion_Sync","GLOBAL",14)
+    Spell(LastMarkedObject,WIZARD_CONFUSION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

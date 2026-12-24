@@ -1,0 +1,31 @@
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T41BAR')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_FIRE)
+    ReallyForceSpell(Myself,CLERIC_HOLY_POWER)
+    ReallyForceSpell(Myself,CLERIC_BLESS)
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpellRES("SPPR511",Myself)  // ~Righteous Wrath of the Faithful~
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T41BAR')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,4,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_FIRE)
+    ReallyForceSpell(Myself,CLERIC_BLESS)
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+END

@@ -1,0 +1,17 @@
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_FIREBALL)
+  CheckStatLT(LastMarkedObject,20,RESISTFIRE)
+  LevelInClassGT(Myself,4,MAGE)
+  LevelInClassLT(Myself,15,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_FIREBALL)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

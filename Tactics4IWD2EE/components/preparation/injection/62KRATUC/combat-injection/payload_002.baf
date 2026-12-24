@@ -1,0 +1,21 @@
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL_10_RADIUS)
+    ReallyForceSpell(Myself,CLERIC_CLOAK_OF_FEAR)
+    ReallyForceSpell(Myself,CLERIC_MAGIC_RESISTANCE)
+    ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+    ReallyForceSpell(Myself,CLERIC_CIRCLE_OF_BLADES)
+    ReallyForceSpell(Myself,WIZARD_ELEMENTAL_BARRIER)
+    // Tactics4IWD2EE: merged combat buffs
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpellRES("USPR853",Myself)
+END

@@ -1,0 +1,14 @@
+// Shared decision function; BCS calls it only while Step is off cooldown.
+COPY ~Tactics4IWD2EE/cre_fixes/monk_abundant_step/monk_step.lua~ ~override/I2T_MonkStep.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_MonkStep.lua")~ UNLESS ~I2T_MonkStep.lua~
+// Tactics #2 final pass: class-level guard also covers shared and HoF callers.
+// These class scripts contain ability blocks, then fall through to combat slots.
+ACTION_FOR_EACH i2mas_script IN
+ ~00MONK1~ ~00MONK10~ ~00MONK11~ ~00MONK12~ ~00MONK13~ ~00MONK14~ ~00MONK15~ ~00MONK16~ ~00MONK17~ ~00MONK18~ ~00MONK19~ ~00MONK2~ ~00MONK20~ ~00MONK21~ ~00MONK22~ ~00MONK23~ ~00MONK24~ ~00MONK25~ ~00MONK26~ ~00MONK27~ ~00MONK28~ ~00MONK29~ ~00MONK3~ ~00MONK30~ ~00MONK4~ ~00MONK5~ ~00MONK6~ ~00MONK7~ ~00MONK8~ ~00MONK9~
+BEGIN
+ ACTION_IF FILE_EXISTS_IN_GAME ~%i2mas_script%.BCS~ BEGIN
+  ACTION_IF NOT FILE_CONTAINS_EVALUATED (~%i2mas_script%.BCS~ ~US_Abundant_Step~) BEGIN
+   EXTEND_BOTTOM ~%i2mas_script%.BCS~ ~Tactics4IWD2EE/cre_fixes/monk_abundant_step/step.baf~
+  END
+ END
+END

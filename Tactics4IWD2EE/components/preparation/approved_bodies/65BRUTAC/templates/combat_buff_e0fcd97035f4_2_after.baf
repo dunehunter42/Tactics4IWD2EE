@@ -1,0 +1,28 @@
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T65BRU')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,28,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)
+    ReallyForceSpell(Myself,CLERIC_CLOAK_OF_FEAR)
+
+    ReallyForceSpell(Myself,CLERIC_MAGIC_RESISTANCE)
+    ReallyForceSpell(Myself,CLERIC_DRAW_UPON_HOLY_MIGHT)
+    ReallyForceSpell(Myself,CLERIC_HOLY_POWER)
+    ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+
+    ReallyForceSpell(Myself,INNATE_MAXIMIZE_ATTACKS)
+    ReallyForceSpellRES("USES003",Myself)  // ~Epic Warding~
+    ReallyForceSpellRES("USPR853",Myself)  // ~Unholy Aura~
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,WIZARD_AEGIS)
+END

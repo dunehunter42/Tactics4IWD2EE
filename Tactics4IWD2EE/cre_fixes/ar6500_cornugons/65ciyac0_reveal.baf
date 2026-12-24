@@ -1,0 +1,26 @@
+// HoF replacements use the original upper Wight Lemure reveal timing.
+IF
+  True()
+THEN
+  RESPONSE #100
+    CutSceneId("US_Cornugon_HoF_1")  // 
+    Enemy()
+    Wait(8)
+    SpellHitEffectSprite(Myself,Myself,MONSTER_SUMMONING_CIRCLE,0)
+    HideCreature(Myself,FALSE)
+    SpellHitEffectSprite(Myself,Myself,MONSTER_SUMMONING_I,0)
+END
+
+
+IF
+  True()
+THEN
+  RESPONSE #100
+    CutSceneId("US_Cornugon_HoF_2")  // 
+    Enemy()
+    Wait(8)
+    SpellHitEffectSprite(Myself,Myself,MONSTER_SUMMONING_CIRCLE,0)
+    HideCreature(Myself,FALSE)
+    SpellHitEffectSprite(Myself,Myself,MONSTER_SUMMONING_I,0)
+END
+

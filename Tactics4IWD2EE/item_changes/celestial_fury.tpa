@@ -1,0 +1,48 @@
+COPY ~Tactics4IWD2EE/item_changes/I2TCFRNG.bam~ ~override/I2TCFRNG.bam~
+COPY ~Tactics4IWD2EE/item_changes/celestial_fury.lua~ ~override/I2T_CFury.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_CFury.lua")~ UNLESS ~I2T_CFury.lua~
+
+ACTION_FOR_EACH i2tcf_item IN USSWDK46 USHFSK46 BEGIN
+  ACTION_IF ~%i2tcf_item%~ STRING_EQUAL_CASE ~USHFSK46~ BEGIN
+    OUTER_SET i2tcf_price=280900
+    OUTER_SET i2tcf_dc=32
+    OUTER_SET i2tcf_bonus=22
+    OUTER_SPRINT i2tcf_burst ~Flaming~
+  END ELSE BEGIN
+    OUTER_SET i2tcf_price=105900
+    OUTER_SET i2tcf_dc=21
+    OUTER_SET i2tcf_bonus=11
+    OUTER_SPRINT i2tcf_burst ~Shocking~
+  END
+COPY_EXISTING ~%i2tcf_item%.ITM~ ~override~
+  WRITE_LONG 0x34 i2tcf_price
+  READ_LONG 0x6a i2tcf_fx
+  SET i2tcf_added=0
+  FOR (i2tcf_e=i2tcf_fx; i2tcf_e+48<=SOURCE_SIZE; i2tcf_e+=48) BEGIN
+    READ_SHORT i2tcf_e i2tcf_op
+    READ_ASCII (i2tcf_e+20) i2tcf_res (8) NULL
+    PATCH_IF i2tcf_op=500 AND ~%i2tcf_res%~ STRING_EQUAL_CASE ~I2TCFVIS~ BEGIN SET i2tcf_added=1 END
+  END
+  PATCH_IF i2tcf_added=0 BEGIN
+    // Use the native IWD2EE weapon format: DC = 10 + save bonus.
+    // All three effects share the same hit's Fortitude roll, as on Dart of Stunning.
+    LPF ADD_ITEM_EFFECT INT_VAR type=1 opcode=45 target=2 timing=0 duration=7
+      resist_dispel=2 probability1=100 probability2=0 savingthrow=4 savebonus=i2tcf_bonus END
+    LPF ADD_ITEM_EFFECT INT_VAR type=1 opcode=233 target=2 timing=0 duration=7 parameter2=67
+      resist_dispel=2 probability1=100 probability2=0 savingthrow=4 savebonus=i2tcf_bonus END
+    LPF ADD_ITEM_EFFECT INT_VAR type=1 opcode=500 target=2 timing=1
+      resist_dispel=2 probability1=100 probability2=0 savingthrow=4 savebonus=i2tcf_bonus
+      STR_VAR resource=~I2TCFVIS~ END
+  END
+  READ_LONG 0x54 i2tcf_desc_ref
+  GET_STRREF i2tcf_desc_ref i2tcf_desc
+  INNER_PATCH_SAVE i2tcf_desc ~%i2tcf_desc%~ BEGIN
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~Fortitude save (DC %i2tcf_dc%) or be stunned for 1 round~) < 0 BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~  %i2tcf_burst% Burst:~ ~  Stunning: Fortitude save (DC %i2tcf_dc%) or be stunned for 1 round.
+  %i2tcf_burst% Burst:~
+    END
+  END
+  SAY_EVALUATED 0x54 ~%i2tcf_desc%~
+  BUT_ONLY_IF_IT_CHANGES
+
+END

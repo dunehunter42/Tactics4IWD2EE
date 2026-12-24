@@ -1,0 +1,20 @@
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~local i2eepSmiteParent~) < 0 BEGIN
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~IEex_AddScreenEffectsGlobal("MEETHERE", function(effectData, creatureData)~) < 0 BEGIN
+      PATCH_FAIL ~Expected MEETHERE registration was not found.~
+    END
+    REPLACE_TEXTUALLY CASE_SENSITIVE
+      ~IEex_AddScreenEffectsGlobal("MEETHERE", function(effectData, creatureData)~
+      ~IEex_AddScreenEffectsGlobal("MEETHERE", function(effectData, creatureData)
+	-- I2EEP: Smite Evil rides a landed Phantom Blade hit across planes.
+	local i2eepSmiteSource = IEex_ReadDword(effectData + 0x10C)
+	local i2eepSmiteParent = IEex_ReadLString(effectData + 0x90, 8)
+	if i2eepSmiteParent == "USSMITE" and IEex_IsSprite(i2eepSmiteSource, true)
+		and IEex_GetEquippedWeaponRES(i2eepSmiteSource) == "PBLADE" then
+		return false
+	end~
+  END
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~local i2eepSmiteParent~) < 0 BEGIN
+    PATCH_FAIL ~MEETHERE guard was not installed.~
+  END
+  BUT_ONLY_IF_IT_CHANGES

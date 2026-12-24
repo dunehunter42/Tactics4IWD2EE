@@ -1,0 +1,74 @@
+
+
+
+
+IF
+  LevelInClassGT(Myself,4,RANGER)
+  !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_STRENGTH)
+    ReallyForceSpell(Myself,WIZARD_CATS_GRACE)
+    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T40RAN')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,RANGER)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,CLERIC_BARKSKIN)
+
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_FIRE)
+    ReallyForceSpellRES("USPR354",Myself)  // ~Flame Shots~
+    ReallyForceSpell(Myself,WIZARD_HASTE)
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T40RAN')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,7,RANGER)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_BARKSKIN)
+
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_FIRE)
+    ReallyForceSpellRES("USPR354",Myself)  // ~Flame Shots~
+    ReallyForceSpell(Myself,WIZARD_HASTE)
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T40RAN')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,4,RANGER)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_BARKSKIN)
+
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T40RAN')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,1,RANGER)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+END

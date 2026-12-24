@@ -1,0 +1,20 @@
+// Reveal only a surviving Yquog encounter, before area prebuff initialization.
+IF
+    Global("I2TYQ_ENTRY","MYAREA",0)
+    Global("30Yquog_Dead","GLOBAL",0)
+    Exists("Yquog")
+    CreatureHidden("Yquog")
+THEN
+    RESPONSE #100
+        SetGlobal("I2TYQ_ENTRY","MYAREA",1)
+        ActionOverride("Yquog",HideCreature(Myself,FALSE))
+        ActionOverride("Young_Barghest_Whelp_1",HideCreature(Myself,FALSE))
+        ActionOverride("Young_Barghest_Whelp_2",HideCreature(Myself,FALSE))
+        ActionOverride("Young_Barghest_Whelp_3",HideCreature(Myself,FALSE))
+        ActionOverride("Young_Barghest_Whelp_4",HideCreature(Myself,FALSE))
+        ActionOverride("Goblin_Whelp_1",HideCreature(Myself,FALSE))
+        ActionOverride("Goblin_Whelp_2",HideCreature(Myself,FALSE))
+        ActionOverride("Goblin_Whelp_3",HideCreature(Myself,FALSE))
+        ActionOverride("Goblin_Whelp_4",HideCreature(Myself,FALSE))
+        Continue()
+END

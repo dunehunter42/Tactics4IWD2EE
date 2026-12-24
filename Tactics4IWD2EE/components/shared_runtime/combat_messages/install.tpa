@@ -1,0 +1,2 @@
+COPY ~Tactics4IWD2EE/components/shared_runtime/combat_messages/runtime.lua~ ~override/I2T_CombatMessages.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_CombatMessages.lua")~ UNLESS ~I2T_CombatMessages.lua~

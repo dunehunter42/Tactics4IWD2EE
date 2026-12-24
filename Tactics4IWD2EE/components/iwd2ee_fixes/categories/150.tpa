@@ -1,0 +1,14 @@
+// Former optional component #100
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/smite_fiendslayer.tpa~
+// Former optional component #105
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/cleave_reach.tpa~
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/weapon_cleave_reach.tpa~
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/rage_cleave_log.tpa~
+// Former optional component #106
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/enlarge_reach.tpa~
+// Former optional component #116
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/monk_power_attack.tpa~
+// Former optional component #140
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/spell_resistance_max.tpa~
+// Former optional component #141
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/helpless_critical.tpa~

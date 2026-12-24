@@ -1,0 +1,133 @@
+// Automatic preparation weapon guards only. Active recasts belong to combat AI.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T31G01.BCS~ BEGIN
+COPY_EXISTING ~I2T31G01.BCS~ ~override~
+ // Native and enhanced preparation profiles are validated separately.
+ SET i2tw_native_input=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_native_before.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ PATCH_IF i2tw_native_input=0 BEGIN
+  SET i2tw_native_input=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_native_after.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ END
+ PATCH_IF i2tw_native_input=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_native_after.baf~ ON_MISMATCH PATCH_FAIL ~31GOBSR0: unknown native weapon preparation 0.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_1_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_1_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_1_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_1_native_after.baf~ ON_MISMATCH PATCH_FAIL ~31GOBSR0: unknown native weapon preparation 1.~ END
+ END ELSE BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_after.baf~ ON_MISMATCH PATCH_FAIL ~31GOBSR0: unexpected weapon summon block 0; review latest script.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_1_after.baf~ ON_MISMATCH PATCH_FAIL ~31GOBSR0: unexpected weapon summon block 1; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T51DUE.BCS~ BEGIN
+COPY_EXISTING ~I2T51DUE.BCS~ ~override~
+ // Preserve native preparation when the automatic-buff component is absent.
+ SET i2tw_native_input=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_native_before.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ PATCH_IF i2tw_native_input=0 BEGIN
+  SET i2tw_native_input=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_native_after.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ END
+ PATCH_IF i2tw_native_input=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_native_after.baf~ ON_MISMATCH PATCH_FAIL ~51DUECL0: unknown native weapon preparation 0.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_1_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_1_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_1_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_1_native_after.baf~ ON_MISMATCH PATCH_FAIL ~51DUECL0: unknown native weapon preparation 1.~ END
+ END ELSE BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_after.baf~ ON_MISMATCH PATCH_FAIL ~51DUECL0: unexpected weapon summon block 0; review latest script.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_1_after.baf~ ON_MISMATCH PATCH_FAIL ~51DUECL0: unexpected weapon summon block 1; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T51ZAM.BCS~ BEGIN
+COPY_EXISTING ~I2T51ZAM.BCS~ ~override~
+ // Preserve native preparation when the automatic-buff component is absent.
+ SET i2tw_native_input=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_native_before.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ PATCH_IF i2tw_native_input=0 BEGIN
+  SET i2tw_native_input=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_native_after.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ END
+ PATCH_IF i2tw_native_input=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_native_after.baf~ ON_MISMATCH PATCH_FAIL ~51ZAMA0: unknown native weapon preparation 0.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_1_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_1_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_1_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_1_native_after.baf~ ON_MISMATCH PATCH_FAIL ~51ZAMA0: unknown native weapon preparation 1.~ END
+ END ELSE BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_after.baf~ ON_MISMATCH PATCH_FAIL ~51ZAMA0: unexpected weapon summon block 0; review latest script.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_1_after.baf~ ON_MISMATCH PATCH_FAIL ~51ZAMA0: unexpected weapon summon block 1; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T52DUE.BCS~ BEGIN
+COPY_EXISTING ~I2T52DUE.BCS~ ~override~
+ // Preserve native preparation when the automatic-buff component is absent.
+ SET i2tw_native_input=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_native_before.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ PATCH_IF i2tw_native_input=0 BEGIN
+  SET i2tw_native_input=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_native_after.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ END
+ PATCH_IF i2tw_native_input=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_native_after.baf~ ON_MISMATCH PATCH_FAIL ~52DUELC0: unknown native weapon preparation 0.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_1_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_1_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_1_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_1_native_after.baf~ ON_MISMATCH PATCH_FAIL ~52DUELC0: unknown native weapon preparation 1.~ END
+ END ELSE BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_after.baf~ ON_MISMATCH PATCH_FAIL ~52DUELC0: unexpected weapon summon block 0; review latest script.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_1_after.baf~ ON_MISMATCH PATCH_FAIL ~52DUELC0: unexpected weapon summon block 1; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T52D01.BCS~ BEGIN
+COPY_EXISTING ~I2T52D01.BCS~ ~override~
+ // Preserve native preparation when the automatic-buff component is absent.
+ SET i2tw_native_input=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_native_before.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ PATCH_IF i2tw_native_input=0 BEGIN
+  SET i2tw_native_input=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_native_after.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ END
+ PATCH_IF i2tw_native_input=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_native_after.baf~ ON_MISMATCH PATCH_FAIL ~52DUELC1: unknown native weapon preparation 0.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_1_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_1_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_1_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_1_native_after.baf~ ON_MISMATCH PATCH_FAIL ~52DUELC1: unknown native weapon preparation 1.~ END
+ END ELSE BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_after.baf~ ON_MISMATCH PATCH_FAIL ~52DUELC1: unexpected weapon summon block 0; review latest script.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_1_after.baf~ ON_MISMATCH PATCH_FAIL ~52DUELC1: unexpected weapon summon block 1; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T52ZAM.BCS~ BEGIN
+COPY_EXISTING ~I2T52ZAM.BCS~ ~override~
+ // Preserve native preparation when the automatic-buff component is absent.
+ SET i2tw_native_input=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_native_before.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ PATCH_IF i2tw_native_input=0 BEGIN
+  SET i2tw_native_input=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_native_after.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ END
+ PATCH_IF i2tw_native_input=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_native_after.baf~ ON_MISMATCH PATCH_FAIL ~52ZAMA0: unknown native weapon preparation 0.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_1_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_1_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_1_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_1_native_after.baf~ ON_MISMATCH PATCH_FAIL ~52ZAMA0: unknown native weapon preparation 1.~ END
+ END ELSE BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_after.baf~ ON_MISMATCH PATCH_FAIL ~52ZAMA0: unexpected weapon summon block 0; review latest script.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_1_after.baf~ ON_MISMATCH PATCH_FAIL ~52ZAMA0: unexpected weapon summon block 1; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END

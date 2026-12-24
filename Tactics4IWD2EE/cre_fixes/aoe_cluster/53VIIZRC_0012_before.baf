@@ -1,0 +1,17 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  IEex_LuaTrigger("return IEex_MatchAOE(3,200,{['spell'] = 'SPPR714'})")
+  IEex_LuaTrigger("return IEex_CheckIsPartyMember(LastMarkedObject)")
+  HaveSpell(CLERIC_SYMBOL_OF_PAIN)
+  LevelInClassGT(Myself,8,CLERIC)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_SYMBOL_OF_PAIN)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

@@ -1,0 +1,30 @@
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2TUSD01')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,RANGER)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,WIZARD_HASTE)
+    ReallyForceSpell(Myself,WIZARD_CATS_GRACE)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_FIRE)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2TUSD01')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,10,RANGER)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,WIZARD_CATS_GRACE)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_FIRE)
+    ReallyForceSpell(Myself,WIZARD_HASTE)
+    ReallyForceSpell(Myself,WIZARD_STONESKIN)
+END

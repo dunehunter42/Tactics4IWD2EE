@@ -1,0 +1,23 @@
+IF
+  False()
+  See(SecondNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !CheckSpellState(LastMarkedObject,HOPELESSNESS)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !GlobalTimerNotExpired("US_Symbol_Hopelessness","LOCALS")
+  LevelInClassGT(Myself,16,PALADIN)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Symbol_Hopelessness","LOCALS",2400)
+    SpellNoDec(LastMarkedObject,CLERIC_SYMBOL_OF_HOPELESSNESS)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

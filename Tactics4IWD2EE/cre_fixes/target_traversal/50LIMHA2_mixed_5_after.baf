@@ -1,0 +1,83 @@
+IF
+  !Global("LIMHA_LAST_CAST","MYAREA",3)
+  HaveSpell(WIZARD_MELFS_ACID_ARROW)
+  See(NearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_MELFS_ACID_ARROW,0)
+THEN
+  RESPONSE #100
+    SetGlobal("LIMHA_LAST_CAST","MYAREA",3)
+    Spell(LastMarkedObject,WIZARD_MELFS_ACID_ARROW)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  !Global("LIMHA_LAST_CAST","MYAREA",3)
+  HaveSpell(WIZARD_MELFS_ACID_ARROW)
+  See(SecondNearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_MELFS_ACID_ARROW,0)
+THEN
+  RESPONSE #100
+    SetGlobal("LIMHA_LAST_CAST","MYAREA",3)
+    Spell(LastMarkedObject,WIZARD_MELFS_ACID_ARROW)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  !Global("LIMHA_LAST_CAST","MYAREA",3)
+  HaveSpell(WIZARD_MELFS_ACID_ARROW)
+  See(ThirdNearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_MELFS_ACID_ARROW,0)
+THEN
+  RESPONSE #100
+    SetGlobal("LIMHA_LAST_CAST","MYAREA",3)
+    Spell(LastMarkedObject,WIZARD_MELFS_ACID_ARROW)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  !Global("LIMHA_LAST_CAST","MYAREA",3)
+  HaveSpell(WIZARD_MELFS_ACID_ARROW)
+  See(FourthNearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_MELFS_ACID_ARROW,0)
+THEN
+  RESPONSE #100
+    SetGlobal("LIMHA_LAST_CAST","MYAREA",3)
+    Spell(LastMarkedObject,WIZARD_MELFS_ACID_ARROW)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  !Global("LIMHA_LAST_CAST","MYAREA",3)
+  HaveSpell(WIZARD_MELFS_ACID_ARROW)
+  See(FifthNearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_MELFS_ACID_ARROW,0)
+THEN
+  RESPONSE #100
+    SetGlobal("LIMHA_LAST_CAST","MYAREA",3)
+    Spell(LastMarkedObject,WIZARD_MELFS_ACID_ARROW)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  !Global("LIMHA_LAST_CAST","MYAREA",3)
+  HaveSpell(WIZARD_MELFS_ACID_ARROW)
+  See(SixthNearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_MELFS_ACID_ARROW,0)
+THEN
+  RESPONSE #100
+    SetGlobal("LIMHA_LAST_CAST","MYAREA",3)
+    Spell(LastMarkedObject,WIZARD_MELFS_ACID_ARROW)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

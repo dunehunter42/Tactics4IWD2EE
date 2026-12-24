@@ -1,0 +1,10 @@
+// SPECIAL_1 runs before TEAM: remove the team AI before its combat approach.
+IF
+  Allegiance(Myself,ENEMY)
+  Global("I2PTHNoTeam","LOCALS",0)
+THEN
+  RESPONSE #100
+    ChangeAIScript("",TEAM)
+    SetGlobal("I2PTHNoTeam","LOCALS",1)
+    Continue()
+END

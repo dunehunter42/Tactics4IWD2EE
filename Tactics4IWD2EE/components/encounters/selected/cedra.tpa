@@ -1,0 +1,21 @@
+// Improved Cedra and her companions
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+
+OUTER_SET i2te_cedra=1
+
+OUTER_SET i2te_any=1
+
+// Original encounter operation O072.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/cedra_critical.tpa~
+
+// Original encounter operation O073.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/cedra_encounter.tpa~
+
+OUTER_SET i2t_alias_limit=1
+OUTER_SPRINT i2t_alias_cre_pattern ~^\(60CEDRA\|60NEOORG\|I2PCEDG\|I2PCEDP\|I2PCEDS\)\.CRE$~
+OUTER_SPRINT i2t_alias_are_pattern ~^\(AR6001\)\.ARE$~
+OUTER_SPRINT i2t_alias_bcs_pattern ~^\(AR6001\|I2PCEDG\|I2PCEDHW\|I2PCEDN\|I2PCEDP\|I2PCEDS\|I2T60001\|I2T60002\|I2T60003\|I2T6001U\|I2T60CED\)\.BCS$~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/after_encounters.tpa~
+OUTER_SET i2t_alias_limit=0

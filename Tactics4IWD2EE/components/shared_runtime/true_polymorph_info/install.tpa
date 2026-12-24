@@ -1,0 +1,17 @@
+// Identify Creature lists this actual spell immunity in its existing Immunities line.
+COPY_EXISTING ~USWI865.SPL~ ~override~
+  READ_LONG 8 i2tpoly_name
+BUT_ONLY
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  REPLACE_TEXTUALLY EXACT_MATCH ~function MESTATPR(effectData, creatureData)~
+    ~function MESTATPR(effectData, creatureData)
+	local opcodenames = setmetatable({ I2T_TRUEPOLY = IEex_FetchString(%i2tpoly_name%) }, { __index = opcodenames })~
+  REPLACE_TEXTUALLY ~hasImmunities = true[
+
+ 	]+elseif theopcode == 119 then~
+    ~hasImmunities = true
+		elseif (theopcode == 206 or theopcode == 290) and string.upper(IEex_ReadLString(eData + 0x30, 8)) == "USWI865" then
+			immunities.I2T_TRUEPOLY = true
+			hasImmunities = true
+		elseif theopcode == 119 then~
+BUT_ONLY_IF_IT_CHANGES

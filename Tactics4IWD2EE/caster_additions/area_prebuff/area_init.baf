@@ -1,0 +1,9 @@
+IF
+  !Global("I2TAG_Init","MYAREA",2)
+  IEex_LuaTrigger("return I2TAG_InScope()")
+THEN
+  RESPONSE #100
+    IEex_Lua("I2TAG_AreaPreBuff()")
+    SetGlobal("I2TAG_Init","MYAREA",2)
+    Continue()
+END

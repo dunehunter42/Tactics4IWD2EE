@@ -1,0 +1,13 @@
+// AR5303 Mirabel is the only audited caller of 53MIRABC.
+// Preserve the native first Power Word Stun block and all other combat actions.
+COPY_EXISTING ~I2T53MIR.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/scripts/mirabel_stun_before.baf~
+                    ~Tactics4IWD2EE/cre_fixes/scripts/mirabel_stun_after.baf~
+    ON_MISMATCH PATCH_FAIL ~Mirabel: first Power Word Stun block differs from the audited script.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+LAM IWD2_INDEX_LISTS
+COPY_EXISTING ~53MIRABE.CRE~ ~override~
+  LPF IWD2_CRE_SPELL INT_VAR num=2 STR_VAR class=~wizard~ resource=~USWI352~ END
+BUT_ONLY_IF_IT_CHANGES

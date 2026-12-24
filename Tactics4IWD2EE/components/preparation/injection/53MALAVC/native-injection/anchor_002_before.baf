@@ -1,0 +1,12 @@
+
+IF
+  IEex_LuaTrigger("return IEex_CheckHeightBelow(-20)")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    ForceSpellPoint([629.768],WIZARD_DIMENSION_DOOR)
+    Enemy()
+END

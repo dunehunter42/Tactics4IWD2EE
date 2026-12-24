@@ -1,0 +1,11 @@
+IF
+  CreatureHidden(Myself)
+  Global("6001_Dead_BattleGroup3","MYAREA",1)
+THEN
+  RESPONSE #100
+    Enemy()
+    SpellHitEffectSprite(Myself,Myself,DIMENSION_DOOR_DESTINATION,0)
+    HideCreature(Myself,FALSE)
+    HideCreature(Myself,FALSE)
+    Continue()
+END

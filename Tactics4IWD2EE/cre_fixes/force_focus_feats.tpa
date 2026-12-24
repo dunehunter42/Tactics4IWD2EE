@@ -1,0 +1,30 @@
+// #2: native Master of Magic Force rank1 and Harshom's four paired-school Spell Focus ranks.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+LAM IWD2_INDEX_LISTS
+COPY_EXISTING ~65BRUTAI.CRE~ ~override~ ~66DHARSH.CRE~ ~override~
+ WRITE_BYTE (0x1a8+86) 1
+ WRITE_LONG 0x1c8 (THIS BOR 0x00400000)
+ // FE_86_1 has no passive effects: native gameplay reads the feat rank.
+ // Preserve the standard CRE local-variable feat marker as well.
+ READ_LONG 0x61e i2tff_fx
+ READ_LONG 0x622 i2tff_count
+ SET i2tff_marker=0
+ FOR (i2tff_i=0;i2tff_i<i2tff_count;++i2tff_i) BEGIN
+  SET i2tff_p=i2tff_fx+i2tff_i*264
+  READ_LONG (i2tff_p+8) i2tff_op
+  PATCH_IF i2tff_op=187 BEGIN
+   READ_ASCII (i2tff_p+0xa0) i2tff_name (32) NULL
+   PATCH_IF (~%i2tff_name%~ STRING_EQUAL_CASE ~ME_MASTER_OF_MAGIC_FORCE~) BEGIN
+    WRITE_LONG (i2tff_p+0x14) 1
+    SET i2tff_marker+=1
+   END
+  END
+ END
+ PATCH_IF i2tff_marker=0 BEGIN
+  LPF IWD2_ADD_CRE_EFFECT INT_VAR opcode=187 target=0 timing=1 parameter1=1 STR_VAR effvar=~ME_MASTER_OF_MAGIC_FORCE~ END
+ END
+ PATCH_IF (~%SOURCE_RES%~ STRING_EQUAL_CASE ~66DHARSH~) BEGIN
+  PATCH_FOR_EACH i2tff_offset IN 0x1e8 0x1e9 0x1ea 0x1eb BEGIN WRITE_BYTE i2tff_offset 2 END
+  WRITE_LONG 0x1c4 (THIS BOR 0xf0000000)
+ END
+BUT_ONLY_IF_IT_CHANGES

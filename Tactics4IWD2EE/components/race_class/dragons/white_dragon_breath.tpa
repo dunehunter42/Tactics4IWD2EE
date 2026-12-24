@@ -1,0 +1,14 @@
+// White Dragon breath as a level-scaled innate spell.
+COPY ~Tactics4IWD2EE/cre_fixes/wing_buffet/I2PWDBR.SPL~ ~override/I2PWDBR.SPL~
+  SAY 0x8 ~White Dragon Breath~
+  SAY 0xc ~White Dragon Breath~
+  SAY 0x50 ~A blast of cold dealing 10d8 damage below level 16 and 20d8 damage at level 16 or higher, with the original breath's saving throws and slowing effect.~
+
+COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2T50DRA.baf~
+
+ACTION_IF (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 32 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 32) BEGIN
+
+ INCLUDE ~Tactics4IWD2EE/components/preparation/approved_bodies/50DRAWY0/install.tpa~
+
+END
+COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2T51DRA.baf~

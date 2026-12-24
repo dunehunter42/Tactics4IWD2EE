@@ -1,0 +1,14 @@
+// Flight movement is suspended during cutscenes. Start the existing dialogue
+// from Nalakora's staging position rather than requiring a flight approach.
+COPY_EXISTING ~67CNALAK.BCS~ ~override~
+ DECOMPILE_AND_PATCH BEGIN
+  COUNT_REGEXP_INSTANCES ~Dialogue(\[PC\])~ i2tfly_dialogues
+  PATCH_IF i2tfly_dialogues != 1 BEGIN
+   PATCH_FAIL ~Expected exactly one AR6703 Nalakora opening dialogue.~
+  END
+  PATCH_IF INDEX_BUFFER(~SetDialogueRange(300)~) < 0 BEGIN
+   REPLACE_TEXTUALLY ~Dialogue(\[PC\])~ ~SetDialogueRange(300)
+        Dialogue([PC])~
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES

@@ -1,0 +1,52 @@
+
+IF
+  Global("CurrentForm","LOCALS",4)
+  Global("TEAM_2","MYAREA",0)
+  Or(2)
+    OpenState("AR6103_Bridge",FALSE)  // AR6103_Bridge
+    OpenState("AR6103_Treasure_Room",TRUE)  // AR6103_Treasure_Room
+THEN
+  RESPONSE #100
+    SetGlobal("TEAM_2","MYAREA",1)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,28,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    SetGlobalTimer("US_Sseth_Domain_6","LOCALS",2400)
+    ReallyForceSpellRES("USIP652",Myself)  // ~Sseth's Scales~
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,CLERIC_MAGIC_RESISTANCE)
+    ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+    // Tactics4IWD2EE: merged combat buffs
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+    ReallyForceSpellRES("USPR853",Myself)
+END
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    SetGlobalTimer("US_Sseth_Domain_6","LOCALS",2400)
+    ReallyForceSpellRES("USIP652",Myself)  // ~Sseth's Scales~
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,CLERIC_MAGIC_RESISTANCE)
+    ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+    // Tactics4IWD2EE: merged combat buffs
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+    ReallyForceSpellRES("USPR853",Myself)
+END

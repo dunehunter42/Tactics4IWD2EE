@@ -1,0 +1,10 @@
+
+IF
+  Global("SAID_ATTACK","LOCALS",0)
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    SetGlobal("SAID_ATTACK","LOCALS",1)
+    FloatMessage(Myself,29428)  // ~"Get them!  Wipe them out!"~
+    Continue()
+END

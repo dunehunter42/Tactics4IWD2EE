@@ -1,0 +1,8 @@
+// E owns the two final-battle combat policies. Optional potions request missing bodies.
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~I2PPHAEN.BCS~ BEGIN
+  COMPILE ~Tactics4IWD2EE/components/encounters/ar6305/martial_combat/I2PPHAEN.baf~
+END
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~I2PTILZE.BCS~ BEGIN
+  COMPILE ~Tactics4IWD2EE/components/encounters/ar6305/martial_combat/I2PTILZE.baf~
+END
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6305/martial_combat/bindings.tpa~

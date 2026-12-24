@@ -1,0 +1,12 @@
+IF
+  HaveSpell(WIZARD_MIRROR_IMAGE)
+  See(NearestEnemyOf(Myself),0)
+  IsSpellTargetValid(Myself,WIZARD_MIRROR_IMAGE,0)
+  !IEex_LuaTrigger("return I2T_HostilePartyTrueSeeing()")
+THEN
+  RESPONSE #100
+    Spell(Myself,WIZARD_MIRROR_IMAGE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

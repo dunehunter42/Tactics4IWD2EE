@@ -1,0 +1,19 @@
+IF
+  See(FarthestEnemyOf(Myself),0)
+  !StateCheck(LastMarkedObject,STATE_BLIND)
+  LevelInClassGT(Myself,15,SORCERER)
+  !Global("US_Sorcerer_Level_8","LOCALS",0)
+  !GlobalTimerNotExpired("US_Power_Word_Blind","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_8","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Power_Word_Blind","LOCALS",30)
+    SpellNoDec(LastMarkedObject,WIZARD_POWER_WORD_BLIND)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

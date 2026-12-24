@@ -1,0 +1,39 @@
+// Tactics #2: private +5 half-plate, NPC no-Dex-cap category, double undroppable protection.
+COPY_EXISTING ~00PLAT01.ITM~ ~override/I2TPUDAR.ITM~
+ SAY NAME1 ~Half-plate Armor +5~
+ SAY NAME2 ~Half-plate Armor +5~
+ WRITE_SHORT 0x1c 67
+ WRITE_LONG 0x60 5
+ READ_LONG 0x18 i2tpu_flags
+ WRITE_LONG 0x18 ((i2tpu_flags BAND 0xfffffffb) BOR 0x40)
+ READ_LONG 0x6a i2tpu_fx
+ READ_SHORT 0x6e i2tpu_first
+ READ_SHORT 0x70 i2tpu_count
+ SET i2tpu_ac_count=0
+ FOR (i2tpu_i=0;i2tpu_i<i2tpu_count;++i2tpu_i) BEGIN
+  SET i2tpu_p=i2tpu_fx+(i2tpu_first+i2tpu_i)*48
+  READ_SHORT i2tpu_p i2tpu_op
+  READ_LONG (i2tpu_p+8) i2tpu_p2
+  READ_ASCII (i2tpu_p+20) i2tpu_res (8) NULL
+  PATCH_IF i2tpu_op=0 AND i2tpu_p2=1 BEGIN
+   WRITE_LONG (i2tpu_p+4) 12 // Half-plate base 7 + enchantment 5.
+   SET i2tpu_ac_count+=1
+  END
+  PATCH_IF i2tpu_op=288 AND i2tpu_p2=241 AND (~%i2tpu_res%~ STRING_EQUAL_CASE ~USEQTYPE~) BEGIN
+   WRITE_LONG (i2tpu_p+0x24) (((i2tpu_flags BAND 0xfffb) BOR 0x40)*65536)
+  END
+ END
+ PATCH_IF i2tpu_ac_count!=1 BEGIN PATCH_FAIL ~Unexpected Pudu half-plate armor AC effects.~ END
+COPY_EXISTING ~66PUDU.CRE~ ~override~
+ READ_LONG 0x612 i2tpu_slots
+ READ_LONG 0x616 i2tpu_items
+ READ_LONG 0x61a i2tpu_n
+ READ_SHORT (i2tpu_slots+2) i2tpu_index
+ PATCH_IF i2tpu_index>=i2tpu_n BEGIN PATCH_FAIL ~Pudu armor slot missing.~ END
+ SET i2tpu_item=i2tpu_items+i2tpu_index*20
+ READ_ASCII i2tpu_item i2tpu_old (8) NULL
+ PATCH_IF NOT ((~%i2tpu_old%~ STRING_EQUAL_CASE ~00PLAT01~) OR (~%i2tpu_old%~ STRING_EQUAL_CASE ~I2TPUDAR~)) BEGIN PATCH_FAIL ~Unexpected Pudu armor; refusing unrelated replacement.~ END
+ WRITE_ASCII i2tpu_item ~I2TPUDAR~ #8
+ READ_LONG (i2tpu_item+16) i2tpu_creflags
+ WRITE_LONG (i2tpu_item+16) (i2tpu_creflags BOR 8)
+BUT_ONLY_IF_IT_CHANGES

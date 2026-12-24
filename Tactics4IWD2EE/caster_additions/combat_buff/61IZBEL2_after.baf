@@ -1,0 +1,431 @@
+IF
+  Or(2)
+    !IsCreatureAreaFlag(Myself,IGNORE_RETURN_TO_START_POS)
+    !IsCreatureAreaFlag(Myself,IGNORE_AI_INHIBIT)
+THEN
+  RESPONSE #100
+    ChangeSpecifics(Myself,253)
+    SetCreatureAreaFlag(Myself,IGNORE_RETURN_TO_START_POS,TRUE)
+    SetCreatureAreaFlag(Myself,IGNORE_AI_INHIBIT,TRUE)
+    Continue()
+END
+
+
+IF
+  GlobalGT("61VolcanoStatus","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SpellHitEffectSprite("INVISIBLE",Myself,ALTERATION,0)
+    DestroySelf()
+END
+
+
+IF
+  !Allegiance(Myself,ENEMY)
+  Global("61CurrentDay","GLOBAL",2)
+  OpenState("AR6104_Cage",FALSE)  // AR6104_Cage
+  Global("SpeakToPlayer","LOCALS",0)
+  See([PC],0)
+THEN
+  RESPONSE #100
+    SetGlobal("SpeakToPlayer","LOCALS",2)
+END
+
+
+IF
+  !Allegiance(Myself,ENEMY)
+  Global("SpeakToPlayer","LOCALS",2)
+THEN
+  RESPONSE #100
+    SetGlobal("SpeakToPlayer","LOCALS",1)
+    SetDialogueRange(300)
+    Dialogue(LastMarkedObject)
+END
+
+
+IF
+  !Allegiance(Myself,ENEMY)
+  Global("61CurrentDay","GLOBAL",0)
+  Global("SpeakToPlayer","LOCALS",0)
+  See([PC],0)
+THEN
+  RESPONSE #100
+    SetGlobal("SpeakToPlayer","LOCALS",1)
+    SetDialogueRange(300)
+    Dialogue(LastMarkedObject)
+END
+
+
+IF
+  LevelInClass(Myself,1,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",3)
+END
+
+
+IF
+  LevelInClass(Myself,2,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",4)
+END
+
+
+IF
+  LevelInClass(Myself,3,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",5)
+END
+
+
+IF
+  LevelInClass(Myself,4,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",3)
+END
+
+
+IF
+  LevelInClass(Myself,5,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",4)
+END
+
+
+IF
+  LevelInClass(Myself,6,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",3)
+END
+
+
+IF
+  LevelInClass(Myself,7,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",4)
+END
+
+
+IF
+  LevelInClass(Myself,8,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",3)
+END
+
+
+IF
+  LevelInClass(Myself,9,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",4)
+END
+
+
+IF
+  LevelInClass(Myself,10,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",3)
+END
+
+
+IF
+  LevelInClass(Myself,11,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",4)
+END
+
+
+IF
+  LevelInClass(Myself,12,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",3)
+END
+
+
+IF
+  LevelInClass(Myself,13,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",4)
+END
+
+
+IF
+  LevelInClass(Myself,14,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",3)
+END
+
+
+IF
+  LevelInClass(Myself,15,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",4)
+END
+
+
+IF
+  LevelInClass(Myself,16,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_8","LOCALS",3)
+END
+
+
+IF
+  LevelInClass(Myself,17,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_8","LOCALS",4)
+END
+
+
+IF
+  LevelInClass(Myself,18,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_8","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_9","LOCALS",3)
+END
+
+
+IF
+  LevelInClass(Myself,19,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_8","LOCALS",5)
+    SetGlobal("US_Sorcerer_Level_9","LOCALS",4)
+END
+
+
+IF
+  LevelInClassGT(Myself,19,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_8","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_9","LOCALS",5)
+END
+
+
+IF
+  !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
+    IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_ARMOR)
+    IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_NON_DETECTION)
+    IncrementGlobal("US_Sorcerer_Level_8","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
+    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
+END
+
+
+IF
+  Global("61CurrentDay","GLOBAL",0)
+  Global("IzbelahCastSpell","MYAREA",1)
+  IsScriptName("Izbelah1",Myself)
+THEN
+  RESPONSE #100
+    ChangeSpecifics(Myself,0)
+    SetGlobal("IzbelahCastSpell","MYAREA",2)
+    StartCutSceneMode()
+    ClearAllActions()
+    MultiPlayerSync()
+    StartCutScene("61cIzSpe")
+END
+
+
+IF
+  Global("61CurrentDay","GLOBAL",0)
+  !IsScriptName("Izbelah1",Myself)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('61IZBEL2')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,25,SORCERER)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    IncrementGlobal("US_Sorcerer_Level_2","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    ReallyForceSpellRES("USWI552",Myself)  // ~Ghostform~
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+    IncrementGlobal("US_Sorcerer_Level_7","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_SPIRIT_ARMOR)
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
+END
+
+
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('61IZBEL2')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,17,SORCERER)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    IncrementGlobal("US_Sorcerer_Level_2","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    ReallyForceSpellRES("USWI552",Myself)  // ~Ghostform~
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+    IncrementGlobal("US_Sorcerer_Level_7","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_SPIRIT_ARMOR)
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
+END
+
+

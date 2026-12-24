@@ -1,0 +1,19 @@
+IF
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  HaveSpell(CLERIC_TREMOR)
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,MAGE)
+  !GlobalTimerNotExpired("US_Earthquake","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(4,350,{pconly=true,strict=true,spell='SPPR719',opcode=419,target={{'not',{'state',32}},{'not',{'state',8}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Earthquake","LOCALS",60)
+    Spell(LastMarkedObject,CLERIC_TREMOR)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

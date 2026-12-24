@@ -1,0 +1,21 @@
+IF
+  !IsHeartOfFuryModeOn()
+  Global("StartCombat","LOCALS",1)
+  GlobalTimerExpired("Vic_Fog","MYAREA")
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    ReallyForceSpell(LastMarkedObject,WIZARD_ACID_FOG)
+    SetGlobalTimer("Vic_Fog","MYAREA",35)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  Global("StartCombat","LOCALS",1)
+  GlobalTimerExpired("Vic_Fog","MYAREA")
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    ReallyForceSpell(LastMarkedObject,WIZARD_ACID_FOG)
+    SetGlobalTimer("Vic_Fog","MYAREA",7)
+END

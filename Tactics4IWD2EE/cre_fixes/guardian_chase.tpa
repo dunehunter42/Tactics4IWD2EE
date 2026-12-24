@@ -1,0 +1,17 @@
+// #2: private Guardian pursuit flag. No shared area TEAM_5 writes.
+ACTION_FOR_EACH i2t_guardian_script IN ~I2T60GUA~ ~I2TSGUAR~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%i2t_guardian_script%.BCS~ BEGIN
+    COPY_EXISTING ~%i2t_guardian_script%.BCS~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        COUNT_REGEXP_INSTANCES ~SetGlobal("TEAM_5","MYAREA",1)~ i2t_guardian_team_writes
+        COUNT_REGEXP_INSTANCES ~Global("TEAM_5","MYAREA",1)~ i2t_guardian_team_total
+        PATCH_IF i2t_guardian_team_writes != 2 OR i2t_guardian_team_total != 3 BEGIN
+          PATCH_FAIL ~Guardian pursuit: unexpected TEAM_5 references in %i2t_guardian_script%.~
+        END
+        REPLACE_TEXTUALLY EXACT_MATCH ~SetGlobal("TEAM_5","MYAREA",1)~ ~~
+        REPLACE_TEXTUALLY EXACT_MATCH ~Global("TEAM_5","MYAREA",1)~ ~Global("I2T_GuardianChase","LOCALS",1)~
+      END
+    BUT_ONLY_IF_IT_CHANGES
+    EXTEND_TOP ~%i2t_guardian_script%.BCS~ ~Tactics4IWD2EE/cre_fixes/guardian_chase_init.baf~
+  END
+END

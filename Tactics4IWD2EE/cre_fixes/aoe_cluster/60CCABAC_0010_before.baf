@@ -1,0 +1,21 @@
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  HaveSpell(WIZARD_SUFFOCATE)
+  LevelInClassLT(Myself,27,MAGE)
+  LevelInClassGT(Myself,12,MAGE)
+  !GlobalTimerNotExpired("US_Suffocate","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Suffocate","LOCALS",42)
+    Spell(LastMarkedObject,WIZARD_SUFFOCATE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

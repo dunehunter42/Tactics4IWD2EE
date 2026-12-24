@@ -1,0 +1,17 @@
+IF
+  ActionListEmpty()
+  !GlobalTimerNotExpired("US_White_Dragon_Breath","LOCALS")
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,15,LESS_THAN)
+  CheckStatLT(LastMarkedObject,40,RESISTCOLD)
+  LevelLT(Myself,16)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_White_Dragon_Breath","LOCALS",30)
+    FaceObject(LastMarkedObject)
+    ForceSpellRES("I2PWDBR",LastMarkedObject)  // ~White Dragon Breath~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

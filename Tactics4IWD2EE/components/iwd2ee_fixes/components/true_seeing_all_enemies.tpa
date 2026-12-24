@@ -1,0 +1,16 @@
+// SPWI203 applies USSTTS01 every round. Its MEAOESP2 callback currently
+// chooses one eligible enemy; flag 0x10000 makes it apply USSTTS02 to all.
+COPY_EXISTING ~USSTTS01.SPL~ ~override~
+  READ_LONG 0x6a effect_offset
+  READ_SHORT 0x68 effect_count
+  PATCH_IF effect_count != 1 OR effect_offset + 48 > SOURCE_SIZE BEGIN
+    PATCH_FAIL ~Unexpected USSTTS01 effect layout.~
+  END
+  READ_SHORT effect_offset opcode
+  READ_ASCII (effect_offset + 0x14) callback (8)
+  PATCH_IF opcode != 500 OR NOT ~%callback%~ STRING_EQUAL_CASE ~MEAOESP2~ BEGIN
+    PATCH_FAIL ~USSTTS01 no longer uses the expected MEAOESP2 callback.~
+  END
+  READ_LONG (effect_offset + 0x24) flags
+  WRITE_LONG (effect_offset + 0x24) (flags BOR 0x10000)
+  BUT_ONLY_IF_IT_CHANGES

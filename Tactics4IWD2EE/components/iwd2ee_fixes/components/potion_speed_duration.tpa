@@ -1,0 +1,28 @@
+// Keep the normal Haste spell untouched. The potion gets a private copy whose
+// duration is ten rounds rather than one round per caster level.
+COPY_EXISTING ~SPWI305.SPL~ ~override/I2P081HS.SPL~
+  PATCH_IF (SOURCE_SIZE < 0x82) BEGIN
+    PATCH_FAIL ~Unexpected SPWI305 spell size.~
+  END
+  READ_BYTE 0x72 duration_per_level
+  READ_BYTE 0x73 duration_flat_rounds
+  PATCH_IF (duration_per_level != 1 || duration_flat_rounds != 0) BEGIN
+    PATCH_FAIL ~Unexpected SPWI305 duration formula.~
+  END
+  WRITE_BYTE 0x72 0
+  WRITE_BYTE 0x73 10
+
+// Replace only the potion's Add Effects List reference to SPWI305.
+COPY_EXISTING ~00POTN81.ITM~ ~override~
+  READ_LONG 0x6a effect_table
+  PATCH_IF (effect_table + 0x60 > SOURCE_SIZE) BEGIN
+    PATCH_FAIL ~Unexpected 00POTN81 effect table size.~
+  END
+  READ_SHORT effect_table first_opcode
+  READ_SHORT (effect_table + 0x30) second_opcode
+  READ_ASCII (effect_table + 0x44) effect_resource (7)
+  PATCH_IF (first_opcode != 139 || second_opcode != 402 || !(~%effect_resource%~ STRING_EQUAL_CASE ~SPWI305~)) BEGIN
+    PATCH_FAIL ~Unexpected 00POTN81 effects; expected Gulp and SPWI305.~
+  END
+  WRITE_ASCII (effect_table + 0x44) ~I2P081HS~ #8
+  BUT_ONLY_IF_IT_CHANGES

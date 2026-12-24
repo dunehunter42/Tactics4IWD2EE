@@ -1,0 +1,67 @@
+// Final #2 spell priority after all canonical BAF and target-selection transforms.
+// Move exact existing blocks only; all conditions/actions remain native.
+COPY_EXISTING ~I2T67RWZ.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/67rwzrdc_priority_move.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/67rwzrdc_priority_move.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 67RWZRDC priority input; preserve user changes.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/67rwzrdc_priority_anchor.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/67rwzrdc_priority_anchor.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 67RWZRDC priority input; preserve user changes.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/67rwzrdc_priority_move.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/priority_empty.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/67rwzrdc_priority_anchor.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/67rwzrdc_priority_insert.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T62RED.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/62redw3c_priority_move.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/62redw3c_priority_move.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 62REDW3C priority input; preserve user changes.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/62redw3c_priority_anchor.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/62redw3c_priority_anchor.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 62REDW3C priority input; preserve user changes.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/62redw3c_priority_move.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/priority_empty.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/62redw3c_priority_anchor.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/62redw3c_priority_insert.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T21ELF.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_priority_move.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_priority_move.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 21ELFMG0 priority input; preserve user changes.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_priority_anchor.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_priority_anchor.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 21ELFMG0 priority input; preserve user changes.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_priority_move.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/priority_empty.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_priority_anchor.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_priority_insert.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2TXUKIC.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_priority_move.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_priority_move.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected I2TXUKIC priority input; preserve user changes.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_priority_anchor.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_priority_anchor.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected I2TXUKIC priority input; preserve user changes.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_priority_move.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/priority_empty.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_priority_anchor.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_priority_insert.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+
+// Low-tier control precedes damage; existing high-tier and dispel priorities remain.
+COPY_EXISTING ~I2T21ELF.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_lowcontrol_move.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_lowcontrol_move.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 21ELFMG0 priority input; preserve user changes.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_lowcontrol_anchor.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_lowcontrol_anchor.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 21ELFMG0 priority input; preserve user changes.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_lowcontrol_move.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/priority_empty.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_lowcontrol_anchor.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_lowcontrol_insert.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2TXUKIC.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_lowcontrol_move.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_lowcontrol_move.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected I2TXUKIC priority input; preserve user changes.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_lowcontrol_anchor.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_lowcontrol_anchor.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected I2TXUKIC priority input; preserve user changes.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_lowcontrol_move.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/priority_empty.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_lowcontrol_anchor.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_lowcontrol_insert.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+
+// Aganazzar's Scorcher is single-target for spell priority, by user rule.
+COPY_EXISTING ~I2T21ELF.BCS~ ~override~
+ REPLACE_TEXTUALLY ~^CR[%WNL%]+CR$~ ~CR
+CR~
+
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_scorcher_single_before.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_scorcher_single_after.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_scorcher_single_after.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_scorcher_single_after.baf~ ON_MISMATCH REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/native_order/I2T21ELF_scorcher_already_ordered_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/native_order/I2T21ELF_scorcher_already_ordered_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/native_order/I2T21ELF_scorcher_already_ordered_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/native_order/I2T21ELF_scorcher_already_ordered_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 21ELFMG0 Scorcher ordering; preserve user edits.~ END
+ END END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2TXUKIC.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_scorcher_single_before.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_scorcher_single_after.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_scorcher_single_after.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_scorcher_single_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected I2TXUKIC Scorcher ordering; preserve user edits.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/xuki_split/extra_spells_script.tpa~

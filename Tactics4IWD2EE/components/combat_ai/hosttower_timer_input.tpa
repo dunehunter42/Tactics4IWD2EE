@@ -1,0 +1,14 @@
+// E can be installed independently and has already separated left/right timers.
+// B's common Hosttower templates operate on the unsplit source name. Normalize
+// only that known name inside this transaction; after_combat_ai then regenerates
+// both finished scripts and restores their distinct timer names. No AI changes.
+ACTION_IF (i2te_harshom) BEGIN
+ COPY_EXISTING ~I2T51HAR.BCS~ ~override~
+  COUNT_REGEXP_INSTANCES ~US_Dispel_Sync0"~ i2thm_split_count
+  COUNT_REGEXP_INSTANCES ~US_Dispel_Sync"~ i2thm_source_count
+  PATCH_IF i2thm_split_count!=2 OR i2thm_source_count!=0 BEGIN
+   PATCH_FAIL ~Unexpected Hosttower split timer input; preserve current combat script.~
+  END
+  REPLACE_TEXTUALLY EXACT_MATCH ~US_Dispel_Sync0"~ ~US_Dispel_Sync"~
+ BUT_ONLY_IF_IT_CHANGES
+END

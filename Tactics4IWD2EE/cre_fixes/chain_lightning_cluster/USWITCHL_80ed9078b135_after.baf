@@ -1,0 +1,20 @@
+IF
+  CreatureHidden(Myself)
+  !TimerActive(5)
+  LevelInClassGT(Myself,11,SORCERER)
+  !Global("US_Sorcerer_Level_6","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Chain_Lightning","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603',target={{'stat',16,40,'lt'}}})")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Chain_Lightning","LOCALS",21)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,TRUE)
+    HideCreature(Myself,FALSE)
+    SpellNoDec(LastMarkedObject,WIZARD_CHAIN_LIGHTNING)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,FALSE)
+    HideCreature(Myself,TRUE)
+    StartRandomTimer(5,3,7)
+END

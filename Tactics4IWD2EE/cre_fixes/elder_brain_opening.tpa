@@ -1,0 +1,319 @@
+COPY_EXISTING ~I2T53ELD.BCS~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY EXACT_MATCH ~IF
+  !IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),EXALTATION)
+  !CheckSpellState(LastSeenBy(Myself),CHAOTIC_COMMANDS)
+  !CheckSpellState(LastSeenBy(Myself),MIND_BLANK)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Mass_Domination","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Mass_Domination","LOCALS",60)
+    ForceSpellRES("I2PEBDOM",LastSeenBy(Myself))
+END~ ~IF
+  !IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  Global("I2PEB_Opening","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("I2PEB_Opening","LOCALS",1)
+    SetGlobalTimer("US_Greater_Command","LOCALS",30)
+    Continue()
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  Global("I2PEB_Opening","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("I2PEB_Opening","LOCALS",1)
+    SetGlobalTimer("US_Greater_Command","LOCALS",9)
+    Continue()
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  Or(5)
+    CheckSpellState(LastMarkedObject,PROTECTION_FROM_EVIL)
+    CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+    CheckSpellState(LastMarkedObject,EXALTATION)
+    CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+    CheckSpellState(LastMarkedObject,MIND_BLANK)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Remove_Magic","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Remove_Magic","LOCALS",30)
+    ReallyForceSpellRES("I2PW352",LastMarkedObject)
+    Wait(1)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(SecondNearestEnemyOf(Myself),0)
+  Or(5)
+    CheckSpellState(LastMarkedObject,PROTECTION_FROM_EVIL)
+    CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+    CheckSpellState(LastMarkedObject,EXALTATION)
+    CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+    CheckSpellState(LastMarkedObject,MIND_BLANK)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Remove_Magic","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Remove_Magic","LOCALS",30)
+    ReallyForceSpellRES("I2PW352",LastMarkedObject)
+    Wait(1)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(ThirdNearestEnemyOf(Myself),0)
+  Or(5)
+    CheckSpellState(LastMarkedObject,PROTECTION_FROM_EVIL)
+    CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+    CheckSpellState(LastMarkedObject,EXALTATION)
+    CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+    CheckSpellState(LastMarkedObject,MIND_BLANK)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Remove_Magic","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Remove_Magic","LOCALS",30)
+    ReallyForceSpellRES("I2PW352",LastMarkedObject)
+    Wait(1)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(FourthNearestEnemyOf(Myself),0)
+  Or(5)
+    CheckSpellState(LastMarkedObject,PROTECTION_FROM_EVIL)
+    CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+    CheckSpellState(LastMarkedObject,EXALTATION)
+    CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+    CheckSpellState(LastMarkedObject,MIND_BLANK)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Remove_Magic","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Remove_Magic","LOCALS",30)
+    ReallyForceSpellRES("I2PW352",LastMarkedObject)
+    Wait(1)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(FifthNearestEnemyOf(Myself),0)
+  Or(5)
+    CheckSpellState(LastMarkedObject,PROTECTION_FROM_EVIL)
+    CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+    CheckSpellState(LastMarkedObject,EXALTATION)
+    CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+    CheckSpellState(LastMarkedObject,MIND_BLANK)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Remove_Magic","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Remove_Magic","LOCALS",30)
+    ReallyForceSpellRES("I2PW352",LastMarkedObject)
+    Wait(1)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(SixthNearestEnemyOf(Myself),0)
+  Or(5)
+    CheckSpellState(LastMarkedObject,PROTECTION_FROM_EVIL)
+    CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+    CheckSpellState(LastMarkedObject,EXALTATION)
+    CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+    CheckSpellState(LastMarkedObject,MIND_BLANK)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Remove_Magic","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Remove_Magic","LOCALS",30)
+    ReallyForceSpellRES("I2PW352",LastMarkedObject)
+    Wait(1)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  Or(5)
+    CheckSpellState(LastMarkedObject,PROTECTION_FROM_EVIL)
+    CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+    CheckSpellState(LastMarkedObject,EXALTATION)
+    CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+    CheckSpellState(LastMarkedObject,MIND_BLANK)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Remove_Magic","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Remove_Magic","LOCALS",9)
+    ReallyForceSpellRES("I2PW352",LastMarkedObject)
+    Wait(1)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(SecondNearestEnemyOf(Myself),0)
+  Or(5)
+    CheckSpellState(LastMarkedObject,PROTECTION_FROM_EVIL)
+    CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+    CheckSpellState(LastMarkedObject,EXALTATION)
+    CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+    CheckSpellState(LastMarkedObject,MIND_BLANK)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Remove_Magic","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Remove_Magic","LOCALS",9)
+    ReallyForceSpellRES("I2PW352",LastMarkedObject)
+    Wait(1)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(ThirdNearestEnemyOf(Myself),0)
+  Or(5)
+    CheckSpellState(LastMarkedObject,PROTECTION_FROM_EVIL)
+    CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+    CheckSpellState(LastMarkedObject,EXALTATION)
+    CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+    CheckSpellState(LastMarkedObject,MIND_BLANK)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Remove_Magic","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Remove_Magic","LOCALS",9)
+    ReallyForceSpellRES("I2PW352",LastMarkedObject)
+    Wait(1)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(FourthNearestEnemyOf(Myself),0)
+  Or(5)
+    CheckSpellState(LastMarkedObject,PROTECTION_FROM_EVIL)
+    CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+    CheckSpellState(LastMarkedObject,EXALTATION)
+    CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+    CheckSpellState(LastMarkedObject,MIND_BLANK)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Remove_Magic","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Remove_Magic","LOCALS",9)
+    ReallyForceSpellRES("I2PW352",LastMarkedObject)
+    Wait(1)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(FifthNearestEnemyOf(Myself),0)
+  Or(5)
+    CheckSpellState(LastMarkedObject,PROTECTION_FROM_EVIL)
+    CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+    CheckSpellState(LastMarkedObject,EXALTATION)
+    CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+    CheckSpellState(LastMarkedObject,MIND_BLANK)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Remove_Magic","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Remove_Magic","LOCALS",9)
+    ReallyForceSpellRES("I2PW352",LastMarkedObject)
+    Wait(1)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(SixthNearestEnemyOf(Myself),0)
+  Or(5)
+    CheckSpellState(LastMarkedObject,PROTECTION_FROM_EVIL)
+    CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+    CheckSpellState(LastMarkedObject,EXALTATION)
+    CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+    CheckSpellState(LastMarkedObject,MIND_BLANK)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Remove_Magic","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Remove_Magic","LOCALS",9)
+    ReallyForceSpellRES("I2PW352",LastMarkedObject)
+    Wait(1)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),EXALTATION)
+  !CheckSpellState(LastSeenBy(Myself),CHAOTIC_COMMANDS)
+  !CheckSpellState(LastSeenBy(Myself),MIND_BLANK)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Mass_Domination","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Mass_Domination","LOCALS",60)
+    ForceSpellRES("I2PEBDOM",LastSeenBy(Myself))
+END~
+  END
+BUT_ONLY_IF_IT_CHANGES

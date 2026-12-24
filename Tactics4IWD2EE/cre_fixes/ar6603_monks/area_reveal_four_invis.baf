@@ -1,0 +1,28 @@
+// Same external HideCreature call as AR6503; actor scripts only wait.
+IF
+ Or(3)
+  Global("TEAM_2","MYAREA",1)
+  Allegiance("Pudu",ENEMY)
+  Allegiance("Vyxein",ENEMY)
+ Or(4)
+  CreatureHidden("I2T6603Monk1")
+  CreatureHidden("I2T6603Monk2")
+  CreatureHidden("I2T6603Monk3")
+  CreatureHidden("I2T6603Monk4")
+THEN
+ RESPONSE #100
+  SetGlobal("TEAM_2","MYAREA",1)
+  ActionOverride("I2T6603Monk1",ReallyForceSpell(Myself,INNATE_INVISIBILITY_NO_FEEDBACK))
+  ActionOverride("I2T6603Monk1",HideCreature(Myself,FALSE))
+  ChangeEnemyAlly("I2T6603Monk1",ENEMY)
+  ActionOverride("I2T6603Monk2",ReallyForceSpell(Myself,INNATE_INVISIBILITY_NO_FEEDBACK))
+  ActionOverride("I2T6603Monk2",HideCreature(Myself,FALSE))
+  ChangeEnemyAlly("I2T6603Monk2",ENEMY)
+  ActionOverride("I2T6603Monk3",ReallyForceSpell(Myself,INNATE_INVISIBILITY_NO_FEEDBACK))
+  ActionOverride("I2T6603Monk3",HideCreature(Myself,FALSE))
+  ChangeEnemyAlly("I2T6603Monk3",ENEMY)
+  ActionOverride("I2T6603Monk4",ReallyForceSpell(Myself,INNATE_INVISIBILITY_NO_FEEDBACK))
+  ActionOverride("I2T6603Monk4",HideCreature(Myself,FALSE))
+  ChangeEnemyAlly("I2T6603Monk4",ENEMY)
+  Continue()
+END

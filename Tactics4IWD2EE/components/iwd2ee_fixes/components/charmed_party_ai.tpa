@@ -1,0 +1,94 @@
+// Restore the existing spell-specific AI; do not replace charm behavior.
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/charmed_party_ai.lua~ ~override/I2EEP_CharmedAI_Patch.lua~
+COPY_EXISTING ~IEex_MiscFixes_Patch.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2EEP_CharmedAI_Patch.lua~) < 0 BEGIN
+    SPRINT loader ~
+dofile("override/I2EEP_CharmedAI_Patch.lua")
+~
+    SET loader_pos = BUFFER_LENGTH
+    SET loader_len = STRING_LENGTH ~%loader%~
+    INSERT_BYTES loader_pos loader_len
+    WRITE_ASCIIE loader_pos ~%loader%~
+  END
+  BUT_ONLY_IF_IT_CHANGES
+
+// Throttle real casts and marked-spell selection, leaving attack blocks intact.
+ACTION_FOR_EACH i2eep_charm_script IN ~00SSCHRM~ ~00SSDCHM~ ~00SSMDOM~ BEGIN
+  COPY_EXISTING ~%i2eep_charm_script%.BCS~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~US_Cast~) >= 0 BEGIN
+        PATCH_FAIL ~Unexpected existing US_Cast logic in %i2eep_charm_script%; refusing to overwrite it.~
+      END
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^  HaveSpell(~
+        ~  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  HaveSpell(~
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^  !IsMarkedSpell(~
+        ~  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !IsMarkedSpell(~
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^  ForceMarkedSpell(~
+        ~  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  ForceMarkedSpell(~
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^    Spell(~
+        ~    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(~
+      PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~SetGlobalTimer("US_Cast","LOCALS",6)~) < 0 BEGIN
+        PATCH_FAIL ~No spell cast was patched in %i2eep_charm_script%.~
+      END
+    END
+  BUT_ONLY_IF_IT_CHANGES
+END
+
+COPY_EXISTING ~IEex_Action_State.lua~ ~override~
+  // Normalize CRLF before matching the original Lua block.
+  FOR (i2eep_pos = BUFFER_LENGTH - 1; i2eep_pos >= 0; i2eep_pos -= 1) BEGIN
+    READ_BYTE i2eep_pos i2eep_byte
+    PATCH_IF i2eep_byte = 13 BEGIN DELETE_BYTES i2eep_pos 1 END
+  END
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~-- I2EEP: domain slots can use a different spell level~) < 0 BEGIN
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~if casterClass == 3 and casterDomain == 0 and hasSpellAsDomain and not hasSpellAsCleric then~) < 0 BEGIN
+      PATCH_FAIL ~Unexpected EXAPPLSP domain spell handler.~
+    END
+    REPLACE_TEXTUALLY EXACT_MATCH ~			if casterClass == 3 and casterDomain == 0 and hasSpellAsDomain and not hasSpellAsCleric then
+				local kit = IEex_GetActorStat(sourceID, 89)
+				for i = 1, 9, 1 do
+					if bit.band(kit, 2 ^ (i + 14)) > 0 then
+						casterDomain = i
+					end
+				end
+				if casterDomain > 0 then
+					IEex_WriteByte(creatureData + 0x531, casterDomain)
+				end
+			end
+~ ~			-- I2EEP: domain slots can use a different spell level from cleric slots.
+			if casterClass == 3 and hasSpellAsDomain and not hasSpellAsCleric then
+				if casterDomain == 0 then
+					local kit = IEex_GetActorStat(sourceID, 89)
+					for i = 1, 9 do
+						if bit.band(kit, 2 ^ (i + 14)) > 0 then casterDomain = i end
+					end
+				end
+				if casterDomain > 0 then
+					for level, info in ipairs(spells[8] or {}) do
+						local found = false
+						for _, entry in ipairs(info[3]) do
+							if entry.resref == spellRES and entry.castableCount > 0 then
+								classSpellLevel = level
+								IEex_WriteByte(creatureData + 0x531, casterDomain)
+								IEex_WriteDword(creatureData + 0x534, classSpellLevel)
+								found = true
+								break
+							end
+						end
+						if found then break end
+					end
+				end
+			end
+~
+  END
+  BUT_ONLY_IF_IT_CHANGES

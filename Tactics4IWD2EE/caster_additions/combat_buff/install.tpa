@@ -1,0 +1,4 @@
+INCLUDE ~Tactics4IWD2EE/caster_additions/combat_buff/stages/prepare_inputs.tpa~
+INCLUDE ~Tactics4IWD2EE/caster_additions/combat_buff/stages/register_scripts.tpa~
+INCLUDE ~Tactics4IWD2EE/caster_additions/combat_buff/stages/publish_runtime.tpa~
+INCLUDE ~Tactics4IWD2EE/caster_additions/combat_buff/stages/reconcile_registrations.tpa~

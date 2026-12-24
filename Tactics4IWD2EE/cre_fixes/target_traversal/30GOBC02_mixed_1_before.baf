@@ -1,0 +1,13 @@
+IF
+  HaveSpell(WIZARD_MAGIC_MISSILE)
+  Or(2)
+    See(NearestEnemyOf(Myself),0)
+    See(MyTarget,0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_MAGIC_MISSILE,0)
+THEN
+  RESPONSE #100
+    Spell(LastMarkedObject,WIZARD_MAGIC_MISSILE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

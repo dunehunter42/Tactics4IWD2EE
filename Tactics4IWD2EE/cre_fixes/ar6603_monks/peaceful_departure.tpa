@@ -1,0 +1,9 @@
+// The successful key dialogue starts 66CPUDU. Depart at the native Vyxein timing.
+COPY_EXISTING ~66CPUDU.BCS~ ~override~
+ COUNT_REGEXP_INSTANCES ~I2T6603Monk[1234]~ i2tx_depart_count
+BUT_ONLY_IF_IT_CHANGES
+ACTION_IF i2tx_depart_count=0 BEGIN
+ EXTEND_BOTTOM ~66CPUDU.BCS~ ~Tactics4IWD2EE/cre_fixes/ar6603_monks/peaceful_departure.baf~
+END ELSE ACTION_IF i2tx_depart_count!=8 BEGIN
+ FAIL ~Unexpected partial AR6603 monk peaceful-departure sequence.~
+END

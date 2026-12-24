@@ -1,0 +1,1686 @@
+// Individually reviewed caster bindings. Preserve all custom/plot/team scripts.
+COMPILE ~Tactics4IWD2EE/components/shared_scripts/mage_movement/i2tm01.baf~
+COMPILE ~Tactics4IWD2EE/components/shared_scripts/mage_movement/i2tm02.baf~
+COMPILE ~Tactics4IWD2EE/components/shared_scripts/mage_movement/i2tm03.baf~
+COMPILE ~Tactics4IWD2EE/components/shared_scripts/mage_movement/i2tm04.baf~
+COMPILE ~Tactics4IWD2EE/components/shared_scripts/mage_movement/i2tm05.baf~
+COMPILE ~Tactics4IWD2EE/cre_fixes/mage_slot_review/i2tm06.baf~
+COMPILE ~Tactics4IWD2EE/components/shared_scripts/mage_movement/i2tm07.baf~
+COMPILE ~Tactics4IWD2EE/components/shared_scripts/mage_movement/i2tm10.baf~
+COMPILE ~Tactics4IWD2EE/components/shared_scripts/mage_movement/i2tm12.baf~
+COMPILE ~Tactics4IWD2EE/cre_fixes/mage_slot_review/i2tm17.baf~
+COPY_EXISTING ~60ATALA.CRE~ ~override~
+ READ_ASCII 660 i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T03M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM03~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCII 660 ~I2TM03~ #8
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~61RYHSOR.CRE~ ~override~
+ READ_ASCII 652 i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T07M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM07~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCII 652 ~I2TM07~ #8
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR1106.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Phaen_of_the_Rags~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~11PHAEN~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR1106.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ READ_ASCII (i2t_actor_0 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 88) ~NONE~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR1200.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~06_Caballus~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~12CABALL~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR1200.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ READ_ASCII (i2t_actor_0 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T06M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM06~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 88) ~I2TM06~ #8
+ READ_ASCII (i2t_actor_0 + 96) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATGSN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 96) ~NONE~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR2102.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Xuki~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~21XUKI~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR2102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ READ_ASCII (i2t_actor_0 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T05M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM05~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 112) ~I2TM05~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR3001.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~10_GobSor~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~30GOBSOR~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR3001.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ READ_ASCII (i2t_actor_0 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATGSN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 88) ~NONE~ #8
+ READ_ASCII (i2t_actor_0 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T10M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM10~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 112) ~I2TM10~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR3100.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~05_OrcWD~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~31ORCWD~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR3100.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ READ_ASCII (i2t_actor_0 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T05M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM05~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 88) ~I2TM05~ #8
+ READ_ASCII (i2t_actor_0 + 96) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 96) ~NONE~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR4100.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~03_Cultist_02~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~41NECROM~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR4100.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_1 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~03_Cultist_03~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~41NECROM~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_1 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_1=0 BEGIN PATCH_FAIL ~AR4100.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_2 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~03_Cultist_04~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~41NECROM~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_2 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_2=0 BEGIN PATCH_FAIL ~AR4100.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_3 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~03_Cultist_06~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~41NECROM~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_3 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_3=0 BEGIN PATCH_FAIL ~AR4100.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ 
+ 
+ 
+ READ_ASCII (i2t_actor_0 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T03M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM03~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 88) ~I2TM03~ #8
+ READ_ASCII (i2t_actor_0 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_1 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T03M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM03~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_1 + 88) ~I2TM03~ #8
+ READ_ASCII (i2t_actor_1 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_1 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_2 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T03M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM03~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_2 + 88) ~I2TM03~ #8
+ READ_ASCII (i2t_actor_2 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_2 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_3 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T03M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM03~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_3 + 88) ~I2TM03~ #8
+ READ_ASCII (i2t_actor_3 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_3 + 104) ~NONE~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR4101.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Ondabo~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~41ONDABO~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR4101.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ READ_ASCII (i2t_actor_0 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 104) ~NONE~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR4102.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Oria~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~41ORIA~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=3 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR4102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_1 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Nickademus~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~41NICK~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_1 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_1=0 BEGIN PATCH_FAIL ~AR4102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_2 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~03_Cultist_01~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~41NECROM~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_2 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_2=0 BEGIN PATCH_FAIL ~AR4102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_3 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~03_Cultist_02~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~41NECROM~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_3 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_3=0 BEGIN PATCH_FAIL ~AR4102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_4 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~03_Cultist_03~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~41NECROM~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_4 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_4=0 BEGIN PATCH_FAIL ~AR4102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_5 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~03_Cultist_04~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~41NECROM~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_5 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_5=0 BEGIN PATCH_FAIL ~AR4102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_6 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Oria~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~41ORIA~)) BEGIN
+   PATCH_IF i2t_found_count=1 BEGIN SET i2t_actor_6 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=3 OR i2t_actor_6=0 BEGIN PATCH_FAIL ~AR4102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_7 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Oria~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~41ORIA~)) BEGIN
+   PATCH_IF i2t_found_count=2 BEGIN SET i2t_actor_7 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=3 OR i2t_actor_7=0 BEGIN PATCH_FAIL ~AR4102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_8 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~08_Guestroom_01~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~41NECROM~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_8 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_8=0 BEGIN PATCH_FAIL ~AR4102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_9 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~08_Guestroom_02~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~41NECROM~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_9 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_9=0 BEGIN PATCH_FAIL ~AR4102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ READ_ASCII (i2t_actor_0 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_1 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_1 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_2 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_2 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_3 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_3 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_4 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_4 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_5 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_5 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_6 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_6 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_7 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_7 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_8 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_8 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_9 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_9 + 104) ~NONE~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR4103.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Nickademus~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~41NICK~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR4103.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ READ_ASCII (i2t_actor_0 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 104) ~NONE~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR5001.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~05_50Limha2_01~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~50LIMHA2~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR5001.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ READ_ASCII (i2t_actor_0 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 88) ~NONE~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR5102.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~01_51Harsho_01~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~51HARSHO~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR5102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ READ_ASCII (i2t_actor_0 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T01M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM01~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 88) ~I2TM01~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR5300.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Sorcere_Apprentice_01~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53SORAPP~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR5300.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_1 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Sorcere_Apprentice_02~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53SORAPP~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_1 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_1=0 BEGIN PATCH_FAIL ~AR5300.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_2 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Sorcere_Apprentice_03~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53SORAPP~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_2 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_2=0 BEGIN PATCH_FAIL ~AR5300.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_3 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Sorcere_Apprentice_04~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53SORAPP~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_3 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_3=0 BEGIN PATCH_FAIL ~AR5300.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_4 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Sorcere_Apprentice_05~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53SORAPP~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_4 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_4=0 BEGIN PATCH_FAIL ~AR5300.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_5 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Sorcere_Apprentice_06~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53SORAPP~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_5 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_5=0 BEGIN PATCH_FAIL ~AR5300.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_6 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Myrvek_of_Gracklstug~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53MYRVEK~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_6 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_6=0 BEGIN PATCH_FAIL ~AR5300.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_7 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Derro Savant Thrall 1~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DESATH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_7 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_7=0 BEGIN PATCH_FAIL ~AR5300.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_8 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Derro Savant Thrall 2~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DESATH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_8 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_8=0 BEGIN PATCH_FAIL ~AR5300.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_9 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Derro Savant Thrall 3~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DESATH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_9 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_9=0 BEGIN PATCH_FAIL ~AR5300.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_10 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Sorn~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53SORN~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_10 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_10=0 BEGIN PATCH_FAIL ~AR5300.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_11 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Drow_Wizard_Thrall_01~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DRWITH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_11 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_11=0 BEGIN PATCH_FAIL ~AR5300.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_12 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Drow_Wizard_Thrall_02~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DRWITH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_12 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_12=0 BEGIN PATCH_FAIL ~AR5300.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_13 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~01_53DRIWIH_04~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DRIWIH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_13 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_13=0 BEGIN PATCH_FAIL ~AR5300.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_14 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~02_53DRIWIH_06~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DRIWIH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_14 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_14=0 BEGIN PATCH_FAIL ~AR5300.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_15 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Drow_Wizard_Thrall_03~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DRWITH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_15 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_15=0 BEGIN PATCH_FAIL ~AR5300.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_16 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Drow_Wizard_Thrall_04~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DRWITH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_16 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_16=0 BEGIN PATCH_FAIL ~AR5300.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ READ_ASCII (i2t_actor_0 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_0 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T01M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM01~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 112) ~I2TM01~ #8
+ READ_ASCII (i2t_actor_1 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_1 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_1 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T01M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM01~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_1 + 112) ~I2TM01~ #8
+ READ_ASCII (i2t_actor_2 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_2 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_2 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T01M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM01~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_2 + 112) ~I2TM01~ #8
+ READ_ASCII (i2t_actor_3 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_3 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_3 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T01M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM01~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_3 + 112) ~I2TM01~ #8
+ READ_ASCII (i2t_actor_4 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_4 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_4 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T01M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM01~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_4 + 112) ~I2TM01~ #8
+ READ_ASCII (i2t_actor_5 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_5 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_5 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T01M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM01~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_5 + 112) ~I2TM01~ #8
+ READ_ASCII (i2t_actor_6 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T02M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM02~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_6 + 88) ~I2TM02~ #8
+ READ_ASCII (i2t_actor_7 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_7 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_7 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T03M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM03~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_7 + 112) ~I2TM03~ #8
+ READ_ASCII (i2t_actor_8 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_8 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_8 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T03M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM03~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_8 + 112) ~I2TM03~ #8
+ READ_ASCII (i2t_actor_9 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_9 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_9 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T03M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM03~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_9 + 112) ~I2TM03~ #8
+ READ_ASCII (i2t_actor_10 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T04M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM04~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_10 + 88) ~I2TM04~ #8
+ READ_ASCII (i2t_actor_11 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_11 + 88) ~NONE~ #8
+ READ_ASCII (i2t_actor_11 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T05M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM05~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_11 + 112) ~I2TM05~ #8
+ READ_ASCII (i2t_actor_12 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_12 + 88) ~NONE~ #8
+ READ_ASCII (i2t_actor_12 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T05M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM05~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_12 + 112) ~I2TM05~ #8
+ READ_ASCII (i2t_actor_13 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T10M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM10~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_13 + 112) ~I2TM10~ #8
+ READ_ASCII (i2t_actor_14 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T10M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM10~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_14 + 112) ~I2TM10~ #8
+ READ_ASCII (i2t_actor_15 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_15 + 88) ~NONE~ #8
+ READ_ASCII (i2t_actor_15 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T05M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM05~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_15 + 112) ~I2TM05~ #8
+ READ_ASCII (i2t_actor_16 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_16 + 88) ~NONE~ #8
+ READ_ASCII (i2t_actor_16 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T05M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM05~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_16 + 112) ~I2TM05~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR5301.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Imphraili~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53IMPHRA~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR5301.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ READ_ASCII (i2t_actor_0 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T01M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM01~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 112) ~I2TM01~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR5302.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Drow Wizard Thrall 1~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DRWITH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR5302.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_1 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Drow Wizard Thrall 2~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DRWITH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_1 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_1=0 BEGIN PATCH_FAIL ~AR5302.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_2 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Drow Wizard Thrall 3~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DRWITH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_2 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_2=0 BEGIN PATCH_FAIL ~AR5302.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_3 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Drow Wizard Thrall 4~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DRWITH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_3 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_3=0 BEGIN PATCH_FAIL ~AR5302.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_4 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Drow Wizard Thrall 5~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DRWITH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_4 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_4=0 BEGIN PATCH_FAIL ~AR5302.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_5 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Drow Wizard Thrall 6~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DRWITH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_5 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_5=0 BEGIN PATCH_FAIL ~AR5302.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_6 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Drow Wizard Thrall 7~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DRWITH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_6 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_6=0 BEGIN PATCH_FAIL ~AR5302.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_7 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~De_Savant_Thrall1~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DESATH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_7 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_7=0 BEGIN PATCH_FAIL ~AR5302.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_8 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~De_Savant_Thrall2~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DESATH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_8 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_8=0 BEGIN PATCH_FAIL ~AR5302.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_9 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~De_Savant_Thrall3~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DESATH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_9 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_9=0 BEGIN PATCH_FAIL ~AR5302.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_10 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Drow Wizard Thrall 8~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DRWITH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_10 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_10=0 BEGIN PATCH_FAIL ~AR5302.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_11 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~De_Savant_Thrall4~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53DESATH~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_11 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_11=0 BEGIN PATCH_FAIL ~AR5302.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ READ_ASCII (i2t_actor_0 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T04M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM04~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 112) ~I2TM04~ #8
+ READ_ASCII (i2t_actor_1 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T04M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM04~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_1 + 112) ~I2TM04~ #8
+ READ_ASCII (i2t_actor_2 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T04M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM04~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_2 + 112) ~I2TM04~ #8
+ READ_ASCII (i2t_actor_3 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T04M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM04~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_3 + 112) ~I2TM04~ #8
+ READ_ASCII (i2t_actor_4 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T03M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM03~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_4 + 112) ~I2TM03~ #8
+ READ_ASCII (i2t_actor_5 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T03M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM03~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_5 + 112) ~I2TM03~ #8
+ READ_ASCII (i2t_actor_6 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T05M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM05~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_6 + 112) ~I2TM05~ #8
+ READ_ASCII (i2t_actor_7 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_7 + 88) ~NONE~ #8
+ READ_ASCII (i2t_actor_7 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T03M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM03~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_7 + 112) ~I2TM03~ #8
+ READ_ASCII (i2t_actor_8 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_8 + 88) ~NONE~ #8
+ READ_ASCII (i2t_actor_8 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T03M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM03~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_8 + 112) ~I2TM03~ #8
+ READ_ASCII (i2t_actor_9 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_9 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_9 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T05M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM05~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_9 + 112) ~I2TM05~ #8
+ READ_ASCII (i2t_actor_10 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T12M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM12~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_10 + 112) ~I2TM12~ #8
+ READ_ASCII (i2t_actor_11 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_11 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_11 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T12M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM12~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_11 + 112) ~I2TM12~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR5303.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Majrash~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53MAJRAS~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR5303.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_1 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Mirabel~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~53MIRABE~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_1 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_1=0 BEGIN PATCH_FAIL ~AR5303.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ 
+ READ_ASCII (i2t_actor_0 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T01M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM01~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 112) ~I2TM01~ #8
+ READ_ASCII (i2t_actor_1 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T01M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM01~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_1 + 112) ~I2TM01~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR6051.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Ritual_Pureblood_Sorcerer_01~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~60PBSORC~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR6051.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_1 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Ritual_Pureblood_Sorcerer_02~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~60PBSORC~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_1 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_1=0 BEGIN PATCH_FAIL ~AR6051.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_2 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Coiled_Cabal1~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~60CCABAL~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_2 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_2=0 BEGIN PATCH_FAIL ~AR6051.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_3 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Coiled_Cabal2~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~60CCABAL~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_3 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_3=0 BEGIN PATCH_FAIL ~AR6051.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_4 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Coiled_Cabal3~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~60CCABAL~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_4 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_4=0 BEGIN PATCH_FAIL ~AR6051.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_5 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Coiled_Cabal4~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~60CCABAL~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_5 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_5=0 BEGIN PATCH_FAIL ~AR6051.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_6 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Coiled_Cabal5~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~60CCABAL~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_6 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_6=0 BEGIN PATCH_FAIL ~AR6051.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_7 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Coiled_Cabal6~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~60CCABAL~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_7 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_7=0 BEGIN PATCH_FAIL ~AR6051.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_8 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Coiled_Cabal7~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~60CCABAL~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_8 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_8=0 BEGIN PATCH_FAIL ~AR6051.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_9 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Inhatri~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~60INHATR~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_9 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_9=0 BEGIN PATCH_FAIL ~AR6051.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ READ_ASCII (i2t_actor_0 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T03M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM03~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 112) ~I2TM03~ #8
+ READ_ASCII (i2t_actor_1 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T03M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM03~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_1 + 112) ~I2TM03~ #8
+ READ_ASCII (i2t_actor_2 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T17M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM17~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_2 + 112) ~I2TM17~ #8
+ READ_ASCII (i2t_actor_3 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T17M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM17~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_3 + 112) ~I2TM17~ #8
+ READ_ASCII (i2t_actor_4 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T17M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM17~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_4 + 112) ~I2TM17~ #8
+ READ_ASCII (i2t_actor_5 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T17M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM17~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_5 + 112) ~I2TM17~ #8
+ READ_ASCII (i2t_actor_6 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T17M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM17~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_6 + 112) ~I2TM17~ #8
+ READ_ASCII (i2t_actor_7 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T17M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM17~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_7 + 112) ~I2TM17~ #8
+ READ_ASCII (i2t_actor_8 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T17M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM17~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_8 + 112) ~I2TM17~ #8
+ READ_ASCII (i2t_actor_9 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T17M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM17~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_9 + 112) ~I2TM17~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR6100.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Izbelah~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~61IZBEL2~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR6100.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ READ_ASCII (i2t_actor_0 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 88) ~NONE~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR6101.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~05_WizardPrisoner~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~61PRISI1~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR6101.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ READ_ASCII (i2t_actor_0 + 96) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 96) ~NONE~ #8
+ READ_ASCII (i2t_actor_0 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T05M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM05~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 104) ~I2TM05~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR6102.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Rakshasa~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~61RAKSHA~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR6102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_1 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~01_HalfBreedMage_01~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~61RYHSOR~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_1 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_1=0 BEGIN PATCH_FAIL ~AR6102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_2 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~01_HalfBreedMage_02~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~61RYHSOR~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_2 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_2=0 BEGIN PATCH_FAIL ~AR6102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_3 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~01_HalfBreedMage_03~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~61RYHSOR~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_3 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_3=0 BEGIN PATCH_FAIL ~AR6102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_4 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~01_HalfBreedMage_04~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~61RYHSOR~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_4 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_4=0 BEGIN PATCH_FAIL ~AR6102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_5 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~01_HalfBreedMage_05~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~61RYHSOR~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_5 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_5=0 BEGIN PATCH_FAIL ~AR6102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_6 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~01_HalfBreedMage_06~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~61RYHSOR~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_6 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_6=0 BEGIN PATCH_FAIL ~AR6102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_7 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~01_HalfBreedMage_07~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~61RYHSOR~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_7 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_7=0 BEGIN PATCH_FAIL ~AR6102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_8 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~01_HalfBreedMage_08~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~61RYHSOR~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_8 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_8=0 BEGIN PATCH_FAIL ~AR6102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_9 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~01_HalfBreedMage_09~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~61RYHSOR~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_9 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_9=0 BEGIN PATCH_FAIL ~AR6102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_10 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~01_HalfBreedMage_10~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~61RYHSOR~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_10 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_10=0 BEGIN PATCH_FAIL ~AR6102.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ READ_ASCII (i2t_actor_0 + 104) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 104) ~NONE~ #8
+ READ_ASCII (i2t_actor_1 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM07~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_1 + 88) ~I2TM07~ #8
+ READ_ASCII (i2t_actor_2 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM07~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_2 + 88) ~I2TM07~ #8
+ READ_ASCII (i2t_actor_3 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM07~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_3 + 88) ~I2TM07~ #8
+ READ_ASCII (i2t_actor_4 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM07~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_4 + 88) ~I2TM07~ #8
+ READ_ASCII (i2t_actor_5 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM07~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_5 + 88) ~I2TM07~ #8
+ READ_ASCII (i2t_actor_6 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM07~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_6 + 88) ~I2TM07~ #8
+ READ_ASCII (i2t_actor_7 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM07~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_7 + 88) ~I2TM07~ #8
+ READ_ASCII (i2t_actor_8 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM07~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_8 + 88) ~I2TM07~ #8
+ READ_ASCII (i2t_actor_9 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM07~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_9 + 88) ~I2TM07~ #8
+ READ_ASCII (i2t_actor_10 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM07~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_10 + 88) ~I2TM07~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR6201.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Saablic Tan~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~62SAABL2~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR6201.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ READ_ASCII (i2t_actor_0 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T02M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM02~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 112) ~I2TM02~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR6302.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Vese_Nejj~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~63VESE~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR6302.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ READ_ASCII (i2t_actor_0 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T02M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM02~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 112) ~I2TM02~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR6304.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~GB_ThayvianMage2~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~63THAYMM~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR6304.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_1 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~GB_ThayvianMage3~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~63THAYMM~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_1 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_1=0 BEGIN PATCH_FAIL ~AR6304.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_2 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~GB_ThayvianMage4~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~63THAYMM~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_2 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_2=0 BEGIN PATCH_FAIL ~AR6304.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ 
+ 
+ READ_ASCII (i2t_actor_0 + 88) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T01M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM01~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 88) ~I2TM01~ #8
+ READ_ASCII (i2t_actor_1 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T01M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM01~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_1 + 112) ~I2TM01~ #8
+ READ_ASCII (i2t_actor_2 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T01M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM01~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_2 + 112) ~I2TM01~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR6305.ARE~ ~override~
+ PATCH_IF 1 BEGIN
+
+ READ_LONG 0x64 i2t_actor_table
+ READ_SHORT 0x68 i2t_actor_count
+ PATCH_IF i2t_actor_table<0x100 OR i2t_actor_table + i2t_actor_count*0x110>BUFFER_LENGTH BEGIN PATCH_FAIL ~Invalid area actor table.~ END
+ SET i2t_actor_0 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Mourn~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~63MOURN~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_0 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_0=0 BEGIN PATCH_FAIL ~AR6305.ARE: audited mage actor identity/count changed; preserve plot.~ END
+ SET i2t_actor_1 = 0
+ SET i2t_found_count = 0
+ FOR (SET i2t_actor_i = 0; i2t_actor_i < i2t_actor_count; SET i2t_actor_i = i2t_actor_i + 1) BEGIN
+  SET i2t_actor_pos = i2t_actor_table + (i2t_actor_i * 0x110)
+  READ_ASCII i2t_actor_pos i2t_found_dv (32) NULL
+  READ_ASCII (i2t_actor_pos + 0x80) i2t_found_cre (8) NULL
+  PATCH_IF (~%i2t_found_dv%~ STRING_EQUAL_CASE ~Buvai_deNaly~) AND ((~%i2t_found_cre%~ STRING_EQUAL_CASE ~63BUVAI~)) BEGIN
+   PATCH_IF i2t_found_count=0 BEGIN SET i2t_actor_1 = i2t_actor_pos END
+   SET i2t_found_count = i2t_found_count + 1
+  END
+ END
+ PATCH_IF i2t_found_count!=1 OR i2t_actor_1=0 BEGIN PATCH_FAIL ~AR6305.ARE: audited mage actor identity/count changed; preserve plot.~ END
+
+ 
+ 
+ READ_ASCII (i2t_actor_0 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T01M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM01~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_0 + 112) ~I2TM01~ #8
+ READ_ASCII (i2t_actor_1 + 112) i2tms_old (8) NULL
+ PATCH_IF NOT ((~%i2tms_old%~ STRING_EQUAL_CASE ~00T01M~) OR (~%i2tms_old%~ STRING_EQUAL_CASE ~I2TM01~)) BEGIN PATCH_FAIL ~Caster generic slot changed; re-audit.~ END
+ WRITE_ASCIIE (i2t_actor_1 + 112) ~I2TM01~ #8
+
+ END
+BUT_ONLY_IF_IT_CHANGES

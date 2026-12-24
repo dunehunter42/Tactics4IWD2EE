@@ -1,0 +1,29 @@
+// Preserve the native friendly-target exclusion for the instant resource.
+COPY ~Tactics4IWD2EE/cre_fixes/I2PW352.SPL~ ~override/I2PW352.SPL~
+  READ_LONG 0x64 i2prm_headers
+  READ_SHORT 0x68 i2prm_count
+  FOR (i2prm_i=0; i2prm_i<i2prm_count; ++i2prm_i) BEGIN
+    WRITE_SHORT (i2prm_headers+i2prm_i*0x28+0x12) 0
+  END
+  READ_LONG 0x6a i2prm_fx
+  FOR (i2prm_e=i2prm_fx; i2prm_e+0x30<=SOURCE_SIZE; i2prm_e+=0x30) BEGIN
+    READ_SHORT i2prm_e i2prm_op
+    READ_ASCII (i2prm_e+0x14) i2prm_res (8) NULL
+    PATCH_IF i2prm_op=206 AND ~%i2prm_res%~ STRING_EQUAL_CASE ~USWI352~ BEGIN
+      WRITE_ASCII (i2prm_e+0x14) ~I2PW352~ #8
+    END
+    // MESPLSAV adds floor(source CLASSLEVELSUM / 5) to its existing DC.
+    // The special field packs stat 95, multiplier 1, divisor 5.
+    PATCH_IF i2prm_op=500 AND ~%i2prm_res%~ STRING_EQUAL_CASE ~MESPLSAV~ BEGIN
+      WRITE_LONG (i2prm_e+0x2c) (95 + (1 BLSL 8) + (5 BLSL 16))
+    END
+    PATCH_IF ~%i2prm_res%~ STRING_EQUAL_CASE ~MEONCAST~ BEGIN
+      WRITE_LONG (i2prm_e+4) 1464873545
+      WRITE_LONG (i2prm_e+8) 3290419
+      WRITE_LONG (i2prm_e+0x2c) 0
+    END
+  END
+
+// Restore the primary casting-ability modifier only for classless special casts.
+COPY ~Tactics4IWD2EE/cre_fixes/remove_magic_primary_stat.lua~ ~override/I2T_RemoveMagicPrimaryStat.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_RemoveMagicPrimaryStat.lua")~ UNLESS ~dofile("override/I2T_RemoveMagicPrimaryStat.lua")~

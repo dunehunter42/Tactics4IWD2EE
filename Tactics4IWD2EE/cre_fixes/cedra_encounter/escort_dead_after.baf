@@ -1,0 +1,16 @@
+IF
+  Global("6001_Fight","GLOBAL",1)
+  Global("6001_Dead_BattleGroup","MYAREA",0)
+  Dead("Black_Neo_Orog1")  // 
+  Dead("Black_Neo_Orog2")  // 
+  Dead("Black_Neo_Orog3")  // 
+  Dead("Black_Neo_Orog4")  // 
+  Dead("Black_Neo_Orog7")  // 
+  Dead("Black_Neo_Orog8")  // 
+  Dead("Black_Neo_Orog9")  // 
+  Dead("Black_Neo_Orog10")  // 
+THEN
+  RESPONSE #100
+    SetGlobal("6001_Dead_BattleGroup","MYAREA",1)
+    Continue()
+END

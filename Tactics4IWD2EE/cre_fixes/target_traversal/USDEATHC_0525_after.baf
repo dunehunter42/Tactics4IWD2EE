@@ -1,0 +1,125 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  CreatureHidden(Myself)
+  !TimerActive(5)
+  !CheckSpellState(Myself,DESTRUCTION)
+  LevelGT(Myself,14)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Destruction","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Destruction","LOCALS",30)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,TRUE)
+    HideCreature(Myself,FALSE)
+    SpellNoDec(LastMarkedObject,CLERIC_DESTRUCTION)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,FALSE)
+    HideCreature(Myself,TRUE)
+    StartRandomTimer(5,3,7)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  CreatureHidden(Myself)
+  !TimerActive(5)
+  !CheckSpellState(Myself,DESTRUCTION)
+  LevelGT(Myself,14)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Destruction","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Destruction","LOCALS",30)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,TRUE)
+    HideCreature(Myself,FALSE)
+    SpellNoDec(LastMarkedObject,CLERIC_DESTRUCTION)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,FALSE)
+    HideCreature(Myself,TRUE)
+    StartRandomTimer(5,3,7)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  CreatureHidden(Myself)
+  !TimerActive(5)
+  !CheckSpellState(Myself,DESTRUCTION)
+  LevelGT(Myself,14)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Destruction","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Destruction","LOCALS",30)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,TRUE)
+    HideCreature(Myself,FALSE)
+    SpellNoDec(LastMarkedObject,CLERIC_DESTRUCTION)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,FALSE)
+    HideCreature(Myself,TRUE)
+    StartRandomTimer(5,3,7)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  CreatureHidden(Myself)
+  !TimerActive(5)
+  !CheckSpellState(Myself,DESTRUCTION)
+  LevelGT(Myself,14)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Destruction","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Destruction","LOCALS",30)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,TRUE)
+    HideCreature(Myself,FALSE)
+    SpellNoDec(LastMarkedObject,CLERIC_DESTRUCTION)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,FALSE)
+    HideCreature(Myself,TRUE)
+    StartRandomTimer(5,3,7)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  CreatureHidden(Myself)
+  !TimerActive(5)
+  !CheckSpellState(Myself,DESTRUCTION)
+  LevelGT(Myself,14)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Destruction","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Destruction","LOCALS",30)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,TRUE)
+    HideCreature(Myself,FALSE)
+    SpellNoDec(LastMarkedObject,CLERIC_DESTRUCTION)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,FALSE)
+    HideCreature(Myself,TRUE)
+    StartRandomTimer(5,3,7)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  CreatureHidden(Myself)
+  !TimerActive(5)
+  !CheckSpellState(Myself,DESTRUCTION)
+  LevelGT(Myself,14)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Destruction","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Destruction","LOCALS",30)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,TRUE)
+    HideCreature(Myself,FALSE)
+    SpellNoDec(LastMarkedObject,CLERIC_DESTRUCTION)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,FALSE)
+    HideCreature(Myself,TRUE)
+    StartRandomTimer(5,3,7)
+END

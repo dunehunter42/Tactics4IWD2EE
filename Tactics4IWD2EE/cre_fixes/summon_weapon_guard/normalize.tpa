@@ -1,0 +1,86 @@
+// Normalize native automatic weapon branches before adding coordinator ownership guards.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T31G01.BCS~ BEGIN
+ COPY_EXISTING ~I2T31G01.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_native_before.baf~ ON_MISMATCH SET i2tw_optional_native=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_1_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_1_native_before.baf~ ON_MISMATCH SET i2tw_optional_native=1 END
+ BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T51DUE.BCS~ BEGIN
+ COPY_EXISTING ~I2T51DUE.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_native_before.baf~ ON_MISMATCH SET i2tw_optional_native=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_1_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_1_native_before.baf~ ON_MISMATCH SET i2tw_optional_native=1 END
+ BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T51ZAM.BCS~ BEGIN
+ COPY_EXISTING ~I2T51ZAM.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_native_before.baf~ ON_MISMATCH SET i2tw_optional_native=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_1_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_1_native_before.baf~ ON_MISMATCH SET i2tw_optional_native=1 END
+ BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T52DUE.BCS~ BEGIN
+ COPY_EXISTING ~I2T52DUE.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_native_before.baf~ ON_MISMATCH SET i2tw_optional_native=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_1_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_1_native_before.baf~ ON_MISMATCH SET i2tw_optional_native=1 END
+ BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T52D01.BCS~ BEGIN
+ COPY_EXISTING ~I2T52D01.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_native_before.baf~ ON_MISMATCH SET i2tw_optional_native=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_1_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_1_native_before.baf~ ON_MISMATCH SET i2tw_optional_native=1 END
+ BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T52ZAM.BCS~ BEGIN
+ COPY_EXISTING ~I2T52ZAM.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_native_before.baf~ ON_MISMATCH SET i2tw_optional_native=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_1_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_1_native_before.baf~ ON_MISMATCH SET i2tw_optional_native=1 END
+ BUT_ONLY_IF_IT_CHANGES
+END
+// Restore only the audited split preparation variants before coordinator registration.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T31G01.BCS~ BEGIN
+COPY_EXISTING ~I2T31G01.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_mixed_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_mixed_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_mixed_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_mixed_1_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T51DUE.BCS~ BEGIN
+COPY_EXISTING ~I2T51DUE.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_mixed_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_mixed_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_mixed_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_mixed_1_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T51ZAM.BCS~ BEGIN
+COPY_EXISTING ~I2T51ZAM.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_mixed_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_mixed_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_mixed_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_mixed_1_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T52DUE.BCS~ BEGIN
+COPY_EXISTING ~I2T52DUE.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_mixed_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_mixed_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_mixed_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_mixed_1_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T52D01.BCS~ BEGIN
+COPY_EXISTING ~I2T52D01.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_mixed_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_mixed_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_mixed_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_mixed_1_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T52ZAM.BCS~ BEGIN
+COPY_EXISTING ~I2T52ZAM.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_mixed_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_mixed_0_before.baf~
+ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_mixed_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_mixed_1_before.baf~
+ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END

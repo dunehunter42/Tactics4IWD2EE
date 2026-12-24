@@ -1,0 +1,12 @@
+IF
+  HaveSpell(CLERIC_CURE_LIGHT_WOUNDS)
+  Allegiance(Myself,ENEMY)
+  HPLostGT(Myself,12)
+  IsSpellTargetValid(Myself,CLERIC_CURE_LIGHT_WOUNDS,0)
+THEN
+  RESPONSE #100
+    Spell(Myself,CLERIC_CURE_LIGHT_WOUNDS)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

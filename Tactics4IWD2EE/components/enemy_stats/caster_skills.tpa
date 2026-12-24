@@ -1,0 +1,34 @@
+// Only Tactics caster CREs with a direct ARE actor and fewer than total level
+// + 3 Concentration ranks in the audited game resources. Keep higher ranks.
+ACTION_FOR_EACH i2tpa_caster_cre IN
+  ~11PHAEN~ ~12CABALL~ ~12PHAEN~ ~20ORCSHM~ ~20ORCSHV~
+  ~21ELFMGE~ ~21XUKI~ ~30GOBSOR~ ~30ORCSH1~ ~30ORCTRU~
+  ~30ORCWD~ ~31GOBSO2~ ~31GOBSOR~ ~31ORCSH2~ ~31ORCWD2~
+  ~41CATHIN~ ~41CLERIF~ ~41CLERIM~ ~41NECROM~ ~41SHERI~
+  ~41SHERI2~ ~51HARSHO~ ~53IMPHRA~ ~60CEDRA~ ~60GUARDI~
+  ~61YASUMM~ ~62KRATU~ ~62MDARF~ ~63ISAIR~ ~63ISAIR2~
+  ~63ISARN~ ~63ISARN2~ ~63MADAE~ ~63MADAE2~ ~63MADAN~
+  ~63MADAN2~ ~63SERAK~ ~65BRUTAI~ ~66DHARSH~
+  ~66VYXEIN~ ~67NALAK~
+BEGIN
+  COPY_EXISTING ~%i2tpa_caster_cre%.CRE~ ~override~
+    READ_BYTE 0x8a i2tpa_total_level
+    READ_BYTE 0x21b i2tpa_concentration
+    PATCH_IF i2tpa_concentration < i2tpa_total_level + 3 BEGIN
+      WRITE_BYTE 0x21b (i2tpa_total_level + 3)
+    END
+  BUT_ONLY_IF_IT_CHANGES
+END
+
+// FEATS.2DA: Combat Casting = feat 9 (bit 9 of first CRE feat field).
+// Preserve the game's -1 (0xff) deferred feat value as requested.
+ACTION_FOR_EACH i2tpa_combat_casting_cre IN ~41CATHIN~ ~41SHERI~ ~60JESZRA~ BEGIN
+  COPY_EXISTING ~%i2tpa_combat_casting_cre%.CRE~ ~override~
+    READ_LONG 0x1c0 i2tpa_caster_feats1
+    PATCH_IF (i2tpa_caster_feats1 BAND 0x00000200) = 0 BEGIN
+      WRITE_LONG 0x1c0 (i2tpa_caster_feats1 BOR 0x00000200)
+    END
+    WRITE_BYTE 0x170 0xff
+  BUT_ONLY_IF_IT_CHANGES
+END
+

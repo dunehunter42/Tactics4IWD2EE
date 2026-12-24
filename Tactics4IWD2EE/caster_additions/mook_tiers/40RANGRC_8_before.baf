@@ -1,0 +1,9 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,4,RANGER)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_BARKSKIN)
+END

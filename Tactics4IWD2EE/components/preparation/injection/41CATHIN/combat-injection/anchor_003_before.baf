@@ -1,0 +1,13 @@
+
+IF
+  AttackedBy([GOODCUTOFF],DEFAULT)
+  Global("TEAM_10","MYAREA",0)
+  Or(2)
+    HPPercentLT(Myself,50)
+    !See([ENEMY],0)
+THEN
+  RESPONSE #100
+    Unlock("AR4101_Door17")
+    OpenDoor("AR4101_Door17")
+    SetGlobal("TEAM_10","MYAREA",1)
+END

@@ -1,0 +1,10 @@
+IF
+  !IEex_LuaTrigger("return I2T_EquippedWeaponFromSpell('SPWI704')")
+  See(NearestEnemyOf(Myself),0)
+  Range(NearestEnemyOf(Myself),6,LESS_THAN)
+  GlobalTimerNotExpired("US_Cast","LOCALS")
+  CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    RunAwayFromNoLeaveArea(LastMarkedObject,15)
+END

@@ -1,0 +1,14 @@
+// Native feat 30 is checked directly by both the engine and IWD2EE critical logic.
+// Preserve all other feats; no additional effect is required.
+COPY_EXISTING ~60CEDRA.CRE~ ~override~
+  WRITE_BYTE 0x269 16 // Dexterity
+  READ_LONG 0x1c0 i2pc_critical_feats
+  WRITE_LONG 0x1c0 (i2pc_critical_feats BOR 0x40000000)
+  READ_LONG 0x1c4 i2pc_feats2
+  // NPC base saves must explicitly include the feat's +3 bonus.
+  PATCH_IF (i2pc_feats2 BAND 0x00000004) = 0 BEGIN
+    READ_BYTE 0x54 i2pc_will
+    WRITE_BYTE 0x54 (i2pc_will + 3)
+    WRITE_LONG 0x1c4 (i2pc_feats2 BOR 0x00000004) // Iron Will, feat 34
+  END
+BUT_ONLY_IF_IT_CHANGES

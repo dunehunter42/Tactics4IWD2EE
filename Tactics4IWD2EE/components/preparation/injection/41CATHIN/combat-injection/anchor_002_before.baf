@@ -1,0 +1,8 @@
+
+IF
+  Global("US_Cathin_Invulnerable_Fix","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("US_Cathin_Invulnerable_Fix","LOCALS",1)
+    SetCreatureAreaFlag(Myself,INVULNERABLE,FALSE)
+END

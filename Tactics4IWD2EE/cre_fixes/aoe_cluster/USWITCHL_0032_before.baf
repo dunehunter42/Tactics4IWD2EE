@@ -1,0 +1,22 @@
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  CreatureHidden(Myself)
+  !TimerActive(5)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,20,MAGICDAMAGERESISTANCE)
+  LevelInClassGT(Myself,11,SORCERER)
+  !Global("US_Sorcerer_Level_6","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Soul_Eater","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Soul_Eater","LOCALS",35)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,TRUE)
+    HideCreature(Myself,FALSE)
+    SpellNoDecRES("USMS015",LastMarkedObject)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,FALSE)
+    HideCreature(Myself,TRUE)
+    StartRandomTimer(5,3,7)
+END

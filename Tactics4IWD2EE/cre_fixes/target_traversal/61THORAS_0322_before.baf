@@ -1,0 +1,21 @@
+IF
+  !Global("CurrentForm","LOCALS",2)
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassLT(LastMarkedObject,11,MONK)
+  LevelInClassLT(LastMarkedObject,9,DRUID)
+  Range(LastMarkedObject,6,LESS_THAN)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  CheckStatLT(LastMarkedObject,20,RESISTPOISON)
+  LevelInClassGT(Myself,10,CLERIC)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Sseth_Venom","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Sseth_Venom","LOCALS",12)
+    SpellNoDecRES("USIP651",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

@@ -1,0 +1,65 @@
+// All currently installed Sunfire callers; existing branches/actions are preserved.
+COPY_EXISTING ~I2T00DDR.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_allies/00DDRW0_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_allies/00DDRW0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53DRW.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_allies/53DRWITC_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_allies/53DRWITC_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53MAL.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_allies/53MALAVC_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_allies/53MALAVC_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53SOR.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_allies/53SORAPC_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_allies/53SORAPC_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53S01.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_allies/53SORNC_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_allies/53SORNC_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T60ATA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_allies/60ATALA_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_allies/60ATALA_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T60I01.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_allies/60INHATC_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_allies/60INHATC_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T62RED.BCS~ ~override~
+  // This legacy branch is superseded by the exact approved #3 factory input.
+  PATCH_IF INDEX_BUFFER(~I2T_ApprovedCombat~)<0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_allies/62REDW3C_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_allies/62REDW3C_after.baf~
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63BUV.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_allies/63BUVAIC_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_allies/63BUVAIC_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63CED.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_allies/63CEDRIC_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_allies/63CEDRIC_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~63MOUR2C.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_allies/63MOUR2C_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_allies/63MOUR2C_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~63MOUR3C.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_allies/63MOUR3C_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_allies/63MOUR3C_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63THA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_allies/63THAYMC_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_allies/63THAYMC_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63VES.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_allies/63VESEC_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_allies/63VESEC_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2TUSHRP.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_allies/USHRPINF_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_allies/USHRPINF_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+INCLUDE ~Tactics4IWD2EE/components/combat_ai/native_inputs/sunfire_allies/apply.tpa~

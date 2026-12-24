@@ -1,0 +1,35 @@
+// #2: private normal/HoF swords; keep the original loot in Xvim's inventory.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+LAM IWD2_INDEX_LISTS
+COPY_EXISTING ~63SWDCSS.ITM~ ~override/I2TXVSWN.ITM~
+              ~63HFSCSS.ITM~ ~override/I2TXVSWH.ITM~
+ WRITE_LONG 0x18 (THIS BAND 0xfffffffb)
+COPY_EXISTING ~63RTHF01.ITM~ ~override/I2TXVSWP.ITM~
+ WRITE_LONG 0x18 (THIS BAND 0xfffffffb)
+APPEND ~RT_NORM.2DA~ ~I2TXVSWP I2TXVSWN~ UNLESS ~I2TXVSWP~
+APPEND ~RT_FURY.2DA~ ~I2TXVSWP I2TXVSWH~ UNLESS ~I2TXVSWP~
+COPY_EXISTING ~65IYTXM.CRE~ ~override~
+ READ_LONG 0x612 i2tx_slots
+ READ_LONG 0x616 i2tx_items
+ READ_SHORT (i2tx_slots+18) i2tx_main
+ PATCH_IF i2tx_main!=65535 BEGIN
+  READ_ASCII (i2tx_items+i2tx_main*20) i2tx_weapon (8) NULL
+ END ELSE BEGIN SPRINT i2tx_weapon ~~ END
+ PATCH_IF NOT (~%i2tx_weapon%~ STRING_EQUAL_CASE ~I2TXVSWP~ OR ~%i2tx_weapon%~ STRING_EQUAL_CASE ~I2TXVSWN~ OR ~%i2tx_weapon%~ STRING_EQUAL_CASE ~I2TXVSWH~) BEGIN
+  PATCH_IF i2tx_main!=65535 BEGIN
+   SET i2tx_inventory=(0 - 1)
+   FOR (i2tx_i=25;i2tx_i<49;++i2tx_i) BEGIN
+    READ_SHORT (i2tx_slots+i2tx_i*2) i2tx_value
+    PATCH_IF i2tx_value=65535 AND i2tx_inventory<0 BEGIN SET i2tx_inventory=i2tx_i END
+   END
+   PATCH_IF i2tx_inventory<0 BEGIN PATCH_FAIL ~Xvim has no empty inventory slot for his original sword.~ END
+   WRITE_SHORT (i2tx_slots+i2tx_inventory*2) i2tx_main
+   WRITE_SHORT (i2tx_slots+18) 65535
+  END
+  LPF IWD2_ADD_CRE_ITEM INT_VAR equip=1 STR_VAR item=~I2TXVSWP~ slot=~weapon1~ flags=~identified undroppable~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY ~Tactics4IWD2EE/cre_fixes/xvim_ghosttouch/ghosttouch.lua~ ~override/I2T_XvimGhostTouch.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_XvimGhostTouch.lua")~ UNLESS ~I2T_XvimGhostTouch.lua~
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/xvim_ghosttouch/weapon_enhancement.tpa~

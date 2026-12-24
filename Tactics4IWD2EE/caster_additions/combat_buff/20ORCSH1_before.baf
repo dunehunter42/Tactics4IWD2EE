@@ -1,0 +1,129 @@
+
+
+
+
+IF
+  !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)
+    ReallyForceSpell(Myself,CLERIC_BLESS)
+    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
+END
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,14,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_BLESS)
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    SetGlobalTimer("US_Gruumsh_Domain_7","LOCALS",2400)
+    ReallyForceSpellRES("USIP729",Myself)  // ~Aura of Vitality~
+    ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
+    ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+    ReallyForceSpellRES("USPR853",Myself)  // ~Unholy Aura~
+END
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,8,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_BLESS)
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpell(Myself,CLERIC_STRENGTH_OF_ONE)
+    ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+END
+
+
+IF
+  LevelInClassGT(Myself,6,CLERIC)
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,4,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_BLESS)
+    ReallyForceSpell(Myself,CLERIC_CHANT)
+    ReallyForceSpell(Myself,CLERIC_STRENGTH_OF_ONE)
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+END
+
+
+IF
+  LevelInClassLT(Myself,7,CLERIC)
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,4,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_BLESS)
+    ReallyForceSpell(Myself,CLERIC_CHANT)
+    ReallyForceSpell(Myself,CLERIC_STRENGTH_OF_ONE)
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+END
+
+
+IF
+  LevelInClassGT(Myself,6,CLERIC)
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,2,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_BLESS)
+    ReallyForceSpell(Myself,CLERIC_DRAW_UPON_HOLY_MIGHT)
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+END
+
+
+IF
+  LevelInClassGT(Myself,4,CLERIC)
+  LevelInClassLT(Myself,7,CLERIC)
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,2,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_BLESS)
+    ReallyForceSpell(Myself,CLERIC_DRAW_UPON_HOLY_MIGHT)
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+END
+
+
+IF
+  LevelInClassLT(Myself,5,CLERIC)
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,2,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_BLESS)
+    ReallyForceSpell(Myself,CLERIC_DRAW_UPON_HOLY_MIGHT)
+END

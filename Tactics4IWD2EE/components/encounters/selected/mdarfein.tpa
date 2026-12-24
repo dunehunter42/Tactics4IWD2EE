@@ -1,0 +1,25 @@
+// Improved M'darfein
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+
+OUTER_SET i2te_mdarfein=1
+
+OUTER_SET i2te_any=1
+
+// Original encounter operation O042.
+
+COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2T62MDA.baf~
+
+// Original encounter operation O046.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/mdarfein_support.tpa~
+
+// Original encounter operation O047.
+
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6200/mdarfein/preparation/install.tpa~
+
+OUTER_SET i2t_alias_limit=1
+OUTER_SPRINT i2t_alias_cre_pattern ~^\(62MDARF\)\.CRE$~
+OUTER_SPRINT i2t_alias_are_pattern ~^\(AR6200\)\.ARE$~
+OUTER_SPRINT i2t_alias_bcs_pattern ~^\(I2T62MDA\)\.BCS$~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/after_encounters.tpa~
+OUTER_SET i2t_alias_limit=0

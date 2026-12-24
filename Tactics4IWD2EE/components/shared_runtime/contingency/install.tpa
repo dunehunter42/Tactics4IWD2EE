@@ -1,0 +1,461 @@
+// Normalize labels to native row ordinals without reordering any spell.
+COPY_EXISTING ~LISTSPLL.2DA~ ~override~
+  COUNT_2DA_ROWS 9 i2tc_rows
+  FOR (i2tc_i=0; i2tc_i<i2tc_rows; ++i2tc_i) BEGIN
+    SET_2DA_ENTRY i2tc_i 0 9 ~%i2tc_i%~
+  END
+BUT_ONLY_IF_IT_CHANGES
+COPY ~Tactics4IWD2EE/spell_changes/contingency/I2TCN1B.BAM~ ~override~
+COPY ~Tactics4IWD2EE/spell_changes/contingency/I2TCN1C.BAM~ ~override~
+COPY ~Tactics4IWD2EE/spell_changes/contingency/I2TCN3B.BAM~ ~override~
+COPY ~Tactics4IWD2EE/spell_changes/contingency/I2TCN3C.BAM~ ~override~
+COPY ~Tactics4IWD2EE/spell_changes/contingency/I2TCN1.SPL~ ~override~
+  SAY 0x08 ~Contingency~
+  SAY 0x0c ~Contingency~
+  SAY 0x50 ~Contingency
+(Universal)
+Level: Sor/Wiz 6
+Range: Special
+Duration: 8 hours
+Cast Time: 15
+Area of Effect: Special
+Saving Throw: Special
+
+You can place another spell upon your person so that it comes into effect under some condition you dictate when casting contingency. After casting Contingency, the caster must pick from several conditions that may trigger the companion spell. Then the caster must select one spell of 6th level or lower to store. Selecting a companion spell is instantaneous and does not use the caster's aura, but consumes one use of that spell.
+
+In all cases, the contingency immediately brings into effect the companion spell, the latter being "cast" instantaneously when the prescribed circumstances occur. The companion spell occurs based solely on the stated conditions, regardless of whether you want it to.
+
+The spell to be brought into effect by the contingency must be one that affects your person. Spells with limited range will fail if the target is outside the spell's range.~
+  SAY 0x54 ~Contingency
+(Universal)
+Level: Sor/Wiz 6
+Range: Special
+Duration: 8 hours
+Cast Time: 15
+Area of Effect: Special
+Saving Throw: Special
+
+You can place another spell upon your person so that it comes into effect under some condition you dictate when casting contingency. After casting Contingency, the caster must pick from several conditions that may trigger the companion spell. Then the caster must select one spell of 6th level or lower to store. Selecting a companion spell is instantaneous and does not use the caster's aura, but consumes one use of that spell.
+
+In all cases, the contingency immediately brings into effect the companion spell, the latter being "cast" instantaneously when the prescribed circumstances occur. The companion spell occurs based solely on the stated conditions, regardless of whether you want it to.
+
+The spell to be brought into effect by the contingency must be one that affects your person. Spells with limited range will fail if the target is outside the spell's range.~
+COPY ~Tactics4IWD2EE/spell_changes/contingency/I2TCN3.SPL~ ~override~
+  SAY 0x08 ~Chain Contingency~
+  SAY 0x0c ~Chain Contingency~
+  SAY 0x50 ~Chain Contingency
+(Universal)
+Level: Sor/Wiz 9
+Range: Special
+Duration: 8 hours
+Cast Time: 15
+Area of Effect: Special
+Saving Throw: Special
+
+As the contingency spell, except that you can place up to three 9th-level spells upon your person so that they come into effect under some condition you dictate when casting chain contingency.~
+  SAY 0x54 ~Chain Contingency
+(Universal)
+Level: Sor/Wiz 9
+Range: Special
+Duration: 8 hours
+Cast Time: 15
+Area of Effect: Special
+Saving Throw: Special
+
+As the contingency spell, except that you can place up to three 9th-level spells upon your person so that they come into effect under some condition you dictate when casting chain contingency.~
+COPY ~Tactics4IWD2EE/spell_changes/contingency/I2TCCE.SPL~ ~override~
+  SAY 0x08 ~See Enemy~
+  SAY 0x0c ~See Enemy~
+  SAY 0x50 ~Stores the companion spell or spells until the caster sees an enemy.~
+  SAY 0x54 ~Stores the companion spell or spells until the caster sees an enemy.~
+COPY ~Tactics4IWD2EE/spell_changes/contingency/I2TCCC.SPL~ ~override~
+  SAY 0x08 ~Helpless~
+  SAY 0x0c ~Helpless~
+  SAY 0x50 ~Stores the companion spell or spells until the caster is held, stunned, asleep, panicked, charmed, confused, or feebleminded.~
+  SAY 0x54 ~Stores the companion spell or spells until the caster is held, stunned, asleep, panicked, charmed, confused, or feebleminded.~
+COPY ~Tactics4IWD2EE/spell_changes/contingency/I2TCCH.SPL~ ~override~
+  SAY 0x08 ~Hit Points at 50%~
+  SAY 0x0c ~Hit Points at 50%~
+  SAY 0x50 ~Stores the companion spell or spells until the caster has strictly less than half of their maximum Hit Points.~
+  SAY 0x54 ~Stores the companion spell or spells until the caster has strictly less than half of their maximum Hit Points.~
+COPY ~Tactics4IWD2EE/spell_changes/contingency/I2TCARM.SPL~ ~override~
+  SAY 0x08 ~Unused Contingency Selection~
+  SAY 0x0c ~Unused Contingency Selection~
+  SAY 0x50 ~Legacy compatibility placeholder. Chain Contingency arms automatically after storing three spells.~
+  SAY 0x54 ~Legacy compatibility placeholder. Chain Contingency arms automatically after storing three spells.~
+COPY ~Tactics4IWD2EE/spell_changes/contingency/I2TCCAN.SPL~ ~override~
+  SAY 0x08 ~Cancel Contingency Setup~
+  SAY 0x0c ~Cancel Contingency Setup~
+  SAY 0x50 ~Cancels the contingency currently being prepared. Already spent spell slots are not refunded. A separate armed contingency is not removed.~
+  SAY 0x54 ~Cancels the contingency currently being prepared. Already spent spell slots are not refunded. A separate armed contingency is not removed.~
+COPY ~Tactics4IWD2EE/spell_changes/contingency/I2TCHIT.SPL~ ~override~
+  SAY 0x08 ~Hit~
+  SAY 0x0c ~Hit~
+  SAY 0x50 ~Triggers when the caster is hit.~
+  SAY 0x54 ~Triggers when the caster is hit.~
+COPY ~Tactics4IWD2EE/spell_changes/contingency/I2TCSEE.SPL~ ~override~
+  SAY 0x08 ~See Enemy~
+  SAY 0x0c ~See Enemy~
+  SAY 0x50 ~Stores the companion spell or spells until the caster sees an enemy.~
+  SAY 0x54 ~Stores the companion spell or spells until the caster sees an enemy.~
+COPY ~Tactics4IWD2EE/spell_changes/contingency/I2TCH50.SPL~ ~override~
+  SAY 0x08 ~Hit Points at 50%~
+  SAY 0x0c ~Hit Points at 50%~
+  SAY 0x50 ~Stores the companion spell or spells until the caster has strictly less than half of their maximum Hit Points.~
+  SAY 0x54 ~Stores the companion spell or spells until the caster has strictly less than half of their maximum Hit Points.~
+COPY ~Tactics4IWD2EE/spell_changes/contingency/I2TCH25.SPL~ ~override~
+  SAY 0x08 ~Hit Points at 25%~
+  SAY 0x0c ~Hit Points at 25%~
+  SAY 0x50 ~Triggers when the caster has strictly less than one quarter of their maximum Hit Points.~
+  SAY 0x54 ~Triggers when the caster has strictly less than one quarter of their maximum Hit Points.~
+COPY ~Tactics4IWD2EE/spell_changes/contingency/I2TCHELP.SPL~ ~override~
+  SAY 0x08 ~Helpless~
+  SAY 0x0c ~Helpless~
+  SAY 0x50 ~Stores the companion spell or spells until the caster is held, stunned, asleep, panicked, charmed, confused, or feebleminded.~
+  SAY 0x54 ~Stores the companion spell or spells until the caster is held, stunned, asleep, panicked, charmed, confused, or feebleminded.~
+COPY ~Tactics4IWD2EE/spell_changes/contingency/I2TCDISP.SPL~ ~override~
+  SAY 0x08 ~Dispelled~
+  SAY 0x0c ~Dispelled~
+  SAY 0x50 ~Triggers when the contingency marker is successfully dispelled, including by Dispel Magic or Disjunction.~
+  SAY 0x54 ~Triggers when the contingency marker is successfully dispelled, including by Dispel Magic or Disjunction.~
+COPY_EXISTING ~LISTSPLL.2DA~ ~override~
+  COUNT_2DA_ROWS 9 i2tc_rows
+  SET i2tc_next=i2tc_rows
+  FOR (i2tc_i=0; i2tc_i<i2tc_rows; ++i2tc_i) BEGIN
+    READ_2DA_ENTRY i2tc_i 0 9 i2tc_label
+    PATCH_IF IS_AN_INT ~%i2tc_label%~ BEGIN
+      PATCH_IF i2tc_label>=i2tc_next BEGIN SET i2tc_next=i2tc_label+1 END
+    END
+  END
+  // Native 2DA loading counts empty physical lines as spell entries.
+  // Add a line terminator only when missing; never insert an empty row.
+  READ_BYTE (SOURCE_SIZE - 1) i2tc_last
+  PATCH_IF i2tc_last != 10 BEGIN
+    INSERT_BYTES SOURCE_SIZE 1
+    WRITE_BYTE (SOURCE_SIZE - 1) 10
+  END
+  SET i2tc_end=SOURCE_SIZE
+  INSERT_BYTES i2tc_end (STRING_LENGTH ~%i2tc_next% 0 0 0 0 0 6 6 I2TCN1%WNL%~)
+  WRITE_ASCIIE i2tc_end ~%i2tc_next% 0 0 0 0 0 6 6 I2TCN1%WNL%~
+BUT_ONLY_IF_IT_CHANGES
+  UNLESS ~I2TCN1~
+COPY_EXISTING ~LISTMAGE.2DA~ ~override~
+  COUNT_2DA_ROWS 10 i2tc_rows
+  SET i2tc_next=i2tc_rows
+  FOR (i2tc_i=0; i2tc_i<i2tc_rows; ++i2tc_i) BEGIN
+    READ_2DA_ENTRY i2tc_i 0 10 i2tc_label
+    PATCH_IF IS_AN_INT ~%i2tc_label%~ BEGIN
+      PATCH_IF i2tc_label>=i2tc_next BEGIN SET i2tc_next=i2tc_label+1 END
+    END
+  END
+  // Native 2DA loading counts empty physical lines as spell entries.
+  // Add a line terminator only when missing; never insert an empty row.
+  READ_BYTE (SOURCE_SIZE - 1) i2tc_last
+  PATCH_IF i2tc_last != 10 BEGIN
+    INSERT_BYTES SOURCE_SIZE 1
+    WRITE_BYTE (SOURCE_SIZE - 1) 10
+  END
+  SET i2tc_end=SOURCE_SIZE
+  INSERT_BYTES i2tc_end (STRING_LENGTH ~%i2tc_next% 6 6 6 6 6 6 6 6 I2TCN1%WNL%~)
+  WRITE_ASCIIE i2tc_end ~%i2tc_next% 6 6 6 6 6 6 6 6 I2TCN1%WNL%~
+BUT_ONLY_IF_IT_CHANGES
+  UNLESS ~I2TCN1~
+COPY_EXISTING ~LISTSPLL.2DA~ ~override~
+  COUNT_2DA_ROWS 9 i2tc_rows
+  SET i2tc_next=i2tc_rows
+  FOR (i2tc_i=0; i2tc_i<i2tc_rows; ++i2tc_i) BEGIN
+    READ_2DA_ENTRY i2tc_i 0 9 i2tc_label
+    PATCH_IF IS_AN_INT ~%i2tc_label%~ BEGIN
+      PATCH_IF i2tc_label>=i2tc_next BEGIN SET i2tc_next=i2tc_label+1 END
+    END
+  END
+  // Native 2DA loading counts empty physical lines as spell entries.
+  // Add a line terminator only when missing; never insert an empty row.
+  READ_BYTE (SOURCE_SIZE - 1) i2tc_last
+  PATCH_IF i2tc_last != 10 BEGIN
+    INSERT_BYTES SOURCE_SIZE 1
+    WRITE_BYTE (SOURCE_SIZE - 1) 10
+  END
+  SET i2tc_end=SOURCE_SIZE
+  INSERT_BYTES i2tc_end (STRING_LENGTH ~%i2tc_next% 0 0 0 0 0 9 9 I2TCN3%WNL%~)
+  WRITE_ASCIIE i2tc_end ~%i2tc_next% 0 0 0 0 0 9 9 I2TCN3%WNL%~
+BUT_ONLY_IF_IT_CHANGES
+  UNLESS ~I2TCN3~
+COPY_EXISTING ~LISTMAGE.2DA~ ~override~
+  COUNT_2DA_ROWS 10 i2tc_rows
+  SET i2tc_next=i2tc_rows
+  FOR (i2tc_i=0; i2tc_i<i2tc_rows; ++i2tc_i) BEGIN
+    READ_2DA_ENTRY i2tc_i 0 10 i2tc_label
+    PATCH_IF IS_AN_INT ~%i2tc_label%~ BEGIN
+      PATCH_IF i2tc_label>=i2tc_next BEGIN SET i2tc_next=i2tc_label+1 END
+    END
+  END
+  // Native 2DA loading counts empty physical lines as spell entries.
+  // Add a line terminator only when missing; never insert an empty row.
+  READ_BYTE (SOURCE_SIZE - 1) i2tc_last
+  PATCH_IF i2tc_last != 10 BEGIN
+    INSERT_BYTES SOURCE_SIZE 1
+    WRITE_BYTE (SOURCE_SIZE - 1) 10
+  END
+  SET i2tc_end=SOURCE_SIZE
+  INSERT_BYTES i2tc_end (STRING_LENGTH ~%i2tc_next% 9 9 9 9 9 9 9 9 I2TCN3%WNL%~)
+  WRITE_ASCIIE i2tc_end ~%i2tc_next% 9 9 9 9 9 9 9 9 I2TCN3%WNL%~
+BUT_ONLY_IF_IT_CHANGES
+  UNLESS ~I2TCN3~
+COPY_EXISTING ~LISTINNT.2DA~ ~override~
+  COUNT_2DA_ROWS 2 i2tc_rows
+  SET i2tc_next=i2tc_rows
+  FOR (i2tc_i=0; i2tc_i<i2tc_rows; ++i2tc_i) BEGIN
+    READ_2DA_ENTRY i2tc_i 0 2 i2tc_label
+    PATCH_IF IS_AN_INT ~%i2tc_label%~ BEGIN
+      PATCH_IF i2tc_label>=i2tc_next BEGIN SET i2tc_next=i2tc_label+1 END
+    END
+  END
+  // Native 2DA loading counts empty physical lines as spell entries.
+  // Add a line terminator only when missing; never insert an empty row.
+  READ_BYTE (SOURCE_SIZE - 1) i2tc_last
+  PATCH_IF i2tc_last != 10 BEGIN
+    INSERT_BYTES SOURCE_SIZE 1
+    WRITE_BYTE (SOURCE_SIZE - 1) 10
+  END
+  SET i2tc_end=SOURCE_SIZE
+  INSERT_BYTES i2tc_end (STRING_LENGTH ~%i2tc_next%  I2TCCE%WNL%~)
+  WRITE_ASCIIE i2tc_end ~%i2tc_next%  I2TCCE%WNL%~
+BUT_ONLY_IF_IT_CHANGES
+  UNLESS ~I2TCCE~
+COPY_EXISTING ~LISTINNT.2DA~ ~override~
+  COUNT_2DA_ROWS 2 i2tc_rows
+  SET i2tc_next=i2tc_rows
+  FOR (i2tc_i=0; i2tc_i<i2tc_rows; ++i2tc_i) BEGIN
+    READ_2DA_ENTRY i2tc_i 0 2 i2tc_label
+    PATCH_IF IS_AN_INT ~%i2tc_label%~ BEGIN
+      PATCH_IF i2tc_label>=i2tc_next BEGIN SET i2tc_next=i2tc_label+1 END
+    END
+  END
+  // Native 2DA loading counts empty physical lines as spell entries.
+  // Add a line terminator only when missing; never insert an empty row.
+  READ_BYTE (SOURCE_SIZE - 1) i2tc_last
+  PATCH_IF i2tc_last != 10 BEGIN
+    INSERT_BYTES SOURCE_SIZE 1
+    WRITE_BYTE (SOURCE_SIZE - 1) 10
+  END
+  SET i2tc_end=SOURCE_SIZE
+  INSERT_BYTES i2tc_end (STRING_LENGTH ~%i2tc_next%  I2TCCC%WNL%~)
+  WRITE_ASCIIE i2tc_end ~%i2tc_next%  I2TCCC%WNL%~
+BUT_ONLY_IF_IT_CHANGES
+  UNLESS ~I2TCCC~
+COPY_EXISTING ~LISTINNT.2DA~ ~override~
+  COUNT_2DA_ROWS 2 i2tc_rows
+  SET i2tc_next=i2tc_rows
+  FOR (i2tc_i=0; i2tc_i<i2tc_rows; ++i2tc_i) BEGIN
+    READ_2DA_ENTRY i2tc_i 0 2 i2tc_label
+    PATCH_IF IS_AN_INT ~%i2tc_label%~ BEGIN
+      PATCH_IF i2tc_label>=i2tc_next BEGIN SET i2tc_next=i2tc_label+1 END
+    END
+  END
+  // Native 2DA loading counts empty physical lines as spell entries.
+  // Add a line terminator only when missing; never insert an empty row.
+  READ_BYTE (SOURCE_SIZE - 1) i2tc_last
+  PATCH_IF i2tc_last != 10 BEGIN
+    INSERT_BYTES SOURCE_SIZE 1
+    WRITE_BYTE (SOURCE_SIZE - 1) 10
+  END
+  SET i2tc_end=SOURCE_SIZE
+  INSERT_BYTES i2tc_end (STRING_LENGTH ~%i2tc_next%  I2TCCH%WNL%~)
+  WRITE_ASCIIE i2tc_end ~%i2tc_next%  I2TCCH%WNL%~
+BUT_ONLY_IF_IT_CHANGES
+  UNLESS ~I2TCCH~
+COPY_EXISTING ~LISTINNT.2DA~ ~override~
+  COUNT_2DA_ROWS 2 i2tc_rows
+  SET i2tc_next=i2tc_rows
+  FOR (i2tc_i=0; i2tc_i<i2tc_rows; ++i2tc_i) BEGIN
+    READ_2DA_ENTRY i2tc_i 0 2 i2tc_label
+    PATCH_IF IS_AN_INT ~%i2tc_label%~ BEGIN
+      PATCH_IF i2tc_label>=i2tc_next BEGIN SET i2tc_next=i2tc_label+1 END
+    END
+  END
+  // Native 2DA loading counts empty physical lines as spell entries.
+  // Add a line terminator only when missing; never insert an empty row.
+  READ_BYTE (SOURCE_SIZE - 1) i2tc_last
+  PATCH_IF i2tc_last != 10 BEGIN
+    INSERT_BYTES SOURCE_SIZE 1
+    WRITE_BYTE (SOURCE_SIZE - 1) 10
+  END
+  SET i2tc_end=SOURCE_SIZE
+  INSERT_BYTES i2tc_end (STRING_LENGTH ~%i2tc_next%  I2TCARM%WNL%~)
+  WRITE_ASCIIE i2tc_end ~%i2tc_next%  I2TCARM%WNL%~
+BUT_ONLY_IF_IT_CHANGES
+  UNLESS ~I2TCARM~
+COPY_EXISTING ~LISTINNT.2DA~ ~override~
+  COUNT_2DA_ROWS 2 i2tc_rows
+  SET i2tc_next=i2tc_rows
+  FOR (i2tc_i=0; i2tc_i<i2tc_rows; ++i2tc_i) BEGIN
+    READ_2DA_ENTRY i2tc_i 0 2 i2tc_label
+    PATCH_IF IS_AN_INT ~%i2tc_label%~ BEGIN
+      PATCH_IF i2tc_label>=i2tc_next BEGIN SET i2tc_next=i2tc_label+1 END
+    END
+  END
+  // Native 2DA loading counts empty physical lines as spell entries.
+  // Add a line terminator only when missing; never insert an empty row.
+  READ_BYTE (SOURCE_SIZE - 1) i2tc_last
+  PATCH_IF i2tc_last != 10 BEGIN
+    INSERT_BYTES SOURCE_SIZE 1
+    WRITE_BYTE (SOURCE_SIZE - 1) 10
+  END
+  SET i2tc_end=SOURCE_SIZE
+  INSERT_BYTES i2tc_end (STRING_LENGTH ~%i2tc_next%  I2TCCAN%WNL%~)
+  WRITE_ASCIIE i2tc_end ~%i2tc_next%  I2TCCAN%WNL%~
+BUT_ONLY_IF_IT_CHANGES
+  UNLESS ~I2TCCAN~
+COPY_EXISTING ~LISTINNT.2DA~ ~override~
+  COUNT_2DA_ROWS 2 i2tc_rows
+  SET i2tc_next=i2tc_rows
+  FOR (i2tc_i=0; i2tc_i<i2tc_rows; ++i2tc_i) BEGIN
+    READ_2DA_ENTRY i2tc_i 0 2 i2tc_label
+    PATCH_IF IS_AN_INT ~%i2tc_label%~ BEGIN
+      PATCH_IF i2tc_label>=i2tc_next BEGIN SET i2tc_next=i2tc_label+1 END
+    END
+  END
+  // Native 2DA loading counts empty physical lines as spell entries.
+  // Add a line terminator only when missing; never insert an empty row.
+  READ_BYTE (SOURCE_SIZE - 1) i2tc_last
+  PATCH_IF i2tc_last != 10 BEGIN
+    INSERT_BYTES SOURCE_SIZE 1
+    WRITE_BYTE (SOURCE_SIZE - 1) 10
+  END
+  SET i2tc_end=SOURCE_SIZE
+  INSERT_BYTES i2tc_end (STRING_LENGTH ~%i2tc_next%  I2TCHIT%WNL%~)
+  WRITE_ASCIIE i2tc_end ~%i2tc_next%  I2TCHIT%WNL%~
+BUT_ONLY_IF_IT_CHANGES
+  UNLESS ~I2TCHIT~
+COPY_EXISTING ~LISTINNT.2DA~ ~override~
+  COUNT_2DA_ROWS 2 i2tc_rows
+  SET i2tc_next=i2tc_rows
+  FOR (i2tc_i=0; i2tc_i<i2tc_rows; ++i2tc_i) BEGIN
+    READ_2DA_ENTRY i2tc_i 0 2 i2tc_label
+    PATCH_IF IS_AN_INT ~%i2tc_label%~ BEGIN
+      PATCH_IF i2tc_label>=i2tc_next BEGIN SET i2tc_next=i2tc_label+1 END
+    END
+  END
+  // Native 2DA loading counts empty physical lines as spell entries.
+  // Add a line terminator only when missing; never insert an empty row.
+  READ_BYTE (SOURCE_SIZE - 1) i2tc_last
+  PATCH_IF i2tc_last != 10 BEGIN
+    INSERT_BYTES SOURCE_SIZE 1
+    WRITE_BYTE (SOURCE_SIZE - 1) 10
+  END
+  SET i2tc_end=SOURCE_SIZE
+  INSERT_BYTES i2tc_end (STRING_LENGTH ~%i2tc_next%  I2TCSEE%WNL%~)
+  WRITE_ASCIIE i2tc_end ~%i2tc_next%  I2TCSEE%WNL%~
+BUT_ONLY_IF_IT_CHANGES
+  UNLESS ~I2TCSEE~
+COPY_EXISTING ~LISTINNT.2DA~ ~override~
+  COUNT_2DA_ROWS 2 i2tc_rows
+  SET i2tc_next=i2tc_rows
+  FOR (i2tc_i=0; i2tc_i<i2tc_rows; ++i2tc_i) BEGIN
+    READ_2DA_ENTRY i2tc_i 0 2 i2tc_label
+    PATCH_IF IS_AN_INT ~%i2tc_label%~ BEGIN
+      PATCH_IF i2tc_label>=i2tc_next BEGIN SET i2tc_next=i2tc_label+1 END
+    END
+  END
+  // Native 2DA loading counts empty physical lines as spell entries.
+  // Add a line terminator only when missing; never insert an empty row.
+  READ_BYTE (SOURCE_SIZE - 1) i2tc_last
+  PATCH_IF i2tc_last != 10 BEGIN
+    INSERT_BYTES SOURCE_SIZE 1
+    WRITE_BYTE (SOURCE_SIZE - 1) 10
+  END
+  SET i2tc_end=SOURCE_SIZE
+  INSERT_BYTES i2tc_end (STRING_LENGTH ~%i2tc_next%  I2TCH50%WNL%~)
+  WRITE_ASCIIE i2tc_end ~%i2tc_next%  I2TCH50%WNL%~
+BUT_ONLY_IF_IT_CHANGES
+  UNLESS ~I2TCH50~
+COPY_EXISTING ~LISTINNT.2DA~ ~override~
+  COUNT_2DA_ROWS 2 i2tc_rows
+  SET i2tc_next=i2tc_rows
+  FOR (i2tc_i=0; i2tc_i<i2tc_rows; ++i2tc_i) BEGIN
+    READ_2DA_ENTRY i2tc_i 0 2 i2tc_label
+    PATCH_IF IS_AN_INT ~%i2tc_label%~ BEGIN
+      PATCH_IF i2tc_label>=i2tc_next BEGIN SET i2tc_next=i2tc_label+1 END
+    END
+  END
+  // Native 2DA loading counts empty physical lines as spell entries.
+  // Add a line terminator only when missing; never insert an empty row.
+  READ_BYTE (SOURCE_SIZE - 1) i2tc_last
+  PATCH_IF i2tc_last != 10 BEGIN
+    INSERT_BYTES SOURCE_SIZE 1
+    WRITE_BYTE (SOURCE_SIZE - 1) 10
+  END
+  SET i2tc_end=SOURCE_SIZE
+  INSERT_BYTES i2tc_end (STRING_LENGTH ~%i2tc_next%  I2TCH25%WNL%~)
+  WRITE_ASCIIE i2tc_end ~%i2tc_next%  I2TCH25%WNL%~
+BUT_ONLY_IF_IT_CHANGES
+  UNLESS ~I2TCH25~
+COPY_EXISTING ~LISTINNT.2DA~ ~override~
+  COUNT_2DA_ROWS 2 i2tc_rows
+  SET i2tc_next=i2tc_rows
+  FOR (i2tc_i=0; i2tc_i<i2tc_rows; ++i2tc_i) BEGIN
+    READ_2DA_ENTRY i2tc_i 0 2 i2tc_label
+    PATCH_IF IS_AN_INT ~%i2tc_label%~ BEGIN
+      PATCH_IF i2tc_label>=i2tc_next BEGIN SET i2tc_next=i2tc_label+1 END
+    END
+  END
+  // Native 2DA loading counts empty physical lines as spell entries.
+  // Add a line terminator only when missing; never insert an empty row.
+  READ_BYTE (SOURCE_SIZE - 1) i2tc_last
+  PATCH_IF i2tc_last != 10 BEGIN
+    INSERT_BYTES SOURCE_SIZE 1
+    WRITE_BYTE (SOURCE_SIZE - 1) 10
+  END
+  SET i2tc_end=SOURCE_SIZE
+  INSERT_BYTES i2tc_end (STRING_LENGTH ~%i2tc_next%  I2TCHELP%WNL%~)
+  WRITE_ASCIIE i2tc_end ~%i2tc_next%  I2TCHELP%WNL%~
+BUT_ONLY_IF_IT_CHANGES
+  UNLESS ~I2TCHELP~
+COPY_EXISTING ~LISTINNT.2DA~ ~override~
+  COUNT_2DA_ROWS 2 i2tc_rows
+  SET i2tc_next=i2tc_rows
+  FOR (i2tc_i=0; i2tc_i<i2tc_rows; ++i2tc_i) BEGIN
+    READ_2DA_ENTRY i2tc_i 0 2 i2tc_label
+    PATCH_IF IS_AN_INT ~%i2tc_label%~ BEGIN
+      PATCH_IF i2tc_label>=i2tc_next BEGIN SET i2tc_next=i2tc_label+1 END
+    END
+  END
+  // Native 2DA loading counts empty physical lines as spell entries.
+  // Add a line terminator only when missing; never insert an empty row.
+  READ_BYTE (SOURCE_SIZE - 1) i2tc_last
+  PATCH_IF i2tc_last != 10 BEGIN
+    INSERT_BYTES SOURCE_SIZE 1
+    WRITE_BYTE (SOURCE_SIZE - 1) 10
+  END
+  SET i2tc_end=SOURCE_SIZE
+  INSERT_BYTES i2tc_end (STRING_LENGTH ~%i2tc_next%  I2TCDISP%WNL%~)
+  WRITE_ASCIIE i2tc_end ~%i2tc_next%  I2TCDISP%WNL%~
+BUT_ONLY_IF_IT_CHANGES
+  UNLESS ~I2TCDISP~
+COPY ~Tactics4IWD2EE/spell_changes/contingency/contingency.lua~ ~override/I2T_Contingency.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_Contingency.lua")~ UNLESS ~I2T_Contingency.lua~
+
+// Enemy-only availability belongs to these resources, independently of spell revisions.
+ACTION_FOR_EACH i2tcf_table IN LISTSPLL LISTMAGE BEGIN
+  COPY_EXISTING ~%i2tcf_table%.2DA~ ~override~
+    PATCH_IF ~%i2tcf_table%~ STRING_EQUAL_CASE ~LISTSPLL~ BEGIN
+      SET i2tcf_columns=9 SET i2tcf_rescol=8
+    END ELSE BEGIN
+      SET i2tcf_columns=10 SET i2tcf_rescol=9
+    END
+    COUNT_2DA_ROWS i2tcf_columns i2tcf_rows
+    SET i2tcf_found=0
+    FOR (i2tcf_row=0; i2tcf_row<i2tcf_rows; ++i2tcf_row) BEGIN
+      READ_2DA_ENTRY i2tcf_row i2tcf_rescol i2tcf_columns i2tcf_res
+      PATCH_IF (~%i2tcf_res%~ STRING_EQUAL_CASE ~I2TCN1~) OR
+               (~%i2tcf_res%~ STRING_EQUAL_CASE ~I2TCN3~) BEGIN
+        SET i2tcf_found+=1
+        FOR (i2tcf_col=1; i2tcf_col<i2tcf_rescol; ++i2tcf_col) BEGIN
+          SET_2DA_ENTRY i2tcf_row i2tcf_col i2tcf_columns ~0~
+        END
+      END
+    END
+    PATCH_IF i2tcf_found!=2 BEGIN PATCH_FAIL ~Contingency availability registration mismatch; expected two stable rows.~ END
+  BUT_ONLY_IF_IT_CHANGES
+END

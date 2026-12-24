@@ -1,0 +1,19 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,7,DRUID)
+  !Global("US_Shaman_Level_4","LOCALS",0)
+  !GlobalTimerNotExpired("US_Hold_Undead","LOCALS")
+  Or(2)
+  !CheckStat(Myself,0,AURACLEANSING)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(2,150,{pconly=true,strict=true,spell='SPWI320',target={{'general',4},{'not',{'state',32}}}})")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Shaman_Level_4","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Hold_Undead","LOCALS",12)
+    SpellNoDec(LastMarkedObject,WIZARD_HOLD_UNDEAD)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

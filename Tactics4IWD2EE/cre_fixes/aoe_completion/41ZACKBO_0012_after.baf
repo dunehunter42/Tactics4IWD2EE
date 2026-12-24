@@ -1,0 +1,11 @@
+IF
+  HaveSpell(WIZARD_HOLD_PERSON)
+  AttackedBy([ENEMY.HUMANOID],DEFAULT)
+  IEex_LuaTrigger("return IEex_MatchAOE(2,150,{pconly=true,strict=true,spell='SPWI306',opcode=109,target={{'spellValid',2306,0}}})")
+THEN
+  RESPONSE #100
+    Spell(LastMarkedObject,WIZARD_HOLD_PERSON)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

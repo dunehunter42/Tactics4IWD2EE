@@ -1,0 +1,7 @@
+COPY ~Tactics4IWD2EE/components/shared_runtime/enemy_metamagic/runtime.lua~ ~override/I2T_EnemyMetamagic.lua~
+// Retire the standalone runtime trial when upgrading to the shared foundation implementation.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  REPLACE_TEXTUALLY CASE_SENSITIVE ~dofile("override/I2T_NPCMetamagicTest.lua")~ ~~
+  REPLACE_TEXTUALLY CASE_SENSITIVE ~dofile("override/I2T_NoDecQuicken_Trial.lua")~ ~~
+BUT_ONLY_IF_IT_CHANGES
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_EnemyMetamagic.lua")~ UNLESS ~I2T_EnemyMetamagic.lua~

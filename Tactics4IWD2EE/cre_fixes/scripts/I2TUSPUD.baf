@@ -1,0 +1,119 @@
+
+
+
+IF
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !StateCheck(Myself,STATE_INVISIBLE)
+  HasItem("00POTN07",Myself)  // ~Spirit Essence~
+  HPPercentLT(Myself,75)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    UseItem("00POTN07",Myself)  // ~Spirit Essence~
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !CheckSpellState(Myself,I2EEP_STATE_161)
+  !CheckSpellState(Myself,EXECUTIONERS_EYES)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Maximize","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Maximize","LOCALS",2400)
+    SpellNoDec(Myself,INNATE_MAXIMIZE_ATTACKS)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  Global("ME_KNOCKDOWN","LOCALS",2)
+  See(NearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Knockdown","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Knockdown","LOCALS",12)
+    SpellNoDecRES("USKNKDI",LastSeenBy(Myself))
+END
+
+IF
+  Global("ME_KNOCKDOWN","LOCALS",2)
+  See(SecondNearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Knockdown","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Knockdown","LOCALS",12)
+    SpellNoDecRES("USKNKDI",LastSeenBy(Myself))
+END
+
+IF
+  Global("ME_KNOCKDOWN","LOCALS",2)
+  See(ThirdNearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Knockdown","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Knockdown","LOCALS",12)
+    SpellNoDecRES("USKNKDI",LastSeenBy(Myself))
+END
+
+IF
+  IEex_LuaTrigger("return I2T_MarkLowestACVisibleEnemy()")
+  See(LastMarkedObject,0)
+  !Range(LastMarkedObject,6,LESS_THAN)
+  HPPercentLT(Myself,75)
+THEN
+  RESPONSE #100
+    EquipRanged()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  IEex_LuaTrigger("return I2T_MarkLowestACVisibleEnemy()")
+  See(LastMarkedObject,0)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+

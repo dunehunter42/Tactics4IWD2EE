@@ -1,0 +1,66 @@
+// Run BEFORE #2 grants feats: repair only feats already present on each CRE.
+// NPC CRE saves must include saving-throw feats explicitly. Read the installed
+// class progression tables; never lower custom/racial saves or add +3 repeatedly.
+ACTION_FOR_EACH i2tsf_table IN ~SAVEWAR~ ~SAVEBRD~ ~SAVEPRS~ ~SAVEMONK~ ~SAVEROG~ ~SAVEWIZ~ BEGIN
+  COPY_EXISTING ~%i2tsf_table%.2DA~ ~Tactics4IWD2EE/reports/%i2tsf_table%.2da~
+    COUNT_2DA_ROWS 4 i2tsf_rows
+    FOR (i2tsf_row=0; i2tsf_row<i2tsf_rows; ++i2tsf_row) BEGIN
+      READ_2DA_ENTRY i2tsf_row 0 4 i2tsf_level
+      FOR (i2tsf_save=0; i2tsf_save<3; ++i2tsf_save) BEGIN
+        READ_2DA_ENTRY i2tsf_row (i2tsf_save+1) 4 i2tsf_value
+        SET $i2tsf_values(~%i2tsf_table%~ ~%i2tsf_level%~ ~%i2tsf_save%~) = i2tsf_value
+      END
+    END
+END
+OUTER_SET i2tsf_count=0
+OUTER_SET i2tsf_changed=0
+COPY_EXISTING_REGEXP GLOB ~^.+\.CRE$~ ~override~
+  READ_ASCII 0 i2tsf_signature (8)
+  PATCH_IF ~%i2tsf_signature%~ STRING_EQUAL ~CRE V2.2~ BEGIN
+    READ_LONG 0x1c0 i2tsf_f1
+    READ_LONG 0x1c4 i2tsf_f2
+    PATCH_IF (i2tsf_f1 BAND 0x04000000) != 0 OR (i2tsf_f2 BAND 12) != 0 BEGIN
+      SET i2tsf_count+=1
+      SET i2tsf_valid=1
+      SET i2tsf_levels=0
+      SET $i2tsf_base(~0~)=0
+      SET $i2tsf_base(~1~)=0
+      SET $i2tsf_base(~2~)=0
+      PATCH_FOR_EACH i2tsf_class IN 0 1 2 3 4 5 6 7 8 9 10 BEGIN
+        READ_BYTE (0x8b+i2tsf_class) i2tsf_level
+        PATCH_IF i2tsf_level>0 BEGIN
+          SET i2tsf_levels+=i2tsf_level
+          SPRINT i2tsf_table ~SAVEWAR~
+          PATCH_IF i2tsf_class=1 BEGIN SPRINT i2tsf_table ~SAVEBRD~ END
+          PATCH_IF i2tsf_class=2 OR i2tsf_class=3 BEGIN SPRINT i2tsf_table ~SAVEPRS~ END
+          PATCH_IF i2tsf_class=5 BEGIN SPRINT i2tsf_table ~SAVEMONK~ END
+          PATCH_IF i2tsf_class=8 BEGIN SPRINT i2tsf_table ~SAVEROG~ END
+          PATCH_IF i2tsf_class=9 OR i2tsf_class=10 BEGIN SPRINT i2tsf_table ~SAVEWIZ~ END
+          FOR (i2tsf_save=0; i2tsf_save<3; ++i2tsf_save) BEGIN
+            PATCH_IF VARIABLE_IS_SET $i2tsf_values(~%i2tsf_table%~ ~%i2tsf_level%~ ~%i2tsf_save%~) BEGIN
+              SET $i2tsf_base(~%i2tsf_save%~)=$i2tsf_base(~%i2tsf_save%~)+$i2tsf_values(~%i2tsf_table%~ ~%i2tsf_level%~ ~%i2tsf_save%~)
+            END ELSE BEGIN SET i2tsf_valid=0 END
+          END
+        END
+      END
+      SET i2tsf_dirty=0
+      PATCH_IF i2tsf_valid=1 AND i2tsf_levels>0 BEGIN
+        FOR (i2tsf_save=0; i2tsf_save<3; ++i2tsf_save) BEGIN
+          SET i2tsf_has=0
+          PATCH_IF i2tsf_save=0 AND (i2tsf_f1 BAND 0x04000000) != 0 BEGIN SET i2tsf_has=1 END
+          PATCH_IF i2tsf_save=1 AND (i2tsf_f2 BAND 8) != 0 BEGIN SET i2tsf_has=1 END
+          PATCH_IF i2tsf_save=2 AND (i2tsf_f2 BAND 4) != 0 BEGIN SET i2tsf_has=1 END
+          READ_SBYTE (0x52+i2tsf_save) i2tsf_old
+          SET i2tsf_target=$i2tsf_base(~%i2tsf_save%~)+3
+          PATCH_IF i2tsf_has=1 AND i2tsf_target<=127 AND i2tsf_old<i2tsf_target BEGIN
+            WRITE_BYTE (0x52+i2tsf_save) i2tsf_target
+            SET i2tsf_dirty=1
+            PATCH_PRINT ~Saving feat: %SOURCE_RES% save %i2tsf_save%: %i2tsf_old% -> %i2tsf_target%~
+          END
+        END
+      END
+      SET i2tsf_changed+=i2tsf_dirty
+    END
+  END
+BUT_ONLY_IF_IT_CHANGES
+PRINT ~Saving-throw feat audit: %i2tsf_count% CRE with feats; %i2tsf_changed% CRE repaired.~

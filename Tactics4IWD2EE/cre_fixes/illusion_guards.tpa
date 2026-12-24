@@ -1,0 +1,247 @@
+// Component #2: audited repeatable self-casts only; grouped preparations stay intact.
+COPY_EXISTING ~I2T00DDR.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/00DDRW0_9_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/00DDRW0_9_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T12CAB.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/12CABAL0_27_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/12CABAL0_27_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T30WCH.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/30WCHDR0_6_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/30WCHDR0_6_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T31G01.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/31GOBSR0_29_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/31GOBSR0_29_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~31GOBSR4.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/31GOBSR4_2_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/31GOBSR4_2_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~31GOBSR5.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/31GOBSR5_2_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/31GOBSR5_2_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T31O02.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/31ORCS02_3_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/31ORCS02_3_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~31ORCS05.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/31ORCS05_3_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/31ORCS05_3_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~31ORCS06.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/31ORCS06_3_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/31ORCS06_3_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T31O04.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/31ORCS07_3_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/31ORCS07_3_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T31O05.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/31ORCS08_3_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/31ORCS08_3_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T40ILL.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/40ILLIUM_14_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/40ILLIUM_14_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T40RAN.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/40RANGRC_11_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/40RANGRC_11_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T41MYS.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/41MYSTIC_6_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/41MYSTIC_6_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T41SHE.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/41SHERIN_16_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/41SHERIN_16_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T50LIM.BCS~ ~override~
+BUT_ONLY_IF_IT_CHANGES
+
+// O080: native-only legacy edit. The old installation later replaced this
+// body with E O105; keep that final encounter source authoritative.
+ACTION_IF NOT (i2te_harshom) BEGIN
+COPY_EXISTING ~I2T51H01.BCS~ ~override~
+  // This legacy branch is superseded by the exact approved #3 factory input.
+  PATCH_IF INDEX_BUFFER(~I2T_ApprovedCombat~)<0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/51HARSH0_8_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/51HARSH0_8_0_after.baf~
+  END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+COPY_EXISTING ~I2T53MAJ.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/53MAJRAC_10_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/53MAJRAC_10_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53MYR.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/53MYRVEC_6_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/53MYRVEC_6_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53S01.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/53SORNC_10_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/53SORNC_10_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T60ATA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/60ATALA_7_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/60ATALA_7_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T60CCA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/60CCABAC_5_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/60CCABAC_5_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T60CED.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/60CEDRAC_40_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/60CEDRAC_40_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T60GUA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/60GUARDC_33_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/60GUARDC_33_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T60PBS.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/60PBSO2C_24_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/60PBSO2C_24_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T60P01.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/60PBSORC_26_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/60PBSORC_26_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T60YTS.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/60YTSORC_30_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/60YTSORC_30_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T61PRI.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/61PRISI1_24_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/61PRISI1_24_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T61RAK.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/61RAKSHA_16_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/61RAKSHA_16_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T61YHS.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/61YHSORC_30_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/61YHSORC_30_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T62MDA.BCS~ ~override~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T62RED.BCS~ ~override~
+  // This legacy branch is superseded by the exact approved #3 factory input.
+  PATCH_IF INDEX_BUFFER(~I2T_ApprovedCombat~)<0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/62REDW3C_11_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/62REDW3C_11_0_after.baf~
+  END
+  // This legacy branch is superseded by the exact approved #3 factory input.
+  PATCH_IF INDEX_BUFFER(~I2T_ApprovedCombat~)<0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/62REDW3C_14_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/62REDW3C_14_0_after.baf~
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T62SAA.BCS~ ~override~
+  // The full user-supplied 62SAAB2C source already includes the True Seeing guards.
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63BUV.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/63BUVAIC_8_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/63BUVAIC_8_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63CED.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/63CEDRIC_5_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/63CEDRIC_5_0_after.baf~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/63CEDRIC_8_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/63CEDRIC_8_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63DRA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/63DRACEC_3_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/63DRACEC_3_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~63ISAIC1.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/63ISAIC1_8_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/63ISAIC1_8_0_after.baf~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2EEP_HaveSpellRES~) >= 0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/63ISAIC1_19_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/63ISAIC1_19_0_after.baf~
+  END ELSE PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2TPA_HaveSpellRES~) >= 0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/63ISAIC1_19_2_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/63ISAIC1_19_2_after.baf~
+  END ELSE BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/63ISAIC1_19_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/63ISAIC1_19_1_after.baf~
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63ISA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/63ISAIRC_14_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/63ISAIRC_14_0_after.baf~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2EEP_HaveSpellRES~) >= 0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/63ISAIRC_25_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/63ISAIRC_25_0_after.baf~
+  END ELSE PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2TPA_HaveSpellRES~) >= 0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/63ISAIRC_25_2_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/63ISAIRC_25_2_after.baf~
+  END ELSE BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/63ISAIRC_25_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/63ISAIRC_25_1_after.baf~
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63THA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/63THAYMC_5_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/63THAYMC_5_0_after.baf~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/63THAYMC_8_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/63THAYMC_8_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63VES.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/63VESEC_7_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/63VESEC_7_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+// Optional encounter-owned Narinian copy.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TPSERA.BCS~ BEGIN
+COPY_EXISTING ~I2TPSERA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/I2TPSERA_13_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/I2TPSERA_13_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+END
+
+COPY_EXISTING ~I2TUSBER.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/USBERED_3_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/USBERED_3_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2TUSBLA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/USBLADES_6_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/USBLADES_6_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+// O080: native-only legacy edit. The old installation later replaced this
+// body with E O107; keep that final encounter source authoritative.
+ACTION_IF NOT (i2te_brutai) BEGIN
+COPY_EXISTING ~I2TUSDHA.BCS~ ~override~
+  // This legacy branch is superseded by the exact approved #3 factory input.
+  PATCH_IF INDEX_BUFFER(~I2T_ApprovedCombat~)<0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/USDHARSH_9_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/USDHARSH_9_0_after.baf~
+  END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+COPY_EXISTING ~I2TUSDRD.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/USDRDAR_8_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/USDRDAR_8_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2TUSD01.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/USDRDEL_8_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/USDRDEL_8_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/USHDRBLU_13_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/USHDRBLU_13_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2TUSNAL.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/USNALAK_7_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/USNALAK_7_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+// O080: native-only legacy edit. The old installation later replaced this
+// body with E O118; keep that final encounter source authoritative.
+ACTION_IF NOT (i2te_pudu) BEGIN
+COPY_EXISTING ~I2TUSVYX.BCS~ ~override~
+  SET i2tw_legacy_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/USVYXEIN_6_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/USVYXEIN_6_0_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+  PATCH_IF i2tw_legacy_done=0 BEGIN
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/USVYXEIN_6_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/USVYXEIN_6_0_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: expected audited target block differs (1); review current BCS.~ END
+  END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+COPY_EXISTING ~I2TUSYUA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/illusion_guards/USYUANRA_14_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/illusion_guards/USYUANRA_14_0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+

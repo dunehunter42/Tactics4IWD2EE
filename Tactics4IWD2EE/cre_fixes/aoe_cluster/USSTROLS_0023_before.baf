@@ -1,0 +1,25 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  !StateCheck(LastMarkedObject,STATE_SILENCED)
+  Or(5)
+    LevelInClassGT(LastMarkedObject,0,MAGE)
+    LevelInClassGT(LastMarkedObject,0,SORCERER)
+    LevelInClassGT(LastMarkedObject,0,CLERIC)
+    LevelInClassGT(LastMarkedObject,0,DRUID)
+    LevelInClassGT(LastMarkedObject,0,BARD)
+  LevelInClassGT(Myself,3,DRUID)
+  !Global("US_Shaman_Level_2","LOCALS",0)
+  !GlobalTimerNotExpired("US_Silence","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Shaman_Level_2","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Silence","LOCALS",60)
+    SpellNoDec(LastMarkedObject,CLERIC_SILENCE_15_RADIUS)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

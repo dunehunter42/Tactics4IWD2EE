@@ -1,0 +1,32 @@
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T65IYA')")
+  !IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpellRES("I2TXBF01",Myself)  // ~Mass Haste~
+    ReallyForceSpellRES("I2TXBF03",Myself)  // ~True Seeing~
+    ReallyForceSpellRES("I2TXBF04",Myself)  // ~Draw Upon Holy Might~
+    ReallyForceSpellRES("I2TXBF05",Myself)  // ~Divine Shell~
+    ReallyForceSpellRES("I2TXBF06",Myself)  // ~Unholy Aura~
+    ReallyForceSpellRES("I2TXBF07",Myself)  // ~Aegis~
+END
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T65IYA')")
+  IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpellRES("I2TXBF02",Myself)  // ~Improved Haste~
+    ReallyForceSpellRES("I2TXBF03",Myself)  // ~True Seeing~
+    ReallyForceSpellRES("I2TXBF04",Myself)  // ~Draw Upon Holy Might~
+    ReallyForceSpellRES("I2TXBF05",Myself)  // ~Divine Shell~
+    ReallyForceSpellRES("I2TXBF06",Myself)  // ~Unholy Aura~
+    ReallyForceSpellRES("I2TXBF07",Myself)  // ~Aegis~
+    ReallyForceSpellRES("I2TXBF09",Myself)  // ~Executioner's Eyes~
+END

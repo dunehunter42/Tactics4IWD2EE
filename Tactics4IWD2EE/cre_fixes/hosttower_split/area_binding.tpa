@@ -1,0 +1,22 @@
+COPY_EXISTING ~AR5102.ARE~ ~override~
+ READ_LONG 0x64 i2thm_actors
+ READ_SHORT 0x68 i2thm_count
+ SET i2thm_left=0
+ SET i2thm_right=0
+ FOR (i2thm_i=0;i2thm_i<i2thm_count;++i2thm_i) BEGIN
+  SET i2thm_at=i2thm_actors+i2thm_i*0x110
+  READ_ASCII i2thm_at i2thm_dv (32) NULL
+  READ_ASCII (i2thm_at+0x80) i2thm_cre (8) NULL
+  PATCH_IF ~%i2thm_cre%~ STRING_EQUAL_CASE ~51HSTMU~ BEGIN
+   PATCH_IF (~%i2thm_dv%~ STRING_EQUAL_CASE ~01_51HSTMU_02~) OR (~%i2thm_dv%~ STRING_EQUAL_CASE ~01_51HSTMU_03~) BEGIN
+    WRITE_ASCII (i2thm_at+0x68) ~I2T51HAR~ #8
+    SET i2thm_left=i2thm_left+1
+   END
+   PATCH_IF (~%i2thm_dv%~ STRING_EQUAL_CASE ~01_51HSTMU_12~) OR (~%i2thm_dv%~ STRING_EQUAL_CASE ~01_51HSTMU_16~) BEGIN
+    WRITE_ASCII (i2thm_at+0x68) ~51HARMG1~ #8
+    SET i2thm_right=i2thm_right+1
+   END
+  END
+ END
+ PATCH_IF i2thm_left!=2 OR i2thm_right!=2 BEGIN PATCH_FAIL ~Expected two left and two right AR5102 Hosttower Mages.~ END
+BUT_ONLY_IF_IT_CHANGES

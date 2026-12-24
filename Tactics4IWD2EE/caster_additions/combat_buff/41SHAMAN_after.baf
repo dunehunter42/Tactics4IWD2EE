@@ -1,0 +1,27 @@
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T41SHA')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_SPELL_SHIELD)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_FIRE)
+    ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
+    ReallyForceSpell(Myself,WIZARD_FIRESHIELD_BLUE)
+    SetGlobalTimer("US_Auril_Domain_4","LOCALS",2400)
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T41SHA')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,4,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_MINOR_ELEMENTAL_BARRIER)
+END

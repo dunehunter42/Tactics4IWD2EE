@@ -1,0 +1,5 @@
+// Installer definitions are process-local, not persisted by component0.
+// Declare them for each independently selected component. IWD2_INDEX_LISTS also
+// defines IWD2_ADD_CRE_ITEM and related helpers; its table copies are read-only.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+LAM IWD2_INDEX_LISTS

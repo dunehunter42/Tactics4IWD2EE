@@ -1,0 +1,70 @@
+// Battle Square giant hit points: total level x chosen d8 result.
+ACTION_DEFINE_ASSOCIATIVE_ARRAY i2p_bs_hp_rolls BEGIN
+  41SSCYC => 6
+  41SDCYC => 9
+  41SCYC => 16
+  41SSHFGT => 6
+  41SDFGNT => 9
+  41SSFGNT => 12
+  41SFRGNT => 16
+END
+ACTION_PHP_EACH i2p_bs_hp_rolls AS i2p_bs_cre => i2p_bs_roll_numerator BEGIN
+  COPY_EXISTING ~%i2p_bs_cre%.CRE~ ~override~
+    PATCH_IF SOURCE_SIZE < 0x626 BEGIN PATCH_FAIL ~Unexpected Battle Square CRE layout.~ END
+    READ_BYTE 0x8a i2p_bs_total_level
+    SET i2p_bs_base_hp = (i2p_bs_total_level * i2p_bs_roll_numerator) / 2
+    // Store base HP only; the engine adds Constitution HP separately.
+    WRITE_SHORT 0x24 i2p_bs_base_hp
+    WRITE_SHORT 0x26 i2p_bs_base_hp
+  BUT_ONLY_IF_IT_CHANGES
+END
+
+// Change the revised generator only when Revised Battle Square is installed.
+ACTION_IF MOD_IS_INSTALLED ~IWD2EE/IWD2EE.TP2~ 38 BEGIN
+  COPY_EXISTING ~I2T41PAR.BCS~ ~override~
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/battle_square/pool_19_before.baf~
+                      ~Tactics4IWD2EE/cre_fixes/battle_square/pool_19_after.baf~
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/battle_square/pool_29_before.baf~
+                      ~Tactics4IWD2EE/cre_fixes/battle_square/pool_29_after.baf~
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/battle_square/pool_30_before.baf~
+                      ~Tactics4IWD2EE/cre_fixes/battle_square/pool_30_after.baf~
+  BUT_ONLY_IF_IT_CHANGES
+END
+
+// Use IWD2EE's own extended-feat installer, including skill effects and locals.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+LAM IWD2_INDEX_LISTS
+ACTION_FOR_EACH i2p_bs_cre IN ~00SCYC~ ~00SDCYC~ ~00SSCYC~ ~00SSHCYC~ ~21CYCLPS~ ~41SCYC~ ~41SDCYC~ ~41SSCYC~ ~00SDFGNT~ ~00SFRGNT~ ~00SSFGNT~ ~00SSHFGT~ ~30FRGNT~ ~41SDFGNT~ ~41SFRGNT~ ~41SSFGNT~ ~41SSHFGT~ BEGIN
+  COPY_EXISTING ~%i2p_bs_cre%.CRE~ ~override~
+    READ_BYTE 0x8a i2p_bs_level
+    SET i2p_bs_knockdown_points = 1
+    PATCH_IF i2p_bs_level >= 16 BEGIN SET i2p_bs_knockdown_points = 2 END
+    READ_ASCII 0x284 i2p_bs_script (8) NULL
+    PATCH_IF ~%i2p_bs_cre%~ STRING_EQUAL_CASE ~21CYCLPS~ AND
+             (~%i2p_bs_script%~ STRING_EQUAL_CASE ~None~ OR ~%i2p_bs_script%~ STRING_EQUAL ~~) BEGIN
+      WRITE_ASCII 0x284 ~00AATGN~ #8
+    END ELSE PATCH_IF NOT (~%i2p_bs_script%~ STRING_EQUAL_CASE ~00AATGN~ OR
+                           ~%i2p_bs_script%~ STRING_EQUAL_CASE ~USAATGNS~) BEGIN
+      PATCH_FAIL ~Unexpected giant script slot; review before modifying.~
+    END
+    READ_BYTE (0x1a8 + 84) i2p_bs_existing_knockdown
+    PATCH_IF i2p_bs_existing_knockdown > i2p_bs_knockdown_points BEGIN
+      PATCH_FAIL ~Battle Square giant already has a higher Knockdown rank; review before downgrading.~
+    END
+    // Normalize the feat's local variable so only one setter remains.
+    READ_LONG 0x61e i2p_bs_effect_base
+    READ_LONG 0x622 i2p_bs_effect_count
+    FOR (i2p_bs_i = i2p_bs_effect_count - 1; i2p_bs_i >= 0; --i2p_bs_i) BEGIN
+      SET i2p_bs_fx = i2p_bs_effect_base + i2p_bs_i * 0x108
+      READ_LONG (i2p_bs_fx + 8) i2p_bs_opcode
+      READ_ASCII (i2p_bs_fx + 0xa0) i2p_bs_variable (32) NULL
+      PATCH_IF i2p_bs_opcode = 187 AND ~%i2p_bs_variable%~ STRING_EQUAL_CASE ~ME_KNOCKDOWN~ BEGIN
+        DELETE_BYTES i2p_bs_fx 0x108
+        i2p_bs_effect_count -= 1
+      END
+    END
+    WRITE_LONG 0x622 i2p_bs_effect_count
+    LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=i2p_bs_knockdown_points STR_VAR name=~ME_KNOCKDOWN~ END
+  BUT_ONLY_IF_IT_CHANGES
+END
+// Both 00AATGN and USAATGNS already contain Knockdown combat blocks.

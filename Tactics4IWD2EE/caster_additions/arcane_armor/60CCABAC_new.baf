@@ -1,0 +1,43 @@
+IF
+  CreatureHidden(Myself)
+  !Global("TEAM_7","MYAREA",0)
+THEN
+  RESPONSE #100
+    HideCreature(Myself,FALSE)
+    Continue()
+END
+
+
+IF
+  Or(2)
+    See(NearestEnemyOf(Myself),0)
+    !Global("TEAM_7","MYAREA",0)
+  LevelInClassGT(Myself,20,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_FIRE)
+    ReallyForceSpell(Myself,WIZARD_FIRESHIELD_BLUE)
+    ReallyForceSpell(Myself,WIZARD_ELEMENTAL_BARRIER)
+    ReallyForceSpell(Myself,WIZARD_AEGIS)
+    ReallyForceSpell(Myself,WIZARD_SPIRIT_ARMOR)
+END
+
+
+IF
+  Or(2)
+    See(NearestEnemyOf(Myself),0)
+    !Global("TEAM_7","MYAREA",0)
+  LevelInClassGT(Myself,10,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_FIRE)
+    ReallyForceSpell(Myself,WIZARD_FIRESHIELD_BLUE)
+    ReallyForceSpell(Myself,WIZARD_STONESKIN)
+    ReallyForceSpell(Myself,WIZARD_GHOST_ARMOR)
+END

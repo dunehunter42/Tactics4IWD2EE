@@ -1,0 +1,8 @@
+
+IF
+  !TimerActive(101)
+THEN
+  RESPONSE #100
+    Rest()
+    StartTimer(101,2400)
+END

@@ -1,0 +1,45 @@
+// Component separation must not change the established order of shared hooks.
+// Move only our exact dofile lines. Preserve every other loader byte and reject
+// duplicates; a later component may add one of the optional entries below.
+DEFINE_PATCH_FUNCTION I2T_POSITION_LOADER
+ STR_VAR loader=~~ anchor=~~ anchor_pattern=~~
+BEGIN
+ COUNT_REGEXP_INSTANCES ~^dofile("override/%loader%")~ i2t_loader_count
+ PATCH_IF i2t_loader_count>1 BEGIN PATCH_FAIL ~Duplicate Tactics loader; review installation entry points.~ END
+ PATCH_IF i2t_loader_count=1 BEGIN
+  PATCH_IF ~%anchor_pattern%~ STRING_EQUAL ~~ BEGIN SPRINT anchor_pattern ~%anchor%~ END
+  COUNT_REGEXP_INSTANCES ~%anchor_pattern%~ i2t_anchor_count
+  PATCH_IF i2t_anchor_count>1 BEGIN PATCH_FAIL ~Missing or duplicate Tactics loader-order anchor.~ END
+  PATCH_IF i2t_anchor_count=1 BEGIN
+  REPLACE_TEXTUALLY ~dofile("override/%loader%")[%LNL%%MNL%]+~ ~~
+  REPLACE_TEXTUALLY EXACT_MATCH ~%anchor%~ ~%anchor%%WNL%dofile("override/%loader%")~
+  END
+ END
+END
+ACTION_IF (i2te_any) BEGIN
+ COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_RemoveMagicPrimaryStat.lua~ anchor=~dofile("override/I2T_CombatFlight.lua")~ END
+  LPF I2T_POSITION_LOADER STR_VAR loader=~I2TPA_Spells.lua~ anchor=~dofile("override/I2T_RemoveMagicPrimaryStat.lua")~ END
+  LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_TSGuard.lua~ anchor=~dofile("override/I2TPA_Spells.lua")~ END
+  LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_LowSave.lua~ anchor=~dofile("override/I2T_TSGuard.lua")~ END
+  LPF I2T_POSITION_LOADER STR_VAR loader=~I2P_MdarGhost.lua~ anchor=~dofile("override/I2T_LowSave.lua")~ END
+  LPF I2T_POSITION_LOADER STR_VAR loader=~I2P_MarilithGrab.lua~ anchor=~ex_source_spell["I2PEBDOM"] = "SPIN220"~ anchor_pattern=~ex_source_spell\["I2PEBDOM"\] = "SPIN220"~ END
+  LPF I2T_POSITION_LOADER STR_VAR loader=~I2P_ThorFacing.lua~ anchor=~dofile("override/I2P_MarilithGrab.lua")~ END
+  LPF I2T_POSITION_LOADER STR_VAR loader=~I2P_ThorBuffLevel.lua~ anchor=~dofile("override/I2P_ThorFacing.lua")~ END
+  LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_XvimianOrder.lua~ anchor=~dofile("override/I2P_ThorBuffLevel.lua")~ END
+  LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_WoundedAlly.lua~ anchor=~dofile("override/I2T_XvimianOrder.lua")~ END
+  LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_EquippedSpellWeapon.lua~ anchor=~dofile("override/I2T_WoundedAlly.lua")~ END
+  LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_LowestAC.lua~ anchor=~dofile("override/I2T_EquippedSpellWeapon.lua")~ END
+  LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_MeleeReach.lua~ anchor=~dofile("override/I2T_DivineShield.lua")~ END
+  LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_Counterspell.lua~ anchor=~dofile("override/I2T_XvimAuras.lua")~ END
+  LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_MonkStep.lua~ anchor=~dofile("override/I2T_Counterspell.lua")~ END
+  LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_AbilityCaps.lua~ anchor=~dofile("override/I2T_MonkStep.lua")~ END
+  LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_RandomTimer.lua~ anchor=~dofile("override/I2T_XvimCasting.lua")~ END
+ BUT_ONLY_IF_IT_CHANGES
+END
+
+// Coordinator is installed before optional AI; retain the established full-install hook order.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+ LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_GlobalArea.lua~ anchor=~dofile("override/I2T_TargetCheck.lua")~ END
+ LPF I2T_POSITION_LOADER STR_VAR loader=~I2TCB_Combat.lua~ anchor=~dofile("override/I2T_GlobalArea.lua")~ END
+BUT_ONLY_IF_IT_CHANGES

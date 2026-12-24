@@ -1,0 +1,14 @@
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+// #2: grant each requested extended feat only when absent.
+COPY_EXISTING ~65IYTXM.CRE~ ~override~
+ READ_BYTE (0x1a8+108) i2txf_reflex
+ PATCH_IF i2txf_reflex<1 BEGIN
+  SET thecurrenteffectoffset=0
+  LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=1 STR_VAR name=~ME_COMBAT_REFLEXES~ END
+ END
+ READ_BYTE (0x1a8+86) i2txf_force
+ PATCH_IF i2txf_force<1 BEGIN
+  SET thecurrenteffectoffset=0
+  LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=1 STR_VAR name=~ME_MASTER_OF_MAGIC_FORCE~ END
+ END
+BUT_ONLY_IF_IT_CHANGES

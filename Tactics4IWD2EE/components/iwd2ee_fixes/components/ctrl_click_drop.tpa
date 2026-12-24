@@ -1,0 +1,24 @@
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/components/I2EEP_Drop_State.lua~ ~override/I2EEP_Drop_State.lua~
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/components/I2EEP_Drop_Patch.lua~ ~override/I2EEP_Drop_Patch.lua~
+COPY_EXISTING ~IEex_Gui_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2EEP_Drop_State.lua~) < 0 BEGIN
+    SPRINT loader ~
+dofile("override/I2EEP_Drop_State.lua")
+~
+    SET loader_pos = BUFFER_LENGTH
+    SET loader_len = STRING_LENGTH ~%loader%~
+    INSERT_BYTES loader_pos loader_len
+    WRITE_ASCIIE loader_pos ~%loader%~
+  END
+  BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~IEex_Gui_Patch.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2EEP_Drop_Patch.lua~) < 0 BEGIN
+    SPRINT loader ~
+dofile("override/I2EEP_Drop_Patch.lua")
+~
+    SET loader_pos = BUFFER_LENGTH
+    SET loader_len = STRING_LENGTH ~%loader%~
+    INSERT_BYTES loader_pos loader_len
+    WRITE_ASCIIE loader_pos ~%loader%~
+  END
+  BUT_ONLY_IF_IT_CHANGES

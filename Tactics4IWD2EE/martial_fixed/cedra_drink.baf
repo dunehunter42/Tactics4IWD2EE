@@ -1,0 +1,23 @@
+IF
+  Global("6001_Fight","GLOBAL",1)
+  Global("I2PCED_Travel","MYAREA",5)
+  HasItem("00POTN07",Myself)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    UseItem("00POTN07",Myself)
+    SetGlobal("I2PCED_Travel","MYAREA",6)
+    SetInterrupt(TRUE)
+END
+
+IF
+  Global("I2PCED_Travel","MYAREA",5)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+

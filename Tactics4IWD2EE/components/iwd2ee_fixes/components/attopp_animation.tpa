@@ -1,0 +1,24 @@
+// Add only a cosmetic swing at the existing successful AoO dispatch.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~local i2eepOpportunitySequence~) < 0 BEGIN
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~if doAttackOfOpportunity and not outOfRange then~) < 0 BEGIN
+      PATCH_FAIL ~Expected IWD2EE attack-of-opportunity dispatch was not found.~
+    END
+    REPLACE_TEXTUALLY CASE_SENSITIVE
+      ~if doAttackOfOpportunity and not outOfRange then~
+      ~if doAttackOfOpportunity and not outOfRange then
+        local i2eepOpportunitySequence = IEex_ReadByte(creatureData + 0x50F4, 0x0)
+        if not (i2eepOpportunitySequence == 0) and not (i2eepOpportunitySequence == 8)
+            and not (i2eepOpportunitySequence == 11) and not (i2eepOpportunitySequence == 12)
+            and not (i2eepOpportunitySequence == 13) then
+            IEex_ApplyEffectToActor(targetID, {
+                ["opcode"] = 138,
+                ["target"] = 2,
+                ["timing"] = 1,
+                ["parameter2"] = 12,
+                ["parent_resource"] = "I2EPAOO",
+                ["source_id"] = targetID
+            })
+        end~
+  END
+  BUT_ONLY_IF_IT_CHANGES

@@ -1,0 +1,11 @@
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2TUSPIT')")
+  See(NearestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,INNATE_GUARDIAN_INNATE_FEAR)
+    ReallyForceSpell(Myself,WIZARD_FIRESHIELD_RED)
+    ReallyForceSpellRES("USPR853",Myself)  // ~Unholy Aura~
+END

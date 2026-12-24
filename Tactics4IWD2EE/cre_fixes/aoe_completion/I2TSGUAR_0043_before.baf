@@ -1,0 +1,24 @@
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  Or(5)
+    LevelInClassGT(LastMarkedObject,9,BARD)
+    LevelInClassGT(LastMarkedObject,9,CLERIC)
+    LevelInClassGT(LastMarkedObject,9,DRUID)
+    LevelInClassGT(LastMarkedObject,9,SORCERER)
+    LevelInClassGT(LastMarkedObject,9,MAGE)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  LevelInClassLT(Myself,24,SORCERER)
+  !GlobalTimerNotExpired("US_Insect_Plague","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Insect_Plague","LOCALS",140)
+    SpellNoDecRES("USMS036",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

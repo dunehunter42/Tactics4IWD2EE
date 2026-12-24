@@ -1,0 +1,53 @@
+// Visual-only attached statics. Native overlay drawing and height suppression stay untouched.
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/I2P_ShieldVisual_State.lua~ ~override/I2P_ShieldVisual_State.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2P_ShieldVisual_State.lua")~
+  UNLESS ~dofile("override/I2P_ShieldVisual_State.lua")~
+
+ACTION_FOR_EACH i2p_spell IN SPWI406 SPWI608 SPPR429 BEGIN
+  COPY_EXISTING ~%i2p_spell%.spl~ ~override~
+    READ_LONG 0x64 i2p_headers
+    READ_SHORT 0x68 i2p_header_count
+    READ_LONG 0x6a i2p_effects
+    PATCH_IF i2p_header_count != 1 BEGIN
+      PATCH_FAIL ~Shield visual patch expects one spell header.~
+    END
+    READ_SHORT (i2p_headers + 0x1e) i2p_count
+    READ_SHORT (i2p_headers + 0x20) i2p_first
+    SET i2p_found=0
+    FOR (i2p_i=0; i2p_i<i2p_count; ++i2p_i) BEGIN
+      SET i2p_f=i2p_effects + 48 * (i2p_first + i2p_i)
+      READ_SHORT i2p_f i2p_op
+      READ_LONG (i2p_f + 4) i2p_p1
+      PATCH_IF (i2p_op=450) OR (i2p_op=102 AND i2p_p1=1) BEGIN
+        SET i2p_found=1
+        READ_BYTE (i2p_f + 2) i2p_target
+        READ_BYTE (i2p_f + 3) i2p_power
+        READ_BYTE (i2p_f + 0x0c) i2p_timing
+        READ_BYTE (i2p_f + 0x0d) i2p_dispel
+        READ_LONG (i2p_f + 0x0e) i2p_duration
+      END
+    END
+    PATCH_IF NOT i2p_found BEGIN PATCH_FAIL ~No persistent shield protection found.~ END
+    PATCH_IF ~%i2p_spell%~ STRING_EQUAL_CASE ~SPWI608~ BEGIN
+      SET i2p_v1=0x47503249 // I2PGOVIS
+    END ELSE BEGIN
+      SET i2p_v1=0x4d503249 // I2PMGVIS
+    END
+    SET i2p_v2=0x5349564f
+    PATCH_IF NOT (~%i2p_spell%~ STRING_EQUAL_CASE ~SPWI608~) BEGIN SET i2p_v2=0x53495647 END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode=500 target=i2p_target power=i2p_power
+      timing=i2p_timing resist_dispel=i2p_dispel duration=i2p_duration
+      parameter1=i2p_v1 parameter2=i2p_v2 savingthrow=0x10000
+      STR_VAR resource=~EXVISEFF~ END
+  BUT_ONLY_IF_IT_CHANGES
+END
+
+// Casting height is part of #28; #35 optionally shares ownership notifications.
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/visual_owner_state.lua~ ~override/I2P_VisualOwner_State.lua~
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/visual_owner_patch.lua~ ~override/I2P_VisualOwner_Patch.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2P_VisualOwner_State.lua")~
+  UNLESS ~I2P_VisualOwner_State.lua~
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/casting_height_state.lua~ ~override/I2PCVH_State.lua~
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/casting_height_patch.lua~ ~override/I2PCVH_Patch.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2PCVH_State.lua")~ UNLESS ~I2PCVH_State.lua~
+APPEND ~IEex_MiscFixes_Patch.lua~ ~dofile("override/I2PCVH_Patch.lua")~ UNLESS ~I2PCVH_Patch.lua~

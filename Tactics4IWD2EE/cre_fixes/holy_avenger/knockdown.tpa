@@ -1,0 +1,33 @@
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+LAM IWD2_INDEX_LISTS
+COPY_EXISTING ~00AATGN.BCS~ ~override/I2PHKAV.BCS~
+              ~00AATBN.BCS~ ~override/I2PHKAI.BCS~
+EXTEND_TOP ~I2PHKAV.BCS~ ~Tactics4IWD2EE/cre_fixes/holy_avenger/knockdown.baf~
+EXTEND_TOP ~I2PHKAI.BCS~ ~Tactics4IWD2EE/cre_fixes/holy_avenger/knockdown.baf~
+ACTION_FOR_EACH i2phk_cre IN ~60KAERVA~ ~60KAIRN~ BEGIN
+  COPY_EXISTING ~%i2phk_cre%.CRE~ ~override~
+    READ_BYTE (0x1a8+84) i2phk_rank
+    PATCH_IF i2phk_rank>2 BEGIN PATCH_FAIL ~Unexpected higher Knockdown rank.~ END
+    READ_LONG 0x61e i2phk_fx
+    READ_LONG 0x622 i2phk_count
+    FOR (i2phk_i=i2phk_count - 1; i2phk_i>=0; --i2phk_i) BEGIN
+      SET i2phk_e=i2phk_fx+i2phk_i*0x108
+      READ_LONG (i2phk_e+8) i2phk_op
+      READ_ASCII (i2phk_e+0xa0) i2phk_var (32) NULL
+      PATCH_IF i2phk_op=187 AND ~%i2phk_var%~ STRING_EQUAL_CASE ~ME_KNOCKDOWN~ BEGIN
+        DELETE_BYTES i2phk_e 0x108
+        i2phk_count-=1
+      END
+    END
+    WRITE_LONG 0x622 i2phk_count
+    LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=2 STR_VAR name=~ME_KNOCKDOWN~ END
+    READ_ASCII 0x284 i2phk_old (8) NULL
+    PATCH_IF ~%i2phk_cre%~ STRING_EQUAL_CASE ~60KAERVA~ BEGIN
+      PATCH_IF !(~%i2phk_old%~ STRING_EQUAL_CASE ~00AATGN~) BEGIN PATCH_FAIL ~Unexpected Kaervas script.~ END
+      WRITE_ASCII 0x284 ~I2PHKAV~ #8
+    END ELSE BEGIN
+      PATCH_IF !(~%i2phk_old%~ STRING_EQUAL_CASE ~00AATBN~) BEGIN PATCH_FAIL ~Unexpected Veddion script.~ END
+      WRITE_ASCII 0x284 ~I2PHKAI~ #8
+    END
+  BUT_ONLY_IF_IT_CHANGES
+END

@@ -1,0 +1,608 @@
+IF
+  !IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Psionic_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Psionic_Blast","LOCALS",30)
+    ForceSpell(LastSeenBy(Myself),INNATE_MIND_FLAYER_PSIONIC_BLAST)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(SecondNearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Psionic_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Psionic_Blast","LOCALS",30)
+    ForceSpell(LastSeenBy(Myself),INNATE_MIND_FLAYER_PSIONIC_BLAST)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(ThirdNearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Psionic_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Psionic_Blast","LOCALS",30)
+    ForceSpell(LastSeenBy(Myself),INNATE_MIND_FLAYER_PSIONIC_BLAST)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(FourthNearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Psionic_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Psionic_Blast","LOCALS",30)
+    ForceSpell(LastSeenBy(Myself),INNATE_MIND_FLAYER_PSIONIC_BLAST)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(FifthNearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Psionic_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Psionic_Blast","LOCALS",30)
+    ForceSpell(LastSeenBy(Myself),INNATE_MIND_FLAYER_PSIONIC_BLAST)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(SixthNearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Psionic_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Psionic_Blast","LOCALS",30)
+    ForceSpell(LastSeenBy(Myself),INNATE_MIND_FLAYER_PSIONIC_BLAST)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(SeventhNearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Psionic_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Psionic_Blast","LOCALS",30)
+    ForceSpell(LastSeenBy(Myself),INNATE_MIND_FLAYER_PSIONIC_BLAST)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(EigthNearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Psionic_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Psionic_Blast","LOCALS",30)
+    ForceSpell(LastSeenBy(Myself),INNATE_MIND_FLAYER_PSIONIC_BLAST)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(NinthNearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Psionic_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Psionic_Blast","LOCALS",30)
+    ForceSpell(LastSeenBy(Myself),INNATE_MIND_FLAYER_PSIONIC_BLAST)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(TenthNearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Psionic_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Psionic_Blast","LOCALS",30)
+    ForceSpell(LastSeenBy(Myself),INNATE_MIND_FLAYER_PSIONIC_BLAST)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Psionic_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Psionic_Blast","LOCALS",12)
+    ForceSpell(LastSeenBy(Myself),INNATE_MIND_FLAYER_PSIONIC_BLAST)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(SecondNearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Psionic_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Psionic_Blast","LOCALS",12)
+    ForceSpell(LastSeenBy(Myself),INNATE_MIND_FLAYER_PSIONIC_BLAST)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(ThirdNearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Psionic_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Psionic_Blast","LOCALS",12)
+    ForceSpell(LastSeenBy(Myself),INNATE_MIND_FLAYER_PSIONIC_BLAST)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(FourthNearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Psionic_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Psionic_Blast","LOCALS",12)
+    ForceSpell(LastSeenBy(Myself),INNATE_MIND_FLAYER_PSIONIC_BLAST)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(FifthNearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Psionic_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Psionic_Blast","LOCALS",12)
+    ForceSpell(LastSeenBy(Myself),INNATE_MIND_FLAYER_PSIONIC_BLAST)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(SixthNearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Psionic_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Psionic_Blast","LOCALS",12)
+    ForceSpell(LastSeenBy(Myself),INNATE_MIND_FLAYER_PSIONIC_BLAST)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(SeventhNearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Psionic_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Psionic_Blast","LOCALS",12)
+    ForceSpell(LastSeenBy(Myself),INNATE_MIND_FLAYER_PSIONIC_BLAST)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(EigthNearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Psionic_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Psionic_Blast","LOCALS",12)
+    ForceSpell(LastSeenBy(Myself),INNATE_MIND_FLAYER_PSIONIC_BLAST)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(NinthNearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Psionic_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Psionic_Blast","LOCALS",12)
+    ForceSpell(LastSeenBy(Myself),INNATE_MIND_FLAYER_PSIONIC_BLAST)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(TenthNearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !CheckSpellState(LastSeenBy(Myself),BARBARIAN_RAGE)
+  !CheckSpellState(LastSeenBy(Myself),GREATER_BARBARIAN_RAGE)
+  !GlobalTimerNotExpired("US_Psionic_Blast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Psionic_Blast","LOCALS",12)
+    ForceSpell(LastSeenBy(Myself),INNATE_MIND_FLAYER_PSIONIC_BLAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  Or(3)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  Or(3)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  Or(3)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  Or(3)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  Or(3)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  Or(3)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(SeventhNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  Or(3)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(EigthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  Or(3)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(NinthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  Or(3)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(TenthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  Or(3)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(SeventhNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(EigthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(NinthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(TenthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !Race(LastMarkedObject,SALAMANDER)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+

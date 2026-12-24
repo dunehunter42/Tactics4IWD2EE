@@ -1,0 +1,27 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpellRES("SPPR511",Myself)  // ~Righteous Wrath of the Faithful~
+    ReallyForceSpell(Myself,CLERIC_GREATER_SHIELD_OF_LATHANDER)
+END
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,10,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpellRES("SPPR511",Myself)  // ~Righteous Wrath of the Faithful~
+    ReallyForceSpell(Myself,CLERIC_SHIELD_OF_LATHANDER)
+END

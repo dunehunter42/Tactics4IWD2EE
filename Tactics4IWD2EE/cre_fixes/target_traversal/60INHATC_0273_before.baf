@@ -1,0 +1,13 @@
+IF
+  HPPercentLT(LastSeenBy(Myself),90)
+  Global("Cast_Beltyns","LOCALS",1)
+  HaveSpell(WIZARD_BELTYNS_BURNING_BLOOD)
+  See(NearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_BELTYNS_BURNING_BLOOD,0)
+THEN
+  RESPONSE #100
+    Spell(LastMarkedObject,WIZARD_BELTYNS_BURNING_BLOOD)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

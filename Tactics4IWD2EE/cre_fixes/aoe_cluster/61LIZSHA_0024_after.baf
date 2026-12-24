@@ -1,0 +1,16 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_ICE_STORM)
+  LevelInClassGT(Myself,6,DRUID)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Ice_Storm","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(3,200,{pconly=true,strict=true,spell='SPWI404',target={{'stat',15,20,'lt'}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Ice_Storm","LOCALS",12)
+    Spell(LastMarkedObject,WIZARD_ICE_STORM)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

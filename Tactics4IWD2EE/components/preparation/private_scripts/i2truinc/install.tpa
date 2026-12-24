@@ -1,0 +1,20 @@
+// Select the producer first. E owns three reserved slots; an existing native
+// script can instead already contain the five generic, level-gated groups.
+// Preserve that input and all combat changes instead of reconstructing E AI.
+COPY_EXISTING ~I2TRUINC.BCS~ ~override~
+ SET i2tru_reserved=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/private_scripts/i2truinc/000_buff_marker.baf~ ~Tactics4IWD2EE/components/preparation/private_scripts/i2truinc/000_buff_marker.baf~ ON_MISMATCH SET i2tru_reserved=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/private_scripts/i2truinc/001_buff_marker.baf~ ~Tactics4IWD2EE/components/preparation/private_scripts/i2truinc/001_buff_marker.baf~ ON_MISMATCH SET i2tru_reserved=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/private_scripts/i2truinc/002_buff_marker.baf~ ~Tactics4IWD2EE/components/preparation/private_scripts/i2truinc/002_buff_marker.baf~ ON_MISMATCH SET i2tru_reserved=0 END
+BUT_ONLY_IF_IT_CHANGES
+ACTION_IF i2tru_reserved=1 BEGIN
+ INCLUDE ~Tactics4IWD2EE/components/preparation/private_scripts/i2truinc/reserved_slots.tpa~
+END ELSE BEGIN
+ COPY_EXISTING ~I2TRUINC.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/private_scripts/i2truinc/native_existing_000.baf~ ~Tactics4IWD2EE/components/preparation/private_scripts/i2truinc/native_existing_000.baf~ ON_MISMATCH PATCH_FAIL ~Unknown existing Ruinlord automatic preparation; retain current combat AI for review.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/private_scripts/i2truinc/native_existing_001.baf~ ~Tactics4IWD2EE/components/preparation/private_scripts/i2truinc/native_existing_001.baf~ ON_MISMATCH PATCH_FAIL ~Unknown existing Ruinlord automatic preparation; retain current combat AI for review.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/private_scripts/i2truinc/native_existing_002.baf~ ~Tactics4IWD2EE/components/preparation/private_scripts/i2truinc/native_existing_002.baf~ ON_MISMATCH PATCH_FAIL ~Unknown existing Ruinlord automatic preparation; retain current combat AI for review.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/private_scripts/i2truinc/native_existing_003.baf~ ~Tactics4IWD2EE/components/preparation/private_scripts/i2truinc/native_existing_003.baf~ ON_MISMATCH PATCH_FAIL ~Unknown existing Ruinlord automatic preparation; retain current combat AI for review.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/private_scripts/i2truinc/native_existing_004.baf~ ~Tactics4IWD2EE/components/preparation/private_scripts/i2truinc/native_existing_004.baf~ ON_MISMATCH PATCH_FAIL ~Unknown existing Ruinlord automatic preparation; retain current combat AI for review.~ END
+ BUT_ONLY_IF_IT_CHANGES
+END

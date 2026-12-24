@@ -1,0 +1,17 @@
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,11,PALADIN)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    SetGlobal("US_Animate_Dead_Count","LOCALS",1)
+    SetGlobal("US_Smite_Count","LOCALS",2)
+    ReallyForceSpell(Myself,CLERIC_BLESS)
+    ReallyForceSpell(Myself,CLERIC_DRAW_UPON_HOLY_MIGHT)
+    ReallyForceSpell(Myself,WIZARD_DEATH_ARMOR)
+    // Tactics4IWD2EE: Paladin medium combat buffs
+    ReallyForceSpellRES("USPR151",Myself)
+    ReallyForceSpell(Myself,CLERIC_HOLY_POWER)
+END

@@ -1,0 +1,28 @@
+IF
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  See(FarthestEnemyOf(Myself),0)
+  LevelGT(Myself,13)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,EXALTATION)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Earthquake_Sync","GLOBAL")
+  !GlobalTimerNotExpired("US_Earthquake","LOCALS")
+  Or(2)
+    Allegiance(Myself,ENEMY)
+    IEex_LuaTrigger("return IEex_IsPartyAIOn()")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Earthquake","LOCALS",2400)
+    SetGlobalTimer("US_Earthquake_Sync","GLOBAL",36)
+    SpellNoDec(LastMarkedObject,CLERIC_TREMOR)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

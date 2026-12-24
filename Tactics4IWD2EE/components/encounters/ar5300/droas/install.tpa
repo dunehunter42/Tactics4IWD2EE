@@ -1,0 +1,27 @@
+// E / AR5300: complete private assassin combat, independent of component #2.
+COMPILE ~Tactics4IWD2EE/components/encounters/ar5300/droas/I2PDROAS.baf~
+// Restore optional healing at its original priority, after smoke and before attacks.
+INCLUDE ~Tactics4IWD2EE/healing/droas/reapply.tpa~
+COPY_EXISTING ~53DROAS.CRE~ ~override~
+ READ_ASCII 0x28c i2tdr_old (8) NULL
+ PATCH_IF NOT ((~%i2tdr_old%~ STRING_EQUAL_CASE ~~) OR (~%i2tdr_old%~ STRING_EQUAL_CASE ~NONE~) OR (~%i2tdr_old%~ STRING_EQUAL_CASE ~I2T53D01~) OR (~%i2tdr_old%~ STRING_EQUAL_CASE ~I2PDROAS~)) BEGIN
+  PATCH_FAIL ~AR5300 assassin CRE Combat slot changed; preserve custom binding.~
+ END
+ WRITE_ASCII 0x28c ~I2PDROAS~ #8
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR5300.ARE~ ~override~
+ READ_LONG 0x64 i2tdr_base
+ READ_SHORT 0x68 i2tdr_count
+ SET i2tdr_found=0
+ FOR (i2tdr_i=0;i2tdr_i<i2tdr_count;++i2tdr_i) BEGIN
+  SET i2tdr_at=i2tdr_base+i2tdr_i*0x110
+  READ_ASCII (i2tdr_at+0x80) i2tdr_cre (8) NULL
+  PATCH_IF ~%i2tdr_cre%~ STRING_EQUAL_CASE ~53DROAS~ BEGIN
+   READ_ASCII (i2tdr_at+0x68) i2tdr_old (8) NULL
+   PATCH_IF NOT ((~%i2tdr_old%~ STRING_EQUAL_CASE ~I2T53D01~) OR (~%i2tdr_old%~ STRING_EQUAL_CASE ~I2PDROAS~)) BEGIN PATCH_FAIL ~AR5300 assassin actor Combat slot changed; preserve plot.~ END
+   WRITE_ASCII (i2tdr_at+0x68) ~I2PDROAS~ #8
+   SET i2tdr_found+=1
+  END
+ END
+ PATCH_IF i2tdr_found!=7 BEGIN PATCH_FAIL ~Expected exactly seven AR5300 Drow Assassins.~ END
+BUT_ONLY_IF_IT_CHANGES

@@ -1,0 +1,47 @@
+IF
+  !Global("I2TAG_Init","MYAREA",2)
+  IEex_LuaTrigger("return I2TAG_InScope()")
+THEN
+  RESPONSE #100
+    IEex_Lua("I2TAG_AreaPreBuff()")
+    SetGlobal("I2TAG_Init","MYAREA",2)
+    Continue()
+END
+
+IF
+  Global("I2TXV_Phase2","MYAREA",0)
+  Exists("Iyachtu_Xvim")  // Iyachtu_Xvim
+  !StateCheck("Iyachtu_Xvim",STATE_DEAD)  // Iyachtu_Xvim
+  !CreatureHidden("Iyachtu_Xvim")  // Iyachtu_Xvim
+  Allegiance("Iyachtu_Xvim",ENEMY)  // Iyachtu_Xvim
+  HPPercentLT("Iyachtu_Xvim",60)  // Iyachtu_Xvim
+  !InCutsceneMode()
+THEN
+  RESPONSE #100
+    SetGlobal("I2TXV_Phase2","MYAREA",1)
+    ClearActions("Iyachtu_Xvim")
+    StartCutSceneMode()
+    ClearAllActions()
+    MultiPlayerSync()
+    StartCutScene("I2TXVCUT")
+END
+
+IF
+  Global("I2TYQ_ENTRY","MYAREA",0)
+  Global("30Yquog_Dead","GLOBAL",0)
+  Exists("Yquog")  // Yquog
+  CreatureHidden("Yquog")  // Yquog
+THEN
+  RESPONSE #100
+    SetGlobal("I2TYQ_ENTRY","MYAREA",1)
+    ActionOverride("Yquog",HideCreature(Myself,FALSE))
+    ActionOverride("Young_Barghest_Whelp_1",HideCreature(Myself,FALSE))
+    ActionOverride("Young_Barghest_Whelp_2",HideCreature(Myself,FALSE))
+    ActionOverride("Young_Barghest_Whelp_3",HideCreature(Myself,FALSE))
+    ActionOverride("Young_Barghest_Whelp_4",HideCreature(Myself,FALSE))
+    ActionOverride("Goblin_Whelp_1",HideCreature(Myself,FALSE))
+    ActionOverride("Goblin_Whelp_2",HideCreature(Myself,FALSE))
+    ActionOverride("Goblin_Whelp_3",HideCreature(Myself,FALSE))
+    ActionOverride("Goblin_Whelp_4",HideCreature(Myself,FALSE))
+    Continue()
+END

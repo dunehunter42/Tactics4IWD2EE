@@ -1,0 +1,30 @@
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+// Weapon Finesse is native feat71 (third feat word bit7). Only the seven original Xvimian CREs.
+ACTION_FOR_EACH i2xm18_cre IN ~65MNK~ ~65MNK1~ ~66MNK~ ~66MNK1~ ~66MNK2~ ~66MNK3~ ~66MNK4~ BEGIN
+ ACTION_IF FILE_EXISTS_IN_GAME ~%i2xm18_cre%.CRE~ BEGIN
+COPY_EXISTING ~%i2xm18_cre%.CRE~ ~override~
+  WRITE_LONG 0x1c8 (THIS BOR 0x80)
+  // Dread Aura's SPIN232 activation hook tests the persistent Cruel Dominion marker.
+  // Ensure both permanent order markers exist, without duplicating inherited effects.
+  READ_LONG 0x61e i2xm18_fx
+  READ_LONG 0x622 i2xm18_num
+  SET i2xm18_hit=0
+  SET i2xm18_order=0
+  FOR (i2xm18_i=0;i2xm18_i<i2xm18_num;++i2xm18_i) BEGIN
+   SET i2xm18_e=i2xm18_fx+i2xm18_i*0x108
+   READ_LONG (i2xm18_e+8) i2xm18_op
+   READ_LONG (i2xm18_e+0x18) i2xm18_p2
+   READ_ASCII (i2xm18_e+0x28) i2xm18_res (8) NULL
+   READ_ASCII (i2xm18_e+0x8c) i2xm18_source (8) NULL
+   PATCH_IF i2xm18_op=288 AND i2xm18_p2=225 AND ~%i2xm18_res%~ STRING_EQUAL_CASE ~I2TXHIT~ BEGIN i2xm18_hit+=1 END
+   PATCH_IF i2xm18_op=500 AND i2xm18_p2=6 AND ~%i2xm18_res%~ STRING_EQUAL_CASE ~MECLSNAM~ AND ~%i2xm18_source%~ STRING_EQUAL_CASE ~I2TXORD~ BEGIN i2xm18_order+=1 END
+  END
+  PATCH_IF i2xm18_hit=0 BEGIN
+   LPF IWD2_ADD_CRE_EFFECT INT_VAR opcode=288 target=1 timing=9 parameter2=225 special=1 resist_dispel=0 STR_VAR resource=~I2TXHIT~ effsource=~I2TXORD~ END
+  END
+  PATCH_IF i2xm18_order=0 BEGIN
+   LPF IWD2_ADD_CRE_EFFECT INT_VAR opcode=500 target=1 timing=9 parameter1=RESOLVE_STR_REF(~Xvimian Monk~) parameter2=6 resist_dispel=0 STR_VAR resource=~MECLSNAM~ effsource=~I2TXORD~ END
+  END
+ BUT_ONLY_IF_IT_CHANGES
+END
+END

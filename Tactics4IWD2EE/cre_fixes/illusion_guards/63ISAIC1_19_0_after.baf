@@ -1,0 +1,21 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_IMPROVED_INVISIBILITY)
+  !StateCheck(Myself,STATE_IMPROVEDINVISIBILITY)
+  !StateCheck(Myself,STATE_INVISIBLE)
+  LevelInClassGT(Myself,6,MAGE)
+  Or(2)
+    LevelInClassLT(Myself,20,MAGE)
+    !IEex_LuaTrigger("return I2EEP_HaveSpellRES('USWI952')")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !IEex_LuaTrigger("return I2T_HostilePartyTrueSeeing()")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

@@ -1,0 +1,47 @@
+// #3 AR6500-only Gelugon weapons. These CREs are placed only in AR6500:
+// USHGELUG survives Non-HoF; USHGELGR survives HoF. Shared weapons stay intact.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+COPY_EXISTING ~USWI312D.SPL~ ~override/I2TGSLOW.SPL~
+ READ_LONG 0x18 i2tgs_flags
+ WRITE_LONG 0x18 (i2tgs_flags BAND 0xffffbfff) // fixed three rounds, no per-level duration
+ WRITE_BYTE 0x72 0
+ WRITE_BYTE 0x73 0
+ WRITE_LONG 0x34 0
+ READ_LONG 0x64 i2tgs_header
+ WRITE_BYTE (i2tgs_header+0xc) 1
+ WRITE_SHORT (i2tgs_header+0x12) 0
+ WRITE_SHORT (i2tgs_header+0x26) 1
+ READ_LONG 0x6a i2tgs_effects
+ FOR (i2tgs_at=i2tgs_effects;i2tgs_at+48<=BUFFER_LENGTH;i2tgs_at+=48) BEGIN
+  WRITE_BYTE (i2tgs_at+3) 0
+  READ_LONG (i2tgs_at+14) i2tgs_duration
+  PATCH_IF i2tgs_duration>0 BEGIN WRITE_LONG (i2tgs_at+14) 21 END
+ END
+COPY_EXISTING ~00CWGLG1.ITM~ ~override/I2TGELN.ITM~
+ LPF ADD_ITEM_EFFECT INT_VAR type=1 opcode=402 target=2 timing=1
+  resist_dispel=2 probability1=100 probability2=0 savingthrow=4 savebonus=17
+  STR_VAR resource=~I2TGSLOW~ END // Fortitude DC 10+17 =27
+COPY_EXISTING ~USCWGLG3.ITM~ ~override/I2TGELH.ITM~
+ LPF ADD_ITEM_EFFECT INT_VAR type=1 opcode=402 target=2 timing=1
+  resist_dispel=2 probability1=100 probability2=0 savingthrow=4 savebonus=23
+  STR_VAR resource=~I2TGSLOW~ END // Fortitude DC 10+23 =33
+ACTION_FOR_EACH i2tgs_cre IN ~USHGELUG~ ~USHGELGR~ BEGIN
+ COPY_EXISTING ~%i2tgs_cre%.CRE~ ~override~
+  READ_LONG 0x616 i2tgs_items
+  READ_LONG 0x61a i2tgs_count
+  SET i2tgs_replaced=0
+  FOR (i2tgs_i=0;i2tgs_i<i2tgs_count;i2tgs_i+=1) BEGIN
+   SET i2tgs_item=i2tgs_items+i2tgs_i*20
+   READ_ASCII i2tgs_item i2tgs_res (8) NULL
+   PATCH_IF (~%i2tgs_cre%~ STRING_EQUAL_CASE ~USHGELUG~) AND ((~%i2tgs_res%~ STRING_EQUAL_CASE ~USCWHFGE~) OR (~%i2tgs_res%~ STRING_EQUAL_CASE ~I2TGELN~)) BEGIN
+    WRITE_ASCII i2tgs_item ~I2TGELN~ #8
+    SET i2tgs_replaced+=1
+   END
+   PATCH_IF (~%i2tgs_cre%~ STRING_EQUAL_CASE ~USHGELGR~) AND ((~%i2tgs_res%~ STRING_EQUAL_CASE ~USCWHFGG~) OR (~%i2tgs_res%~ STRING_EQUAL_CASE ~I2TGELH~)) BEGIN
+    WRITE_ASCII i2tgs_item ~I2TGELH~ #8
+    SET i2tgs_replaced+=1
+   END
+  END
+  PATCH_IF i2tgs_replaced!=1 BEGIN PATCH_FAIL ~AR6500 Gelugon: expected exactly one weapon mapping.~ END
+ BUT_ONLY_IF_IT_CHANGES
+END

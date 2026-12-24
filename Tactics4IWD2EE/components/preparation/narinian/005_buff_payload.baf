@@ -1,0 +1,15 @@
+
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,4,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_HASTE)
+    ReallyForceSpell(Myself,WIZARD_GHOST_ARMOR)
+    // Tactics4IWD2EE: merged combat buffs
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+END

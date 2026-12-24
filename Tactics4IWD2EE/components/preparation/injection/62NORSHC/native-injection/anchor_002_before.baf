@@ -1,0 +1,9 @@
+
+IF
+  Global("TEAM_1","MYAREA",0)
+  Allegiance(Myself,ENEMY)
+THEN
+  RESPONSE #100
+    SetGlobal("TEAM_1","MYAREA",1)
+    Continue()
+END

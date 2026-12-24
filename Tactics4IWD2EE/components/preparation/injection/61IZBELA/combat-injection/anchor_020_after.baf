@@ -1,0 +1,35 @@
+
+IF
+  LevelInClassGT(Myself,19,SORCERER)
+  !GlobalTimerNotExpired("US_Sorcerer_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Sorcerer_Rest","LOCALS",2400)
+    SetGlobal("US_Sorcerer_Level_1","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_2","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_3","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_4","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_5","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_6","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_7","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_8","LOCALS",6)
+    SetGlobal("US_Sorcerer_Level_9","LOCALS",5)
+END
+
+
+
+IF
+  !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
+THEN
+    RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
+    IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_ARMOR)
+    IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_NON_DETECTION)
+    IncrementGlobal("US_Sorcerer_Level_8","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
+    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
+END

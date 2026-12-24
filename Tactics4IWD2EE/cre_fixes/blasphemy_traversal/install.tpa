@@ -1,0 +1,103 @@
+// Tactics #2: Blasphemy, nearest / second / third visible enemy.
+// Retain self-centered delivery and every original condition/cooldown.
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41LYS.BCS~ BEGIN
+COPY_EXISTING ~I2T41LYS.BCS~ ~override~
+ SET i2tbla_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/41LYSARA_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/41LYSARA_after.baf~ ON_MISMATCH SET i2tbla_already=0 END
+ PATCH_IF i2tbla_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/41LYSARA_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/41LYSARA_after.baf~ ON_MISMATCH PATCH_FAIL ~41LYSARA: Blasphemy branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63MAD.BCS~ BEGIN
+COPY_EXISTING ~I2T63MAD.BCS~ ~override~
+ PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2T_CanAffectLastMarkedTarget({spell='SPPR722',opcode=45})~)<0 BEGIN
+ SET i2tbla_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/63MADAEC_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/63MADAEC_after.baf~ ON_MISMATCH SET i2tbla_already=0 END
+ PATCH_IF i2tbla_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/63MADAEC_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/63MADAEC_after.baf~ ON_MISMATCH PATCH_FAIL ~63MADAEC: Blasphemy branch differs from audited source.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T65BRU.BCS~ BEGIN
+COPY_EXISTING ~I2T65BRU.BCS~ ~override~
+ SET i2t_native_dispatch=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65BRUTAC_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65BRUTAC_before.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65BRUTAC_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65BRUTAC_after.baf~ ON_MISMATCH SET i2t_native_dispatch=0 END
+ END
+ PATCH_IF i2t_native_dispatch=1 BEGIN
+
+ SET i2tbla_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65BRUTAC_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65BRUTAC_after.baf~ ON_MISMATCH SET i2tbla_already=0 END
+ PATCH_IF i2tbla_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65BRUTAC_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65BRUTAC_after.baf~ ON_MISMATCH PATCH_FAIL ~65BRUTAC: Blasphemy branch differs from audited source.~ END
+ END
+
+ END ELSE BEGIN
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/blasphemy_traversal/I2T65BRU_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/blasphemy_traversal/I2T65BRU_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/blasphemy_traversal/I2T65BRU_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/blasphemy_traversal/I2T65BRU_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced compatibility profile.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T65IYA.BCS~ BEGIN
+COPY_EXISTING ~I2T65IYA.BCS~ ~override~
+ SET i2t_native_dispatch=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65IYACHC_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65IYACHC_before.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65IYACHC_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65IYACHC_after.baf~ ON_MISMATCH SET i2t_native_dispatch=0 END
+ END
+ PATCH_IF i2t_native_dispatch=1 BEGIN
+
+ SET i2tbla_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65IYACHC_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65IYACHC_after.baf~ ON_MISMATCH SET i2tbla_already=0 END
+ PATCH_IF i2tbla_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65IYACHC_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65IYACHC_after.baf~ ON_MISMATCH PATCH_FAIL ~65IYACHC: Blasphemy branch differs from audited source.~ END
+ END
+
+ END ELSE BEGIN
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/blasphemy_traversal/I2T65IYA_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/blasphemy_traversal/I2T65IYA_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/blasphemy_traversal/I2T65IYA_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/blasphemy_traversal/I2T65IYA_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced compatibility profile.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T65MAY.BCS~ BEGIN
+COPY_EXISTING ~I2T65MAY.BCS~ ~override~
+ SET i2t_native_dispatch=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65MAYZOC_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65MAYZOC_before.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65MAYZOC_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65MAYZOC_after.baf~ ON_MISMATCH SET i2t_native_dispatch=0 END
+ END
+ PATCH_IF i2t_native_dispatch=1 BEGIN
+
+ SET i2tbla_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65MAYZOC_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65MAYZOC_after.baf~ ON_MISMATCH SET i2tbla_already=0 END
+ PATCH_IF i2tbla_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65MAYZOC_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/65MAYZOC_after.baf~ ON_MISMATCH PATCH_FAIL ~65MAYZOC: Blasphemy branch differs from audited source.~ END
+ END
+
+ END ELSE BEGIN
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/blasphemy_traversal/I2T65MAY_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/blasphemy_traversal/I2T65MAY_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/blasphemy_traversal/I2T65MAY_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/blasphemy_traversal/I2T65MAY_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced compatibility profile.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSPIT.BCS~ BEGIN
+COPY_EXISTING ~I2TUSPIT.BCS~ ~override~
+ SET i2tbla_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/USPITFIE_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/USPITFIE_after.baf~ ON_MISMATCH SET i2tbla_already=0 END
+ PATCH_IF i2tbla_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/USPITFIE_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/USPITFIE_after.baf~ ON_MISMATCH
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/USPITFIE_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/USPITFIE_aura_after.baf~ ON_MISMATCH SET i2tbla_aura_already=1 END
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/USPITFIE_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/USPITFIE_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~USPITFIE: Blasphemy branch differs from audited source.~ END
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END

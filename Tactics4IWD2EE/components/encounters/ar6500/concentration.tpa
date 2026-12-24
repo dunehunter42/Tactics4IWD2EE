@@ -1,0 +1,4 @@
+// Tactics #2: Xvim uses 100 base Concentration in both normal and HoF.
+COPY_EXISTING ~65IYTXM.CRE~ ~override~
+ WRITE_BYTE 0x21b 100
+BUT_ONLY_IF_IT_CHANGES

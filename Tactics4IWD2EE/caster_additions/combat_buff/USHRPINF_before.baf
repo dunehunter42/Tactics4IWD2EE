@@ -1,0 +1,25 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_HASTE)
+    ReallyForceSpell(Myself,WIZARD_FIRESHIELD_RED)
+    ReallyForceSpell(Myself,WIZARD_SPIRIT_ARMOR)
+END
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,6,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_HASTE)
+    ReallyForceSpell(Myself,WIZARD_FIRESHIELD_RED)
+    ReallyForceSpell(Myself,WIZARD_GHOST_ARMOR)
+END

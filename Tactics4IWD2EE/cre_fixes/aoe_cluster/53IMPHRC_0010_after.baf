@@ -1,0 +1,19 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_SLOW)
+  LevelInClassGT(Myself,4,MAGE)
+  LevelInClassLT(Myself,20,MAGE)
+  Or(2)
+  !CheckStat(Myself,0,AURACLEANSING)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Slow","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(3,200,{pconly=true,strict=true,spell='SPWI312',target={{'not',{'state',65536}},{'not',{'state',32}},{'not',{'state',8}},{'not',{'spellState',29}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Slow","LOCALS",30)
+    Spell(LastMarkedObject,WIZARD_SLOW)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

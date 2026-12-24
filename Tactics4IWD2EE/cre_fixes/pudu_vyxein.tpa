@@ -1,0 +1,94 @@
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+// Discipline (native feat 15): +1 Will is baked into base saves when newly learned.
+// +2 Concentration is read dynamically by native skill code; never add base skill ranks.
+// FE_15_1's three additional IWD2EE resistance effects must also exist on NPCs.
+ACTION_FOR_EACH i2pha_disc_cre IN ~66PUDU~ ~66VYXEIN~
+BEGIN
+  COPY_EXISTING ~%i2pha_disc_cre%.CRE~ ~override~
+    READ_LONG 0x1c0 i2pha_disc_flags
+    PATCH_IF (i2pha_disc_flags BAND 0x8000)=0 BEGIN
+      WRITE_LONG 0x1c0 (i2pha_disc_flags BOR 0x8000)
+      READ_SBYTE 0x54 i2pha_disc_will
+      WRITE_BYTE 0x54 (i2pha_disc_will+1)
+    END
+    PATCH_FOR_EACH i2pha_disc_res IN ~USGRAPP~ ~USFEINTA~ ~USKNKDO~ BEGIN
+      SET i2pha_disc_count=0
+      READ_LONG 0x61e i2pha_disc_fxoff
+      READ_LONG 0x622 i2pha_disc_fxcount
+      FOR (i2pha_disc_i=0; i2pha_disc_i<i2pha_disc_fxcount; ++i2pha_disc_i) BEGIN
+        SET i2pha_disc_fx=i2pha_disc_fxoff+i2pha_disc_i*0x108
+        READ_LONG (i2pha_disc_fx+0x08) i2pha_disc_op
+        READ_SLONG (i2pha_disc_fx+0x14) i2pha_disc_p1
+        READ_LONG (i2pha_disc_fx+0x18) i2pha_disc_p2
+        READ_LONG (i2pha_disc_fx+0x1c) i2pha_disc_timing
+        READ_LONG (i2pha_disc_fx+0x38) i2pha_disc_save
+        READ_ASCII (i2pha_disc_fx+0x28) i2pha_disc_resource (8) NULL
+        PATCH_IF (i2pha_disc_op=288 AND i2pha_disc_p1=(0 - 6) AND
+                  i2pha_disc_p2=236 AND i2pha_disc_timing=9 AND
+                  (i2pha_disc_save BAND 0x10000)!=0 AND
+                  ~%i2pha_disc_resource%~ STRING_EQUAL_CASE ~%i2pha_disc_res%~) BEGIN
+          i2pha_disc_count+=1
+        END
+      END
+      PATCH_IF i2pha_disc_count=0 BEGIN
+        LPF IWD2_ADD_CRE_EFFECT
+          INT_VAR opcode=288 target=1 timing=9 parameter1=(0 - 6) parameter2=236 savingthrow=0x10000
+          STR_VAR resource=EVAL ~%i2pha_disc_res%~ effsource=~FE_15_1~
+        END
+      END ELSE PATCH_IF i2pha_disc_count>1 BEGIN
+        PATCH_FAIL ~Duplicate Discipline resistance effects on %i2pha_disc_cre%: %i2pha_disc_res%.~
+      END
+    END
+  BUT_ONLY_IF_IT_CHANGES
+END
+
+
+
+LAM IWD2_INDEX_LISTS
+COPY_EXISTING ~66PUDU.CRE~ ~override~
+ READ_BYTE (0x1a8+84) i2tpv_knockdown
+ PATCH_IF i2tpv_knockdown<2 BEGIN
+  SET thecurrenteffectoffset=0
+  LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=2 STR_VAR name=~ME_KNOCKDOWN~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+// Use current installed spell-slot tables and planned copies, not remaining uses.
+COPY_EXISTING ~66VYXEIN.CRE~ ~override~
+ READ_BYTE 0x95 i2tpv_wizard
+ READ_BYTE 0x267 i2tpv_int
+BUT_ONLY
+OUTER_SET i2tpv_base=0
+OUTER_SET i2tpv_bonus=0
+COPY_EXISTING ~MXSPLWIZ.2DA~ ~override~
+ COUNT_2DA_ROWS 10 i2tpv_rows
+ FOR (i2tpv_r=0;i2tpv_r<i2tpv_rows;++i2tpv_r) BEGIN
+  READ_2DA_ENTRY i2tpv_r 0 10 i2tpv_level
+  PATCH_IF i2tpv_level=i2tpv_wizard BEGIN
+   READ_2DA_ENTRY i2tpv_r 1 10 i2tpv_base
+  END
+ END
+BUT_ONLY
+COPY_EXISTING ~MXSPLBON.2DA~ ~override~
+ COUNT_2DA_ROWS 10 i2tpv_rows
+ FOR (i2tpv_r=0;i2tpv_r<i2tpv_rows;++i2tpv_r) BEGIN
+  READ_2DA_ENTRY i2tpv_r 0 10 i2tpv_score
+  PATCH_IF i2tpv_score=i2tpv_int BEGIN
+   READ_2DA_ENTRY i2tpv_r 1 10 i2tpv_bonus
+  END
+ END
+BUT_ONLY
+ACTION_IF i2tpv_base<=0 BEGIN FAIL ~Vyxein: wizard first-level slot row missing.~ END
+COPY_EXISTING ~66VYXEIN.CRE~ ~override~
+ READ_LONG 0x492 i2tpv_spells
+ READ_LONG 0x58e i2tpv_count
+ SET i2tpv_used=0
+ FOR (i2tpv_i=0;i2tpv_i<i2tpv_count;++i2tpv_i) BEGIN
+  READ_LONG (i2tpv_spells+i2tpv_i*16+4) i2tpv_memorized
+  SET i2tpv_used+=i2tpv_memorized
+ END
+ SET i2tpv_missing = i2tpv_base + i2tpv_bonus - i2tpv_used
+ PATCH_IF i2tpv_missing>0 BEGIN
+  LPF IWD2_CRE_SPELL INT_VAR num=i2tpv_missing STR_VAR class=~wizard~ resource=~USWI151~ END
+ END
+BUT_ONLY_IF_IT_CHANGES

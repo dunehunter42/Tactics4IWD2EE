@@ -1,0 +1,33 @@
+// Improved Holy Avenger encounter
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+
+OUTER_SET i2te_holy_avenger=1
+
+OUTER_SET i2te_any=1
+
+// Original encounter operation O012.
+
+EXTEND_TOP ~AR6002.BCS~ ~Tactics4IWD2EE/cre_fixes/holy_avenger_dispel.baf~
+
+// Original encounter operation O013.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/holy_avenger/casters.tpa~
+
+// Original encounter operation O014.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/holy_avenger/gear.tpa~
+
+// Original encounter operation O015.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/holy_avenger/knockdown.tpa~
+
+// Original encounter operation O016.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/holy_avenger/hammer_projectile.tpa~
+
+OUTER_SET i2t_alias_limit=1
+OUTER_SPRINT i2t_alias_cre_pattern ~^\(60ATALA\|60INHEIN\|60JAIGER\|60KAERVA\|60KAIRN\|60KHREE\)\.CRE$~
+OUTER_SPRINT i2t_alias_are_pattern ~~
+OUTER_SPRINT i2t_alias_bcs_pattern ~^\(AR6002\|I2PHKAI\|I2PHKAV\|I2T60I02\)\.BCS$~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/after_encounters.tpa~
+OUTER_SET i2t_alias_limit=0

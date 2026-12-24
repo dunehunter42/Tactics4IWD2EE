@@ -1,0 +1,61 @@
+IF
+  CreatureHidden(Myself)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,28,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    SetGlobal("TEAM_13","MYAREA",1)
+    SetGlobal("TEAM_14","MYAREA",1)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_DEATH_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_FIRESHIELD_BLUE)
+    ReallyForceSpell(Myself,WIZARD_ELEMENTAL_BARRIER)
+    ReallyForceSpell(Myself,WIZARD_MASS_INVISIBILITY)
+	ReallyForceSpell(Myself,WIZARD_SEE_INVISIBILITY)
+    ReallyForceSpellRES("USES004",Myself)  // ~Epic Mage Armor~
+    SetGlobalTimer("US_Mantle","LOCALS",42)
+    ReallyForceSpellRES("USES003",Myself)  // ~Epic Warding~
+    ReallyForceSpellRES("USWI552",Myself)  // ~Ghostform~
+    // Tactics4IWD2EE: merged combat buffs
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    ReallyForceSpell(Myself,WIZARD_AEGIS)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
+END
+
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    SetGlobal("TEAM_13","MYAREA",1)
+    SetGlobal("TEAM_14","MYAREA",1)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_DEATH_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_FIRESHIELD_BLUE)
+    ReallyForceSpell(Myself,WIZARD_ELEMENTAL_BARRIER)
+    ReallyForceSpell(Myself,WIZARD_MASS_INVISIBILITY)
+	ReallyForceSpell(Myself,WIZARD_SEE_INVISIBILITY)
+    SetGlobalTimer("US_Mantle","LOCALS",35)
+    ReallyForceSpellRES("USMANTL5",Myself)  // ~Mantle~
+    ReallyForceSpellRES("USWI552",Myself)  // ~Ghostform~
+    // Tactics4IWD2EE: merged combat buffs
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    ReallyForceSpell(Myself,WIZARD_AEGIS)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
+END

@@ -1,0 +1,17 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  Or(2)
+  !CheckStat(Myself,0,AURACLEANSING)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  LevelInClassLT(Myself,24,SORCERER)
+  !GlobalTimerNotExpired("US_Plant_Growth","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(3,200,{pconly=true,strict=true,spell='I2PGPLNT',target={{'not',{'spellState',29}},{'not',{'spellState',184}},{'not',{'state',32}},{'not',{'state',8}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Plant_Growth","LOCALS",105)
+    SpellNoDecRES("I2PGPLNT",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

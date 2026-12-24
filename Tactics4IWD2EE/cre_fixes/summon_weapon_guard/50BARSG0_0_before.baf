@@ -1,0 +1,14 @@
+IF
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  HaveSpell(WIZARD_BLACK_BLADE_OF_DISASTER)
+  !CheckSpellState(Myself,DESTRUCTION)
+  LevelInClassGT(Myself,16,CLERIC)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(Myself,WIZARD_BLACK_BLADE_OF_DISASTER)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

@@ -1,0 +1,29 @@
+// #2: invisible marker mirrors the duration/dispel rules of Souleating Weapon's real on-hit buff.
+APPEND ~SPLSTATE.IDS~ ~244 I2T_SOULEATING_WEAPON~ UNLESS ~I2T_SOULEATING_WEAPON~
+COPY_EXISTING ~USES015.SPL~ ~override~
+ LPF DELETE_EFFECT INT_VAR check_globals=0 check_headers=1 match_opcode=288 match_parameter2=244 END
+ READ_LONG 0x64 i2ts_headers
+ READ_SHORT 0x68 i2ts_count
+ READ_LONG 0x6a i2ts_effects
+ PATCH_IF i2ts_count!=1 BEGIN PATCH_FAIL ~USES015 header layout changed: review marker lifetime.~ END
+ READ_SHORT (i2ts_headers+0x1e) i2ts_n
+ READ_SHORT (i2ts_headers+0x20) i2ts_i
+ SET i2ts_found=0
+ FOR (i2ts_j=0;i2ts_j<i2ts_n;++i2ts_j) BEGIN
+  SET i2ts_e=i2ts_effects+(i2ts_i+i2ts_j)*48
+  READ_SHORT i2ts_e i2ts_op
+  READ_LONG (i2ts_e+8) i2ts_p2
+  READ_ASCII (i2ts_e+20) i2ts_resource (8) NULL
+  PATCH_IF i2ts_op=288 AND i2ts_p2=225 AND ~%i2ts_resource%~ STRING_EQUAL_CASE ~SPWI619~ BEGIN
+   SET i2ts_found+=1
+   READ_BYTE (i2ts_e+2) i2ts_target
+   READ_BYTE (i2ts_e+3) i2ts_power
+   READ_BYTE (i2ts_e+12) i2ts_timing
+   READ_BYTE (i2ts_e+13) i2ts_resist
+   READ_LONG (i2ts_e+14) i2ts_duration
+  END
+ END
+ PATCH_IF i2ts_found!=1 BEGIN PATCH_FAIL ~USES015 on-hit buff changed: cannot mirror marker lifetime.~ END
+ LPF ADD_SPELL_EFFECT INT_VAR opcode=288 target=i2ts_target power=i2ts_power parameter2=244
+  timing=i2ts_timing duration=i2ts_duration resist_dispel=i2ts_resist probability1=100 END
+BUT_ONLY_IF_IT_CHANGES

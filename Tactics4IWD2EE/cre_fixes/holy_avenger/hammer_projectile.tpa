@@ -1,0 +1,6 @@
+// Veddion: private 2.5x flying hammer, original five direction cycles; brighter high-contrast palette.
+COPY ~Tactics4IWD2EE/cre_fixes/holy_avenger/I2PWHBIG.bam~ ~override/I2PWHBIG.bam~
+COPY ~Tactics4IWD2EE/cre_fixes/holy_avenger/hammer_projectile.lua~ ~override/I2P_HammerProjectile.lua~
+APPEND ~IEex_Projectile_State.lua~ ~dofile("override/I2P_HammerProjectile.lua")~
+  UNLESS ~dofile("override/I2P_HammerProjectile.lua")~
+

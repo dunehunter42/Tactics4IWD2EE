@@ -1,0 +1,10 @@
+// Explicit E grants, independent of generic Combat Casting selection.
+ACTION_FOR_EACH i2tcc_cre IN ~65IYTXM~
+BEGIN
+ COPY_EXISTING ~%i2tcc_cre%.CRE~ ~override~
+  READ_LONG 0x1c0 i2tcc_flags
+  WRITE_LONG 0x1c0 (i2tcc_flags BOR 0x200)
+  READ_BYTE 0x170 i2tcc_rank
+  PATCH_IF i2tcc_rank=255 OR i2tcc_rank<2 BEGIN WRITE_BYTE 0x170 2 END
+ BUT_ONLY_IF_IT_CHANGES
+END

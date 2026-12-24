@@ -1,0 +1,26 @@
+IF
+    !Allegiance(Myself,ENEMY)
+    Or(2)
+        Global("TEAM_4","MYAREA",1)
+        AttackedBy([GOODCUTOFF],DEFAULT)
+THEN
+    RESPONSE #100
+        Enemy()
+        Continue()
+END
+
+IF
+    Allegiance(Myself,ENEMY)
+THEN
+    RESPONSE #100
+        ChangeCurrentScript("")
+END
+
+IF
+    !Allegiance(Myself,ENEMY)
+    !StateCheck(Myself,STATE_INVISIBLE)
+THEN
+    RESPONSE #100
+        ApplySpell(Myself,INNATE_INVISIBILITY_NO_FEEDBACK)
+        Wait(1)
+END

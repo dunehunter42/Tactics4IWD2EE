@@ -1,0 +1,39 @@
+// SPWI601 (Antimagic Field) uses Opcode 145 with spell type 0 (all),
+// which also disables innate/special abilities. Spell type 1 means all
+// spell types except innate abilities.
+COPY_EXISTING ~SPWI601.SPL~ ~override~
+  READ_LONG 0x6a effect_offset
+  READ_SHORT 0x70 global_effect_count
+  READ_LONG 0x64 ability_offset
+  READ_SHORT 0x68 ability_count
+  PATCH_IF effect_offset != 170 OR global_effect_count != 2 OR
+            ability_offset != 130 OR ability_count != 1 OR SOURCE_SIZE != 698 BEGIN
+    PATCH_FAIL ~Unexpected SPWI601 spell layout; Antimagic Field was not changed.~
+  END
+
+  READ_SHORT (ability_offset + 0x1e) ability_effect_count
+  READ_SHORT (ability_offset + 0x20) ability_effect_index
+  PATCH_IF ability_effect_count != 9 OR ability_effect_index != 2 BEGIN
+    PATCH_FAIL ~Unexpected SPWI601 ability layout; Antimagic Field was not changed.~
+  END
+
+  SET opcode_145_count = 0
+  FOR (i = 0; i < global_effect_count + ability_effect_count; ++i) BEGIN
+    SET effect = effect_offset + i * 0x30
+    READ_SHORT effect opcode
+    PATCH_IF opcode = 145 BEGIN
+      opcode_145_count += 1
+      PATCH_IF i != ability_effect_index + 6 OR opcode_145_count != 1 BEGIN
+        PATCH_FAIL ~Unexpected Opcode 145 placement in SPWI601; Antimagic Field was not changed.~
+      END
+      READ_LONG (effect + 8) parameter2
+      PATCH_IF parameter2 != 0 BEGIN
+        PATCH_FAIL ~Unexpected Opcode 145 value in SPWI601; Antimagic Field was not changed.~
+      END
+      WRITE_LONG (effect + 8) 1
+    END
+  END
+  PATCH_IF opcode_145_count != 1 BEGIN
+    PATCH_FAIL ~Could not find the expected Opcode 145 in SPWI601.~
+  END
+  BUT_ONLY_IF_IT_CHANGES

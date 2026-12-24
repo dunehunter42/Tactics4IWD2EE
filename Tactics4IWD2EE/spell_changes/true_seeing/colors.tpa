@@ -1,0 +1,40 @@
+ACTION_IF ~%i2pts_bam%~ STRING_EQUAL_CASE ~STATES~ BEGIN
+  OUTER_SET i2pts_w=10
+  OUTER_SET i2pts_h=10
+  OUTER_SET $i2pts_r("0")=7
+  OUTER_SET $i2pts_g("0")=13
+  OUTER_SET $i2pts_b("0")=8
+  OUTER_SET $i2pts_r("1")=248
+  OUTER_SET $i2pts_g("1")=248
+  OUTER_SET $i2pts_b("1")=247
+  OUTER_SET $i2pts_r("2")=49
+  OUTER_SET $i2pts_g("2")=53
+  OUTER_SET $i2pts_b("2")=41
+  OUTER_SET $i2pts_r("3")=173
+  OUTER_SET $i2pts_g("3")=172
+  OUTER_SET $i2pts_b("3")=171
+  OUTER_SET $i2pts_r("4")=208
+  OUTER_SET $i2pts_g("4")=211
+  OUTER_SET $i2pts_b("4")=209
+  OUTER_SET i2pts_colors=5
+END
+ACTION_IF ~%i2pts_bam%~ STRING_EQUAL_CASE ~STATES2~ BEGIN
+  OUTER_SET i2pts_w=12
+  OUTER_SET i2pts_h=13
+  OUTER_SET $i2pts_r("0")=0
+  OUTER_SET $i2pts_g("0")=0
+  OUTER_SET $i2pts_b("0")=0
+  OUTER_SET $i2pts_r("1")=239
+  OUTER_SET $i2pts_g("1")=252
+  OUTER_SET $i2pts_b("1")=249
+  OUTER_SET $i2pts_r("2")=53
+  OUTER_SET $i2pts_g("2")=64
+  OUTER_SET $i2pts_b("2")=50
+  OUTER_SET $i2pts_r("3")=157
+  OUTER_SET $i2pts_g("3")=160
+  OUTER_SET $i2pts_b("3")=160
+  OUTER_SET $i2pts_r("4")=213
+  OUTER_SET $i2pts_g("4")=208
+  OUTER_SET $i2pts_b("4")=220
+  OUTER_SET i2pts_colors=5
+END

@@ -1,0 +1,25 @@
+// Tactics #2: activate Stunning Fist / Quivering Palm only within range5.
+ACTION_FOR_EACH i2mar_script IN ~00MONK1~ ~00MONK2~ ~00MONK3~ ~00MONK4~ ~00MONK5~ ~00MONK6~ ~00MONK7~ ~00MONK8~ ~00MONK9~ ~00MONK10~ ~00MONK11~ ~00MONK12~ ~00MONK13~ ~00MONK14~ ~00MONK15~ ~00MONK16~ ~00MONK17~ ~00MONK18~ ~00MONK19~ ~00MONK20~ ~00MONK21~ ~00MONK22~ ~00MONK23~ ~00MONK24~ ~00MONK25~ ~00MONK26~ ~00MONK27~ ~00MONK28~ ~00MONK29~ ~00MONK30~
+BEGIN
+ ACTION_IF FILE_EXISTS_IN_GAME ~%i2mar_script%.BCS~ BEGIN
+  COPY_EXISTING ~%i2mar_script%.BCS~ ~override~
+   SET i2tw_legacy_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/monk_activation_range/ability0_after.baf~ ~Tactics4IWD2EE/cre_fixes/monk_activation_range/ability0_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+  PATCH_IF i2tw_legacy_done=0 BEGIN
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/monk_activation_range/ability0_before.baf~ ~Tactics4IWD2EE/cre_fixes/monk_activation_range/ability0_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: expected audited target block differs (221); review current BCS.~ END
+  END
+  BUT_ONLY_IF_IT_CHANGES
+ END
+END
+ACTION_FOR_EACH i2mar_script IN ~00MONK15~ ~00MONK16~ ~00MONK17~ ~00MONK18~ ~00MONK19~ ~00MONK20~ ~00MONK21~ ~00MONK22~ ~00MONK23~ ~00MONK24~ ~00MONK25~ ~00MONK26~ ~00MONK27~ ~00MONK28~ ~00MONK29~ ~00MONK30~
+BEGIN
+ ACTION_IF FILE_EXISTS_IN_GAME ~%i2mar_script%.BCS~ BEGIN
+  COPY_EXISTING ~%i2mar_script%.BCS~ ~override~
+   SET i2tw_legacy_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/monk_activation_range/ability1_after.baf~ ~Tactics4IWD2EE/cre_fixes/monk_activation_range/ability1_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+  PATCH_IF i2tw_legacy_done=0 BEGIN
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/monk_activation_range/ability1_before.baf~ ~Tactics4IWD2EE/cre_fixes/monk_activation_range/ability1_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: expected audited target block differs (222); review current BCS.~ END
+  END
+  BUT_ONLY_IF_IT_CHANGES
+ END
+END

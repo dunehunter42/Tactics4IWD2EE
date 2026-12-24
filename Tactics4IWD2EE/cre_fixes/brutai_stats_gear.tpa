@@ -1,0 +1,48 @@
+// #2: Brutai's attributes and private, non-droppable original bracers.
+COPY_EXISTING ~00BRAC10.ITM~ ~override/I2TBBRAC.ITM~
+ READ_LONG 0x18 i2tbb_flags
+ WRITE_LONG 0x18 (i2tbb_flags BAND 0xfffffffb)
+ READ_LONG 0x6a i2tbb_fx
+ READ_SHORT 0x6e i2tbb_first
+ READ_SHORT 0x70 i2tbb_count
+ FOR (i2tbb_i=0;i2tbb_i<i2tbb_count;++i2tbb_i) BEGIN
+  SET i2tbb_p=i2tbb_fx+(i2tbb_first+i2tbb_i)*48
+  READ_SHORT i2tbb_p i2tbb_op
+  READ_LONG (i2tbb_p+8) i2tbb_p2
+  READ_ASCII (i2tbb_p+20) i2tbb_res (8) NULL
+  PATCH_IF i2tbb_op=288 AND i2tbb_p2=241 AND (~%i2tbb_res%~ STRING_EQUAL_CASE ~USEQTYPE~) BEGIN
+   WRITE_LONG (i2tbb_p+36) ((i2tbb_flags BAND 0xfffb BAND 0xffff)*65536)
+  END
+ END
+COPY_EXISTING ~65BRUTAI.CRE~ ~override~
+ WRITE_BYTE 0x266 22 // Original 18 +4; stable across component refreshes.
+ WRITE_BYTE 0x268 22 // Original 18 +4.
+ READ_LONG 0x612 i2tbb_slots
+ READ_LONG 0x616 i2tbb_items
+ READ_LONG 0x61a i2tbb_n
+ READ_SHORT (i2tbb_slots+6) i2tbb_gloves
+ PATCH_IF i2tbb_gloves!=65535 BEGIN
+  READ_ASCII (i2tbb_items+i2tbb_gloves*20) i2tbb_old (8) NULL
+  PATCH_IF (~%i2tbb_old%~ STRING_EQUAL_CASE ~USHFMODP~) OR (~%i2tbb_old%~ STRING_EQUAL_CASE ~USHFMDP~) BEGIN
+   SET i2tbb_free = 0 - 1
+   PATCH_FOR_EACH i2tbb_slot IN 21 8 0 4 5 6 7 BEGIN
+    READ_SHORT (i2tbb_slots+i2tbb_slot*2) i2tbb_idx
+    PATCH_IF i2tbb_free<0 AND i2tbb_idx=65535 BEGIN SET i2tbb_free=i2tbb_slot END
+   END
+   PATCH_IF i2tbb_free<0 BEGIN PATCH_FAIL ~Brutai: no free equipped slot for HoF modifier.~ END
+   WRITE_SHORT (i2tbb_slots+i2tbb_free*2) i2tbb_gloves
+  END ELSE PATCH_IF NOT ((~%i2tbb_old%~ STRING_EQUAL_CASE ~00BRAC10~) OR (~%i2tbb_old%~ STRING_EQUAL_CASE ~I2TBBRAC~)) BEGIN
+   PATCH_FAIL ~Brutai: unexpected occupied bracer slot; preserved.~
+  END
+ END
+ SET i2tbb_bracer = 0 - 1
+ FOR (i2tbb_i=0;i2tbb_i<i2tbb_n;++i2tbb_i) BEGIN
+  READ_ASCII (i2tbb_items+i2tbb_i*20) i2tbb_res (8) NULL
+  PATCH_IF (~%i2tbb_res%~ STRING_EQUAL_CASE ~00BRAC10~) OR (~%i2tbb_res%~ STRING_EQUAL_CASE ~I2TBBRAC~) BEGIN SET i2tbb_bracer=i2tbb_i END
+ END
+ PATCH_IF i2tbb_bracer<0 BEGIN PATCH_FAIL ~Brutai: original 00BRAC10 missing.~ END
+ SET i2tbb_p=i2tbb_items+i2tbb_bracer*20
+ WRITE_ASCII i2tbb_p ~I2TBBRAC~ #8
+ WRITE_LONG (i2tbb_p+16) (THIS BOR 8)
+ WRITE_SHORT (i2tbb_slots+6) i2tbb_bracer
+BUT_ONLY_IF_IT_CHANGES

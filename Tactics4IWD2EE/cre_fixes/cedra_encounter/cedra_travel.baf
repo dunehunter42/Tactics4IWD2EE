@@ -1,0 +1,144 @@
+IF
+  Global("I2PCED_Hurt","MYAREA",1)
+  !HPPercentLT(Myself,66)
+THEN
+  RESPONSE #100
+    SetGlobal("I2PCED_Hurt","MYAREA",0)
+    Continue()
+END
+
+IF
+  Global("6001_Fight","GLOBAL",1)
+  Global("I2PCED_Travel","MYAREA",1)
+  !InCutsceneMode()
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    SetGlobal("I2PCED_Travel","MYAREA",5)
+    SetGlobal("I2PCED_Wait","LOCALS",0)
+    SpellHitEffectSprite(Myself,Myself,DIMENSION_DOOR_ORIGIN,0)
+    JumpToPoint([1100.2160])
+    SpellHitEffectSprite(Myself,Myself,DIMENSION_DOOR_DESTINATION,0)
+    SetInterrupt(TRUE)
+END
+
+IF
+  Global("6001_Fight","GLOBAL",1)
+  Global("I2PCED_Travel","MYAREA",2)
+  !InCutsceneMode()
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    SetGlobal("I2PCED_Travel","MYAREA",5)
+    SetGlobal("I2PCED_Wait","LOCALS",0)
+    SpellHitEffectSprite(Myself,Myself,DIMENSION_DOOR_ORIGIN,0)
+    JumpToPoint([2300.1790])
+    SpellHitEffectSprite(Myself,Myself,DIMENSION_DOOR_DESTINATION,0)
+    SetInterrupt(TRUE)
+END
+
+IF
+  Global("6001_Fight","GLOBAL",1)
+  Global("I2PCED_Travel","MYAREA",3)
+  !InCutsceneMode()
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    SetGlobal("I2PCED_Travel","MYAREA",5)
+    SetGlobal("I2PCED_Wait","LOCALS",0)
+    SpellHitEffectSprite(Myself,Myself,DIMENSION_DOOR_ORIGIN,0)
+    JumpToPoint([2480.1700])
+    SpellHitEffectSprite(Myself,Myself,DIMENSION_DOOR_DESTINATION,0)
+    SetInterrupt(TRUE)
+END
+
+IF
+  Global("6001_Fight","GLOBAL",1)
+  Global("I2PCED_Travel","MYAREA",4)
+  !InCutsceneMode()
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    SetGlobal("I2PCED_Travel","MYAREA",5)
+    SetGlobal("I2PCED_Wait","LOCALS",0)
+    SpellHitEffectSprite(Myself,Myself,DIMENSION_DOOR_ORIGIN,0)
+    JumpToPoint([3340.1100])
+    SpellHitEffectSprite(Myself,Myself,DIMENSION_DOOR_DESTINATION,0)
+    SetInterrupt(TRUE)
+END
+
+IF
+  Global("I2PCED_Travel","MYAREA",5)
+  !HasItem("00POTN07",Myself)
+THEN
+  RESPONSE #100
+    SetGlobal("I2PCED_Travel","MYAREA",6)
+    Continue()
+END
+
+IF
+  Global("I2PCED_Travel","MYAREA",6)
+  Global("I2PCED_Wait","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("I2PCED_Wait","LOCALS",1)
+    SetGlobalTimer("I2PCED_Join","LOCALS",7)
+END
+
+IF
+  Global("I2PCED_Travel","MYAREA",6)
+  GlobalGT("I2PCED_Wait","LOCALS",0)
+  Or(2)
+    GlobalTimerExpired("I2PCED_Join","LOCALS")
+    AttackedBy([ANYONE],DEFAULT)
+THEN
+  RESPONSE #100
+    SetGlobal("I2PCED_Travel","MYAREA",0)
+    SetGlobal("I2PCED_Wait","LOCALS",0)
+    Continue()
+END
+
+IF
+  Global("I2PCED_Travel","MYAREA",6)
+  Global("I2PCED_Wait","LOCALS",1)
+  See([PC],0)
+THEN
+  RESPONSE #100
+    SetGlobal("I2PCED_Wait","LOCALS",2)
+    SetGlobalTimer("I2PCED_Join","LOCALS",1)
+END
+
+IF
+  Global("I2PCED_Travel","MYAREA",6)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  Global("6001_Fight","GLOBAL",1)
+  !InCutsceneMode()
+  GlobalLT("I2PCED_Wave","MYAREA",4)
+  Global("I2PCED_Travel","MYAREA",0)
+  Global("I2PCED_Hurt","MYAREA",0)
+  Allegiance(Myself,ENEMY)
+  HPPercentLT(Myself,66)
+  Or(13)
+    HitBy([ANYONE],CRUSHING)
+    HitBy([ANYONE],ACID)
+    HitBy([ANYONE],COLD)
+    HitBy([ANYONE],ELECTRICITY)
+    HitBy([ANYONE],FIRE)
+    HitBy([ANYONE],PIERCING)
+    HitBy([ANYONE],POISON)
+    HitBy([ANYONE],MAGIC)
+    HitBy([ANYONE],MISSILE)
+    HitBy([ANYONE],SLASHING)
+    HitBy([ANYONE],MAGICFIRE)
+    HitBy([ANYONE],MAGICCOLD)
+    HitBy([ANYONE],STUNNING)
+THEN
+  RESPONSE #100
+    SetGlobal("I2PCED_Hurt","MYAREA",1)
+    Continue()
+END

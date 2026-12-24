@@ -1,0 +1,9 @@
+
+IF
+  Global("INITIALIZED_40ILLIUM","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetSavedLocationPoint(1933,323,SE)
+    SetGlobal("INITIALIZED_40ILLIUM","LOCALS",1)
+    Continue()
+END

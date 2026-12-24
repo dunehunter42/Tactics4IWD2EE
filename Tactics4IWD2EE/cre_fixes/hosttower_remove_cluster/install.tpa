@@ -1,0 +1,4 @@
+// #2 single-script Remove Magic clustered selection trial. Shared loader and other BCS unchanged.
+COPY_EXISTING ~I2T51HAR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/hosttower_remove_cluster/old.baf~ ~Tactics4IWD2EE/cre_fixes/hosttower_remove_cluster/new.baf~
+BUT_ONLY_IF_IT_CHANGES

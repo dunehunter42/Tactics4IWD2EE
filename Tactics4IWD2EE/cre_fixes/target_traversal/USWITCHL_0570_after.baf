@@ -1,0 +1,143 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  General(LastMarkedObject,HUMANOID)
+  Range(LastMarkedObject,3,LESS_THAN)
+  CreatureHidden(Myself)
+  !TimerActive(5)
+  CheckStatLT(LastMarkedObject,20,MAGICDAMAGERESISTANCE)
+  LevelInClassGT(Myself,5,SORCERER)
+  !Global("US_Sorcerer_Level_3","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Vampiric_Touch","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Vampiric_Touch","LOCALS",14)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,TRUE)
+    HideCreature(Myself,FALSE)
+    SpellNoDec(LastMarkedObject,WIZARD_VAMPIRIC_TOUCH)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,FALSE)
+    HideCreature(Myself,TRUE)
+    StartRandomTimer(5,3,7)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  General(LastMarkedObject,HUMANOID)
+  Range(LastMarkedObject,3,LESS_THAN)
+  CreatureHidden(Myself)
+  !TimerActive(5)
+  CheckStatLT(LastMarkedObject,20,MAGICDAMAGERESISTANCE)
+  LevelInClassGT(Myself,5,SORCERER)
+  !Global("US_Sorcerer_Level_3","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Vampiric_Touch","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Vampiric_Touch","LOCALS",14)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,TRUE)
+    HideCreature(Myself,FALSE)
+    SpellNoDec(LastMarkedObject,WIZARD_VAMPIRIC_TOUCH)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,FALSE)
+    HideCreature(Myself,TRUE)
+    StartRandomTimer(5,3,7)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  General(LastMarkedObject,HUMANOID)
+  Range(LastMarkedObject,3,LESS_THAN)
+  CreatureHidden(Myself)
+  !TimerActive(5)
+  CheckStatLT(LastMarkedObject,20,MAGICDAMAGERESISTANCE)
+  LevelInClassGT(Myself,5,SORCERER)
+  !Global("US_Sorcerer_Level_3","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Vampiric_Touch","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Vampiric_Touch","LOCALS",14)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,TRUE)
+    HideCreature(Myself,FALSE)
+    SpellNoDec(LastMarkedObject,WIZARD_VAMPIRIC_TOUCH)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,FALSE)
+    HideCreature(Myself,TRUE)
+    StartRandomTimer(5,3,7)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  General(LastMarkedObject,HUMANOID)
+  Range(LastMarkedObject,3,LESS_THAN)
+  CreatureHidden(Myself)
+  !TimerActive(5)
+  CheckStatLT(LastMarkedObject,20,MAGICDAMAGERESISTANCE)
+  LevelInClassGT(Myself,5,SORCERER)
+  !Global("US_Sorcerer_Level_3","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Vampiric_Touch","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Vampiric_Touch","LOCALS",14)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,TRUE)
+    HideCreature(Myself,FALSE)
+    SpellNoDec(LastMarkedObject,WIZARD_VAMPIRIC_TOUCH)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,FALSE)
+    HideCreature(Myself,TRUE)
+    StartRandomTimer(5,3,7)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  General(LastMarkedObject,HUMANOID)
+  Range(LastMarkedObject,3,LESS_THAN)
+  CreatureHidden(Myself)
+  !TimerActive(5)
+  CheckStatLT(LastMarkedObject,20,MAGICDAMAGERESISTANCE)
+  LevelInClassGT(Myself,5,SORCERER)
+  !Global("US_Sorcerer_Level_3","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Vampiric_Touch","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Vampiric_Touch","LOCALS",14)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,TRUE)
+    HideCreature(Myself,FALSE)
+    SpellNoDec(LastMarkedObject,WIZARD_VAMPIRIC_TOUCH)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,FALSE)
+    HideCreature(Myself,TRUE)
+    StartRandomTimer(5,3,7)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  General(LastMarkedObject,HUMANOID)
+  Range(LastMarkedObject,3,LESS_THAN)
+  CreatureHidden(Myself)
+  !TimerActive(5)
+  CheckStatLT(LastMarkedObject,20,MAGICDAMAGERESISTANCE)
+  LevelInClassGT(Myself,5,SORCERER)
+  !Global("US_Sorcerer_Level_3","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Vampiric_Touch","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Vampiric_Touch","LOCALS",14)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,TRUE)
+    HideCreature(Myself,FALSE)
+    SpellNoDec(LastMarkedObject,WIZARD_VAMPIRIC_TOUCH)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,FALSE)
+    HideCreature(Myself,TRUE)
+    StartRandomTimer(5,3,7)
+END

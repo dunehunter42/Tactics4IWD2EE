@@ -1,0 +1,18 @@
+IF
+  False()
+  See(ThirdNearestEnemyOf(Myself),0)
+  IEex_LuaTrigger("return IEex_MatchAOE(2,200,{['pconly'] = true, ['spell'] = 'USIW868'})")
+  LevelInClassGT(Myself,14,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Limha_Mink_Spell","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Limha_Mink_Spell","LOCALS",2400)
+    SpellNoDecRES("USIW868",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

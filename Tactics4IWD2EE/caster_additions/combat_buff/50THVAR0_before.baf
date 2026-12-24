@@ -1,0 +1,90 @@
+IF
+  Global("TEAM_1","MYAREA",0)
+  Or(4)
+    !Allegiance("01_50GNTFO_01",NEUTRAL)  // 01_50GNTFO_01
+    !Allegiance("01_50BARWA_03",NEUTRAL)  // 01_50BARWA_03
+    !Allegiance("01_50BARWA_04",NEUTRAL)  // 01_50BARWA_04
+    !Allegiance("01_50BARW2_05",NEUTRAL)  // 01_50BARW2_05
+THEN
+  RESPONSE #100
+    SetGlobal("TEAM_1","MYAREA",1)
+    Continue()
+END
+
+
+IF
+  Global("TEAM_1","MYAREA",0)
+  !CheckAreaDiffLevel(1)
+  Or(2)
+    !Allegiance("01_50BARW2_06",NEUTRAL)  // 01_50BARW2_06
+    !Allegiance("01_50BARSH_08",NEUTRAL)  // 01_50BARSH_08
+THEN
+  RESPONSE #100
+    SetGlobal("TEAM_1","MYAREA",1)
+    Continue()
+END
+
+
+IF
+  Global("TEAM_1","MYAREA",0)
+  CheckAreaDiffLevel(3)
+  Or(2)
+    !Allegiance("01_50BARWA_07",NEUTRAL)  // 01_50BARWA_07
+    !Allegiance("01_50BARSH_09",NEUTRAL)  // 01_50BARSH_09
+THEN
+  RESPONSE #100
+    SetGlobal("TEAM_1","MYAREA",1)
+    Continue()
+END
+
+
+IF
+  NumberOfTimesTalkedTo(0)
+  !Allegiance(Myself,ENEMY)
+  !Dead(Myself)  // 
+  See([PC],0)
+  !Allegiance(Myself,ENEMY)
+THEN
+  RESPONSE #100
+    SetDialogueRange(300)
+    Dialogue(LastMarkedObject)
+END
+
+
+IF
+  !Allegiance(Myself,ENEMY)
+  See([PC],0)
+THEN
+  RESPONSE #100
+    FaceObject(LastMarkedObject)
+END
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_FIRESHIELD_BLUE)
+    ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+    ReallyForceSpell(Myself,CLERIC_MAGIC_RESISTANCE)
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpellRES("SPPR511",Myself)  // ~Righteous Wrath of the Faithful~
+END
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,10,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+    ReallyForceSpell(Myself,CLERIC_MAGIC_RESISTANCE)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpellRES("SPPR511",Myself)  // ~Righteous Wrath of the Faithful~
+END

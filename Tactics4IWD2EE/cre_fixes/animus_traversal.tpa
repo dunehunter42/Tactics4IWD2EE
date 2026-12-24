@@ -1,0 +1,63 @@
+// Animus Blast / Blizzard: unsafe AOE targeting; preserve original conditions and actions.
+COPY_EXISTING ~I2T00PIT.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/animus_traversal/00PITFIE_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/animus_traversal/00PITFIE_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T00PIT.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/animus_traversal/00PITFIE_01_before.baf~ ~Tactics4IWD2EE/cre_fixes/animus_traversal/00PITFIE_01_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T00SPI.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/animus_traversal/00SPITFI_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/animus_traversal/00SPITFI_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T00SPI.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/animus_traversal/00SPITFI_01_before.baf~ ~Tactics4IWD2EE/cre_fixes/animus_traversal/00SPITFI_01_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T60I02.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/animus_traversal/60INHEIN_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/animus_traversal/60INHEIN_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T62MDA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/animus_traversal/62MDARFC_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/animus_traversal/62MDARFC_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T6303P.BCS~ ~override~
+  PATCH_INCLUDE ~Tactics4IWD2EE/components/combat_ai/native_inputs/traversal/6303PFC_00.tpp~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T6303P.BCS~ ~override~
+  PATCH_INCLUDE ~Tactics4IWD2EE/components/combat_ai/native_inputs/traversal/6303PFC_01.tpp~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~63ISAIC1.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/animus_traversal/63ISAIC1_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/animus_traversal/63ISAIC1_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63ISA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/animus_traversal/63ISAIRC_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/animus_traversal/63ISAIRC_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+// O103: native-only legacy edit. The old installation later replaced this
+// body with E O125; keep that final encounter source authoritative.
+ACTION_IF NOT (i2te_xvim) BEGIN
+COPY_EXISTING ~I2T65IYA.BCS~ ~override~
+  // This legacy branch is superseded by the exact approved #3 factory input.
+  PATCH_IF INDEX_BUFFER(~I2T_ApprovedCombat~)<0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/animus_traversal/65IYACHC_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/animus_traversal/65IYACHC_00_after.baf~
+  END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+// O103: native-only legacy edit. The old installation later replaced this
+// body with E O125; keep that final encounter source authoritative.
+ACTION_IF NOT (i2te_xvim) BEGIN
+COPY_EXISTING ~I2T65IYA.BCS~ ~override~
+  // This legacy branch is superseded by the exact approved #3 factory input.
+  PATCH_IF INDEX_BUFFER(~I2T_ApprovedCombat~)<0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/animus_traversal/65IYACHC_01_before.baf~ ~Tactics4IWD2EE/cre_fixes/animus_traversal/65IYACHC_01_after.baf~
+  END
+BUT_ONLY_IF_IT_CHANGES
+END
+

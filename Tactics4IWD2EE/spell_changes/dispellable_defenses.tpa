@@ -1,0 +1,102 @@
+// Dispel/resistance byte at effect offset 0x0D: value 3 is dispellable
+// while still ignoring magic resistance.
+COPY_EXISTING ~USWI552.SPL~ ~override~ // Ghostform
+  READ_LONG 0x64 ability_offset
+  READ_SHORT 0x68 ability_count
+  READ_LONG 0x6a effect_offset
+  PATCH_IF ability_count != 1 OR ability_offset + 40 > SOURCE_SIZE OR effect_offset + 15 * 48 > SOURCE_SIZE BEGIN
+    PATCH_FAIL ~Unexpected Ghostform ability/effect layout.~
+  END
+  READ_SHORT (ability_offset + 0x1e) first_effect
+  READ_SHORT (ability_offset + 0x20) ability_effect_count
+  PATCH_IF first_effect != 13 OR ability_effect_count != 2 BEGIN
+    PATCH_FAIL ~Unexpected Ghostform effect count or index.~
+  END
+  FOR (i = 4; i <= 14; ++i) BEGIN
+    READ_SHORT (effect_offset + i * 0x30) effect_opcode
+    READ_BYTE (effect_offset + i * 0x30 + 0x0d) dispel_flag
+    PATCH_IF (i == 4 AND effect_opcode != 288) OR
+              (i == 5 AND effect_opcode != 288) OR
+              (i == 6 AND effect_opcode != 184) OR
+              (i == 7 AND effect_opcode != 436) OR
+              (i == 8 AND effect_opcode != 59) OR
+              (i == 9 AND effect_opcode != 66) OR
+              (i == 10 AND effect_opcode != 206) OR
+              (i == 11 AND effect_opcode != 266) OR
+              (i == 12 AND effect_opcode != 500) OR
+              (i == 13 AND effect_opcode != 500) OR
+              (i == 14 AND effect_opcode != 142) BEGIN
+      PATCH_FAIL ~Ghostform's persistent effects no longer match the expected IWD2EE resources.~
+    END
+    PATCH_IF i <= 12 AND dispel_flag != 0 AND dispel_flag != 3 BEGIN
+      PATCH_FAIL ~Unexpected Ghostform dispel flag on a persistent effect.~
+    END
+    PATCH_IF i >= 13 AND dispel_flag != 0 AND dispel_flag != 3 BEGIN
+      PATCH_FAIL ~Unexpected Ghostform icon dispel flag.~
+    END
+    WRITE_BYTE (effect_offset + i * 0x30 + 0x0d) 3
+  END
+  BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~USWI856.SPL~ ~override~ // Spell Trap
+  READ_LONG 0x64 ability_offset
+  READ_SHORT 0x68 ability_count
+  READ_LONG 0x6a effect_offset
+  PATCH_IF ability_count != 1 OR ability_offset + 40 > SOURCE_SIZE BEGIN
+    PATCH_FAIL ~Unexpected Spell Trap ability/effect layout.~
+  END
+  READ_SHORT (ability_offset + 0x1e) first_effect
+  READ_SHORT (ability_offset + 0x20) ability_effect_count
+  // A protection-state marker may be inserted immediately before the native
+  // opcode 502 effect, moving the ability's first effect from 7 to 8.
+  PATCH_IF ((first_effect != 7 AND first_effect != 8) OR ability_effect_count != 2 OR
+            effect_offset + (first_effect + ability_effect_count) * 0x30 > SOURCE_SIZE) BEGIN
+    PATCH_FAIL ~Unexpected Spell Trap effect count or index.~
+  END
+  FOR (i = 2; i < first_effect + ability_effect_count; ++i) BEGIN
+    READ_SHORT (effect_offset + i * 0x30) effect_opcode
+    READ_BYTE (effect_offset + i * 0x30 + 0x0d) dispel_flag
+    PATCH_IF (i == 2 AND effect_opcode != 254) OR
+              (i == 3 AND effect_opcode != 254) OR
+              (i == 4 AND effect_opcode != 233) OR
+              (i == 5 AND effect_opcode != 142) OR
+              (i == 6 AND effect_opcode != 500) OR
+              (i == 7 AND effect_opcode != 139) OR
+              (i == 8 AND first_effect == 8 AND effect_opcode != 288) OR
+              (i == first_effect + 1 AND effect_opcode != 502) BEGIN
+      PATCH_FAIL ~Spell Trap effects no longer match the expected IWD2EE resource layout.~
+    END
+    PATCH_IF i == 8 AND first_effect == 8 BEGIN
+      READ_LONG (effect_offset + i * 0x30 + 0x04) marker_value
+      READ_LONG (effect_offset + i * 0x30 + 0x08) marker_state
+      PATCH_IF marker_value != 1 OR marker_state != 201 BEGIN
+        PATCH_FAIL ~Unexpected Spell Trap protection-state marker.~
+      END
+    END
+    PATCH_IF dispel_flag != 2 AND dispel_flag != 3 BEGIN
+      PATCH_FAIL ~Unexpected Spell Trap dispel flag.~
+    END
+    WRITE_BYTE (effect_offset + i * 0x30 + 0x0d) 3
+  END
+  BUT_ONLY_IF_IT_CHANGES
+
+
+
+// True Seeing: only persistent benefits and the status icon, not cast callbacks,
+// instant detection/illusion removal or the one-off casting animation.
+COPY_EXISTING ~SPWI203.SPL~ ~override~
+  READ_LONG 0x6a i2pts_fx
+  SET i2pts_count=0
+  FOR (i2pts_e=i2pts_fx; i2pts_e+48<=SOURCE_SIZE; i2pts_e+=48) BEGIN
+    READ_SHORT i2pts_e i2pts_op
+    READ_BYTE (i2pts_e+12) i2pts_timing
+    READ_LONG (i2pts_e+14) i2pts_duration
+    PATCH_IF i2pts_timing=0 AND i2pts_duration>0 AND
+             (i2pts_op=206 OR i2pts_op=101 OR i2pts_op=193 OR i2pts_op=288 OR i2pts_op=142) BEGIN
+      READ_BYTE (i2pts_e+13) i2pts_dispel
+      WRITE_BYTE (i2pts_e+13) (i2pts_dispel BOR 1)
+      i2pts_count+=1
+    END
+  END
+  PATCH_IF i2pts_count!=6 AND i2pts_count!=7 BEGIN PATCH_FAIL ~Unexpected True Seeing persistent effects; review before patching.~ END
+BUT_ONLY_IF_IT_CHANGES

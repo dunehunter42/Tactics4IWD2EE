@@ -1,0 +1,17 @@
+// Keep the existing per-character lock algorithm, managed by WeiDU.
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/levelup_animation_lock.lua~ ~override/IEex_LevelupAnimationLock.lua~
+ACTION_IF NOT FILE_EXISTS ~override/LevelupAnimationLock.ini~ BEGIN
+  COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/components/levelup_animation_lock.ini~ ~override/LevelupAnimationLock.ini~
+END
+// State is initialized in both Sync and Async; input callbacks run in Async.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~dofile("override/IEex_LevelupAnimationLock.lua")~) < 0 BEGIN
+    SET i2ep_lock_end = BUFFER_LENGTH
+    INSERT_BYTES i2ep_lock_end (STRING_LENGTH ~
+dofile("override/IEex_LevelupAnimationLock.lua")
+~)
+    WRITE_ASCII i2ep_lock_end ~
+dofile("override/IEex_LevelupAnimationLock.lua")
+~
+  END
+BUT_ONLY_IF_IT_CHANGES

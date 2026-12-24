@@ -1,0 +1,89 @@
+// Exact native and enhanced summon-weapon attack/retreat profiles.
+
+COPY_EXISTING ~I2T51H01.BCS~ ~override~
+ SET i2tew_native=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T51H01_0_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T51H01_0_before.baf~ ON_MISMATCH SET i2tew_native=0 END
+ PATCH_IF i2tew_native=0 BEGIN
+  SET i2tew_native=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T51H01_0_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T51H01_0_after.baf~ ON_MISMATCH SET i2tew_native=0 END
+ END
+ PATCH_IF i2tew_native=1 BEGIN
+  SET i2tew_found=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T51H01_0_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T51H01_0_after.baf~ ON_MISMATCH SET i2tew_found=0 END
+  PATCH_IF i2tew_found=0 BEGIN
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T51H01_0_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T51H01_0_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native summon-weapon policy.~ END
+  END
+ END ELSE BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/51HARSH0_run_before.baf~ ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/51HARSH0_run_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 51HARSH0 run block; review latest source.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/51HARSH0_attack_before.baf~ ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/51HARSH0_attack_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 51HARSH0 attack block; review latest source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53MAJ.BCS~ ~override~
+ SET i2tew_native=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MAJ_1_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MAJ_1_before.baf~ ON_MISMATCH SET i2tew_native=0 END
+ PATCH_IF i2tew_native=0 BEGIN
+  SET i2tew_native=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MAJ_1_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MAJ_1_after.baf~ ON_MISMATCH SET i2tew_native=0 END
+ END
+ PATCH_IF i2tew_native=1 BEGIN
+  SET i2tew_found=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MAJ_0_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MAJ_0_after.baf~ ON_MISMATCH SET i2tew_found=0 END
+  PATCH_IF i2tew_found=0 BEGIN
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MAJ_0_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MAJ_0_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native summon-weapon policy.~ END
+  END
+  SET i2tew_found=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MAJ_1_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MAJ_1_after.baf~ ON_MISMATCH SET i2tew_found=0 END
+  PATCH_IF i2tew_found=0 BEGIN
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MAJ_1_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MAJ_1_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native summon-weapon policy.~ END
+  END
+ END ELSE BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/53MAJRAC_run_before.baf~ ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/53MAJRAC_run_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 53MAJRAC run block; review latest source.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/53MAJRAC_attack_before.baf~ ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/53MAJRAC_attack_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 53MAJRAC attack block; review latest source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53MIR.BCS~ ~override~
+ SET i2tew_native=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MIR_1_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MIR_1_before.baf~ ON_MISMATCH SET i2tew_native=0 END
+ PATCH_IF i2tew_native=0 BEGIN
+  SET i2tew_native=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MIR_1_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MIR_1_after.baf~ ON_MISMATCH SET i2tew_native=0 END
+ END
+ PATCH_IF i2tew_native=1 BEGIN
+  SET i2tew_found=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MIR_0_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MIR_0_after.baf~ ON_MISMATCH SET i2tew_found=0 END
+  PATCH_IF i2tew_found=0 BEGIN
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MIR_0_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MIR_0_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native summon-weapon policy.~ END
+  END
+  SET i2tew_found=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MIR_1_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MIR_1_after.baf~ ON_MISMATCH SET i2tew_found=0 END
+  PATCH_IF i2tew_found=0 BEGIN
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MIR_1_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2T53MIR_1_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native summon-weapon policy.~ END
+  END
+ END ELSE BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/53MIRABC_run_before.baf~ ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/53MIRABC_run_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 53MIRABC run block; review latest source.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/53MIRABC_attack_before.baf~ ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/53MIRABC_attack_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 53MIRABC attack block; review latest source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2TUSDHA.BCS~ ~override~
+ SET i2tew_native=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2TUSDHA_0_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2TUSDHA_0_before.baf~ ON_MISMATCH SET i2tew_native=0 END
+ PATCH_IF i2tew_native=0 BEGIN
+  SET i2tew_native=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2TUSDHA_0_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2TUSDHA_0_after.baf~ ON_MISMATCH SET i2tew_native=0 END
+ END
+ PATCH_IF i2tew_native=1 BEGIN
+  SET i2tew_found=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2TUSDHA_0_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2TUSDHA_0_after.baf~ ON_MISMATCH SET i2tew_found=0 END
+  PATCH_IF i2tew_found=0 BEGIN
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2TUSDHA_0_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/equipped_spell_weapon/I2TUSDHA_0_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native summon-weapon policy.~ END
+  END
+ END ELSE BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/USDHARSH_run_before.baf~ ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/USDHARSH_run_after.baf~ ON_MISMATCH SET i2t_usdharsh_already_updated = 1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/USDHARSH_run_after.baf~ ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/USDHARSH_run_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected USDHARSH run block; review latest source.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/USDHARSH_attack_before.baf~ ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/USDHARSH_attack_after.baf~ ON_MISMATCH SET i2t_usdharsh_already_updated = 1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/USDHARSH_attack_after.baf~ ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/USDHARSH_attack_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected USDHARSH attack block; review latest source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES

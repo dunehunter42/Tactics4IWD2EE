@@ -1,0 +1,19 @@
+// Trsosl's private combat script; potion/healing overrides stay untouched.
+COMPILE ~Tactics4IWD2EE/cre_fixes/ar6703_encounter/i2ttrmal.baf~
+COPY_EXISTING ~67TRMAL.CRE~ ~override~
+ WRITE_ASCII 0x284 ~I2TTRMAL~ #8
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR6703.ARE~ ~override~
+ READ_LONG 0x64 i2tml_actors
+ READ_SHORT 0x68 i2tml_count
+ SET i2tml_found=0
+ FOR (i2tml_i=0;i2tml_i<i2tml_count;++i2tml_i) BEGIN
+  SET i2tml_a=i2tml_actors+272*i2tml_i
+  READ_ASCII (i2tml_a+0x80) i2tml_cre (8) NULL
+  PATCH_IF ~%i2tml_cre%~ STRING_EQUAL_CASE ~67TRMAL~ BEGIN
+   WRITE_ASCII (i2tml_a+0x68) ~I2TTRMAL~ #8
+   SET i2tml_found+=1
+  END
+ END
+ PATCH_IF i2tml_found!=1 BEGIN PATCH_FAIL ~Expected one Trsosl actor in AR6703.~ END
+BUT_ONLY_IF_IT_CHANGES

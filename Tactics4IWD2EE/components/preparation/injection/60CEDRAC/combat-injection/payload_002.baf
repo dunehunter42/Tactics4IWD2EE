@@ -1,0 +1,33 @@
+
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,17,SORCERER)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
+    IncrementGlobal("US_Sorcerer_Level_2","LOCALS",-1)
+    IncrementGlobal("US_Sorcerer_Level_2","LOCALS",-1)
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    IncrementGlobal("US_Sorcerer_Level_7","LOCALS",-1)
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_DEATH_ARMOR)
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_SPIRIT_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_STONESKIN)
+    ReallyForceSpell(Myself,WIZARD_MASS_INVISIBILITY)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+    // Tactics4IWD2EE: combat buffs
+    IncrementGlobal("US_Sorcerer_Level_7","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_TROLLISH_FORTITUDE)
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
+END

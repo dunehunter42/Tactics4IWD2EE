@@ -1,0 +1,7 @@
+IF
+  False()
+  Global("I2TRW_BuffSlot","LOCALS",4)
+THEN
+  RESPONSE #100
+    NoAction()
+END

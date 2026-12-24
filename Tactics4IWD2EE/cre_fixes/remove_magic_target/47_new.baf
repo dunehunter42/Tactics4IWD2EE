@@ -1,0 +1,24 @@
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  IEex_LuaTrigger("return I2EEP_HaveSpellRES('USWI352')")
+  Or(6)
+    CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+    StateCheck(LastMarkedObject,STATE_MIRRORIMAGE)
+    StateCheck(LastMarkedObject,STATE_HASTED)
+    CheckStatGT(LastMarkedObject,49,RESISTFIRE)
+    CheckSpellState(LastMarkedObject,I2EEP_ANY_PROTECTION)
+    CheckStatGT(LastMarkedObject,0,STONESKINS)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_PANIC)
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",30)
+    SpellRES("USWI352",LastMarkedObject)  // ~Remove Magic~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

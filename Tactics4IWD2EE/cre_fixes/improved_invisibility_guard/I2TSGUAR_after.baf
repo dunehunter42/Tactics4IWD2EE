@@ -1,0 +1,23 @@
+IF
+  HPPercentLT(Myself,50)
+  !StateCheck(Myself,STATE_INVISIBLE)
+  !StateCheck(Myself,STATE_IMPROVEDINVISIBILITY)
+  LevelInClassGT(Myself,7,SORCERER)
+  !Global("US_Sorcerer_Level_4","LOCALS",0)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Improved_Invisibility","LOCALS")
+  Or(2)
+    StateCheck(Myself,STATE_NONDETECTION)
+    !IEex_LuaTrigger("return I2T_HostilePartyTrueSeeing()")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Improved_Invisibility","LOCALS",30)
+    SpellNoDec(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

@@ -1,0 +1,14 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,19,PALADIN)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    SetGlobal("US_Animate_Dead_Count","LOCALS",4)
+    SetGlobal("US_Smite_Count","LOCALS",3)
+    ReallyForceSpell(Myself,CLERIC_DRAW_UPON_HOLY_MIGHT)
+    ReallyForceSpellRES("USIW754",Myself)  
+    ReallyForceSpell(Myself,CLERIC_HOLY_POWER)
+    ReallyForceSpellRES("USPR151",Myself)
+END

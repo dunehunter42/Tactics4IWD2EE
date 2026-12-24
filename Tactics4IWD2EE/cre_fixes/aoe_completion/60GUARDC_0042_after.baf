@@ -1,0 +1,17 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  Or(2)
+  !CheckStat(Myself,0,AURACLEANSING)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  LevelInClassLT(Myself,24,SORCERER)
+  !GlobalTimerNotExpired("US_Insect_Plague","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='USMS036',target={{'any',{'class',2,9,'gt'},{'class',3,9,'gt'},{'class',4,9,'gt'},{'class',10,9,'gt'},{'class',11,9,'gt'}},{'not',{'state',32}},{'not',{'state',8}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Insect_Plague","LOCALS",140)
+    SpellNoDecRES("USMS036",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

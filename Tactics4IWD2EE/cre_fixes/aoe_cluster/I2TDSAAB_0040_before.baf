@@ -1,0 +1,17 @@
+IF
+  See(FarthestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,30,RESISTCOLD)
+  !Range(LastMarkedObject,8,LESS_THAN)
+  IEex_LuaTrigger("return I2EEP_HaveSpellRES('USWI751')")
+  LevelInClassGT(Myself,12,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SpellRES("USWI751",LastMarkedObject)  // ~Stygian Ice Storm~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

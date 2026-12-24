@@ -1,0 +1,86 @@
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+// E owns all four AR6603 copies, independently of C.
+ACTION_FOR_EACH i2xm18_cre IN ~I2X66M1~ ~I2X66M2~ ~I2X66M3~ ~I2X66M4~ BEGIN
+ COPY_EXISTING ~%i2xm18_cre%.CRE~ ~override~
+  // Pure monk18; the removed cleric1 template has no prepared cleric spells.
+  FOR (i2xm18_i=0;i2xm18_i<11;++i2xm18_i) BEGIN WRITE_BYTE (0x8b+i2xm18_i) 0 END
+  WRITE_BYTE 0x90 18
+  WRITE_BYTE 0x8a 18
+  WRITE_LONG 0x3b6 0x20
+  WRITE_SHORT 0x24 130
+  WRITE_SHORT 0x26 130
+  WRITE_BYTE 0x266 18 // STR
+  WRITE_BYTE 0x269 22 // DEX
+  WRITE_BYTE 0x26a 14 // CON
+  WRITE_BYTE 0x267 9  // INT
+  WRITE_BYTE 0x268 18 // WIS
+  WRITE_BYTE 0x26b 12 // CHA
+  WRITE_ASCII 0x27c ~00MONK18~ #8
+  WRITE_ASCII 0x284 ~I2XMCOM~ #8
+  // Monk18 class saves11; native save feats are baked once, stats/equipment are not.
+  READ_LONG 0x1c0 i2xm18_f1
+  READ_LONG 0x1c4 i2xm18_f2
+  SET i2xm18_fort=11
+  SET i2xm18_reflex=11
+  SET i2xm18_will=11
+  PATCH_IF (i2xm18_f1 BAND 0x04000000)!=0 BEGIN i2xm18_fort+=3 END
+  PATCH_IF (i2xm18_f2 BAND 8)!=0 BEGIN i2xm18_reflex+=3 END
+  PATCH_IF (i2xm18_f2 BAND 4)!=0 BEGIN i2xm18_will+=3 END
+  PATCH_IF (i2xm18_f1 BAND 0x8000)!=0 BEGIN i2xm18_will+=1 END
+  PATCH_IF (i2xm18_f1 BAND 0x80)!=0 BEGIN i2xm18_will+=1 END
+  PATCH_IF (i2xm18_f2 BAND 0x20)!=0 BEGIN i2xm18_fort+=1 i2xm18_reflex+=1 i2xm18_will+=1 END
+  WRITE_BYTE 0x52 i2xm18_fort
+  WRITE_BYTE 0x53 i2xm18_reflex
+  WRITE_BYTE 0x54 i2xm18_will
+ BUT_ONLY_IF_IT_CHANGES
+END
+
+// ARE actor bindings override CRE slots: update both, preserving positions and visibility.
+COPY_EXISTING ~AR6603.ARE~ ~override~
+ READ_LONG 0x64 i2xm18_actor
+ READ_SHORT 0x68 i2xm18_actors
+ SET i2xm18_found=0
+ FOR (i2xm18_i=0;i2xm18_i<i2xm18_actors;++i2xm18_i) BEGIN
+  SET i2xm18_a=i2xm18_actor+i2xm18_i*0x110
+  READ_ASCII (i2xm18_a+0x80) i2xm18_ref (8) NULL
+  PATCH_IF ~%i2xm18_ref%~ STRING_EQUAL_CASE ~I2X66M1~ OR ~%i2xm18_ref%~ STRING_EQUAL_CASE ~I2X66M2~ OR ~%i2xm18_ref%~ STRING_EQUAL_CASE ~I2X66M3~ OR ~%i2xm18_ref%~ STRING_EQUAL_CASE ~I2X66M4~ BEGIN
+   WRITE_ASCII (i2xm18_a+0x90) ~00MONK18~ #8
+   WRITE_ASCII (i2xm18_a+0x68) ~I2XMCOM~ #8
+   i2xm18_found+=1
+  END
+ END
+ PATCH_IF i2xm18_found!=4 BEGIN PATCH_FAIL ~Expected four AR6603 Xvimian Monk actors.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+// E: Weapon Finesse for the four new monks; order abilities require selected C.
+ACTION_FOR_EACH i2xm18_cre IN ~I2X66M1~ ~I2X66M2~ ~I2X66M3~ ~I2X66M4~ BEGIN
+ ACTION_IF FILE_EXISTS_IN_GAME ~%i2xm18_cre%.CRE~ BEGIN
+COPY_EXISTING ~%i2xm18_cre%.CRE~ ~override~
+  WRITE_LONG 0x1c8 (THIS BOR 0x80)
+  PATCH_IF (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 2 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 2) BEGIN
+  // Dread Aura's SPIN232 activation hook tests the persistent Cruel Dominion marker.
+  // Ensure both permanent order markers exist, without duplicating inherited effects.
+  READ_LONG 0x61e i2xm18_fx
+  READ_LONG 0x622 i2xm18_num
+  SET i2xm18_hit=0
+  SET i2xm18_order=0
+  FOR (i2xm18_i=0;i2xm18_i<i2xm18_num;++i2xm18_i) BEGIN
+   SET i2xm18_e=i2xm18_fx+i2xm18_i*0x108
+   READ_LONG (i2xm18_e+8) i2xm18_op
+   READ_LONG (i2xm18_e+0x18) i2xm18_p2
+   READ_ASCII (i2xm18_e+0x28) i2xm18_res (8) NULL
+   READ_ASCII (i2xm18_e+0x8c) i2xm18_source (8) NULL
+   PATCH_IF i2xm18_op=288 AND i2xm18_p2=225 AND ~%i2xm18_res%~ STRING_EQUAL_CASE ~I2TXHIT~ BEGIN i2xm18_hit+=1 END
+   PATCH_IF i2xm18_op=500 AND i2xm18_p2=6 AND ~%i2xm18_res%~ STRING_EQUAL_CASE ~MECLSNAM~ AND ~%i2xm18_source%~ STRING_EQUAL_CASE ~I2TXORD~ BEGIN i2xm18_order+=1 END
+  END
+  PATCH_IF i2xm18_hit=0 BEGIN
+   LPF IWD2_ADD_CRE_EFFECT INT_VAR opcode=288 target=1 timing=9 parameter2=225 special=1 resist_dispel=0 STR_VAR resource=~I2TXHIT~ effsource=~I2TXORD~ END
+  END
+  PATCH_IF i2xm18_order=0 BEGIN
+   LPF IWD2_ADD_CRE_EFFECT INT_VAR opcode=500 target=1 timing=9 parameter1=RESOLVE_STR_REF(~Xvimian Monk~) parameter2=6 resist_dispel=0 STR_VAR resource=~MECLSNAM~ effsource=~I2TXORD~ END
+  END
+  END
+ BUT_ONLY_IF_IT_CHANGES
+END
+END

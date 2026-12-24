@@ -1,0 +1,40 @@
+// Rebuild a weapon family from every actual level header, rather than hardcoding names.
+COPY ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/index_header.lua~ ~override/I2T_WeaponSpellItems.lua~
+ACTION_FOR_EACH i2tew_spell IN
+ ~SPIN105~ ~SPIN113~ ~SPIN205~ ~SPIN215~ ~SPPR110~ ~SPPR213~ ~SPPR420~ ~SPPR524~ ~SPPR606~ ~SPWI221~ ~SPWI322~ ~SPWI521~ ~SPWI525~ ~SPWI610~ ~SPWI618~ ~SPWI704~ ~SPWI907~ ~USIP251~ ~USIP752~
+BEGIN
+ ACTION_IF FILE_EXISTS_IN_GAME ~%i2tew_spell%.SPL~ BEGIN
+ APPEND ~I2T_WeaponSpellItems.lua~ ~weapons["%i2tew_spell%"]={}~
+ COPY_EXISTING ~%i2tew_spell%.SPL~ ~override~
+ READ_LONG 0x64 i2tew_headers
+ READ_SHORT 0x68 i2tew_count
+ READ_LONG 0x6a i2tew_effects
+ READ_SHORT 0x6e i2tew_global_first
+ READ_SHORT 0x70 i2tew_global_count
+ SET i2tew_max=i2tew_global_first+i2tew_global_count
+ FOR (i2tew_i=0;i2tew_i<i2tew_count;++i2tew_i) BEGIN
+  READ_SHORT (i2tew_headers+i2tew_i*40+0x1e) i2tew_fx_count
+  READ_SHORT (i2tew_headers+i2tew_i*40+0x20) i2tew_fx_first
+  PATCH_IF i2tew_fx_first+i2tew_fx_count>i2tew_max BEGIN i2tew_max=i2tew_fx_first+i2tew_fx_count END
+ END
+ PATCH_IF i2tew_effects+i2tew_max*48>BUFFER_LENGTH BEGIN PATCH_FAIL ~Weapon spell effect table is out of bounds.~ END
+ FOR (i2tew_i=0;i2tew_i<i2tew_max;++i2tew_i) BEGIN
+  SET i2tew_fx=i2tew_effects+i2tew_i*48
+  READ_SHORT i2tew_fx i2tew_opcode
+  TEXT_SPRINT i2tew_res ~~
+  PATCH_IF i2tew_opcode=111 BEGIN READ_ASCII (i2tew_fx+0x14) i2tew_res (8) NULL END
+  PATCH_IF i2tew_opcode=500 BEGIN
+   READ_ASCII (i2tew_fx+0x14) i2tew_callback (8) NULL
+   PATCH_IF ~%i2tew_callback%~ STRING_EQUAL_CASE ~I2EPCWEP~ BEGIN READ_ASCII (i2tew_fx+4) i2tew_res (8) NULL END
+  END
+  PATCH_IF NOT (~%i2tew_res%~ STRING_EQUAL ~~) BEGIN
+   INNER_ACTION BEGIN APPEND ~I2T_WeaponSpellItems.lua~ ~weapons["%i2tew_spell%"][string.upper("%i2tew_res%")]=true~ END
+  END
+ END
+ BUT_ONLY_IF_IT_CHANGES
+ END
+END
+APPEND ~I2T_WeaponSpellItems.lua~ ~return weapons~
+COPY ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/runtime.lua~ ~override/I2T_EquippedSpellWeapon.lua~
+INCLUDE ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/load.tpa~
+

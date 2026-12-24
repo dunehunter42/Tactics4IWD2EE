@@ -1,0 +1,20 @@
+// Tactics #4: suppress Teleport Field displacement during global Time Stop.
+// Insert inside the existing callback; no new loader, listener or polling.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+ SPRINT i2ttf_signature ~function METELEFI(effectData, creatureData)~
+ SPRINT i2ttf_guard ~
+	-- I2T Teleport Field: no displacement during Time Stop.
+	if IEex_CheckGlobalEffect(0x2) then return end~
+ SET i2ttf_start=INDEX_BUFFER(CASE_SENSITIVE ~%i2ttf_signature%~)
+ PATCH_IF i2ttf_start<0 BEGIN PATCH_FAIL ~Teleport Field callback METELEFI is missing; refusing to patch another function.~ END
+ SET i2ttf_insert=i2ttf_start+(STRING_LENGTH ~%i2ttf_signature%~)
+ SET i2ttf_existing=INDEX_BUFFER(CASE_SENSITIVE ~%i2ttf_guard%~)
+ PATCH_IF i2ttf_existing<0 BEGIN
+  INSERT_BYTES i2ttf_insert (STRING_LENGTH ~%i2ttf_guard%~)
+  WRITE_ASCIIE i2ttf_insert ~%i2ttf_guard%~
+ END ELSE BEGIN
+  PATCH_IF i2ttf_existing!=i2ttf_insert BEGIN
+   PATCH_FAIL ~Unexpected Teleport Field Time Stop guard position; preserve current loader.~
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES

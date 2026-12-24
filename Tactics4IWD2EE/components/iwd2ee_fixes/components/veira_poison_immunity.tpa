@@ -1,0 +1,23 @@
+// Opcode 101 immunity is recognised by IWD2EE's direct poison damage handler.
+ACTION_FOR_EACH i2eep_ring IN ~USCIVEIR~ ~USHFCIVE~ BEGIN
+  COPY_EXISTING ~%i2eep_ring%.ITM~ ~override~
+    READ_LONG 0x6a i2eep_effect_offset
+    READ_SHORT 0x6e i2eep_equip_index
+    READ_SHORT 0x70 i2eep_equip_count
+    SET i2eep_poison_immunity = 0
+    FOR (i2eep_i = 0; i2eep_i < i2eep_equip_count; ++i2eep_i) BEGIN
+      SET i2eep_effect = i2eep_effect_offset + (i2eep_equip_index + i2eep_i) * 0x30
+      READ_SHORT i2eep_effect i2eep_opcode
+      READ_LONG (i2eep_effect + 8) i2eep_parameter2
+      READ_BYTE (i2eep_effect + 2) i2eep_target
+      READ_BYTE (i2eep_effect + 0xc) i2eep_timing
+      PATCH_IF i2eep_opcode = 101 AND i2eep_parameter2 = 25 AND
+               i2eep_target = 1 AND i2eep_timing = 2 BEGIN
+        SET i2eep_poison_immunity = 1
+      END
+    END
+    PATCH_IF i2eep_poison_immunity = 0 BEGIN
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode=101 target=1 timing=2 parameter2=25 END
+    END
+    BUT_ONLY_IF_IT_CHANGES
+END

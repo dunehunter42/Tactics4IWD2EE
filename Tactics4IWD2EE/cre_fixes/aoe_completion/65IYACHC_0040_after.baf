@@ -1,0 +1,16 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  Global("US_Xvim_Ability","LOCALS",7)
+  Or(2)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !CheckStat(Myself,0,AURACLEANSING)
+  IEex_LuaTrigger("return IEex_MatchAOE(4,300,{pconly=true,strict=true,spell='USES009',opcode=431,target={{'not',{'general',4}},{'not',{'spellState',109}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobal("US_Xvim_Ability","LOCALS",0)
+    SpellNoDecRES("USES009",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

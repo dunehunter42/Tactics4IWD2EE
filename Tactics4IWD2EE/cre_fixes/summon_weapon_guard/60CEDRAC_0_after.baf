@@ -1,0 +1,21 @@
+IF
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  !CheckSpellState(Myself,DESTRUCTION)
+  !HasItem("BBODISA",Myself)  // ~Black Blade of Disaster~
+  LevelInClassGT(Myself,17,SORCERER)
+  !Global("US_Sorcerer_Level_9","LOCALS",0)
+  !GlobalTimerNotExpired("US_Blade_Of_Disaster","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !IEex_LuaTrigger("return I2T_EquippedWeaponFromSpell('SPWI907')")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_9","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Blade_Of_Disaster","LOCALS",240)
+    SpellNoDec(Myself,WIZARD_BLACK_BLADE_OF_DISASTER)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

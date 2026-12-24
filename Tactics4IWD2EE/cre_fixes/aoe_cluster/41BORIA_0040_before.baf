@@ -1,0 +1,16 @@
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_ICE_STORM)
+  CheckStatLT(LastMarkedObject,10,RESISTCOLD)
+  LevelInClassGT(Myself,6,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_ICE_STORM)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

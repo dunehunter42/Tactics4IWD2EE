@@ -1,0 +1,12 @@
+IF
+  !GlobalTimerNotExpired("US_Half_Dragon_Breath","LOCALS")
+  See(NearestEnemyOf(Myself),0)
+  LevelGT(Myself,29)
+  HasItem("USCWHDB3",Myself)  // <Invalid Strref -1>
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Half_Dragon_Breath","LOCALS",9)
+    EquipRanged()
+    SelectWeaponAbility(SLOT_AMMO2,0)
+    AttackOneRound(LastSeenBy(Myself))
+END

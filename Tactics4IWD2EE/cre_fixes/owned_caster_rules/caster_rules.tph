@@ -1,0 +1,119 @@
+// Owned full BAFs: normalize selected spell conditions, never match whole old blocks.
+DEFINE_PATCH_FUNCTION I2T_OWNED_CAST_RULES
+ INT_VAR chain=0 cast=0 invis=0
+ STR_VAR script=~~
+BEGIN
+ // Internal policy labels remain stable when public BCS resources are private aliases.
+ PATCH_IF invis AND (~%script%~ STRING_EQUAL_CASE ~I2T62MDA~) BEGIN SPRINT script ~62MDARFC~ END
+ PATCH_IF invis AND (~%script%~ STRING_EQUAL_CASE ~I2T62SAA~) BEGIN SPRINT script ~62SAAB2C~ END
+ SET i2tr_chain_seen=0
+ SET i2tr_ia_seen=0
+ SET i2tr_invis_seen=0
+ SET i2tr_summon_seen=0
+ COUNT_REGEXP_INSTANCES ~^[ %TAB%]+Spell(LastMarkedObject,WIZARD_CHAIN_LIGHTNING)~ i2tr_chain_total
+ PATCH_IF chain AND NOT (i2tr_chain_total=1 OR i2tr_chain_total=3) BEGIN
+  PATCH_FAIL ~%script%: unsupported Chain Lightning block count %i2tr_chain_total%.~
+ END
+ SET i2tr_pos=0
+ WHILE i2tr_pos<BUFFER_LENGTH BEGIN
+  SET i2tr_start=INDEX_BUFFER(~^IF[ %TAB%%LNL%%MNL%%WNL%]~ i2tr_pos)
+  PATCH_IF i2tr_start<0 BEGIN SET i2tr_pos=BUFFER_LENGTH END ELSE BEGIN
+   SET i2tr_end=INDEX_BUFFER(~^END~ (i2tr_start + 2))
+   PATCH_IF i2tr_end<0 BEGIN PATCH_FAIL ~%script%: unterminated BAF block.~ END
+   SET i2tr_size=i2tr_end + 3 - i2tr_start
+   READ_ASCII i2tr_start i2tr_original (i2tr_size)
+   SPRINT i2tr_new ~%i2tr_original%~
+   INNER_PATCH_SAVE i2tr_new ~%i2tr_original%~ BEGIN
+    SET i2tr_then=INDEX_BUFFER(~^THEN~)
+    PATCH_IF i2tr_then<0 BEGIN PATCH_FAIL ~%script%: missing THEN.~ END
+    READ_ASCII 0 i2tr_conditions (i2tr_then)
+    READ_ASCII i2tr_then i2tr_actions (BUFFER_LENGTH - i2tr_then)
+    SET i2tr_is_chain=INDEX_BUFFER(~^[ %TAB%]+Spell(LastMarkedObject,WIZARD_CHAIN_LIGHTNING)~ i2tr_then)>=0
+    SET i2tr_is_ia=cast AND (~%script%~ STRING_EQUAL_CASE ~62MDARFC~) AND INDEX_BUFFER(~^[ %TAB%]+SpellRES("USWI953",Myself)~ i2tr_then)>=0
+    SET i2tr_is_invis=(invis OR (cast AND (~%script%~ STRING_EQUAL_CASE ~62SAAB2C~))) AND INDEX_BUFFER(~^[ %TAB%]+Spell(Myself,WIZARD_IMPROVED_INVISIBILITY)~ i2tr_then)>=0
+    SET i2tr_is_summon=cast AND (~%script%~ STRING_EQUAL_CASE ~62SAAB2C~) AND INDEX_BUFFER(~^[ %TAB%]+Spell(LastMarkedObject,WIZARD_SUMMON_MONSTER_IX)~ i2tr_then)>=0
+    PATCH_IF i2tr_is_ia OR i2tr_is_summon BEGIN
+     PATCH_IF i2tr_is_ia BEGIN SET i2tr_ia_seen+=1 END ELSE BEGIN SET i2tr_summon_seen+=1 END
+     INNER_PATCH_SAVE i2tr_conditions ~%i2tr_conditions%~ BEGIN
+      REPLACE_TEXTUALLY ~Or(2)[ %TAB%%LNL%%MNL%%WNL%]+!CheckStat(Myself,0,AURACLEANSING)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Cast","LOCALS")~ ~CheckStat(Myself,0,AURACLEANSING)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")~
+      COUNT_REGEXP_INSTANCES ~^[ %TAB%]+CheckStat(Myself,0,AURACLEANSING)~ i2tr_no_aura
+      COUNT_REGEXP_INSTANCES ~^[ %TAB%]+!GlobalTimerNotExpired("US_Cast","LOCALS")~ i2tr_cooldown
+      COUNT_REGEXP_INSTANCES ~Or(2)[ %TAB%%LNL%%MNL%%WNL%]+CheckStat(Myself,0,AURACLEANSING)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Cast","LOCALS")~ i2tr_wrong_or
+      PATCH_IF i2tr_no_aura!=1 OR i2tr_cooldown!=1 OR i2tr_wrong_or!=0 BEGIN PATCH_FAIL ~%script%: selected slow/Alacrity block lacks its AND casting gate.~ END
+     END
+    END
+    PATCH_IF i2tr_is_invis BEGIN
+     SET i2tr_invis_seen+=1
+     PATCH_IF invis BEGIN
+      INNER_PATCH_SAVE i2tr_conditions ~%i2tr_conditions%~ BEGIN
+       COUNT_REGEXP_INSTANCES ~Or(2)[ %TAB%%LNL%%MNL%%WNL%]+StateCheck(Myself,STATE_NONDETECTION)[ %TAB%%LNL%%MNL%%WNL%]+!IEex_LuaTrigger("return I2T_HostilePartyTrueSeeing()")~ i2tr_nondetect
+       PATCH_IF i2tr_nondetect=0 BEGIN
+        COUNT_REGEXP_INSTANCES ~!IEex_LuaTrigger("return I2T_HostilePartyTrueSeeing()")~ i2tr_ts
+        PATCH_IF i2tr_ts=0 BEGIN
+         // Native Mdarfein/Saablic have no enemy True Seeing guard yet.
+         COUNT_REGEXP_INSTANCES ~!StateCheck(Myself,STATE_IMPROVEDINVISIBILITY)~ i2tr_native_invis
+         PATCH_IF i2tr_native_invis!=1 BEGIN PATCH_FAIL ~%script%: unsupported native Invisibility recast.~ END
+         INSERT_BYTES BUFFER_LENGTH (STRING_LENGTH ~  !IEex_LuaTrigger("return I2T_HostilePartyTrueSeeing()")%LNL%~)
+         WRITE_ASCIIE (BUFFER_LENGTH - STRING_LENGTH ~  !IEex_LuaTrigger("return I2T_HostilePartyTrueSeeing()")%LNL%~) ~  !IEex_LuaTrigger("return I2T_HostilePartyTrueSeeing()")%LNL%~
+        END ELSE PATCH_IF i2tr_ts!=1 BEGIN PATCH_FAIL ~%script%: unsupported True Seeing guard.~ END
+        REPLACE_TEXTUALLY EXACT_MATCH ~!IEex_LuaTrigger("return I2T_HostilePartyTrueSeeing()")~ ~Or(2)
+    StateCheck(Myself,STATE_NONDETECTION)
+    !IEex_LuaTrigger("return I2T_HostilePartyTrueSeeing()")~
+       END ELSE PATCH_IF i2tr_nondetect!=1 BEGIN PATCH_FAIL ~%script%: duplicate Nondetection guard.~ END
+      END
+     END
+     PATCH_IF cast BEGIN
+     INNER_PATCH_SAVE i2tr_conditions ~%i2tr_conditions%~ BEGIN
+      COUNT_REGEXP_INSTANCES ~Or(2)[ %TAB%%LNL%%MNL%%WNL%]+!CheckStat(Myself,0,AURACLEANSING)[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("US_Cast","LOCALS")~ i2tr_or_gate
+      PATCH_IF i2tr_or_gate=0 BEGIN
+       COUNT_REGEXP_INSTANCES ~^[ %TAB%]+!GlobalTimerNotExpired("US_Cast","LOCALS")~ i2tr_cooldown
+       COUNT_REGEXP_INSTANCES ~CheckStat(Myself,0,AURACLEANSING)~ i2tr_aura_terms
+       PATCH_IF i2tr_cooldown!=1 OR i2tr_aura_terms!=0 BEGIN PATCH_FAIL ~%script%: unsupported Improved Invisibility casting gate.~ END
+       REPLACE_TEXTUALLY EXACT_MATCH ~!GlobalTimerNotExpired("US_Cast","LOCALS")~ ~Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")~
+      END ELSE PATCH_IF i2tr_or_gate!=1 BEGIN PATCH_FAIL ~%script%: duplicate Improved Invisibility casting gate.~ END
+     END
+     END
+    END
+    PATCH_IF chain AND i2tr_is_chain BEGIN
+     SET i2tr_chain_seen+=1
+     INNER_PATCH_SAVE i2tr_conditions ~%i2tr_conditions%~ BEGIN
+      COUNT_REGEXP_INSTANCES ~See([A-Za-z]+EnemyOf(Myself),0)~ i2tr_selectors
+      PATCH_IF i2tr_selectors!=1 BEGIN PATCH_FAIL ~%script%: Chain Lightning must have one enemy See selector.~ END
+      SPRINT i2tr_selector ~NearestEnemyOf~
+      PATCH_IF i2tr_chain_total=3 AND i2tr_chain_seen=2 BEGIN SPRINT i2tr_selector ~SecondNearestEnemyOf~ END
+      PATCH_IF i2tr_chain_total=3 AND i2tr_chain_seen=3 BEGIN SPRINT i2tr_selector ~ThirdNearestEnemyOf~ END
+      REPLACE_TEXTUALLY ~See([A-Za-z]+EnemyOf(Myself),0)~ ~See(%i2tr_selector%(Myself),0)~
+     END
+    END
+    SPRINT i2tr_combined ~%i2tr_conditions%%i2tr_actions%~
+    PATCH_IF chain AND i2tr_is_chain AND i2tr_chain_total=1 BEGIN
+     SPRINT i2tr_second ~%i2tr_combined%~
+     INNER_PATCH_SAVE i2tr_second ~%i2tr_second%~ BEGIN REPLACE_TEXTUALLY EXACT_MATCH ~See(NearestEnemyOf(Myself),0)~ ~See(SecondNearestEnemyOf(Myself),0)~ END
+     SPRINT i2tr_third ~%i2tr_combined%~
+     INNER_PATCH_SAVE i2tr_third ~%i2tr_third%~ BEGIN REPLACE_TEXTUALLY EXACT_MATCH ~See(NearestEnemyOf(Myself),0)~ ~See(ThirdNearestEnemyOf(Myself),0)~ END
+     SPRINT i2tr_combined ~%i2tr_combined%
+
+%i2tr_second%
+
+%i2tr_third%~
+    END
+    DELETE_BYTES 0 BUFFER_LENGTH
+    INSERT_BYTES 0 (STRING_LENGTH ~%i2tr_combined%~)
+    WRITE_ASCIIE 0 ~%i2tr_combined%~
+   END
+   DELETE_BYTES i2tr_start i2tr_size
+   INSERT_BYTES i2tr_start (STRING_LENGTH ~%i2tr_new%~)
+   WRITE_ASCIIE i2tr_start ~%i2tr_new%~
+   SET i2tr_pos=i2tr_start + (STRING_LENGTH ~%i2tr_new%~)
+  END
+ END
+ PATCH_IF cast BEGIN
+  PATCH_IF ~%script%~ STRING_EQUAL_CASE ~62MDARFC~ AND i2tr_ia_seen>1 BEGIN PATCH_FAIL ~62MDARFC: expected one Improved Alacrity block, found %i2tr_ia_seen%.~ END
+  PATCH_IF ~%script%~ STRING_EQUAL_CASE ~62SAAB2C~ AND (i2tr_invis_seen>1 OR i2tr_summon_seen>1) BEGIN PATCH_FAIL ~62SAAB2C: expected one Invisibility and one out-of-sight summon block.~ END
+ END
+ PATCH_IF invis AND i2tr_invis_seen!=1 AND NOT ((~%script%~ STRING_EQUAL_CASE ~62SAAB2C~) AND i2tr_invis_seen=0) BEGIN PATCH_FAIL ~%script%: expected one Improved Invisibility recast.~ END
+ PATCH_PRINT ~%script% rules: Chain Lightning=%i2tr_chain_seen%, Alacrity=%i2tr_ia_seen%, Invisibility=%i2tr_invis_seen%, slow summon=%i2tr_summon_seen%.~
+END

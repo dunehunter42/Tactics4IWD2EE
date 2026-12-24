@@ -1,0 +1,68 @@
+// Replace three central TEAM_4 thralls and remove the fourth; other actors are unchanged.
+COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/i2pebgol.baf~
+        ~Tactics4IWD2EE/cre_fixes/scripts/i2peghid.baf~
+COPY_EXISTING ~AR5302.ARE~ ~override~
+  READ_LONG 0x64 i2peg_actors
+  READ_SHORT 0x68 i2peg_count
+  SET i2peg_matches=0
+  SET i2peg_remove=0
+  FOR (i2peg_i=0; i2peg_i<i2peg_count; ++i2peg_i) BEGIN
+    SET i2peg_actor=i2peg_actors+i2peg_i*0x110
+    READ_ASCII i2peg_actor i2peg_name (32) NULL
+    PATCH_IF ~%i2peg_name%~ STRING_EQUAL_CASE ~Du_Fighter_Thrall1~ OR
+             ~%i2peg_name%~ STRING_EQUAL_CASE ~Du_Fighter_Thrall2~ OR
+             ~%i2peg_name%~ STRING_EQUAL_CASE ~Du_Fighter_Thrall3~ OR
+             ~%i2peg_name%~ STRING_EQUAL_CASE ~Du_Fighter_Thrall4~ BEGIN
+      READ_ASCII (i2peg_actor+0x80) i2peg_cre (8) NULL
+      READ_ASCII (i2peg_actor+0x68) i2peg_combat (8) NULL
+      READ_ASCII (i2peg_actor+0x90) i2peg_special (8) NULL
+      PATCH_IF NOT (~%i2peg_cre%~ STRING_EQUAL_CASE ~53DUFITH~ AND
+                    ~%i2peg_combat%~ STRING_EQUAL_CASE ~00AATGN~ AND
+                    ~%i2peg_special%~ STRING_EQUAL_CASE ~00T04ET~) BEGIN
+        PATCH_FAIL ~AR5302 central thrall creature/script slot conflict.~
+      END
+      WRITE_ASCII (i2peg_actor+0x80) ~53MGOLEM~ #8
+      WRITE_ASCII (i2peg_actor+0x60) ~I2PEGHID~ #8
+      WRITE_ASCII (i2peg_actor+0x68) ~I2PEBGOL~ #8
+      WRITE_ASCII (i2peg_actor+0x70) ~00T04M~ #8
+      PATCH_IF ~%i2peg_name%~ STRING_EQUAL_CASE ~Du_Fighter_Thrall1~ BEGIN
+        SET i2peg_x=2000 SET i2peg_y=1400 SET i2peg_facing=8 // North, away from the brain.
+      END ELSE PATCH_IF ~%i2peg_name%~ STRING_EQUAL_CASE ~Du_Fighter_Thrall2~ BEGIN
+        SET i2peg_x=1925 SET i2peg_y=1530 SET i2peg_facing=2 // Southwest.
+      END ELSE PATCH_IF ~%i2peg_name%~ STRING_EQUAL_CASE ~Du_Fighter_Thrall3~ BEGIN
+        SET i2peg_x=2075 SET i2peg_y=1530 SET i2peg_facing=14 // Southeast.
+      END ELSE BEGIN
+        SET i2peg_remove=i2peg_actor
+        SET i2peg_x=1907 SET i2peg_y=1474 SET i2peg_facing=0
+      END
+      WRITE_SHORT (i2peg_actor+0x20) i2peg_x
+      WRITE_SHORT (i2peg_actor+0x22) i2peg_y
+      WRITE_SHORT (i2peg_actor+0x24) i2peg_x
+      WRITE_SHORT (i2peg_actor+0x26) i2peg_y
+      WRITE_SHORT (i2peg_actor+0x34) i2peg_facing // Initial facing only; combat remains free to turn.
+      SET i2peg_matches+=1
+    END
+  END
+  PATCH_IF i2peg_matches != 4 BEGIN
+    PATCH_FAIL ~Expected exactly four AR5302 central dwarf fighter thralls.~
+  END
+  PATCH_IF i2peg_remove=0 BEGIN PATCH_FAIL ~AR5302 fourth central guard not found.~ END
+  // Relocate section pointers and embedded creature pointers before removing the record.
+  FOR (i2peg_i=0; i2peg_i<i2peg_count; ++i2peg_i) BEGIN
+    SET i2peg_actor=i2peg_actors+i2peg_i*0x110
+    READ_LONG (i2peg_actor+0x88) i2peg_embedded
+    PATCH_IF i2peg_embedded>i2peg_remove BEGIN
+      WRITE_LONG (i2peg_actor+0x88) (i2peg_embedded - 0x110)
+    END
+  END
+  PATCH_FOR_EACH i2peg_ptr IN 0x64 0x6c 0x70 0x78 0x80 0x88 0x8c 0x94 0x98 0xb0 0xb8 0xc0 0xc8 0xcc 0xd0 0xd4 0xdc BEGIN
+    READ_LONG i2peg_ptr i2peg_offset
+    PATCH_IF i2peg_offset>i2peg_remove BEGIN
+      WRITE_LONG i2peg_ptr (i2peg_offset - 0x110)
+    END
+  END
+  READ_SHORT 0xa0 i2peg_flags_offset
+  PATCH_IF i2peg_flags_offset>i2peg_remove BEGIN WRITE_SHORT 0xa0 (i2peg_flags_offset - 0x110) END
+  DELETE_BYTES i2peg_remove 0x110
+  WRITE_SHORT 0x68 (i2peg_count - 1)
+BUT_ONLY_IF_IT_CHANGES

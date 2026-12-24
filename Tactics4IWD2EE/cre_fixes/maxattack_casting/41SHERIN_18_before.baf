@@ -1,0 +1,19 @@
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_FINGER_OF_DEATH)
+  LevelInClassGT(Myself,12,MAGE)
+  General(LastMarkedObject,HUMANOID)
+  LevelGT(LastMarkedObject,16)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  IEex_LuaTrigger("return I2T_FortitudeLowestForSpell('SPWI702')")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_FINGER_OF_DEATH)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

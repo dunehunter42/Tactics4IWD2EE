@@ -1,0 +1,9 @@
+// Register the independent undead Saablic script without changing its combat actions.
+// Called after #2 compiles the script and after #0 rebuilds the global plan table.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TDSAAB.BCS~ AND FILE_EXISTS_IN_GAME ~I2T_GlobalPlans.lua~ BEGIN
+ COPY_EXISTING ~I2TDSAAB.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/undead_saablic/prebuff_prefix.baf~ ~Tactics4IWD2EE/cre_fixes/undead_saablic/prebuff_prefix.baf~
+    ON_MISMATCH PATCH_FAIL ~I2TDSAAB: prebuff changed; update its area registration before installing.~ END
+ BUT_ONLY_IF_IT_CHANGES
+ APPEND ~I2T_GlobalPlans.lua~ ~I2TAG_Plans["I2TDSAAB"]={{["conditions"]={{["op"]="timer",["name"]="I2TPA_PreBuff"}},["timer"]="I2TPA_PreBuff",["seconds"]=2400,["actions"]={{["op"]="spell",["res"]="SPWI102"},{["op"]="spell",["res"]="SPWI114"},{["op"]="spell",["res"]="SPWI310"},{["op"]="spell",["res"]="SPWI804"}},["hint"]=0,["defer_hidden"]=false,["_order"]=0}}~ UNLESS ~I2TAG_Plans\["I2TDSAAB"\]~
+END

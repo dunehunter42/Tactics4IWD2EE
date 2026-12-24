@@ -1,0 +1,84 @@
+// NPC-only chapter protection. Native item effects: opcode 0/type 2 (deflection),
+// opcode 238/type 0 (all saves), while equipped. No base CRE saves are changed.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+COPY ~Tactics4IWD2EE/cre_fixes/martial_chapter_gear~ ~override~
+
+DEFINE_PATCH_FUNCTION I2TMC_EQUIP
+  INT_VAR chapter=1
+BEGIN
+  READ_LONG 0x612 i2tm_slots
+  READ_LONG 0x616 i2tm_items
+  READ_LONG 0x61a i2tm_count
+  SET i2tm_found=0
+  FOR (i2tm_i=0;i2tm_i<i2tm_count;++i2tm_i) BEGIN
+    READ_ASCII (i2tm_items+i2tm_i*0x14) i2tm_ref (8) NULL
+    PATCH_IF ~%i2tm_ref%~ STRING_MATCHES_REGEXP ~^I2TMC[1-6][NH]$~ = 0 BEGIN
+      PATCH_IF NOT (~%i2tm_ref%~ STRING_EQUAL_CASE ~I2TMC%chapter%N~ OR
+                    ~%i2tm_ref%~ STRING_EQUAL_CASE ~I2TMC%chapter%H~) BEGIN
+        PATCH_FAIL ~Existing chapter protection does not match the audited encounter.~
+      END
+      i2tm_found += 1
+    END
+  END
+  PATCH_IF i2tm_found>1 BEGIN PATCH_FAIL ~Duplicate chapter protection item.~ END
+  PATCH_IF i2tm_found=0 BEGIN
+    SET i2tm_selected = 0 - 1
+    PATCH_FOR_EACH i2tm_try IN 7 4 5 6 3 21 8 BEGIN
+      READ_SHORT (i2tm_slots+2*i2tm_try) i2tm_index
+      PATCH_IF i2tm_selected<0 AND i2tm_index=0xffff BEGIN SET i2tm_selected=i2tm_try END
+    END
+    PATCH_IF i2tm_selected<0 BEGIN
+      PATCH_FAIL ~No free equipment slot for chapter protection; existing gear has not been moved.~
+    END
+    PATCH_IF i2tm_selected=7 BEGIN SPRINT i2tm_slot ~belt~ END
+    PATCH_IF i2tm_selected=4 BEGIN SPRINT i2tm_slot ~lring~ END
+    PATCH_IF i2tm_selected=5 BEGIN SPRINT i2tm_slot ~rring~ END
+    PATCH_IF i2tm_selected=6 BEGIN SPRINT i2tm_slot ~amulet~ END
+    PATCH_IF i2tm_selected=3 BEGIN SPRINT i2tm_slot ~gloves~ END
+    PATCH_IF i2tm_selected=21 BEGIN SPRINT i2tm_slot ~cloak~ END
+    PATCH_IF i2tm_selected=8 BEGIN SPRINT i2tm_slot ~boots~ END
+    LPF IWD2_ADD_CRE_ITEM INT_VAR equip=1
+      STR_VAR item=EVAL ~I2TMC%chapter%N~ slot=EVAL ~%i2tm_slot%~
+              flags=~identified undroppable unstealable~ END
+  END
+END
+
+// Chapter 1: Normal +0; Heart of Fury +5.
+APPEND ~RT_FURY.2DA~ ~I2TMC1N I2TMC1H~ UNLESS ~I2TMC1N~
+APPEND ~RT_NORM.2DA~ ~I2TMC1H I2TMC1N~ UNLESS ~I2TMC1H~
+COPY_EXISTING ~20ORCCHF.CRE~ ~override~ ~20KRIS.CRE~ ~override~ ~31BUGGUT.CRE~ ~override~
+  LPF I2TMC_EQUIP INT_VAR chapter=1 END
+BUT_ONLY_IF_IT_CHANGES
+
+// Chapter 2: Normal +1; Heart of Fury +6.
+APPEND ~RT_FURY.2DA~ ~I2TMC2N I2TMC2H~ UNLESS ~I2TMC2N~
+APPEND ~RT_NORM.2DA~ ~I2TMC2H I2TMC2N~ UNLESS ~I2TMC2H~
+COPY_EXISTING ~40ILIUM.CRE~ ~override~
+  LPF I2TMC_EQUIP INT_VAR chapter=2 END
+BUT_ONLY_IF_IT_CHANGES
+
+// Chapter 3: Normal +2; Heart of Fury +7.
+APPEND ~RT_FURY.2DA~ ~I2TMC3N I2TMC3H~ UNLESS ~I2TMC3N~
+APPEND ~RT_NORM.2DA~ ~I2TMC3H I2TMC3N~ UNLESS ~I2TMC3H~
+
+// Chapter 4: Normal +3; Heart of Fury +8.
+APPEND ~RT_FURY.2DA~ ~I2TMC4N I2TMC4H~ UNLESS ~I2TMC4N~
+APPEND ~RT_NORM.2DA~ ~I2TMC4H I2TMC4N~ UNLESS ~I2TMC4H~
+COPY_EXISTING ~53DROAS.CRE~ ~override~
+  LPF I2TMC_EQUIP INT_VAR chapter=4 END
+BUT_ONLY_IF_IT_CHANGES
+
+// Chapter 5: Normal +4; Heart of Fury +9.
+APPEND ~RT_FURY.2DA~ ~I2TMC5N I2TMC5H~ UNLESS ~I2TMC5N~
+APPEND ~RT_NORM.2DA~ ~I2TMC5H I2TMC5N~ UNLESS ~I2TMC5H~
+COPY_EXISTING ~60KAERVA.CRE~ ~override~ ~60JAIGER.CRE~ ~override~ ~60KHREE.CRE~ ~override~ ~60KAIRN.CRE~ ~override~ ~60ASHRA.CRE~ ~override~ ~61LOTHAR.CRE~ ~override~ ~60NEOORG.CRE~ ~override~ ~62PUUK.CRE~ ~override~ ~62GORG.CRE~ ~override~ ~62WANMOK.CRE~ ~override~
+  LPF I2TMC_EQUIP INT_VAR chapter=5 END
+BUT_ONLY_IF_IT_CHANGES
+
+// Chapter 6: Normal +5; Heart of Fury +10.
+APPEND ~RT_FURY.2DA~ ~I2TMC6N I2TMC6H~ UNLESS ~I2TMC6N~
+APPEND ~RT_NORM.2DA~ ~I2TMC6H I2TMC6N~ UNLESS ~I2TMC6H~
+COPY_EXISTING ~67PUSJU.CRE~ ~override~ ~67HARC.CRE~ ~override~ ~66MORVYN.CRE~ ~override~ ~66ELTOB.CRE~ ~override~ ~63PHAEN.CRE~ ~override~ ~63TILZEN.CRE~ ~override~ ~66PUDU.CRE~ ~override~ ~66DSHERI.CRE~ ~override~
+  LPF I2TMC_EQUIP INT_VAR chapter=6 END
+BUT_ONLY_IF_IT_CHANGES
+

@@ -1,0 +1,49 @@
+// Tactics #2: only the seven audited Xvimian Monk creature templates.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+COPY ~Tactics4IWD2EE/cre_fixes/xvimian_order/abilities.lua~ ~override/I2T_XvimianOrder.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_XvimianOrder.lua")~
+  UNLESS ~dofile("override/I2T_XvimianOrder.lua")~
+COPY ~Tactics4IWD2EE/cre_fixes/xvimian_order/I2TXORD.SPL~ ~override/I2TXORD.SPL~
+ SAY NAME1 ~Xvimian Monk~
+ SAY NAME2 ~Xvimian Monk~
+ SAY UNIDENTIFIED_DESC ~Xvimian Monk
+
+Dread Aura: From monk level 2, activating Stunning Attack frightens hostile creatures within a 20-foot radius for one round (7 seconds), unless they succeed on a Will save (DC 10 + half monk level, rounded down + Wisdom modifier). Triggers at most once every 7 seconds. Normal fear immunities apply.
+
+Cruel Dominion: From monk level 6, successful melee hits against frightened or stunned creatures deal 2 additional crushing damage. This increases by 1 every four monk levels thereafter: +2 at level 6, +3 at level 10, +4 at level 14. No extra saving throw.~
+COPY ~Tactics4IWD2EE/cre_fixes/xvimian_order/I2TXAUR.SPL~ ~override/I2TXAUR.SPL~
+ SAY NAME1 ~Dread Aura~
+ SAY NAME2 ~Dread Aura~
+COPY ~Tactics4IWD2EE/cre_fixes/xvimian_order/I2TXHIT.SPL~ ~override/I2TXHIT.SPL~
+ SAY NAME1 ~Cruel Dominion~
+ SAY NAME2 ~Cruel Dominion~
+COPY_EXISTING ~SPIN232.SPL~ ~override~
+ READ_LONG 0x6a i2tx_fx
+ SET i2tx_found=0
+ FOR (i2tx_i=i2tx_fx; i2tx_i+48<=SOURCE_SIZE; i2tx_i+=48) BEGIN
+  READ_SHORT i2tx_i i2tx_op
+  READ_ASCII (i2tx_i+20) i2tx_res (8) NULL
+  PATCH_IF i2tx_op=500 AND ~%i2tx_res%~ STRING_EQUAL_CASE ~I2TXAUR~ BEGIN SET i2tx_found=1 END
+ END
+ PATCH_IF i2tx_found=0 BEGIN
+  LPF ADD_SPELL_EFFECT INT_VAR opcode=500 target=1 timing=1 resist_dispel=2 STR_VAR resource=~I2TXAUR~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~65MNK.CRE~ ~override~ ~65MNK1.CRE~ ~override~
+ ~66MNK.CRE~ ~override~ ~66MNK1.CRE~ ~override~ ~66MNK2.CRE~ ~override~
+ ~66MNK3.CRE~ ~override~ ~66MNK4.CRE~ ~override~
+ READ_LONG 0x61e i2tx_fx
+ READ_LONG 0x622 i2tx_count
+ SET i2tx_found=0
+ FOR (i2tx_i=0; i2tx_i<i2tx_count; ++i2tx_i) BEGIN
+  READ_LONG (i2tx_fx+i2tx_i*0x108+8) i2tx_op
+  READ_ASCII (i2tx_fx+i2tx_i*0x108+0x28) i2tx_res (8) NULL
+  PATCH_IF i2tx_op=288 AND ~%i2tx_res%~ STRING_EQUAL_CASE ~I2TXHIT~ BEGIN SET i2tx_found=1 END
+ END
+ PATCH_IF i2tx_found=0 BEGIN
+  LPF IWD2_ADD_CRE_EFFECT INT_VAR opcode=288 target=1 timing=9 parameter2=225 special=1 resist_dispel=0
+   STR_VAR resource=~I2TXHIT~ effsource=~I2TXORD~ END
+  LPF IWD2_ADD_CRE_EFFECT INT_VAR opcode=500 target=1 timing=9 parameter1=RESOLVE_STR_REF(~Xvimian Monk~) parameter2=6 resist_dispel=0
+   STR_VAR resource=~MECLSNAM~ effsource=~I2TXORD~ END
+ END
+BUT_ONLY_IF_IT_CHANGES

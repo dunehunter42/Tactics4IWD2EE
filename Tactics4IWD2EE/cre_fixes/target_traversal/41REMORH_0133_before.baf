@@ -1,0 +1,13 @@
+IF
+  IsHeartOfFuryModeOn()
+  GlobalTimerExpired("BreathTimer","LOCALS")
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,5,GREATER_THAN)
+THEN
+  RESPONSE #100
+    FaceObject(LastMarkedObject)
+    PlaySequence(Myself,ATTACK)
+    SmallWait(10)
+    ReallyForceSpell(LastMarkedObject,CLERIC_SOLS_SEARING_ORB)
+    SetGlobalTimer("BreathTimer","LOCALS",5)
+END

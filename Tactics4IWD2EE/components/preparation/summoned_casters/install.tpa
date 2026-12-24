@@ -1,0 +1,3 @@
+// Preparation owns the automatic spells; encounter factories retain the non-spell initialization.
+INCLUDE ~Tactics4IWD2EE/components/preparation/summoned_casters/i2tskxvm.tpa~
+INCLUDE ~Tactics4IWD2EE/components/preparation/summoned_casters/i2tsguar.tpa~

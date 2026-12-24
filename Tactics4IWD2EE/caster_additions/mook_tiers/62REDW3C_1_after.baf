@@ -1,0 +1,18 @@
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T62RED')")
+  
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,29,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+  LevelInClassGT(Myself,14,MAGE)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    SetGlobalTimer("US_Mantle","LOCALS",35)
+    ReallyForceSpellRES("SPWI212",Myself)
+    ReallyForceSpellRES("SPWI317",Myself)
+    ReallyForceSpellRES("SPWI323",Myself)
+    ReallyForceSpellRES("SPWI405",Myself)
+    ReallyForceSpellRES("SPWI305",Myself)
+    ReallyForceSpellRES("SPWI406",Myself)
+END

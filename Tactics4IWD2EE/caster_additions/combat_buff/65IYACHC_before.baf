@@ -1,0 +1,64 @@
+IF
+    !GlobalTimerNotExpired("I2TPA_Tyrantfog","LOCALS")
+    Or(2)
+        !IEex_LuaTrigger("return I2TAG_InScope()")
+        Global("I2TAG_Init","MYAREA",2)
+THEN
+    RESPONSE #100
+        SetGlobalTimer("I2TPA_Tyrantfog","LOCALS",7200)
+        ReallyForceSpellRES("I2TTYRFG",Myself) // Tyrantfog: divine rank to AB, Generic AC and all saves; 24 hours, undispellable.
+        Continue()
+END
+
+
+
+IF
+  !TimerActive(21)
+  HPPercentGT(Myself,10)
+THEN
+  RESPONSE #80
+    FloatMessage(Myself,33959)  // ~"I'll eat your soul!"~
+    StartRandomTimer(21,5,10)
+    Continue()
+  RESPONSE #80
+    FloatMessage(Myself,33960)  // ~"Embrace my darkness so you may relish in my minions nipping at your tender flesh!"~
+    StartRandomTimer(21,5,10)
+    Continue()
+  RESPONSE #80
+    FloatMessage(Myself,33961)  // ~"Each cut I dig into you feeds my skin!"~
+    StartRandomTimer(21,5,10)
+    Continue()
+  RESPONSE #60
+    StartRandomTimer(21,5,10)
+    Continue()
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpellRES("I2TXBF01",Myself)  // Undispellable Mass Haste
+    ReallyForceSpellRES("I2TXBF03",Myself)  // Undispellable True Seeing
+    ReallyForceSpellRES("I2TXBF04",Myself)  // Undispellable Draw Upon Holy Might
+    ReallyForceSpellRES("I2TXBF05",Myself)  // Undispellable Divine Shell
+    ReallyForceSpellRES("I2TXBF06",Myself)  // Undispellable Unholy Aura  // ~Unholy Aura~
+    ReallyForceSpellRES("I2TXBF07",Myself)  // Undispellable Aegis
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpellRES("I2TXBF02",Myself)  // Undispellable Improved Haste  // ~Improved Haste~
+    ReallyForceSpellRES("I2TXBF03",Myself)  // Undispellable True Seeing
+    ReallyForceSpellRES("I2TXBF04",Myself)  // Undispellable Draw Upon Holy Might
+    ReallyForceSpellRES("I2TXBF05",Myself)  // Undispellable Divine Shell
+    ReallyForceSpellRES("I2TXBF06",Myself)  // Undispellable Unholy Aura  // ~Unholy Aura~
+    ReallyForceSpellRES("I2TXBF07",Myself)  // Undispellable Aegis
+END

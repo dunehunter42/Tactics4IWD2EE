@@ -1,0 +1,12 @@
+IF
+  GlobalTimerExpired("BreathTimer","LOCALS")
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,5,GREATER_THAN)
+THEN
+  RESPONSE #100
+    FaceObject(LastMarkedObject)
+    PlaySequence(Myself,ATTACK)
+    SmallWait(10)
+    ReallyForceSpellRES("USMS030",LastMarkedObject)  // ~Sol's Searing Orb~
+    SetGlobalTimer("BreathTimer","LOCALS",5)
+END

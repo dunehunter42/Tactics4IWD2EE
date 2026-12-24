@@ -1,0 +1,39 @@
+// Tactics #2: restricted to undead Beastlord and undead Saablic Tan.
+COMPILE ~Tactics4IWD2EE/cre_fixes/undead_approach/i2tmvsee.baf~
+COPY_EXISTING ~66DHARSH.CRE~ ~override~ ~66DSAABL.CRE~ ~override~
+ READ_ASCII 0x294 i2tm_existing (8) NULL
+ PATCH_IF NOT (~%i2tm_existing%~ STRING_EQUAL_CASE ~~ OR
+               ~%i2tm_existing%~ STRING_EQUAL_CASE ~NONE~ OR
+               ~%i2tm_existing%~ STRING_EQUAL_CASE ~00AMVFPE~ OR
+               ~%i2tm_existing%~ STRING_EQUAL_CASE ~I2TMVSEE~) BEGIN
+  PATCH_FAIL ~Undead approach: unexpected existing movement script.~
+ END
+ WRITE_ASCII 0x294 ~I2TMVSEE~ #8
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~AR6503.ARE~ ~override~
+ READ_LONG 0x64 i2tm_base
+ READ_SHORT 0x68 i2tm_count
+ SET i2tm_harsh=0
+ SET i2tm_saab=0
+ FOR (i2tm_i=0;i2tm_i<i2tm_count;++i2tm_i) BEGIN
+  SET i2tm_actor=i2tm_base+i2tm_i*0x110
+  READ_ASCII (i2tm_actor+0x80) i2tm_cre (8) NULL
+  PATCH_IF (~%i2tm_cre%~ STRING_EQUAL_CASE ~66DHARSH~) OR
+           (~%i2tm_cre%~ STRING_EQUAL_CASE ~66DSAABL~) BEGIN
+   PATCH_IF ~%i2tm_cre%~ STRING_EQUAL_CASE ~66DHARSH~ BEGIN i2tm_harsh+=1 END
+   ELSE BEGIN i2tm_saab+=1 END
+   READ_ASCII (i2tm_actor+0x70) i2tm_existing (8) NULL
+   PATCH_IF NOT (~%i2tm_existing%~ STRING_EQUAL_CASE ~~ OR
+                 ~%i2tm_existing%~ STRING_EQUAL_CASE ~NONE~ OR
+                 ~%i2tm_existing%~ STRING_EQUAL_CASE ~00AMVFPE~ OR
+                 ~%i2tm_existing%~ STRING_EQUAL_CASE ~I2TMVSEE~) BEGIN
+    PATCH_FAIL ~AR6503: unexpected undead movement override.~
+   END
+   WRITE_ASCII (i2tm_actor+0x70) ~I2TMVSEE~ #8
+  END
+ END
+ PATCH_IF i2tm_harsh!=1 OR i2tm_saab!=1 BEGIN
+  PATCH_FAIL ~AR6503: expected one undead Beastlord and one undead Saablic Tan.~
+ END
+BUT_ONLY_IF_IT_CHANGES

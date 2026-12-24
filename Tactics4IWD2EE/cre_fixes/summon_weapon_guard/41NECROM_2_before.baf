@@ -1,0 +1,17 @@
+IF
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  HaveSpell(WIZARD_LICH_TOUCH)
+  !HasItem("DOBONE",Myself)  // ~Dart of Bone~
+  !HasItem("LTOUCH",Myself)  // ~Lich Touch~
+  LevelInClassGT(Myself,10,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(Myself,WIZARD_LICH_TOUCH)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

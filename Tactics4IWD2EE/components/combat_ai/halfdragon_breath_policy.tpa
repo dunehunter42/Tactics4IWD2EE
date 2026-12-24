@@ -1,0 +1,80 @@
+COPY_EXISTING ~I2THDRBK.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRBK_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRBK_0_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRBK_0_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRBK_0_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRBK_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRBK_1_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRBK_1_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRBK_1_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRBK_2_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRBK_2_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRBK_2_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRBK_2_after.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T00HAD.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRRD_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRRD_0_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRRD_0_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRRD_0_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRRD_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRRD_1_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRRD_1_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRRD_1_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRRD_2_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRRD_2_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRRD_2_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/00HADRRD_2_after.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T41SHE.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_0_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_0_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_0_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_1_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_1_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_1_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_2_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_2_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_2_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_2_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_3_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_3_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_3_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_3_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_4_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_4_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_4_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_4_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_5_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_5_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_5_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/41SHERIN_5_after.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T63DRA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/63DRACEC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/63DRACEC_0_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/63DRACEC_0_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/63DRACEC_0_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/63DRACEC_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/63DRACEC_1_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/63DRACEC_1_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/63DRACEC_1_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/63DRACEC_2_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/63DRACEC_2_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/63DRACEC_2_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/63DRACEC_2_after.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+// Optional encounter-owned resource; never create its encounter here.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TPSERA.BCS~ BEGIN
+COPY_EXISTING ~I2TPSERA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/I2TPSERA_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/I2TPSERA_0_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/I2TPSERA_0_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/I2TPSERA_0_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/I2TPSERA_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/I2TPSERA_1_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/I2TPSERA_1_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/I2TPSERA_1_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/I2TPSERA_2_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/I2TPSERA_2_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/I2TPSERA_2_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/I2TPSERA_2_after.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+END
+COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USHDRBLU_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USHDRBLU_0_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USHDRBLU_0_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USHDRBLU_0_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USHDRBLU_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USHDRBLU_1_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USHDRBLU_1_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USHDRBLU_1_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USHDRBLU_2_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USHDRBLU_2_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USHDRBLU_2_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USHDRBLU_2_after.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2TUSNAL.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USNALAK_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USNALAK_0_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USNALAK_0_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USNALAK_0_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USNALAK_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USNALAK_1_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USNALAK_1_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USNALAK_1_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USNALAK_2_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USNALAK_2_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USNALAK_2_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USNALAK_2_after.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2TUSVYX.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USVYXEIN_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USVYXEIN_0_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USVYXEIN_0_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USVYXEIN_0_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USVYXEIN_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USVYXEIN_1_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USVYXEIN_1_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USVYXEIN_1_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USVYXEIN_2_before.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USVYXEIN_2_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USVYXEIN_2_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USVYXEIN_2_after.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+
+// Native Vyxein keeps nearest targeting until B is selected; cooldown remains 9.
+COPY_EXISTING ~I2TUSVYX.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/halfdragon_breath/USVYXEIN_0_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USVYXEIN_0_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/halfdragon_breath/USVYXEIN_1_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USVYXEIN_1_after.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/halfdragon_breath/USVYXEIN_2_previous.baf~ ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/USVYXEIN_2_after.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES

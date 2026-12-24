@@ -1,0 +1,100 @@
+// Experimental native petrification entry through opcode 500.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~function I2EPSTON(~) < 0 BEGIN
+    SPRINT stone_state_code ~
+-- One-shot native opcode 134 ApplyEffect entry for this IWD2 executable.
+-- The entry queues stone-death processing; it does not mutate the effect list here.
+-- Native death includes a delayed death effect: in-game behaviour needs testing.
+function I2EPSTON(effectData, creatureData)
+    if not (IEex_ReadDword(effectData + 0x110) == 0) then
+        return
+    end
+    IEex_Call(0x4BAFE0, {creatureData}, effectData, 0)
+end
+
+-- Native death removes opcode 109. Maintain its derived hold flags while stoned.
+-- Derived flags reset normally once Stone to Flesh removes this source effect.
+function I2EPSTFR(effectData, creatureData)
+    local state = IEex_ReadDword(creatureData + 0x920)
+    if bit.band(state, 0x80) == 0 then
+        return
+    end
+    IEex_WriteDword(creatureData + 0x920, bit.bor(state, 0x20))
+    local holdFlags = IEex_ReadDword(creatureData + 0xA0C)
+    IEex_WriteDword(creatureData + 0xA0C, bit.bor(holdFlags, 0x80))
+end
+~
+    SET stone_state_pos = BUFFER_LENGTH
+    SET stone_state_len = STRING_LENGTH ~%stone_state_code%~
+    INSERT_BYTES stone_state_pos stone_state_len
+    WRITE_ASCIIE stone_state_pos ~%stone_state_code%~
+  END
+  BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~USWI615D.SPL~ ~override~
+  READ_LONG 0x64 ability_offset
+  READ_SHORT 0x68 ability_count
+  READ_LONG 0x6a effect_offset
+  READ_SHORT 0x70 global_count
+  READ_SHORT (ability_offset + 0x1e) effect_count
+  READ_SHORT (ability_offset + 0x20) effect_index
+  PATCH_IF ability_count != 1 OR global_count != 0 OR effect_index != 0 BEGIN
+    PATCH_FAIL ~Unexpected Flesh to Stone success-payload layout.~
+  END
+  SET petrify_count = 0
+  SET shatter_count = 0
+  SET pause_count = 0
+  FOR (i = effect_count - 1; i >= 0; --i) BEGIN
+    SET effect = effect_offset + i * 0x30
+    READ_SHORT effect opcode
+    READ_LONG (effect + 4) parameter1
+    READ_LONG (effect + 8) parameter2
+    READ_BYTE (effect + 12) timing
+    READ_LONG (effect + 14) duration
+    READ_ASCII (effect + 20) resource (8) NULL
+    PATCH_IF opcode = 500 AND parameter1 = 1 AND parameter2 = 0
+             AND timing = 3 AND duration = 1 AND ~%resource%~ STRING_EQUAL_CASE ~EXDAMAGE~ BEGIN
+      DELETE_BYTES effect 0x30
+      effect_count -= 1
+      shatter_count += 1
+    END ELSE PATCH_IF opcode = 134 BEGIN
+      // Keep petrification separate from Hold / paralysis immunity.
+      // Invoke the existing native stone-death callback in the original slot.
+      WRITE_SHORT effect 500
+      WRITE_LONG (effect + 4) 0
+      WRITE_LONG (effect + 8) 0
+      WRITE_BYTE (effect + 12) 9
+      WRITE_BYTE (effect + 13) 2
+      WRITE_ASCII (effect + 20) ~I2EPSTON~ #8
+      petrify_count += 1
+    END ELSE PATCH_IF opcode = 165 BEGIN
+      WRITE_BYTE (effect + 12) 9
+      WRITE_BYTE (effect + 13) 2
+      pause_count += 1
+    END ELSE PATCH_IF opcode = 142 AND parameter2 = 71 BEGIN
+      WRITE_BYTE (effect + 12) 9
+      WRITE_BYTE (effect + 13) 2
+    END
+  END
+  PATCH_IF petrify_count != 1 OR shatter_count != 1 OR pause_count != 1 BEGIN
+    PATCH_FAIL ~Expected one petrification, one pause and one delayed shatter effect.~
+  END
+  WRITE_SHORT (ability_offset + 0x1e) effect_count
+  // Full body plus all seven independent helmet palette ranges.
+  FOR (i = 0; i < 8; ++i) BEGIN
+    SET colour_location = 255
+    PATCH_IF i > 0 BEGIN SET colour_location = 47 + i END
+    LPF ADD_SPELL_EFFECT INT_VAR insert_point=0 opcode=7 target=2 timing=9 resist_dispel=2
+      parameter1=14 parameter2=colour_location END
+  END
+  LPF ADD_SPELL_EFFECT INT_VAR insert_point=0 opcode=500 target=2 timing=9 resist_dispel=2
+    STR_VAR resource=~I2EPSTFR~ END
+  BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~SPWI614.SPL~ ~override~
+  // Existing removals cover SPWI615 and USIW615; also cover the payload source.
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~USWI615D~) < 0 BEGIN
+    LPF ADD_SPELL_EFFECT INT_VAR opcode=254 target=2 timing=1 resist_dispel=2
+      STR_VAR resource=~USWI615D~ END
+  END
+  BUT_ONLY_IF_IT_CHANGES

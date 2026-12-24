@@ -1,0 +1,11 @@
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,19,SORCERER)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+  Global("I2TA_60GUARDC_1","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    SetGlobal("TEAM_5","MYAREA",1)
+END

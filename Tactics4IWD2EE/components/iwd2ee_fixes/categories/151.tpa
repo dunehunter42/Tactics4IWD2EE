@@ -1,0 +1,51 @@
+// Former optional component #101
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/globe_self_buffs.tpa~
+// Former optional component #103
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/ghostform_omnipresence.tpa~
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/ghostform_flee.tpa~
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/ghostform_flee_terrain.tpa~
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/ghostform_ground_cast.tpa~
+// Former optional component #104
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/true_seeing_all_enemies.tpa~
+// Former optional component #109
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/potion_speed_duration.tpa~
+// Former optional component #110
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/epic_buffs_undispellable.tpa~
+// Former optional component #111
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/antimagic_preserve_innates.tpa~
+// Former optional component #113
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/protection_state_201.tpa~
+// Former optional component #118
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/petrification_alive.tpa~
+// Former optional component #121
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/phantom_blade_duration.tpa~
+// Former optional component #125
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/shout_direction.tpa~
+// Former optional component #126
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/nausea_death.tpa~
+// Former optional component #129
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/blink_self_effects.tpa~
+// Former optional component #130
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/phantom_blade_smite.tpa~
+// Former optional component #131
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/forcecage_cleanup.tpa~
+// Former optional component #133
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/power_word_kill_sr.tpa~
+// Former optional component #136
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/teleport_field_sr.tpa~
+// Former optional component #138
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/many_missiles_guard.tpa~
+// Former optional component #143
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/blasphemy_death_gate.tpa~
+// Former optional component #146
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/simulacrum_appearance.tpa~
+// Former optional component #147
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/simulacrum_quickbar.tpa~
+// Former optional component #149
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/simulacrum_resurrection.tpa~
+
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+INCLUDE ~Tactics4IWD2EE/spell_changes/mental_spell_immunities.tpa~
+
+// Keep original dispel behavior; evaluated before optional visuals and private clones.
+INCLUDE ~Tactics4IWD2EE/spell_changes/dispellable_defenses.tpa~

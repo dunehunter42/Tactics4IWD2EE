@@ -1,0 +1,23 @@
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T00GFE')")
+  See(NearestEnemyOf(Myself),0)
+  LevelGT(Myself,24)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_BLUR)
+    ReallyForceSpell(Myself,WIZARD_BLINK)
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T00GFE')")
+  See(NearestEnemyOf(Myself),0)
+  LevelLT(Myself,25)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_BLUR)
+END

@@ -1,0 +1,57 @@
+// Tactics #2: Divine Blast and persistent CRE divine ranks.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+OUTER_SET i2td_holy_name = RESOLVE_STR_REF (~holy~)
+COPY ~Tactics4IWD2EE/cre_fixes/divine_blast/divine_blast.lua~ ~override/I2T_DivineBlast.lua~
+ REPLACE_TEXTUALLY EXACT_MATCH ~I2T_DIVINE_HOLY_NAME~ ~%i2td_holy_name%~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_DivineBlast.lua")~ UNLESS ~I2T_DivineBlast.lua~
+COPY ~Tactics4IWD2EE/cre_fixes/divine_blast/I2TDVBLS.SPL~ ~override/I2TDVBLS.SPL~
+ SAY 0x08 ~Divine Blast~
+ SAY 0x0c ~Divine Blast~
+ SAY 0x50 ~Divine Blast
+Range: 60 feet
+Duration: Instantaneous
+Cast Time: 1
+Area of Effect: 1 creature
+Saving Throw: None
+
+A column of divine light strikes the chosen creature. A successful ranged touch attack deals (the caster's Charisma modifier + divine rank)d12 points of holy damage. This is not fire damage and ignores fire and magic damage resistance. The attack can score a critical hit. Spell resistance does not apply.
+
+Divine rank is read from the caster's permanent CRE effects; creatures without a rank marker have rank 0. Enemy casting uses the scripted ability cycle without spending ordinary spell slots. This version does not implement the tabletop ability's mile-based range, divine prerequisites, or destruction of magical walls.~
+COPY ~Tactics4IWD2EE/cre_fixes/divine_blast/I2TDVBHD.SPL~ ~override/I2TDVBHD.SPL~
+COPY_EXISTING ~LISTINNT.2DA~ ~override~
+ PATCH_IF INDEX_BUFFER(CASE_INSENSITIVE ~I2TDVBLS~) < 0 BEGIN
+  COUNT_2DA_ROWS 2 i2td_rows
+  SET i2td_next=i2td_rows
+  FOR(i2td_i=0;i2td_i<i2td_rows;++i2td_i) BEGIN
+   READ_2DA_ENTRY i2td_i 0 2 i2td_label
+   PATCH_IF IS_AN_INT ~%i2td_label%~ BEGIN
+    PATCH_IF i2td_label>=i2td_next BEGIN SET i2td_next=i2td_label+1 END
+   END
+  END
+  READ_BYTE (SOURCE_SIZE - 1) i2td_last
+  PATCH_IF i2td_last!=10 BEGIN INSERT_BYTES SOURCE_SIZE 1 WRITE_BYTE (SOURCE_SIZE - 1) 10 END
+  SET i2td_end=SOURCE_SIZE
+  INSERT_BYTES i2td_end (STRING_LENGTH ~%i2td_next% I2TDVBLS%WNL%~)
+  WRITE_ASCIIE i2td_end ~%i2td_next% I2TDVBLS%WNL%~
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~65IYTXM.CRE~ ~override~
+ READ_LONG 0x61e i2td_fx
+ READ_LONG 0x622 i2td_count
+ SET i2td_found=0
+ FOR(i2td_i=0;i2td_i<i2td_count;++i2td_i) BEGIN
+  SET i2td_e=i2td_fx+i2td_i*264
+  READ_LONG(i2td_e+8) i2td_op
+  READ_ASCII(i2td_e+40) i2td_res (8) NULL
+  PATCH_IF i2td_op=500 AND ~%i2td_res%~ STRING_EQUAL_CASE ~I2TDRANK~ BEGIN
+   WRITE_LONG(i2td_e+20) 5
+   WRITE_LONG(i2td_e+24) 10 // HoF rank override, normal remains 5
+   SET i2td_found=1
+  END
+ END
+ PATCH_IF i2td_found=0 BEGIN
+  LPF IWD2_ADD_CRE_EFFECT INT_VAR opcode=500 target=1 timing=9 parameter1=5 parameter2=10 resist_dispel=2
+   STR_VAR resource=~I2TDRANK~ effsource=~I2TDVRNK~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+

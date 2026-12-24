@@ -1,0 +1,21 @@
+IF
+  Global("61CurrentDay","GLOBAL",0)
+  GlobalLT("IzbelahCastSpell","MYAREA",7)
+  See(SecondNearestEnemyOf(Myself),0)
+  !CheckSpellState(LastMarkedObject,SHIELD)
+  CheckStatLT(LastMarkedObject,1,MAGICDAMAGERESISTANCE)
+  LevelInClassGT(Myself,28,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Epic_Many_Missiles","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("IzbelahCastSpell","MYAREA",1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Epic_Many_Missiles","LOCALS",2400)
+    SpellNoDecRES("USES014",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

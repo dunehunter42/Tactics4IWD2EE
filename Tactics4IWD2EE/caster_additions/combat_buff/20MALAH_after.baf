@@ -1,0 +1,26 @@
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T20M01')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,10,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpell(Myself,CLERIC_STORM_SHELL)
+    ReallyForceSpell(Myself,CLERIC_CLOAK_OF_FEAR)
+    ReallyForceSpell(Myself,WIZARD_STRENGTH)
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T20M01')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,4,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,WIZARD_STRENGTH)
+END

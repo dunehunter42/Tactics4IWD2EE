@@ -1,0 +1,42 @@
+// A selected encounter supplies only its changed resources; other callers retain the full scan.
+ACTION_IF NOT VARIABLE_IS_SET i2t_alias_limit BEGIN OUTER_SET i2t_alias_limit=0 END
+ACTION_IF i2t_alias_limit=0 BEGIN
+ OUTER_SPRINT i2t_alias_cre_pattern ~^.+\.CRE$~
+ OUTER_SPRINT i2t_alias_are_pattern ~^.+\.ARE$~
+END
+// Rebind only script fields. Native CRE resource names, DVs, area/door/region scripts remain unchanged.
+INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/mapping.tpa~
+DEFINE_PATCH_FUNCTION I2T_BIND_PRIVATE_SCRIPT INT_VAR offset=0 BEGIN
+ READ_ASCII offset i2t_alias_old (8) NULL
+ TO_UPPER i2t_alias_old
+ PATCH_IF VARIABLE_IS_SET $i2t_private_scripts(~%i2t_alias_old%~) BEGIN
+  TEXT_SPRINT i2t_alias_new $i2t_private_scripts(~%i2t_alias_old%~)
+  PATCH_IF FILE_EXISTS_IN_GAME ~%i2t_alias_new%.BCS~ BEGIN
+   WRITE_ASCIIE offset ~%i2t_alias_new%~ #8
+  END
+ END
+END
+ACTION_IF NOT (~%i2t_alias_cre_pattern%~ STRING_EQUAL ~~) BEGIN
+COPY_EXISTING_REGEXP GLOB ~%i2t_alias_cre_pattern%~ ~override~
+ PATCH_IF SOURCE_SIZE > 0x39c BEGIN
+  READ_ASCII 0 i2t_alias_sig (8)
+  PATCH_IF ~%i2t_alias_sig%~ STRING_EQUAL_CASE ~CRE V2.2~ BEGIN
+   PATCH_FOR_EACH i2t_alias_off IN 0x274 0x27c 0x284 0x28c 0x294 0x1ac 0x1b4 BEGIN
+    LPF I2T_BIND_PRIVATE_SCRIPT INT_VAR offset=i2t_alias_off END
+   END
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF NOT (~%i2t_alias_are_pattern%~ STRING_EQUAL ~~) BEGIN
+COPY_EXISTING_REGEXP GLOB ~%i2t_alias_are_pattern%~ ~override~
+ READ_LONG 0x64 i2t_alias_base
+ READ_SHORT 0x68 i2t_alias_count
+ FOR (i2t_alias_i=0; i2t_alias_i<i2t_alias_count; ++i2t_alias_i) BEGIN
+  SET i2t_alias_actor=i2t_alias_base+i2t_alias_i*0x110
+  PATCH_FOR_EACH i2t_alias_off IN 0x50 0x58 0x60 0x68 0x70 0x78 0x90 BEGIN
+   LPF I2T_BIND_PRIVATE_SCRIPT INT_VAR offset=i2t_alias_actor+i2t_alias_off END
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END

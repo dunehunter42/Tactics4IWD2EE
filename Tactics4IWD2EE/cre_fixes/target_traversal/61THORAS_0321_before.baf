@@ -1,0 +1,16 @@
+IF
+  !Global("CurrentForm","LOCALS",2)
+  See(NearestEnemyOf(Myself),0)
+  LevelGT(LastMarkedObject,18)
+  LevelInClassGT(Myself,21,CLERIC)
+  !GlobalTimerNotExpired("US_Epic_Ruin","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Epic_Ruin","LOCALS",2400)
+    SpellNoDecRES("USES001",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

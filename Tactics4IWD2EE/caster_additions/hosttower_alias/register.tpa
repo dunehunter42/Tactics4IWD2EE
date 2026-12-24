@@ -1,0 +1,58 @@
+// Keep existing coordinator entry points; add only the private-script aliases.
+ACTION_IF FILE_EXISTS_IN_GAME ~51HARMG1.BCS~ BEGIN
+ ACTION_IF FILE_EXISTS_IN_GAME ~I2TCB_Plans.lua~ BEGIN
+  COPY_EXISTING ~I2TCB_Plans.lua~ ~override~
+   PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2THM_CombatAlias~)<0 BEGIN
+    COUNT_REGEXP_INSTANCES ~local enabled=dofile("override/I2TCB_Enabled.lua")~ i2thm_anchor_count
+    PATCH_IF i2thm_anchor_count!=1 BEGIN PATCH_FAIL ~Expected exactly one combat-plan filtering anchor.~ END
+    REPLACE_TEXTUALLY EXACT_MATCH ~local enabled=dofile("override/I2TCB_Enabled.lua")~ ~-- I2THM_CombatAlias: independent plan tables for the cloned BCS.
+do
+ local function copy(v)
+  if type(v)=="table" then
+   local r={};for k,x in pairs(v) do r[k]=copy(x) end;return r
+  end
+  return v
+ end
+ all["51HARMG1"]=copy(all["I2T51HAR"])
+end
+local enabled=dofile("override/I2TCB_Enabled.lua")~
+   END
+  BUT_ONLY_IF_IT_CHANGES
+  COPY_EXISTING ~I2TCB_Enabled.lua~ ~override~
+   PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2THM_EnabledAlias~)<0 BEGIN
+    REPLACE_TEXTUALLY EXACT_MATCH ~return enabled~ ~-- I2THM_EnabledAlias
+enabled["51HARMG1"]=enabled["I2T51HAR"]
+return enabled~
+   END
+  BUT_ONLY_IF_IT_CHANGES
+ END
+ ACTION_IF FILE_EXISTS_IN_GAME ~I2T_GlobalPlans.lua~ BEGIN
+  // Re-evaluate the clone only after the current source plan has been published.
+  COPY_EXISTING ~I2T_GlobalPlans.lua~ ~override~
+   INNER_PATCH_SAVE i2thm_cr ~x~ BEGIN WRITE_BYTE 0 13 END
+   REPLACE_TEXTUALLY EXACT_MATCH ~%i2thm_cr%~ ~~
+   REPLACE_TEXTUALLY EXACT_MATCH ~-- I2THM_PreAlias: run after Hosttower prebuff plans have been registered.
+do
+ local function copy(v)
+  if type(v)=="table" then
+   local r={};for k,x in pairs(v) do r[k]=copy(x) end;return r
+  end
+  return v
+ end
+ I2TAG_Plans["51HARMG1"]=copy(I2TAG_Plans["I2T51HAR"])
+end
+~ ~~
+  BUT_ONLY_IF_IT_CHANGES
+  APPEND ~I2T_GlobalPlans.lua~ ~-- I2THM_PreAlias: run after Hosttower prebuff plans have been registered.
+do
+ local function copy(v)
+  if type(v)=="table" then
+   local r={};for k,x in pairs(v) do r[k]=copy(x) end;return r
+  end
+  return v
+ end
+ I2TAG_Plans["51HARMG1"]=copy(I2TAG_Plans["I2T51HAR"])
+end
+~ UNLESS ~I2THM_PreAlias~
+ END
+END

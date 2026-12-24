@@ -1,0 +1,50 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,40,RESISTELECTRICITY)
+  Allegiance(Myself,ENEMY)
+  LevelGT(Myself,27)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Lightning_Bolt","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Lightning_Bolt","LOCALS",36)
+    SpellNoDec(LastMarkedObject,WIZARD_CHAIN_LIGHTNING)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,40,RESISTELECTRICITY)
+  Allegiance(Myself,ENEMY)
+  LevelGT(Myself,27)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Lightning_Bolt","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Lightning_Bolt","LOCALS",36)
+    SpellNoDec(LastMarkedObject,WIZARD_CHAIN_LIGHTNING)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,40,RESISTELECTRICITY)
+  Allegiance(Myself,ENEMY)
+  LevelGT(Myself,27)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Lightning_Bolt","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Lightning_Bolt","LOCALS",36)
+    SpellNoDec(LastMarkedObject,WIZARD_CHAIN_LIGHTNING)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

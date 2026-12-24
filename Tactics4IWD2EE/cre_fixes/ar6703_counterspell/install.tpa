@@ -1,0 +1,38 @@
+// #2: only the two 67REDWI3 actors in AR6703; normal and HoF share this CRE.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+LAM IWD2_INDEX_LISTS
+COPY_EXISTING ~67REDWI3.CRE~ ~override~
+ READ_BYTE (0x1a8+98) i2tcs_rank
+ PATCH_IF i2tcs_rank<1 BEGIN
+  SET thecurrenteffectoffset=0
+  LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=1 STR_VAR name=~ME_COUNTERSPELL~ END
+ END
+ // One prepared Time Stop per actor, shared Normal/HoF template; idempotent.
+ READ_LONG 0x4b2 i2trw_ninth_offset
+ READ_LONG 0x5ae i2trw_ninth_count
+ SET i2trw_timestop_count=0
+ FOR (i2trw_i=0;i2trw_i<i2trw_ninth_count;++i2trw_i) BEGIN
+  READ_LONG (i2trw_ninth_offset+i2trw_i*16) i2trw_spell_index
+  READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2trw_spell_index 8 i2trw_spell_res
+  PATCH_IF (~%i2trw_spell_res%~ STRING_EQUAL_CASE ~USWI959~) BEGIN
+   READ_LONG (i2trw_ninth_offset+i2trw_i*16+8) i2trw_timestop_count
+  END
+ END
+ PATCH_IF i2trw_timestop_count<1 BEGIN
+  LPF IWD2_CRE_SPELL INT_VAR num=1 STR_VAR class=~wizard~ resource=~USWI959~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+INCLUDE ~Tactics4IWD2EE/components/shared_runtime/counterspell/install.tpa~
+// Private script snapshot preserves the user's 2026-12-02 block order.
+// Keep the authoritative encounter combat order and its explicit counterspell spell list.
+COMPILE ~Tactics4IWD2EE/components/encounters/ar6703/red_wizards/I2T67RWZ.baf~
+// Automatic preparations belong exclusively to the optional preparation component.
+ACTION_IF (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 32 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 32) BEGIN
+ INCLUDE ~Tactics4IWD2EE/components/preparation/red_wizards/install.tpa~
+END
+
+INCLUDE ~Tactics4IWD2EE/caster_additions/ar6703_red/register.tpa~
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/ar6703_counterspell/opening_and_movement.tpa~
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/ar6703_counterspell/archmage.tpa~

@@ -1,0 +1,35 @@
+// Repair saved actors carrying the former truncated waiting-script name.
+IF
+    Global("I2P_MFSlot","LOCALS",0)
+    Global("I2P_MFPost","LOCALS",1)
+THEN
+    RESPONSE #100
+        SetGlobal("I2P_MFPost","LOCALS",0)
+        ChangeAIScript("I2PMFJMP",OVERRIDE)
+END
+
+IF
+    Exists("Elder_Brain")
+    !Dead("Elder_Brain")
+    Allegiance("Elder_Brain",ENEMY)
+THEN
+    RESPONSE #100
+        SetGlobal("I2P_MFPost","LOCALS",2)
+        Enemy()
+        SetDialog("")
+        ChangeAIScript("I2PMFNOP",SPECIAL_1)
+        ChangeAIScript("I2PMFNOP",TEAM)
+        ChangeAIScript("I2PMFNOP",3)
+        ChangeAIScript("I2PMFNOP",SPECIAL_2)
+        ChangeAIScript("I2PMFNOP",SPECIAL_3)
+        ChangeAIScript("I2PMFNOP",MOVEMENT)
+        ChangeAIScript("I2PMFNOP",COMBAT)
+        ChangeAIScript("I2PMFCMB",OVERRIDE)
+END
+
+IF
+    True()
+THEN
+    RESPONSE #100
+        NoAction()
+END

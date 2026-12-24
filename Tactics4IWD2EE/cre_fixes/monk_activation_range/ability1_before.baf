@@ -1,0 +1,12 @@
+IF
+  GlobalGT("US_Quivering_Palm_Count","LOCALS",0)
+  See(NearestEnemyOf(Myself),0)
+  !CheckSpellState(LastSeenBy(Myself),DEATH_WARD)
+  !GlobalTimerNotExpired("US_Quivering_Palm","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Quivering_Palm","LOCALS",9)
+    IncrementGlobal("US_Quivering_Palm_Count","LOCALS",-1)
+    SpellNoDec(Myself,INNATE_QUIVERING_PALM)
+    Continue()
+END

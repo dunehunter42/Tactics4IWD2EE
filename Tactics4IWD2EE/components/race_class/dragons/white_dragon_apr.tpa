@@ -1,0 +1,37 @@
+// White Dragon claws: +1 APR in both modes; shared only by 50DRAWY / 51DRAWY.
+COPY_EXISTING ~USCWWHDR.ITM~ ~override~
+ READ_LONG 0x6a i2twd_effects
+ READ_SHORT 0x6e i2twd_index
+ READ_SHORT 0x70 i2twd_count
+ SET i2twd_found=0
+ FOR (i2twd_i=i2twd_index;i2twd_i<i2twd_index+i2twd_count;++i2twd_i) BEGIN
+  SET i2twd_at=i2twd_effects+i2twd_i*48
+  READ_SHORT i2twd_at i2twd_opcode
+  READ_LONG (i2twd_at+8) i2twd_mode
+  PATCH_IF i2twd_opcode=1 AND i2twd_mode=1 BEGIN
+   READ_LONG (i2twd_at+4) i2twd_apr
+   PATCH_IF i2twd_apr!=2 AND i2twd_apr!=3 BEGIN PATCH_FAIL ~Unexpected USCWWHDR APR; preserve other changes.~ END
+   WRITE_LONG (i2twd_at+4) 3
+   SET i2twd_found=i2twd_found+1
+  END
+ END
+ PATCH_IF i2twd_found!=1 BEGIN PATCH_FAIL ~White Dragon weapon: expected exactly one equipped APR set effect.~ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~USHFCWWD.ITM~ ~override~
+ READ_LONG 0x6a i2twd_effects
+ READ_SHORT 0x6e i2twd_index
+ READ_SHORT 0x70 i2twd_count
+ SET i2twd_found=0
+ FOR (i2twd_i=i2twd_index;i2twd_i<i2twd_index+i2twd_count;++i2twd_i) BEGIN
+  SET i2twd_at=i2twd_effects+i2twd_i*48
+  READ_SHORT i2twd_at i2twd_opcode
+  READ_LONG (i2twd_at+8) i2twd_mode
+  PATCH_IF i2twd_opcode=1 AND i2twd_mode=1 BEGIN
+   READ_LONG (i2twd_at+4) i2twd_apr
+   PATCH_IF i2twd_apr!=3 AND i2twd_apr!=4 BEGIN PATCH_FAIL ~Unexpected USHFCWWD APR; preserve other changes.~ END
+   WRITE_LONG (i2twd_at+4) 4
+   SET i2twd_found=i2twd_found+1
+  END
+ END
+ PATCH_IF i2twd_found!=1 BEGIN PATCH_FAIL ~White Dragon weapon: expected exactly one equipped APR set effect.~ END
+BUT_ONLY_IF_IT_CHANGES

@@ -1,0 +1,11 @@
+// Tactics #2: undead Guthma is a pure Barbarian 21, STR 28, CON 20.
+COPY_EXISTING ~66DGUTH.CRE~ ~override~
+ WRITE_BYTE 0x8a 21
+ WRITE_BYTE 0x8b 21
+ FOR (i2t_dg_class=0x8c;i2t_dg_class<=0x95;++i2t_dg_class) BEGIN
+  WRITE_BYTE i2t_dg_class 0
+ END
+ WRITE_LONG 0x3b6 0x1
+ WRITE_BYTE 0x266 28
+ WRITE_BYTE 0x26a 20
+BUT_ONLY_IF_IT_CHANGES

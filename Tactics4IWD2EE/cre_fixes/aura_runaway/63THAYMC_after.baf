@@ -1,0 +1,19 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  GlobalTimerNotExpired("US_Cast","LOCALS")
+  CheckSpellState(Myself,DESTRUCTION)
+  CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  GlobalTimerNotExpired("US_Cast","LOCALS")
+  CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    RunAwayFromNoLeaveArea(LastMarkedObject,15)
+END

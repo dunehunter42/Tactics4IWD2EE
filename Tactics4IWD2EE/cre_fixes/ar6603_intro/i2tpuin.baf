@@ -1,0 +1,14 @@
+IF
+    True()
+THEN
+    RESPONSE #100
+        CutSceneId("Pudu")
+        HideCreature(Myself,FALSE)
+        HideCreature("Vyxein",FALSE)
+        SetGlobal("Unhide_Pudu","GLOBAL",1)
+        SetDialogueRange(300)
+        Wait(1)
+        MultiPlayerSync()
+        ClearAllActions()
+        Dialogue(Player1)
+END

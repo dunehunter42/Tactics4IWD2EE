@@ -1,0 +1,47 @@
+// Tactics #3: preserve level scaling/duration, cap the SR penalty at 15.
+COPY_EXISTING ~SPWI518.SPL~ ~override~
+ READ_LONG 0x64 i2tlr_headers
+ READ_SHORT 0x68 i2tlr_count
+ READ_LONG 0x6a i2tlr_effects
+ FOR (i2tlr_i=0;i2tlr_i<i2tlr_count;++i2tlr_i) BEGIN
+  SET i2tlr_header=i2tlr_headers+i2tlr_i*40
+  READ_SHORT (i2tlr_header+16) i2tlr_level
+  // The original first header represents the minimum ninth-level caster.
+  SET i2tlr_penalty=i2tlr_level
+  PATCH_IF i2tlr_penalty<9 BEGIN SET i2tlr_penalty=9 END
+  PATCH_IF i2tlr_penalty>15 BEGIN SET i2tlr_penalty=15 END
+  READ_SHORT (i2tlr_header+30) i2tlr_fxcount
+  READ_SHORT (i2tlr_header+32) i2tlr_fxfirst
+  SET i2tlr_found=0
+  FOR (i2tlr_j=0;i2tlr_j<i2tlr_fxcount;++i2tlr_j) BEGIN
+   SET i2tlr_effect=i2tlr_effects+(i2tlr_fxfirst+i2tlr_j)*48
+   READ_SHORT i2tlr_effect i2tlr_op
+   READ_LONG (i2tlr_effect+8) i2tlr_mode
+   PATCH_IF i2tlr_op=166 AND i2tlr_mode=0 BEGIN
+    WRITE_LONG (i2tlr_effect+4) (0 - i2tlr_penalty)
+    SET i2tlr_found+=1
+   END
+  END
+  PATCH_IF i2tlr_found!=1 BEGIN PATCH_FAIL ~Unexpected Lower Resistance SR effect layout.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+// Spell-book and scroll descriptions may have separate string references.
+ACTION_FOR_EACH i2tlr_resource IN ~SPWI518.SPL~ ~SPWI518Z.ITM~ BEGIN
+ ACTION_IF FILE_EXISTS_IN_GAME ~%i2tlr_resource%~ BEGIN
+  COPY_EXISTING ~%i2tlr_resource%~ ~override~
+   PATCH_FOR_EACH i2tlr_offset IN 0x50 0x54 BEGIN
+    READ_LONG i2tlr_offset i2tlr_ref
+    PATCH_IF i2tlr_ref!=0xffffffff BEGIN
+     GET_STRREF i2tlr_ref i2tlr_desc
+     PATCH_IF (~%i2tlr_desc%~ STRING_CONTAINS_REGEXP ~every level of the caster~) = 0 BEGIN
+      INNER_PATCH_SAVE i2tlr_desc ~%i2tlr_desc%~ BEGIN
+       REPLACE_TEXTUALLY ~every level of the caster (maximum reduction of [0-9]+)~ ~every level of the caster~
+       REPLACE_TEXTUALLY ~every level of the caster~ ~every level of the caster (maximum reduction of 15)~
+      END
+      SAY_EVALUATED i2tlr_offset ~%i2tlr_desc%~
+     END
+    END
+   END
+  BUT_ONLY_IF_IT_CHANGES
+ END
+END

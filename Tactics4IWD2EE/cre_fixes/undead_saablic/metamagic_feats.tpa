@@ -1,0 +1,12 @@
+// Tactics #2: Safe Spell and Advanced Spell Capacity I. Idempotent, including markers/effects.
+COPY_EXISTING ~66DSAABL.CRE~ ~override~
+ SET thecurrenteffectoffset=0
+ READ_BYTE (0x1a8+91) i2t_ds_safe
+ PATCH_IF i2t_ds_safe<1 BEGIN
+  LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=1 STR_VAR name=~ME_SAFE_SPELL~ END
+ END
+ READ_BYTE (0x1a8+106) i2t_ds_capacity
+ PATCH_IF i2t_ds_capacity<1 BEGIN
+  LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=1 STR_VAR name=~ME_ADVANCED_SPELL_CAPACITY~ END
+ END
+BUT_ONLY_IF_IT_CHANGES

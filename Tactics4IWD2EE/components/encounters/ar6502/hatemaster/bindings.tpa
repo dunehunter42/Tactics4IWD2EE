@@ -1,0 +1,33 @@
+// Encounter-owned combat binding and obsolete preparation-slot cleanup.
+COPY_EXISTING ~65HTMST4.CRE~ ~override~
+  WRITE_ASCII 0x284 ~I2T65HMS~ #8
+  READ_ASCII 0x1b4 i2tpa_old_special1 (8) NULL
+  PATCH_IF (~%i2tpa_old_special1%~ STRING_EQUAL_CASE ~65CLERPB~) BEGIN
+    WRITE_ASCII 0x1b4 ~~ #8
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+/* ARE actor script slots override the CRE defaults. */
+COPY_EXISTING ~AR6502.ARE~ ~override~
+  READ_LONG 0x64 i2tpa_actor_base
+  READ_SHORT 0x68 i2tpa_actor_count
+  SET i2tpa_hatemaster_found = 0
+  FOR (i2tpa_i = 0; i2tpa_i < i2tpa_actor_count; ++i2tpa_i) BEGIN
+    SET i2tpa_actor = i2tpa_actor_base + i2tpa_i * 0x110
+    READ_ASCII (i2tpa_actor + 0x80) i2tpa_cre (8) NULL
+    PATCH_IF (~%i2tpa_cre%~ STRING_EQUAL_CASE ~65HTMST4~) BEGIN
+      SET i2tpa_hatemaster_found += 1
+      WRITE_ASCII (i2tpa_actor + 0x68) ~I2T65HMS~ #8
+      READ_ASCII (i2tpa_actor + 0x90) i2tpa_special1 (8) NULL
+      PATCH_IF (~%i2tpa_special1%~ STRING_EQUAL_CASE ~65CLERPB~) BEGIN
+        WRITE_ASCII (i2tpa_actor + 0x90) ~~ #8
+      END
+    END
+  END
+  PATCH_IF (i2tpa_hatemaster_found != 1) BEGIN
+    PATCH_FAIL ~Expected one 65HTMST4 actor in AR6502.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+ACTION_IF FILE_EXISTS ~override/65CLERPB.BCS~ BEGIN DELETE ~override/65CLERPB.BCS~ END
+

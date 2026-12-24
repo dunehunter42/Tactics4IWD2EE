@@ -1,0 +1,15 @@
+IF
+  See(FarthestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("US_Xvim_Domain_6","LOCALS")
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_6","LOCALS",42)
+    SpellNoDecRES("USIW605",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

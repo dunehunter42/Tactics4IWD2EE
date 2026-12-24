@@ -1,0 +1,28 @@
+// #1 owns potion buffs; resources are installed by potion_spells.tpa above.
+// Preserve encounter-owned combat changes when potions are installed later.
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~I2PCEDN.BCS~ BEGIN
+  COPY_EXISTING ~60ATKGMC.BCS~ ~override/I2PCEDN.BCS~
+END
+EXTEND_TOP ~I2PCEDN.BCS~ ~Tactics4IWD2EE/martial_fixed/general_potions.baf~
+COPY_EXISTING ~AR6001.ARE~ ~override~
+  READ_LONG 0x64 i2pcg_base
+  READ_SHORT 0x68 i2pcg_count
+  SET i2pcg_found = 0
+  FOR (i2pcg_i=0; i2pcg_i<i2pcg_count; ++i2pcg_i) BEGIN
+    SET i2pcg_a = i2pcg_base + i2pcg_i*0x110
+    READ_ASCII i2pcg_a i2pcg_name (32) NULL
+    PATCH_IF (~%i2pcg_name%~ STRING_EQUAL_CASE ~Neo_Orog_General1~ OR
+              ~%i2pcg_name%~ STRING_EQUAL_CASE ~Neo_Orog_General2~) BEGIN
+      READ_ASCII (i2pcg_a+0x80) i2pcg_cre (8) NULL
+      READ_ASCII (i2pcg_a+0x68) i2pcg_script (8) NULL
+      PATCH_IF NOT (~%i2pcg_cre%~ STRING_EQUAL_CASE ~60NEOORG~ AND
+                    (~%i2pcg_script%~ STRING_EQUAL_CASE ~60ATKGMC~ OR
+                     ~%i2pcg_script%~ STRING_EQUAL_CASE ~I2PCEDN~)) BEGIN
+        PATCH_FAIL ~Unexpected AR6001 General template or combat script.~
+      END
+      WRITE_ASCII (i2pcg_a+0x68) ~I2PCEDN~ #8
+      i2pcg_found += 1
+    END
+  END
+  PATCH_IF i2pcg_found != 2 BEGIN PATCH_FAIL ~Expected exactly two AR6001 Generals.~ END
+BUT_ONLY_IF_IT_CHANGES

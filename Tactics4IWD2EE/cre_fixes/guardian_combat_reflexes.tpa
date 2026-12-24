@@ -1,0 +1,42 @@
+// IWD2EE groups Abjuration with Transmutation (core feat 63).
+COPY_EXISTING ~60GUARDI.CRE~ ~override~
+  WRITE_BYTE 0x266 42 // Base STR 35 +7; fixed value keeps reinstalls idempotent.
+  READ_BYTE 0x1eb i2pga_rank
+  PATCH_IF i2pga_rank < 2 BEGIN WRITE_BYTE 0x1eb 2 END
+  READ_LONG 0x1c4 i2pga_flags
+  WRITE_LONG 0x1c4 (i2pga_flags BOR 0x80000000)
+BUT_ONLY_IF_IT_CHANGES
+
+// Guardian weapon APR. USCWHFGU resolves these per mode (60GUARDI / USGUARSM).
+COPY_EXISTING ~USCWGUAR.ITM~ ~override~
+ READ_LONG 0x6a i2tgu_eff
+ READ_SHORT 0x6e i2tgu_idx
+ READ_SHORT 0x70 i2tgu_count
+ SET i2tgu_matches=0
+ FOR (i2tgu_i=i2tgu_idx;i2tgu_i<i2tgu_idx+i2tgu_count;i2tgu_i+=1) BEGIN
+  SET i2tgu_at=i2tgu_eff+i2tgu_i*48
+  READ_SHORT i2tgu_at i2tgu_op
+  READ_LONG (i2tgu_at+8) i2tgu_mode
+  PATCH_IF i2tgu_op=1 AND i2tgu_mode=1 BEGIN
+   WRITE_LONG (i2tgu_at+4) 3
+   SET i2tgu_matches+=1
+  END
+ END
+ PATCH_IF i2tgu_matches!=1 BEGIN PATCH_FAIL ~Guardian weapon: expected exactly one equipped APR set effect.~ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~USHFCWGU.ITM~ ~override~
+ READ_LONG 0x6a i2tgu_eff
+ READ_SHORT 0x6e i2tgu_idx
+ READ_SHORT 0x70 i2tgu_count
+ SET i2tgu_matches=0
+ FOR (i2tgu_i=i2tgu_idx;i2tgu_i<i2tgu_idx+i2tgu_count;i2tgu_i+=1) BEGIN
+  SET i2tgu_at=i2tgu_eff+i2tgu_i*48
+  READ_SHORT i2tgu_at i2tgu_op
+  READ_LONG (i2tgu_at+8) i2tgu_mode
+  PATCH_IF i2tgu_op=1 AND i2tgu_mode=1 BEGIN
+   WRITE_LONG (i2tgu_at+4) 4
+   SET i2tgu_matches+=1
+  END
+ END
+ PATCH_IF i2tgu_matches!=1 BEGIN PATCH_FAIL ~Guardian weapon: expected exactly one equipped APR set effect.~ END
+BUT_ONLY_IF_IT_CHANGES

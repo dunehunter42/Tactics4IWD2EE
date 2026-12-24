@@ -1,0 +1,17 @@
+IF
+  Global("I2TXV_Phase2","MYAREA",0)
+  Exists("Iyachtu_Xvim")  // Iyachtu_Xvim
+  !StateCheck("Iyachtu_Xvim",STATE_DEAD)  // Iyachtu_Xvim
+  !CreatureHidden("Iyachtu_Xvim")  // Iyachtu_Xvim
+  Allegiance("Iyachtu_Xvim",ENEMY)  // Iyachtu_Xvim
+  HPPercentLT("Iyachtu_Xvim",60)  // Iyachtu_Xvim
+  !InCutsceneMode()
+THEN
+  RESPONSE #100
+    SetGlobal("I2TXV_Phase2","MYAREA",1)
+    ClearActions("Iyachtu_Xvim")
+    StartCutSceneMode()
+    ClearAllActions()
+    MultiPlayerSync()
+    StartCutScene("I2TXVCUT")
+END

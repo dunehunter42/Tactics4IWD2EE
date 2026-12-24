@@ -1,0 +1,17 @@
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+// #2 Pudu: CON 20 -> 24, Toughness rank 3, Great Cleave, Damage Reduction rank 2.
+COPY_EXISTING ~66PUDU.CRE~ ~override~
+ WRITE_BYTE 0x26a 24
+ WRITE_BYTE 0x1e4 3
+ WRITE_LONG 0x1c8 (THIS BOR 0x00000020) // Toughness, native feat 69.
+ WRITE_BYTE 0x1e6 2
+ WRITE_LONG 0x1c0 (THIS BOR 0x00000100) // Cleave present; second rank = Great Cleave.
+ READ_BYTE (0x1a8+105) i2tpdu_dr
+ PATCH_IF i2tpdu_dr<2 BEGIN
+  LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=2 STR_VAR name=~ME_DAMAGE_REDUCTION~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+// Vyxein: Blind Fight, native feat 6.
+COPY_EXISTING ~66VYXEIN.CRE~ ~override~
+ WRITE_LONG 0x1c0 (THIS BOR 0x00000040)
+BUT_ONLY_IF_IT_CHANGES

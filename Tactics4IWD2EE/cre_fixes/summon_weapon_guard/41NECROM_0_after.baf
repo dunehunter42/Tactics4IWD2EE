@@ -1,0 +1,26 @@
+IF
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  HaveSpell(WIZARD_DARTS_OF_BONE)
+  HaveSpell(WIZARD_LICH_TOUCH)
+  !HasItem("DOBONE",Myself)  // ~Dart of Bone~
+  !HasItem("LTOUCH",Myself)  // ~Lich Touch~
+  LevelInClassGT(Myself,10,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !IEex_LuaTrigger("return I2T_EquippedWeaponFromSpell('SPWI610')")
+  !IEex_LuaTrigger("return I2T_EquippedWeaponFromSpell('SPWI618')")
+THEN
+  RESPONSE #50
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(Myself,WIZARD_DARTS_OF_BONE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+  RESPONSE #50
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(Myself,WIZARD_LICH_TOUCH)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

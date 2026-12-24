@@ -1,0 +1,14 @@
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2TUSMAR')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    ReallyForceSpell(Myself,WIZARD_DEATH_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_SPIRIT_ARMOR)
+    ReallyForceSpellRES("USWI958",Myself)  // ~Improved Haste~
+    ReallyForceSpellRES("SPWI203",Myself)  // ~True Seeing~
+END

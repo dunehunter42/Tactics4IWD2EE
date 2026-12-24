@@ -1,0 +1,51 @@
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~function I2PGhostFleeDestination(~) < 0 BEGIN
+    APPEND_FILE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/ghostform_flee.lua~
+  END
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~-- I2EEP: flee movement must point away from the threat.~) < 0 BEGIN
+    REPLACE_TEXTUALLY EXACT_MATCH ~~~~~moveType = 1~~~~~ ~~~~~moveType = 1
+        -- I2EEP: flee movement must point away from the threat.
+        local threatX, threatY
+        if IEex_IsSprite(targetID, true) and targetID ~= sourceID then
+            threatX, threatY = IEex_GetActorLocation(targetID)
+        end
+        local fleeX, fleeY = I2PGhostFleeDestination(targetX, targetY,
+            threatX, threatY, IEex_ReadDword(creatureData + 0x556E),
+            IEex_ReadDword(creatureData + 0x5572))
+        local key = "" .. sourceID
+        ex_ghostwalk_dest[key] = nil
+        ex_ghostwalk_direction[sourceID] = nil
+        local oldOffset = ex_current_ghostwalk_target_offset[key]
+        if oldOffset then
+            local slots = ex_ghostwalk_offsets_taken["" .. oldOffset[1]]
+            if slots then slots[oldOffset[2] .. "." .. oldOffset[3]] = nil end
+            ex_current_ghostwalk_target_offset[key] = nil
+        end
+        if not fleeX then return end
+        destinationX, destinationY = fleeX, fleeY~~~~~
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~~~~~-- I2EEP: flee movement must point away from the threat.~~~~~) < 0 BEGIN
+      PATCH_FAIL ~Ghostform flee: movement block 1 did not match.~
+    END
+    REPLACE_TEXTUALLY EXACT_MATCH ~~~~~if ((IEex_IsSprite(targetID, true) and (action == 31 or action == 113 or action == 191)) or action == 95 or action == 114 or action == 192) then~~~~~ ~~~~~if moveType ~= 1 and ((IEex_IsSprite(targetID, true) and (action == 31 or action == 113 or action == 191)) or action == 95 or action == 114 or action == 192) then~~~~~
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~~~~~if moveType ~= 1 and ((IEex_IsSprite~~~~~) < 0 BEGIN
+      PATCH_FAIL ~Ghostform flee: movement block 2 did not match.~
+    END
+    REPLACE_TEXTUALLY EXACT_MATCH ~~~~~elseif (IEex_IsSprite(targetID, true) and targetID ~= sourceID) or (action == 3 or action == 98 or action == 105 or action == 134) then~~~~~ ~~~~~elseif moveType ~= 1 and ((IEex_IsSprite(targetID, true) and targetID ~= sourceID) or (action == 3 or action == 98 or action == 105 or action == 134)) then~~~~~
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~~~~~elseif moveType ~= 1 and ((IEex_IsSprite~~~~~) < 0 BEGIN
+      PATCH_FAIL ~Ghostform flee: movement block 3 did not match.~
+    END
+    REPLACE_TEXTUALLY EXACT_MATCH ~~~~~if IEex_IsSprite(targetID, true) and targetID ~= sourceID and actionRange < 10~~~~~ ~~~~~if moveType ~= 1 and IEex_IsSprite(targetID, true) and targetID ~= sourceID and actionRange < 10~~~~~
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~~~~~if moveType ~= 1 and IEex_IsSprite~~~~~) < 0 BEGIN
+      PATCH_FAIL ~Ghostform flee: movement block 4 did not match.~
+    END
+    REPLACE_TEXTUALLY EXACT_MATCH ~~~~~local newDirection = IEex_GetActorRequiredDirection(sourceID, IEex_ReadDword(targetShare + 0x6), IEex_ReadDword(targetShare + 0xA))~~~~~ ~~~~~local newDirection
+            if moveType == 1 then
+                newDirection = IEex_GetActorRequiredDirection(sourceID, destinationX, destinationY)
+            else
+                newDirection = IEex_GetActorRequiredDirection(sourceID, IEex_ReadDword(targetShare + 0x6), IEex_ReadDword(targetShare + 0xA))
+            end~~~~~
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~~~~~if moveType == 1 then~~~~~) < 0 BEGIN
+      PATCH_FAIL ~Ghostform flee: movement block 5 did not match.~
+    END
+  END
+BUT_ONLY_IF_IT_CHANGES

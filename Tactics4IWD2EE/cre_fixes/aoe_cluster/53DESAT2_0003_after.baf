@@ -1,0 +1,18 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_MALISON)
+  LevelInClassGT(Myself,6,MAGE)
+  !GlobalTimerNotExpired("US_Malison_Sync","GLOBAL")
+  Or(2)
+  !CheckStat(Myself,0,AURACLEANSING)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(4,300,{pconly=true,strict=true,spell='SPWI412',target={{'not',{'spellState',44}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Malison_Sync","LOCALS",36)
+    Spell(LastMarkedObject,WIZARD_MALISON)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

@@ -1,0 +1,62 @@
+// Xuki-only prepared additions: +2 Grease, +2 Web, +1 Fireball, +1 Shout.
+// Fixed resulting counts make reinstalls idempotent (native Shout already has one).
+COPY_EXISTING ~21XUKI.CRE~ ~override~
+ READ_LONG 0x1c8 i2txu_featex
+ WRITE_LONG 0x1c8 (i2txu_featex BOR 0x10) // Subvocal Casting, native feat 68
+ READ_LONG 0x492 i2txu_book
+ READ_LONG 0x58e i2txu_book_count
+ SET i2txu_prepared=0
+ FOR (i2txu_i=0;i2txu_i<i2txu_book_count;++i2txu_i) BEGIN
+  READ_LONG (i2txu_book+16*i2txu_i) i2txu_spell_index
+  READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2txu_spell_index 8 i2txu_spell_res
+  PATCH_IF ~%i2txu_spell_res%~ STRING_EQUAL_CASE ~SPWI101~ BEGIN
+   READ_LONG (i2txu_book+16*i2txu_i+8) i2txu_prepared
+  END
+ END
+ PATCH_IF i2txu_prepared<2 BEGIN
+  SET i2txu_add = 2 - i2txu_prepared
+  LPF IWD2_CRE_SPELL INT_VAR num=i2txu_add STR_VAR class=~wizard~ resource=~SPWI101~ END
+ END
+ READ_LONG 0x496 i2txu_book
+ READ_LONG 0x592 i2txu_book_count
+ SET i2txu_prepared=0
+ FOR (i2txu_i=0;i2txu_i<i2txu_book_count;++i2txu_i) BEGIN
+  READ_LONG (i2txu_book+16*i2txu_i) i2txu_spell_index
+  READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2txu_spell_index 8 i2txu_spell_res
+  PATCH_IF ~%i2txu_spell_res%~ STRING_EQUAL_CASE ~SPWI215~ BEGIN
+   READ_LONG (i2txu_book+16*i2txu_i+8) i2txu_prepared
+  END
+ END
+ PATCH_IF i2txu_prepared<2 BEGIN
+  SET i2txu_add = 2 - i2txu_prepared
+  LPF IWD2_CRE_SPELL INT_VAR num=i2txu_add STR_VAR class=~wizard~ resource=~SPWI215~ END
+ END
+ READ_LONG 0x49a i2txu_book
+ READ_LONG 0x596 i2txu_book_count
+ SET i2txu_prepared=0
+ FOR (i2txu_i=0;i2txu_i<i2txu_book_count;++i2txu_i) BEGIN
+  READ_LONG (i2txu_book+16*i2txu_i) i2txu_spell_index
+  READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2txu_spell_index 8 i2txu_spell_res
+  PATCH_IF ~%i2txu_spell_res%~ STRING_EQUAL_CASE ~SPWI304~ BEGIN
+   READ_LONG (i2txu_book+16*i2txu_i+8) i2txu_prepared
+  END
+ END
+ PATCH_IF i2txu_prepared<1 BEGIN
+  SET i2txu_add = 1 - i2txu_prepared
+  LPF IWD2_CRE_SPELL INT_VAR num=i2txu_add STR_VAR class=~wizard~ resource=~SPWI304~ END
+ END
+ READ_LONG 0x49e i2txu_book
+ READ_LONG 0x59a i2txu_book_count
+ SET i2txu_prepared=0
+ FOR (i2txu_i=0;i2txu_i<i2txu_book_count;++i2txu_i) BEGIN
+  READ_LONG (i2txu_book+16*i2txu_i) i2txu_spell_index
+  READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2txu_spell_index 8 i2txu_spell_res
+  PATCH_IF ~%i2txu_spell_res%~ STRING_EQUAL_CASE ~SPWI423~ BEGIN
+   READ_LONG (i2txu_book+16*i2txu_i+8) i2txu_prepared
+  END
+ END
+ PATCH_IF i2txu_prepared<2 BEGIN
+  SET i2txu_add = 2 - i2txu_prepared
+  LPF IWD2_CRE_SPELL INT_VAR num=i2txu_add STR_VAR class=~wizard~ resource=~SPWI423~ END
+ END
+BUT_ONLY_IF_IT_CHANGES

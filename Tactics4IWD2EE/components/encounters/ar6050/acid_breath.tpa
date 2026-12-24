@@ -1,0 +1,26 @@
+COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2T60GUA.baf~
+ACTION_IF (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 32 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 32) BEGIN
+ INCLUDE ~Tactics4IWD2EE/components/preparation/approved_bodies/60GUARDC/install.tpa~
+END
+
+// Guardian acid breath: user-tested casting time.
+COPY_EXISTING ~SPIN225.SPL~ ~override~
+  READ_LONG 0x64 i2p_acid_headers
+  READ_SHORT 0x68 i2p_acid_count
+  FOR (i2p_acid_i = 0; i2p_acid_i < i2p_acid_count; ++i2p_acid_i) BEGIN
+    WRITE_SHORT (i2p_acid_headers + i2p_acid_i * 0x28 + 0x12) 2
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+// BG2 GREEHIT acid visuals, scoped to Guardian's SPIN225.
+COPY ~Tactics4IWD2EE/cre_fixes/wing_buffet/I2PACDSP.BAM~ ~override/I2PACDSP.BAM~
+COPY ~Tactics4IWD2EE/cre_fixes/wing_buffet/I2PACDIM.BAM~ ~override/I2PACDIM.BAM~
+COPY_EXISTING ~IEex_Projectile_State.lua~ ~override~
+  COUNT_REGEXP_INSTANCES ~local function I2P_GuardianAcidSetString~ i2p_acid_visual_count
+  PATCH_IF i2p_acid_visual_count = 0 BEGIN
+    APPEND_FILE ~Tactics4IWD2EE/cre_fixes/wing_buffet/guardian_acid_visual.lua~
+  END ELSE PATCH_IF i2p_acid_visual_count != 1 BEGIN
+    PATCH_FAIL ~Duplicate Guardian acid visual callbacks.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+

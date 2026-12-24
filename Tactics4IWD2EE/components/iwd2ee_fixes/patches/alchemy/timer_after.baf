@@ -1,0 +1,25 @@
+IF
+  Or(2)
+    Clicked([PC])
+    Trigger(0)
+  OpenState(Myself,FALSE)
+THEN
+  RESPONSE #100
+    SetDoorFlag(Myself,HIDDEN,TRUE)
+    StartCutSceneMode()
+    EndCutSceneMode()
+    Lock("Bookcase1")
+    Lock("Bookcase2")
+    Lock("Bookcase3")
+    Lock("Bookcase4")
+    Lock("Bookcase5")
+    Lock("Bookcase6")
+    Lock("Bookcase7")
+    Lock("PoisonTable")
+    Lock("RootTable")
+    Lock("BrewTable")
+    DisplayString(LastTrigger,35374)  // ~You hear the distant sound of a chain being tightened.~
+    SetMyTarget(LastTrigger)
+    SetGlobalTimer("BrewTimer","MYAREA",10)
+    SetGlobal("WorkRoomActive","MYAREA",1)
+END

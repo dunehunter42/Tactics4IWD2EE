@@ -1,0 +1,87 @@
+// Spell state 201 tracks one of the selected protections on the target.
+// Charge-based Mirror Image, Stoneskin and Iron Skins cannot use a copied 201
+// effect: its timer survives after the last image/skin is consumed.
+// BCS target selection is owned by the AI mod; this component never edits scripts.
+// Clone the actual protection effect so its timing, duration and dispel flag match.
+// Preserve state 201 when upgrading an installation that still has the old Tactics alias.
+COPY_EXISTING ~SPLSTATE.IDS~ ~override~
+  REPLACE_TEXTUALLY EXACT_MATCH ~201 I2TPA_ANY_PROTECTION~ ~201 I2EEP_ANY_PROTECTION~
+BUT_ONLY_IF_IT_CHANGES
+APPEND ~SPLSTATE.IDS~ ~201 I2EEP_ANY_PROTECTION~ UNLESS ~201 I2EEP_ANY_PROTECTION~
+CLEAR_IDS_MAP
+ACTION_IF IDS_OF_SYMBOL (~SPLSTATE~ ~I2EEP_ANY_PROTECTION~) != 201 BEGIN
+  FAIL ~I2EEP_ANY_PROTECTION must resolve to spell state 201.~
+END
+
+DEFINE_ACTION_MACRO I2EEP_TAG_PROTECTION BEGIN
+  COPY_EXISTING ~%i2eep_spell%.SPL~ ~override~
+    // Rebuild our marker so disabling also removes a marker inherited from an
+    // older Tactics installation. Never remove the underlying protection.
+    LPF DELETE_EFFECT INT_VAR match_opcode = 288 match_parameter2 = 201 END
+    PATCH_IF i2eep_enabled BEGIN
+      LPF CLONE_EFFECT INT_VAR
+        multi_match = 1
+        match_opcode = i2eep_source_opcode
+        match_parameter2 = i2eep_source_state
+        opcode = 288 parameter1 = 1 parameter2 = 201
+      END
+    END
+  BUT_ONLY_IF_IT_CHANGES
+END
+
+DEFINE_ACTION_MACRO I2EEP_CONFIGURE_PROTECTION BEGIN
+  // Legacy configurations have no SPPR408 key; inherit the single-target switch.
+  OUTER_SPRINT i2eep_config_spell ~%i2eep_spell%~
+  ACTION_IF ~%i2eep_spell%~ STRING_EQUAL_CASE ~SPPR408~ AND
+    NOT FILE_CONTAINS_EVALUATED (~Tactics4IWD2EE/components/iwd2ee_fixes/config/protection_state_201.ini~ ~^[ %TAB%]*SPPR408[ %TAB%]*=~) BEGIN
+    OUTER_SPRINT i2eep_config_spell ~SPPR107~
+  END
+  OUTER_SET i2eep_enabled = 0
+  ACTION_IF FILE_CONTAINS_EVALUATED (~Tactics4IWD2EE/components/iwd2ee_fixes/config/protection_state_201.ini~ ~^[ %TAB%]*%i2eep_config_spell%[ %TAB%]*=[ %TAB%]*true[ %TAB%%WNL%]*$~) BEGIN
+    OUTER_SET i2eep_enabled = 1
+  END ELSE ACTION_IF NOT FILE_CONTAINS_EVALUATED (~Tactics4IWD2EE/components/iwd2ee_fixes/config/protection_state_201.ini~ ~^[ %TAB%]*%i2eep_config_spell%[ %TAB%]*=[ %TAB%]*false[ %TAB%%WNL%]*$~) BEGIN
+    FAIL ~Invalid or missing %i2eep_spell% switch: use true or false.~
+  END
+  PRINT ~State 201: %i2eep_spell% enabled=%i2eep_enabled%~
+  LAUNCH_ACTION_MACRO I2EEP_TAG_PROTECTION
+END
+
+// Installation-time switches. A missing or malformed key fails explicitly.
+// The config is user-owned: installing/uninstalling does not overwrite it.
+ACTION_IF NOT FILE_EXISTS ~Tactics4IWD2EE/components/iwd2ee_fixes/config/protection_state_201.ini~ BEGIN
+  FAIL ~Missing Tactics4IWD2EE/components/iwd2ee_fixes/config/protection_state_201.ini~
+END
+OUTER_SPRINT i2eep_spell ~SPPR429~ OUTER_SET i2eep_source_opcode = 288 OUTER_SET i2eep_source_state = 60
+LAUNCH_ACTION_MACRO I2EEP_CONFIGURE_PROTECTION // Minor Globe
+OUTER_SPRINT i2eep_spell ~SPPR424~ OUTER_SET i2eep_source_opcode = 288 OUTER_SET i2eep_source_state = 8
+LAUNCH_ACTION_MACRO I2EEP_CONFIGURE_PROTECTION // Death Ward
+OUTER_SPRINT i2eep_spell ~SPPR508~ OUTER_SET i2eep_source_opcode = 288 OUTER_SET i2eep_source_state = 41
+LAUNCH_ACTION_MACRO I2EEP_CONFIGURE_PROTECTION // Chaotic Commands
+OUTER_SPRINT i2eep_spell ~SPPR403~ OUTER_SET i2eep_source_opcode = 288 OUTER_SET i2eep_source_state = 29
+LAUNCH_ACTION_MACRO I2EEP_CONFIGURE_PROTECTION // Freedom of Movement / Free Action
+OUTER_SPRINT i2eep_spell ~SPWI804~ OUTER_SET i2eep_source_opcode = 288 OUTER_SET i2eep_source_state = 129
+LAUNCH_ACTION_MACRO I2EEP_CONFIGURE_PROTECTION // Mind Blank
+OUTER_SPRINT i2eep_spell ~SPWI712~ OUTER_SET i2eep_source_opcode = 288 OUTER_SET i2eep_source_state = 32
+LAUNCH_ACTION_MACRO I2EEP_CONFIGURE_PROTECTION // Elemental Barrier
+OUTER_SPRINT i2eep_spell ~USPR958~ OUTER_SET i2eep_source_opcode = 288 OUTER_SET i2eep_source_state = 32
+LAUNCH_ACTION_MACRO I2EEP_CONFIGURE_PROTECTION // Elemental Absorption
+OUTER_SPRINT i2eep_spell ~SPWI406~ OUTER_SET i2eep_source_opcode = 450 OUTER_SET i2eep_source_state = (0 - 1)
+LAUNCH_ACTION_MACRO I2EEP_CONFIGURE_PROTECTION // Minor Globe
+OUTER_SPRINT i2eep_spell ~SPWI608~ OUTER_SET i2eep_source_opcode = 450 OUTER_SET i2eep_source_state = (0 - 1)
+LAUNCH_ACTION_MACRO I2EEP_CONFIGURE_PROTECTION // Globe
+OUTER_SPRINT i2eep_spell ~SPPR609~ OUTER_SET i2eep_source_opcode = 421 OUTER_SET i2eep_source_state = (0 - 1)
+LAUNCH_ACTION_MACRO I2EEP_CONFIGURE_PROTECTION // Divine Shell
+OUTER_SPRINT i2eep_spell ~SPPR519~ OUTER_SET i2eep_source_opcode = 166 OUTER_SET i2eep_source_state = 1
+LAUNCH_ACTION_MACRO I2EEP_CONFIGURE_PROTECTION // Spell Resistance
+OUTER_SPRINT i2eep_spell ~USWI763~ OUTER_SET i2eep_source_opcode = 502 OUTER_SET i2eep_source_state = 9
+LAUNCH_ACTION_MACRO I2EEP_CONFIGURE_PROTECTION // Spell Turning
+OUTER_SPRINT i2eep_spell ~USWI856~ OUTER_SET i2eep_source_opcode = 502 OUTER_SET i2eep_source_state = 9
+LAUNCH_ACTION_MACRO I2EEP_CONFIGURE_PROTECTION // Spell Trap
+OUTER_SPRINT i2eep_spell ~SPWI909~ OUTER_SET i2eep_source_opcode = 142 OUTER_SET i2eep_source_state = 119
+LAUNCH_ACTION_MACRO I2EEP_CONFIGURE_PROTECTION // Aegis
+OUTER_SPRINT i2eep_spell ~SPPR107~ OUTER_SET i2eep_source_opcode = 288 OUTER_SET i2eep_source_state = 1
+LAUNCH_ACTION_MACRO I2EEP_CONFIGURE_PROTECTION // Protection from Evil
+
+// The radius spell applies its own protection effects; it does not cast SPPR107.
+OUTER_SPRINT i2eep_spell ~SPPR408~ OUTER_SET i2eep_source_opcode = 288 OUTER_SET i2eep_source_state = 1
+LAUNCH_ACTION_MACRO I2EEP_CONFIGURE_PROTECTION // Magic Circle Against Evil

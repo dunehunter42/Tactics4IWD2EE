@@ -1,0 +1,17 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_SYMBOL_OF_FEAR)
+  LevelInClassGT(Myself,15,MAGE)
+  CheckStat(Myself,0,AURACLEANSING)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Symbol_Fear","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(2,150,{pconly=true,strict=true,spell='SPPR727',target={{'not',{'general',4}},{'not',{'spellState',41}},{'not',{'spellState',129}},{'not',{'spellState',119}},{'not',{'state',2147483648}},{'not',{'state',32}},{'not',{'state',8}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Symbol_Fear","LOCALS",42)
+    Spell(LastMarkedObject,CLERIC_SYMBOL_OF_FEAR)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

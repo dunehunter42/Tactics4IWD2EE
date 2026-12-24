@@ -1,0 +1,108 @@
+/* Improved Initiative (FEATS.2DA id 32, feats2 bit 0).
+   Quick Save party member 1 and IWD2EE's CRE patch agree on the two
+   feat effects: attack speed factor +4 (190), then spell state (288).
+   The save's casting speed +1 effect comes from USCASTSP, not this feat.
+   An existing partial or nonstandard feat effect set is a conflict. */
+DEFINE_PATCH_FUNCTION I2TPA_FIX_IMPROVED_INITIATIVE BEGIN
+  READ_ASCII 0 i2tpa_signature (8)
+  PATCH_IF !(~%i2tpa_signature%~ STRING_EQUAL_CASE ~CRE V2.2~) BEGIN
+    PATCH_FAIL ~Improved Initiative repair requires an IWD2 CRE V2.2.~
+  END
+  READ_LONG 0x1c4 i2tpa_feats2
+  PATCH_IF ((i2tpa_feats2 BAND 0x1) != 0) BEGIN
+    READ_BYTE 0x33 i2tpa_effect_version
+    READ_LONG 0x61e i2tpa_effects_offset
+    READ_LONG 0x622 i2tpa_effects_count
+    PATCH_IF (i2tpa_effects_offset + i2tpa_effects_count * 0x108 != SOURCE_SIZE) BEGIN
+      PATCH_FAIL ~Improved Initiative repair: effects are not the final CRE section.~
+    END
+    PATCH_IF (i2tpa_effect_version = 0 AND i2tpa_effects_count = 0) BEGIN
+      WRITE_BYTE 0x33 1
+    END ELSE PATCH_IF (i2tpa_effect_version != 1) BEGIN
+      PATCH_FAIL ~Improved Initiative repair: unsupported effect version.~
+    END
+
+    SET i2tpa_related_count = 0
+    SET i2tpa_attack_count = 0
+    SET i2tpa_state_count = 0
+    FOR (i2tpa_fx_i = 0; i2tpa_fx_i < i2tpa_effects_count; ++i2tpa_fx_i) BEGIN
+      SET i2tpa_fx = i2tpa_effects_offset + i2tpa_fx_i * 0x108
+      READ_LONG (i2tpa_fx + 0x08) i2tpa_opcode
+      READ_LONG (i2tpa_fx + 0x0c) i2tpa_target
+      READ_LONG (i2tpa_fx + 0x14) i2tpa_param1
+      READ_LONG (i2tpa_fx + 0x18) i2tpa_param2
+      READ_LONG (i2tpa_fx + 0x1c) i2tpa_timing
+      READ_LONG (i2tpa_fx + 0x40) i2tpa_special
+      READ_ASCII (i2tpa_fx + 0x28) i2tpa_resource (8) NULL
+      READ_ASCII (i2tpa_fx + 0x8c) i2tpa_parent (8) NULL
+      SET i2tpa_related = 0
+      PATCH_IF (~%i2tpa_parent%~ STRING_EQUAL_CASE ~FE_32_1~) BEGIN
+        SET i2tpa_related = 1
+      END
+      PATCH_IF (~%i2tpa_resource%~ STRING_EQUAL_CASE ~USIMPINI~) BEGIN
+        SET i2tpa_related = 1
+      END
+      PATCH_IF (i2tpa_opcode = 190 AND i2tpa_param1 = 4) BEGIN
+        SET i2tpa_related = 1
+      END
+      PATCH_IF (i2tpa_opcode = 288 AND i2tpa_param2 = 193) BEGIN
+        SET i2tpa_related = 1
+      END
+      PATCH_IF (i2tpa_related != 0) BEGIN
+        SET i2tpa_related_count += 1
+        PATCH_IF (i2tpa_opcode = 190 AND i2tpa_param1 = 4 AND
+                  i2tpa_param2 = 0 AND i2tpa_timing = 9 AND
+                  (i2tpa_target = 0 OR i2tpa_target = 2) AND
+                  (~%i2tpa_parent%~ STRING_EQUAL_CASE ~FE_32_1~)) BEGIN
+          SET i2tpa_attack_count += 1
+        END
+        PATCH_IF (i2tpa_opcode = 288 AND i2tpa_param1 = 1 AND
+                  i2tpa_param2 = 193 AND i2tpa_timing = 9 AND
+                  i2tpa_special = 2 AND
+                  (i2tpa_target = 0 OR i2tpa_target = 2) AND
+                  (~%i2tpa_parent%~ STRING_EQUAL_CASE ~FE_32_1~)) BEGIN
+          SET i2tpa_state_count += 1
+        END
+      END
+    END
+
+    PATCH_IF (i2tpa_related_count = 0) BEGIN
+      SET i2tpa_insert = SOURCE_SIZE
+      INSERT_BYTES i2tpa_insert 0x210
+      WRITE_ASCII i2tpa_insert ~EFF V2.0~ #8
+      WRITE_LONG (i2tpa_insert + 0x08) 190
+      WRITE_LONG (i2tpa_insert + 0x14) 4
+      WRITE_LONG (i2tpa_insert + 0x1c) 9
+      WRITE_SHORT (i2tpa_insert + 0x24) 100
+      WRITE_ASCII (i2tpa_insert + 0x8c) ~FE_32_1~ #8
+      WRITE_LONG (i2tpa_insert + 0x78) 0xffffffff
+      WRITE_LONG (i2tpa_insert + 0x7c) 0xffffffff
+      WRITE_LONG (i2tpa_insert + 0x80) 0xffffffff
+      WRITE_LONG (i2tpa_insert + 0x84) 0xffffffff
+      WRITE_LONG (i2tpa_insert + 0x9c) 0xffffffff
+
+      SET i2tpa_insert2 = i2tpa_insert + 0x108
+      WRITE_ASCII i2tpa_insert2 ~EFF V2.0~ #8
+      WRITE_LONG (i2tpa_insert2 + 0x08) 288
+      WRITE_LONG (i2tpa_insert2 + 0x14) 1
+      WRITE_LONG (i2tpa_insert2 + 0x18) 193
+      WRITE_LONG (i2tpa_insert2 + 0x1c) 9
+      WRITE_SHORT (i2tpa_insert2 + 0x24) 100
+      WRITE_ASCII (i2tpa_insert2 + 0x28) ~USIMPINI~ #8
+      WRITE_LONG (i2tpa_insert2 + 0x40) 2
+      WRITE_ASCII (i2tpa_insert2 + 0x8c) ~FE_32_1~ #8
+      WRITE_LONG (i2tpa_insert2 + 0x78) 0xffffffff
+      WRITE_LONG (i2tpa_insert2 + 0x7c) 0xffffffff
+      WRITE_LONG (i2tpa_insert2 + 0x80) 0xffffffff
+      WRITE_LONG (i2tpa_insert2 + 0x84) 0xffffffff
+      WRITE_LONG (i2tpa_insert2 + 0x9c) 0xffffffff
+      WRITE_LONG 0x622 (i2tpa_effects_count + 2)
+    END ELSE PATCH_IF (i2tpa_related_count = 2 AND
+                       i2tpa_attack_count = 1 AND i2tpa_state_count = 1) BEGIN
+      /* The complete feat effect pair is already present. */
+    END ELSE BEGIN
+      PATCH_FAIL ~Improved Initiative has partial or nonstandard CRE effects; review before modifying.~
+    END
+  END
+END
+

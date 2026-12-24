@@ -1,0 +1,95 @@
+// Tactics #2: AR6703 encounter data. Normal and HoF share these CREs.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+COPY_EXISTING ~67TRMAL.CRE~ ~override~
+ READ_LONG 0x612 i2t67_slots
+ READ_LONG 0x616 i2t67_items
+ READ_LONG 0x61a i2t67_count
+ READ_SHORT (i2t67_slots+18) i2t67_main
+ READ_SHORT (i2t67_slots+20) i2t67_off
+ PATCH_IF i2t67_main>=i2t67_count OR i2t67_off>=i2t67_count OR i2t67_main=i2t67_off BEGIN
+  PATCH_FAIL ~Unexpected T'rsosl Malign weapon slots.~
+ END
+ // Preserve the offhand entry flags and charges, copy only the mainhand resref.
+ READ_ASCII (i2t67_items+20*i2t67_main) i2t67_weapon (8) NULL
+ WRITE_ASCIIE (i2t67_items+20*i2t67_off) ~%i2t67_weapon%~ #8
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~SAVEWAR.2DA~ ~Tactics4IWD2EE/reports/AR6703_SAVEWAR.2da~
+ COUNT_2DA_ROWS 4 i2t67_rows
+ FOR (i2t67_r=0;i2t67_r<i2t67_rows;++i2t67_r) BEGIN
+  READ_2DA_ENTRY i2t67_r 0 4 i2t67_level
+  FOR (i2t67_s=0;i2t67_s<3;++i2t67_s) BEGIN
+   READ_2DA_ENTRY i2t67_r (i2t67_s+1) 4 i2t67_value
+   SET $i2t67_war(~%i2t67_level%~ ~%i2t67_s%~)=i2t67_value
+  END
+ END
+ACTION_FOR_EACH i2t67_cre IN ~67HAORC~ ~67HAORC2~ BEGIN
+ OUTER_SET i2t67_target=18
+ ACTION_IF ~%i2t67_cre%~ STRING_EQUAL_CASE ~67HAORC~ BEGIN OUTER_SET i2t67_target=16 END
+ COPY_EXISTING ~%i2t67_cre%.CRE~ ~override~
+  READ_BYTE 0x8f i2t67_oldlevel
+  READ_BYTE 0x8a i2t67_total
+  PATCH_IF i2t67_total!=i2t67_oldlevel OR (i2t67_oldlevel!=10 AND i2t67_oldlevel!=12 AND i2t67_oldlevel!=16 AND i2t67_oldlevel!=18) BEGIN
+   PATCH_FAIL ~Unexpected AR6703 Half-Orc class levels.~
+  END
+  FOR (i2t67_s=0;i2t67_s<3;++i2t67_s) BEGIN
+   READ_SBYTE (0x52+i2t67_s) i2t67_oldsave
+   WRITE_BYTE (0x52+i2t67_s) (i2t67_oldsave+$i2t67_war(~%i2t67_target%~ ~%i2t67_s%~)-$i2t67_war(~%i2t67_oldlevel%~ ~%i2t67_s%~))
+  END
+  LPF SET_CLASS_LEVELS_IWD2 INT_VAR newlevelfighter=i2t67_target STR_VAR updatehp=~max~ END
+  READ_LONG 0x616 i2t67_items
+  READ_LONG 0x61a i2t67_count
+  FOR (i2t67_i=0;i2t67_i<i2t67_count;++i2t67_i) BEGIN
+   READ_ASCII (i2t67_items+20*i2t67_i) i2t67_item (8) NULL
+   PATCH_IF ~%i2t67_item%~ STRING_EQUAL_CASE ~USAHFI10~ OR ~%i2t67_item%~ STRING_EQUAL_CASE ~USAHFI12~ OR ~%i2t67_item%~ STRING_EQUAL_CASE ~USAHFI16~ OR ~%i2t67_item%~ STRING_EQUAL_CASE ~USAHFI18~ BEGIN
+    WRITE_ASCIIE (i2t67_items+20*i2t67_i) ~USAHFI%i2t67_target%~ #8
+   END
+  END
+ BUT_ONLY_IF_IT_CHANGES
+END
+COPY_EXISTING ~67REDWI3.CRE~ ~override~
+ WRITE_BYTE 0x26a 14 // CON; native engine applies the resulting HP modifier.
+BUT_ONLY_IF_IT_CHANGES
+
+// Trsosl and both Half-Orcs already have reachable native USKNKDI branches.
+// The extended feat installs both its rank and ME_KNOCKDOWN local initializer.
+LAM IWD2_INDEX_LISTS
+ACTION_FOR_EACH i2t67_kd_cre IN ~67TRMAL~ ~67HAORC~ ~67HAORC2~ BEGIN
+ COPY_EXISTING ~%i2t67_kd_cre%.CRE~ ~override~
+  READ_BYTE (0x1a8+84) i2t67_kd_rank
+  PATCH_IF i2t67_kd_rank>2 BEGIN PATCH_FAIL ~Unexpected AR6703 Knockdown rank.~ END
+  PATCH_IF i2t67_kd_rank<2 BEGIN
+   SET thecurrenteffectoffset=0
+   LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=2 STR_VAR name=~ME_KNOCKDOWN~ END
+  END
+ BUT_ONLY_IF_IT_CHANGES
+END
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/ar6703_encounter/malign_armor.tpa~
+
+// Swap only the two Half-Orc actor entries' original level-1/level-3 bits.
+// Write the resulting masks explicitly so reinstalling cannot swap them back.
+COPY_EXISTING ~AR6703.ARE~ ~override~
+ READ_LONG 0x64 i2t67_spawnbase
+ READ_SHORT 0x68 i2t67_spawncount
+ SET i2t67_spawnfound=0
+ FOR (i2t67_i=0;i2t67_i<i2t67_spawncount;++i2t67_i) BEGIN
+  SET i2t67_a=i2t67_spawnbase+i2t67_i*272
+  READ_ASCII i2t67_a i2t67_actor (32) NULL
+  READ_ASCII (i2t67_a+0x80) i2t67_actorcre (8) NULL
+  READ_BYTE (i2t67_a+0x2f) i2t67_mask
+  PATCH_IF ~%i2t67_actor%~ STRING_EQUAL_CASE ~HalfOrc1~ AND ~%i2t67_actorcre%~ STRING_EQUAL_CASE ~67HAORC~ BEGIN
+   PATCH_IF i2t67_mask!=5 BEGIN PATCH_FAIL ~Unexpected HalfOrc1 spawn mask.~ END
+   WRITE_BYTE (i2t67_a+0x2f) 5
+   SET i2t67_spawnfound+=1
+  END
+  PATCH_IF ~%i2t67_actor%~ STRING_EQUAL_CASE ~HalfOrc2~ AND ~%i2t67_actorcre%~ STRING_EQUAL_CASE ~67HAORC2~ BEGIN
+   PATCH_IF i2t67_mask!=3 AND i2t67_mask!=6 BEGIN PATCH_FAIL ~Unexpected HalfOrc2 spawn mask.~ END
+   WRITE_BYTE (i2t67_a+0x2f) 6
+   SET i2t67_spawnfound+=1
+  END
+ END
+ PATCH_IF i2t67_spawnfound!=2 BEGIN PATCH_FAIL ~Expected both AR6703 Half-Orc actors.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/ar6703_encounter/malign_combat.tpa~

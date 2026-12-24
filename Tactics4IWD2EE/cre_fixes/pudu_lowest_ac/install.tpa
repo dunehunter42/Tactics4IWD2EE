@@ -1,0 +1,6 @@
+// Tactics #2: Pudu attacks the visible enemy with the lowest current total AC.
+COPY ~Tactics4IWD2EE/cre_fixes/pudu_lowest_ac/lowest_ac.lua~ ~override/I2T_LowestAC.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_LowestAC.lua")~ UNLESS ~dofile("override/I2T_LowestAC.lua")~
+COPY_EXISTING ~I2TUSPUD.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/pudu_lowest_ac/before.baf~ ~Tactics4IWD2EE/cre_fixes/pudu_lowest_ac/after.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES

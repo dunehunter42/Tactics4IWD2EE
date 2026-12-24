@@ -1,0 +1,18 @@
+// Tactics #2: mobile, divine-rank-scaled native Tortoise Shell variant.
+COPY ~Tactics4IWD2EE/cre_fixes/divine_shield/runtime.lua~ ~override/I2T_DivineShield.lua~
+COPY ~Tactics4IWD2EE/cre_fixes/divine_shield/native_patch.lua~ ~override/I2T_DivineShield_Patch.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_DivineShield.lua")~ UNLESS ~I2T_DivineShield.lua~
+APPEND ~IEex_MiscFixes_Patch.lua~ ~dofile("override/I2T_DivineShield_Patch.lua")~ UNLESS ~I2T_DivineShield_Patch.lua~
+COPY ~Tactics4IWD2EE/cre_fixes/divine_shield/I2TDVSHD.SPL~ ~override/I2TDVSHD.SPL~
+ SAY NAME1 ~Divine Shield~
+ SAY NAME2 ~Divine Shield~
+ SAY UNIDENTIFIED_DESC ~Divine Shield
+Range: Self
+Duration: Until destroyed
+Cast Time: 0
+Area of Effect: Caster
+Saving Throw: None
+
+A divine barrier surrounds the caster, absorbing damage using the same shield mechanism as Tortoise Shell. The caster remains free to move, attack and use abilities. Its hit points are (divine rank + current Constitution modifier) x 10 when activated. Constitution bonuses in effect at that time are included. The remaining shield hit points are preserved when saving and loading.
+
+Divine Shield cannot be dispelled. It does not refill while active. Iyachtu Xvim can activate it once every 21 seconds in normal mode or 14 seconds in Heart of Fury mode, measured from activation, and only after the previous shield has been destroyed. This is a separate innate ability and does not change the paladin spell Divine Shield or the original Tortoise Shell.~

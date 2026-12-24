@@ -1,0 +1,11 @@
+// Tactics #2: set Xvim's normal base luck to +1, retain the original HoF total.
+COPY_EXISTING ~65IYTXM.CRE~ ~override~
+ WRITE_BYTE 0x67 1
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~USHFCIXV.ITM~ ~override~
+ LPF DELETE_EFFECT INT_VAR check_globals=1 check_headers=0
+   STR_VAR match_resource=~I2TXLUCK~ END
+ LPF ADD_ITEM_EQEFFECT INT_VAR opcode=22 target=1 timing=2
+   parameter1=2 parameter2=0 resist_dispel=2 probability1=100
+   STR_VAR resource=~I2TXLUCK~ END
+BUT_ONLY_IF_IT_CHANGES

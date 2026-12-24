@@ -1,0 +1,10 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  Global("US_CounterOpen_Init","LOCALS",0)
+  IEex_LuaTrigger("return I2T_CounterspellReady()")
+THEN
+  RESPONSE #100
+    SetGlobal("US_CounterOpen_Init","LOCALS",1)
+    IEex_Lua("I2T_SetRandomTimer('US_CounterOpen',999,1000)")
+    Continue()
+END

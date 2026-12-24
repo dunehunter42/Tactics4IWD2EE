@@ -1,0 +1,18 @@
+// #2: Spell Penetration (native FEATS.IDS 64) on the named blueprints and private variants.
+ACTION_FOR_EACH i2tcp_cre IN ~63PFINN~ ~63PFINH~ ~USCORNUG~ ~USCORNGR~ BEGIN
+ COPY_EXISTING ~%i2tcp_cre%.CRE~ ~override~
+  READ_LONG 0x1c8 i2tcp_feats
+  WRITE_LONG 0x1c8 (i2tcp_feats BOR 1)
+  READ_BYTE 0x1ec i2tcp_penetration
+  PATCH_IF i2tcp_penetration<1 BEGIN WRITE_BYTE 0x1ec 1 END
+  PATCH_IF ~%i2tcp_cre%~ STRING_EQUAL_CASE ~USCORNGR~ BEGIN
+   // Final base scores: +2 to all six abilities; fixed values prevent stacking on reinstall.
+   WRITE_BYTE 0x266 33 // Strength
+   WRITE_BYTE 0x269 25 // Dexterity
+   WRITE_BYTE 0x26a 23 // Constitution
+   WRITE_BYTE 0x267 22 // Intelligence
+   WRITE_BYTE 0x268 22 // Wisdom
+   WRITE_BYTE 0x26b 22 // Charisma
+  END
+ BUT_ONLY_IF_IT_CHANGES
+END

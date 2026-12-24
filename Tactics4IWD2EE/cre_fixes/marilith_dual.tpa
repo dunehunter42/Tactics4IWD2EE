@@ -1,0 +1,49 @@
+// Enemy Marilith dual wield enhancements. Ordinary and Greater are patched separately; summon weapon behavior is preserved.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+LAM IWD2_INDEX_LISTS
+
+COPY_EXISTING ~USCWMAR1.ITM~ ~override/I2PMRW1.ITM~
+  LPF DELETE_EFFECT INT_VAR check_globals=1 check_headers=0 match_opcode=1 match_parameter1=3 match_parameter2=0 END
+
+COPY_EXISTING ~USCWMAR2.ITM~ ~override/I2PMRW2.ITM~
+  LPF ALTER_EFFECT INT_VAR check_globals=1 check_headers=0 match_opcode=1 match_parameter1=5 match_parameter2=0 parameter1=2 END
+
+APPEND ~RT_NORM.2DA~ ~I2PMRWN I2PMRW1~ UNLESS ~I2PMRWN~
+APPEND ~RT_FURY.2DA~ ~I2PMRWN I2PMRW2~ UNLESS ~I2PMRWN~
+
+// Same equipped THAC0/Other Bonus effect as 11BELTSB (Sash of the Black Raven).
+COPY_EXISTING ~USDEMON2.ITM~ ~override/I2PMRD1.ITM~
+              ~USDEMON3.ITM~ ~override/I2PMRD2.ITM~
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=54 target=1 timing=2 parameter1=5 parameter2=0 resist_dispel=0 END
+APPEND ~RT_NORM.2DA~ ~I2PMRDR I2PMRD1~ UNLESS ~I2PMRDR~
+APPEND ~RT_FURY.2DA~ ~I2PMRDR I2PMRD2~ UNLESS ~I2PMRDR~
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/marilith_grab.tpa~
+
+// User-edited complete combat script is authoritative; never prepend the old helper.
+COPY ~Tactics4IWD2EE/cre_fixes/scripts/I2TUSMAR.bcs~ ~override/I2TUSMAR.BCS~
+
+COPY_EXISTING ~USMARILI.CRE~ ~override~
+  READ_LONG 0x1c0 i2pmr_f1
+  READ_LONG 0x1c4 i2pmr_f2
+  READ_LONG 0x1c8 i2pmr_f3
+  WRITE_LONG 0x1c0 (i2pmr_f1 BOR 2) // Ambidexterity prerequisite.
+  WRITE_LONG 0x1c4 (i2pmr_f2 BOR 0x800) // Martial Large Sword.
+  WRITE_LONG 0x1c8 (i2pmr_f3 BOR 0x40) // Two-Weapon Fighting.
+  WRITE_BYTE 0x1e2 5 // Five-star large sword proficiency.
+  LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=2 STR_VAR name=~ME_IMPROVED_TWO_WEAPON_FIGHTING~ END
+  READ_LONG 0x612 i2pmr_slots
+  READ_SHORT (i2pmr_slots+20) i2pmr_offhand
+  PATCH_IF i2pmr_offhand != 0xffff BEGIN PATCH_FAIL ~Marilith offhand is unexpectedly occupied.~ END
+  LPF IWD2_ADD_CRE_ITEM INT_VAR equip=0 STR_VAR item=~I2PMRWN~ slot=~weapon1~ mode=~replace~ END
+  LPF IWD2_ADD_CRE_ITEM INT_VAR equip=0 STR_VAR item=~I2PMRWN~ slot=~shield1~ mode=~replace~ END
+  LPF IWD2_ADD_CRE_ITEM INT_VAR equip=0 STR_VAR item=~I2PMRDR~ slot=~rring~ mode=~replace~ END
+BUT_ONLY_IF_IT_CHANGES
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/greater_marilith_dual.tpa~
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/thorasskus_marilith.tpa~
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/gate_marilith.tpa~
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/thorasskus_buff_level.tpa~

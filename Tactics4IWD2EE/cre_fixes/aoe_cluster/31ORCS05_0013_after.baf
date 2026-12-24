@@ -1,0 +1,16 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_CHAOS)
+  LevelInClassGT(Myself,10,MAGE)
+  Or(2)
+  !CheckStat(Myself,0,AURACLEANSING)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(3,200,{pconly=true,strict=true,spell='SPWI509',target={{'not',{'general',4}},{'not',{'spellState',104}},{'not',{'spellState',41}},{'not',{'state',2147483648}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_CHAOS)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

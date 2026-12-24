@@ -1,0 +1,9 @@
+
+IF
+  Global("INITIALIZED_41SHERIN","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetSavedLocationPoint(2590,800,S)
+    SetGlobal("INITIALIZED_41SHERIN","LOCALS",1)
+    Continue()
+END

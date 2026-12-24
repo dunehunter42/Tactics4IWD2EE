@@ -1,0 +1,84 @@
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+LAM IWD2_INDEX_LISTS
+
+// Component #2: M'darfein has Intelligence 30 and four physical resistances of 15.
+COPY_EXISTING ~62MDARF.CRE~ ~override~
+  LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=1 STR_VAR name=~ME_MASTER_OF_MAGIC_FORCE~ END
+  LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=1 STR_VAR name=~ME_QUICKEN_SPELL~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=1 STR_VAR class=~wizard~ resource=~USWI959~ END
+  // Normal level-24 Wizard slots plus INT 30 bonus: 9/9/8/8/7/7/6/6/6.
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~SPWI112~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=9 STR_VAR class=~wizard~ resource=~SPWI112~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~SPWI212~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=9 STR_VAR class=~wizard~ resource=~SPWI212~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~SPWI313~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=6 STR_VAR class=~wizard~ resource=~SPWI313~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~USWI352~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=2 STR_VAR class=~wizard~ resource=~USWI352~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~SPWI405~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=2 STR_VAR class=~wizard~ resource=~SPWI405~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~SPWI422~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=6 STR_VAR class=~wizard~ resource=~SPWI422~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~SPWI519~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=3 STR_VAR class=~wizard~ resource=~SPWI519~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~SPWI810~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=4 STR_VAR class=~wizard~ resource=~SPWI810~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~SPWI603~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=4 STR_VAR class=~wizard~ resource=~SPWI603~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~SPWI607~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=3 STR_VAR class=~wizard~ resource=~SPWI607~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~SPWI702~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=2 STR_VAR class=~wizard~ resource=~SPWI702~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~SPWI717~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=1 STR_VAR class=~wizard~ resource=~SPWI717~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~USWI752~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=3 STR_VAR class=~wizard~ resource=~USWI752~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~SPPR715~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=1 STR_VAR class=~wizard~ resource=~SPPR715~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~SPPR727~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=1 STR_VAR class=~wizard~ resource=~SPPR727~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~SPWI802~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=2 STR_VAR class=~wizard~ resource=~SPWI802~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~SPWI805~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=2 STR_VAR class=~wizard~ resource=~SPWI805~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~SPWI903~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=2 STR_VAR class=~wizard~ resource=~SPWI903~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~SPWI906~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=2 STR_VAR class=~wizard~ resource=~SPWI906~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~USWI953~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=1 STR_VAR class=~wizard~ resource=~USWI953~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=(0 - 1) STR_VAR class=~wizard~ resource=~USWI959~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=1 STR_VAR class=~wizard~ resource=~USWI959~ END
+  // NPC saves do not automatically gain the native saving-throw feat bonuses.
+  // Preserve M'darfein's existing 8/8/18 baseline and include +3 per feat.
+  WRITE_LONG 0x1c0 (THIS BOR 0x04000000) // Great Fortitude.
+  WRITE_LONG 0x1c4 (THIS BOR 0x0000000c) // Iron Will, Lightning Reflexes.
+  WRITE_BYTE 0x52 11 // Fortitude: 8 + 3.
+  WRITE_BYTE 0x53 11 // Reflex: 8 + 3.
+  WRITE_BYTE 0x54 21 // Will: 18 + 3.
+  WRITE_BYTE 0x267 30 // Intelligence.
+  WRITE_BYTE 0x5c 15 // Slashing.
+  WRITE_BYTE 0x5d 15 // Crushing.
+  WRITE_BYTE 0x5e 15 // Piercing.
+  WRITE_BYTE 0x5f 15 // Missile.
+BUT_ONLY_IF_IT_CHANGES
+
+// Existing saved instances clear their movement slot through 62MDARFC itself.
+// Only M'darfein's actor is changed; 00T03M remains available to its other users.
+COPY_EXISTING ~AR6200.ARE~ ~override~
+  READ_LONG 0x64 i2tmd_actors
+  READ_SHORT 0x68 i2tmd_count
+  FOR (i2tmd_i=0; i2tmd_i<i2tmd_count; ++i2tmd_i) BEGIN
+    i2tmd_actor=i2tmd_actors+i2tmd_i*0x110
+    READ_ASCII (i2tmd_actor+0x80) i2tmd_cre (8) NULL
+    READ_ASCII (i2tmd_actor+0x70) i2tmd_move (8) NULL
+    PATCH_IF ~%i2tmd_cre%~ STRING_EQUAL_CASE ~62MDARF~
+      AND ~%i2tmd_move%~ STRING_EQUAL_CASE ~00T03M~ BEGIN
+      WRITE_ASCII (i2tmd_actor+0x70) ~~ #8
+    END
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY ~Tactics4IWD2EE/cre_fixes/mdarfein_ghostform_level.lua~ ~override/I2P_MdarGhost.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2P_MdarGhost.lua")~
+  UNLESS ~dofile("override/I2P_MdarGhost.lua")~

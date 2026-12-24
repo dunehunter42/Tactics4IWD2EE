@@ -1,0 +1,11 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  !Global("I2TPA_MartialBuff","LOCALS",1)
+THEN
+  RESPONSE #100
+    SetGlobal("I2TPA_MartialBuff","LOCALS",1)
+    DisplayString(Myself,16233)  // ~Gulp!~ [GULP]
+    ReallyForceSpellRES("I2P081FX",Myself)  // ~Oil of Speed~
+    ReallyForceSpellRES("I2P083FX",Myself)  // ~Bitter Tonic~
+    ReallyForceSpellRES("I2P002FX",Myself)  // ~Brine Solution~
+END

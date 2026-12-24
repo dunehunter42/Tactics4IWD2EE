@@ -1,0 +1,273 @@
+// #2: Chain Lightning is friendly-safe; keep native conditions and actions.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T00CRN.BCS~ BEGIN
+COPY_EXISTING ~I2T00CRN.BCS~ ~override~
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/00CRNE_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/00CRNE_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/00CRNE_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/00CRNE_0_after.baf~ ON_MISMATCH PATCH_FAIL ~00CRNE: Chain Lightning branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T00SCR.BCS~ BEGIN
+COPY_EXISTING ~I2T00SCR.BCS~ ~override~
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/00SCRN_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/00SCRN_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/00SCRN_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/00SCRN_0_after.baf~ ON_MISMATCH PATCH_FAIL ~00SCRN: Chain Lightning branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41SHE.BCS~ BEGIN
+COPY_EXISTING ~I2T41SHE.BCS~ ~override~
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/41SHERIN_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/41SHERIN_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/41SHERIN_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/41SHERIN_0_after.baf~ ON_MISMATCH PATCH_FAIL ~41SHERIN: Chain Lightning branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~53LITEG1.BCS~ BEGIN
+COPY_EXISTING ~53LITEG1.BCS~ ~override~
+ // A previously installed final cluster is already correct; preserve it byte-for-byte.
+ SET i2tcl_final=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG1_7236aa48dde8_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG1_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tcl_final=0 END
+ PATCH_IF i2tcl_final=0 BEGIN
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG1_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG1_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG1_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG1_0_after.baf~ ON_MISMATCH PATCH_FAIL ~53LITEG1: Chain Lightning branch differs from audited source.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~53LITEG2.BCS~ BEGIN
+COPY_EXISTING ~53LITEG2.BCS~ ~override~
+ // A previously installed final cluster is already correct; preserve it byte-for-byte.
+ SET i2tcl_final=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG2_7236aa48dde8_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG2_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tcl_final=0 END
+ PATCH_IF i2tcl_final=0 BEGIN
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG2_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG2_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG2_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG2_0_after.baf~ ON_MISMATCH PATCH_FAIL ~53LITEG2: Chain Lightning branch differs from audited source.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~53LITEG3.BCS~ BEGIN
+COPY_EXISTING ~53LITEG3.BCS~ ~override~
+ // A previously installed final cluster is already correct; preserve it byte-for-byte.
+ SET i2tcl_final=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG3_7236aa48dde8_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG3_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tcl_final=0 END
+ PATCH_IF i2tcl_final=0 BEGIN
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG3_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG3_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG3_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG3_0_after.baf~ ON_MISMATCH PATCH_FAIL ~53LITEG3: Chain Lightning branch differs from audited source.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~53LITEG4.BCS~ BEGIN
+COPY_EXISTING ~53LITEG4.BCS~ ~override~
+ // A previously installed final cluster is already correct; preserve it byte-for-byte.
+ SET i2tcl_final=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG4_7236aa48dde8_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG4_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tcl_final=0 END
+ PATCH_IF i2tcl_final=0 BEGIN
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG4_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG4_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG4_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG4_0_after.baf~ ON_MISMATCH PATCH_FAIL ~53LITEG4: Chain Lightning branch differs from audited source.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~53LITEG5.BCS~ BEGIN
+COPY_EXISTING ~53LITEG5.BCS~ ~override~
+ // A previously installed final cluster is already correct; preserve it byte-for-byte.
+ SET i2tcl_final=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG5_7236aa48dde8_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG5_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tcl_final=0 END
+ PATCH_IF i2tcl_final=0 BEGIN
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG5_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG5_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG5_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG5_0_after.baf~ ON_MISMATCH PATCH_FAIL ~53LITEG5: Chain Lightning branch differs from audited source.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~53LITEG6.BCS~ BEGIN
+COPY_EXISTING ~53LITEG6.BCS~ ~override~
+ // A previously installed final cluster is already correct; preserve it byte-for-byte.
+ SET i2tcl_final=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG6_7236aa48dde8_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG6_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tcl_final=0 END
+ PATCH_IF i2tcl_final=0 BEGIN
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG6_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG6_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG6_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/53LITEG6_0_after.baf~ ON_MISMATCH PATCH_FAIL ~53LITEG6: Chain Lightning branch differs from audited source.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T60PBS.BCS~ BEGIN
+COPY_EXISTING ~I2T60PBS.BCS~ ~override~
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/60PBSO2C_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/60PBSO2C_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/60PBSO2C_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/60PBSO2C_0_after.baf~ ON_MISMATCH PATCH_FAIL ~60PBSO2C: Chain Lightning branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T60P01.BCS~ BEGIN
+COPY_EXISTING ~I2T60P01.BCS~ ~override~
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/60PBSORC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/60PBSORC_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/60PBSORC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/60PBSORC_0_after.baf~ ON_MISMATCH PATCH_FAIL ~60PBSORC: Chain Lightning branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T61RAK.BCS~ BEGIN
+COPY_EXISTING ~I2T61RAK.BCS~ ~override~
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/61RAKSHA_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/61RAKSHA_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/61RAKSHA_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/61RAKSHA_0_after.baf~ ON_MISMATCH PATCH_FAIL ~61RAKSHA: Chain Lightning branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T62RED.BCS~ BEGIN
+COPY_EXISTING ~I2T62RED.BCS~ ~override~
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/62REDW3C_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/62REDW3C_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/62REDW3C_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/62REDW3C_0_after.baf~ ON_MISMATCH PATCH_FAIL ~62REDW3C: Chain Lightning branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T6303C.BCS~ BEGIN
+COPY_EXISTING ~I2T6303C.BCS~ ~override~
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/6303CRNC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/6303CRNC_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/6303CRNC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/6303CRNC_0_after.baf~ ON_MISMATCH PATCH_FAIL ~6303CRNC: Chain Lightning branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63BUV.BCS~ BEGIN
+COPY_EXISTING ~I2T63BUV.BCS~ ~override~
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/63BUVAIC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/63BUVAIC_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/63BUVAIC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/63BUVAIC_0_after.baf~ ON_MISMATCH PATCH_FAIL ~63BUVAIC: Chain Lightning branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63CED.BCS~ BEGIN
+COPY_EXISTING ~I2T63CED.BCS~ ~override~
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/63CEDRIC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/63CEDRIC_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/63CEDRIC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/63CEDRIC_0_after.baf~ ON_MISMATCH PATCH_FAIL ~63CEDRIC: Chain Lightning branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63THA.BCS~ BEGIN
+COPY_EXISTING ~I2T63THA.BCS~ ~override~
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/63THAYMC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/63THAYMC_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/63THAYMC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/63THAYMC_0_after.baf~ ON_MISMATCH PATCH_FAIL ~63THAYMC: Chain Lightning branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63VES.BCS~ BEGIN
+COPY_EXISTING ~I2T63VES.BCS~ ~override~
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/63VESEC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/63VESEC_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/63VESEC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/63VESEC_0_after.baf~ ON_MISMATCH PATCH_FAIL ~63VESEC: Chain Lightning branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TPSERA.BCS~ BEGIN
+// Optional encounter-owned Narinian copy.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TPSERA.BCS~ BEGIN
+COPY_EXISTING ~I2TPSERA.BCS~ ~override~
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/I2TPSERA_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/I2TPSERA_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/I2TPSERA_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/I2TPSERA_0_after.baf~ ON_MISMATCH PATCH_FAIL ~I2TPSERA: Chain Lightning branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSHDR.BCS~ BEGIN
+COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/USHDRBLU_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/USHDRBLU_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/USHDRBLU_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/USHDRBLU_0_after.baf~ ON_MISMATCH PATCH_FAIL ~USHDRBLU: Chain Lightning branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSNAL.BCS~ BEGIN
+COPY_EXISTING ~I2TUSNAL.BCS~ ~override~
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/USNALAK_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/USNALAK_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/USNALAK_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/USNALAK_0_after.baf~ ON_MISMATCH PATCH_FAIL ~USNALAK: Chain Lightning branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSWIT.BCS~ BEGIN
+COPY_EXISTING ~I2TUSWIT.BCS~ ~override~
+ SET i2tcl_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/USWITCHL_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/USWITCHL_0_after.baf~ ON_MISMATCH SET i2tcl_already=0 END
+ PATCH_IF i2tcl_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/USWITCHL_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal/USWITCHL_0_after.baf~ ON_MISMATCH PATCH_FAIL ~USWITCHL: Chain Lightning branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+
+// Full owned BAFs: preserve actions and unrelated conditions; validate selected rules.
+INCLUDE ~Tactics4IWD2EE/cre_fixes/owned_caster_rules/caster_rules.tph~
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T62MDA.BCS~ BEGIN
+ COPY_EXISTING ~I2T62MDA.BCS~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+   LPF I2T_OWNED_CAST_RULES INT_VAR chain=1 STR_VAR script=~I2T62MDA~ END
+  END
+ BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T62SAA.BCS~ BEGIN
+ COPY_EXISTING ~I2T62SAA.BCS~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+   LPF I2T_OWNED_CAST_RULES INT_VAR chain=1 STR_VAR script=~I2T62SAA~ END
+  END
+ BUT_ONLY_IF_IT_CHANGES
+END

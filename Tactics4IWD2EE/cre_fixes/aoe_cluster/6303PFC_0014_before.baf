@@ -1,0 +1,17 @@
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,60,RESISTCOLD)
+  !General(LastMarkedObject,UNDEAD)
+  LevelGT(Myself,27)
+  LevelLT(Myself,50)
+  !GlobalTimerNotExpired("US_Epic_Animus_Blast","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Epic_Animus_Blast","LOCALS",2400)
+    SpellNoDecRES("USES005",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

@@ -1,0 +1,54 @@
+// True Polymorph: normal Fortitude DC and casting time 5.
+COPY_EXISTING ~USWI865.SPL~ ~override~
+ READ_LONG 0x64 i2tpoly_headers
+ READ_SHORT 0x68 i2tpoly_count
+ PATCH_IF i2tpoly_count != 1 OR i2tpoly_headers+0x28>SOURCE_SIZE BEGIN
+  PATCH_FAIL ~Unexpected True Polymorph ability layout.~
+ END
+ WRITE_SHORT (i2tpoly_headers+0x12) 5
+ READ_LONG 0x6a i2tpoly_effects
+ SET i2tpoly_saves=0
+ SET i2tpoly_casts=0
+ FOR (i2tpoly_e=i2tpoly_effects;i2tpoly_e+0x30<=SOURCE_SIZE;i2tpoly_e+=0x30) BEGIN
+  READ_SHORT i2tpoly_e i2tpoly_op
+  READ_ASCII (i2tpoly_e+0x14) i2tpoly_res (8) NULL
+  PATCH_IF i2tpoly_op=500 AND ~%i2tpoly_res%~ STRING_EQUAL_CASE ~MESPLSAV~ BEGIN
+   READ_LONG (i2tpoly_e+0x28) i2tpoly_dc
+   PATCH_IF i2tpoly_dc != 4 AND i2tpoly_dc != 0 BEGIN PATCH_FAIL ~Unexpected True Polymorph DC modifier.~ END
+   WRITE_LONG (i2tpoly_e+0x28) 0
+   SET i2tpoly_saves+=1
+  END
+  PATCH_IF i2tpoly_op=500 AND ~%i2tpoly_res%~ STRING_EQUAL_CASE ~MEONCAST~ BEGIN
+   WRITE_LONG (i2tpoly_e+0x2c) 5
+   SET i2tpoly_casts+=1
+  END
+ END
+ PATCH_IF i2tpoly_saves != 1 OR i2tpoly_casts != 1 BEGIN PATCH_FAIL ~Unexpected True Polymorph save/casting callback count.~ END
+ PATCH_FOR_EACH i2tpoly_offset IN 0x50 0x54 BEGIN
+  READ_LONG i2tpoly_offset i2tpoly_ref
+  PATCH_IF i2tpoly_ref != 0xffffffff BEGIN
+   GET_STRREF i2tpoly_ref i2tpoly_desc
+   INNER_PATCH_SAVE i2tpoly_desc ~%i2tpoly_desc%~ BEGIN
+    REPLACE_TEXTUALLY CASE_INSENSITIVE ~Casting Time:[ %TAB%]*[0-9]+~ ~Casting Time: 5~
+    REPLACE_TEXTUALLY CASE_INSENSITIVE ~ with [+]4 DC~ ~~
+   END
+   SAY_EVALUATED i2tpoly_offset ~%i2tpoly_desc%~
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES
+// Scroll identification text is separate from the spell-book description.
+ACTION_IF FILE_EXISTS_IN_GAME ~USWI865Z.ITM~ BEGIN
+ COPY_EXISTING ~USWI865Z.ITM~ ~override~
+  PATCH_FOR_EACH i2tpoly_offset IN 0x50 0x54 BEGIN
+   READ_LONG i2tpoly_offset i2tpoly_ref
+   PATCH_IF i2tpoly_ref != 0xffffffff BEGIN
+    GET_STRREF i2tpoly_ref i2tpoly_desc
+    INNER_PATCH_SAVE i2tpoly_desc ~%i2tpoly_desc%~ BEGIN
+     REPLACE_TEXTUALLY CASE_INSENSITIVE ~Casting Time:[ %TAB%]*[0-9]+~ ~Casting Time: 5~
+     REPLACE_TEXTUALLY CASE_INSENSITIVE ~ with [+]4 DC~ ~~
+    END
+    SAY_EVALUATED i2tpoly_offset ~%i2tpoly_desc%~
+   END
+  END
+ BUT_ONLY_IF_IT_CHANGES
+END

@@ -1,0 +1,18 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,17,DRUID)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    IncrementGlobal("US_Shaman_Level_2","LOCALS",-1)
+    IncrementGlobal("US_Shaman_Level_2","LOCALS",-1)
+    IncrementGlobal("US_Shaman_Level_4","LOCALS",-1)
+    IncrementGlobal("US_Shaman_Level_7","LOCALS",-1)
+    ReallyForceSpell(Myself,CLERIC_BARKSKIN)
+    ReallyForceSpell(Myself,WIZARD_DEATH_ARMOR)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,CLERIC_AURA_OF_VITALITY)
+    IncrementGlobal("US_Shaman_Level_7","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_ELEMENTAL_BARRIER)
+END

@@ -1,0 +1,8 @@
+INCLUDE ~Tactics4IWD2EE/foundation/innate_registry/install.tpa~
+INCLUDE ~Tactics4IWD2EE/foundation/runtime.tpa~
+// Initial conversion only. Later Tactics BAF/templates already use the helper.
+// Match resource-string triggers only; numeric HaveSpell uses the same opcode.
+// Preserve the NOT flag and object block; do not decompile unrelated triggers.
+COPY_EXISTING_REGEXP ~.*\.bcs~ ~override~
+ REPLACE_TEXTUALLY ~16433 0 \([01]\) 0 0 "\([A-Za-z0-9_]+\)" "" OB~ ~16633 0 \1 0 0 "return I2EEP_HaveSpellRES('\2')" "" OB~
+BUT_ONLY_IF_IT_CHANGES

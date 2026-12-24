@@ -1,0 +1,52 @@
+/* Dragon Wing Buffet is self-contained in component #2. The Lua callbacks
+   have unique names, so native Knockdown and other wing effects stay intact. */
+COPY ~Tactics4IWD2EE/cre_fixes/wing_buffet/USWINGBU.SPL~ ~override/USWINGBU.SPL~
+  // Cosmetic claw attack sequence at release; does not perform a weapon attack.
+  READ_LONG 0x64 i2pwb_ability
+  READ_SHORT 0x68 i2pwb_abilities
+  READ_LONG 0x6a i2pwb_effects
+  PATCH_IF i2pwb_abilities != 1 BEGIN
+    PATCH_FAIL ~Wing Buffet animation expects exactly one ability.~
+  END
+  READ_SHORT (i2pwb_ability + 0x1e) i2pwb_count
+  READ_SHORT (i2pwb_ability + 0x20) i2pwb_index
+  SET i2pwb_attack_animations = 0
+  FOR (i2pwb_i = 0; i2pwb_i < i2pwb_count; ++i2pwb_i) BEGIN
+    SET i2pwb_effect = i2pwb_effects + (i2pwb_index + i2pwb_i) * 0x30
+    READ_SHORT i2pwb_effect i2pwb_opcode
+    READ_BYTE (i2pwb_effect + 2) i2pwb_target
+    READ_LONG (i2pwb_effect + 8) i2pwb_sequence
+    PATCH_IF i2pwb_opcode = 138 AND i2pwb_target = 1 AND i2pwb_sequence = 13 BEGIN
+      i2pwb_attack_animations += 1
+    END
+  END
+  PATCH_IF i2pwb_attack_animations > 1 BEGIN
+    PATCH_FAIL ~Duplicate Wing Buffet attack animations.~
+  END
+  PATCH_IF i2pwb_attack_animations = 0 BEGIN
+    LPF ADD_SPELL_EFFECT INT_VAR insert_point=0 opcode=138 target=1 timing=1 parameter2=13 END
+  END
+
+
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  COUNT_REGEXP_INSTANCES ~function I2PWBKD~ i2tpa_wing_knock_count
+  COUNT_REGEXP_INSTANCES ~function I2PWBFLY~ i2tpa_wing_fly_count
+  PATCH_IF (i2tpa_wing_knock_count = 0 AND i2tpa_wing_fly_count = 0) BEGIN
+    APPEND_FILE ~Tactics4IWD2EE/cre_fixes/wing_buffet/wing_buffet.lua~
+  END ELSE PATCH_IF (i2tpa_wing_knock_count != 1 OR i2tpa_wing_fly_count != 1) BEGIN
+    PATCH_FAIL ~Wing Buffet Lua callbacks are partially installed; review IEex_IWD2_State.lua.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  COUNT_REGEXP_INSTANCES ~local I2PWB_OriginalMEWINGBU = MEWINGBU~ i2tpa_wing_fly_wrapper_count
+  PATCH_IF (i2tpa_wing_fly_wrapper_count = 0) BEGIN
+    APPEND_FILE ~Tactics4IWD2EE/cre_fixes/wing_buffet/wing_buffet_fly.lua~
+  END ELSE PATCH_IF (i2tpa_wing_fly_wrapper_count != 1) BEGIN
+    PATCH_FAIL ~Wing Buffet native fly callback wrapper is partially installed.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+/* Full scripts supplied by the user from the game override.
+   Keep the existing resource names; do not reinsert older breath/wing blocks. */
+

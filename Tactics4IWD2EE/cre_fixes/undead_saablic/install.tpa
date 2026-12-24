@@ -1,0 +1,1068 @@
+// Tactics #2: restore the reserved fifth undead boss in AR6503.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+LAM IWD2_INDEX_LISTS
+// User-maintained independent combat script; do not restore removed living-Saablic blocks.
+COMPILE ~Tactics4IWD2EE/cre_fixes/undead_saablic/i2tdsaab.baf~
+INCLUDE ~Tactics4IWD2EE/caster_additions/undead_saablic/register.tpa~
+
+COPY_EXISTING ~66DSAABL.CRE~ ~override~
+ LPF SET_CLASS_LEVELS_IWD2 INT_VAR newlevelwizard=26 END
+ WRITE_ASCII 0x394 ~Undead_Saablic_Tan~ #32
+ WRITE_ASCII 0x284 ~I2TDSAAB~ #8
+ READ_ASCII 0x394 i2t_us_dv (32) NULL
+ READ_LONG 0x492 i2t_us_first
+ // Existing installation points to the replacement tables beyond the original effects.
+ READ_LONG 0x61e i2t_us_fx
+ READ_LONG 0x622 i2t_us_fxnum
+ PATCH_IF i2t_us_first < (i2t_us_fx+i2t_us_fxnum*0x108) BEGIN
+ SET i2t_us_next = SOURCE_SIZE
+  SET i2t_us_book = i2t_us_next
+  INSERT_BYTES i2t_us_book (1*16+8)
+  SET i2t_us_next += (1*16+8)
+  WRITE_LONG (0x492+0*4) i2t_us_book
+  WRITE_LONG (0x58e+0*4) 1
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI112~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI112 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+0*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+0*16+4) 6
+  WRITE_LONG (i2t_us_book+0*16+8) 6
+  SET i2t_us_book = i2t_us_next
+  INSERT_BYTES i2t_us_book (2*16+8)
+  SET i2t_us_next += (2*16+8)
+  WRITE_LONG (0x492+1*4) i2t_us_book
+  WRITE_LONG (0x58e+1*4) 2
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI211~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI211 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+0*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+0*16+4) 5
+  WRITE_LONG (i2t_us_book+0*16+8) 5
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI212~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI212 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+1*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+1*16+4) 2
+  WRITE_LONG (i2t_us_book+1*16+8) 2
+  SET i2t_us_book = i2t_us_next
+  INSERT_BYTES i2t_us_book (3*16+8)
+  SET i2t_us_next += (3*16+8)
+  WRITE_LONG (0x492+2*4) i2t_us_book
+  WRITE_LONG (0x58e+2*4) 3
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI303~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI303 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+0*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+0*16+4) 3
+  WRITE_LONG (i2t_us_book+0*16+8) 3
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI308~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI308 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+1*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+1*16+4) 2
+  WRITE_LONG (i2t_us_book+1*16+8) 2
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~USWI352~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: USWI352 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+2*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+2*16+4) 1
+  WRITE_LONG (i2t_us_book+2*16+8) 1
+  SET i2t_us_book = i2t_us_next
+  INSERT_BYTES i2t_us_book (2*16+8)
+  SET i2t_us_next += (2*16+8)
+  WRITE_LONG (0x492+3*4) i2t_us_book
+  WRITE_LONG (0x58e+3*4) 2
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI405~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI405 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+0*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+0*16+4) 1
+  WRITE_LONG (i2t_us_book+0*16+8) 1
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI424~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI424 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+1*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+1*16+4) 4
+  WRITE_LONG (i2t_us_book+1*16+8) 4
+  SET i2t_us_book = i2t_us_next
+  INSERT_BYTES i2t_us_book (3*16+8)
+  SET i2t_us_next += (3*16+8)
+  WRITE_LONG (0x492+4*4) i2t_us_book
+  WRITE_LONG (0x58e+4*4) 3
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI504~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI504 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+0*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+0*16+4) 2
+  WRITE_LONG (i2t_us_book+0*16+8) 2
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI511~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI511 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+1*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+1*16+4) 1
+  WRITE_LONG (i2t_us_book+1*16+8) 1
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI519~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI519 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+2*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+2*16+4) 2
+  WRITE_LONG (i2t_us_book+2*16+8) 2
+  SET i2t_us_book = i2t_us_next
+  INSERT_BYTES i2t_us_book (3*16+8)
+  SET i2t_us_next += (3*16+8)
+  WRITE_LONG (0x492+5*4) i2t_us_book
+  WRITE_LONG (0x58e+5*4) 3
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI603~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI603 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+0*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+0*16+4) 2
+  WRITE_LONG (i2t_us_book+0*16+8) 2
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI605~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI605 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+1*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+1*16+4) 1
+  WRITE_LONG (i2t_us_book+1*16+8) 1
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI607~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI607 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+2*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+2*16+4) 1
+  WRITE_LONG (i2t_us_book+2*16+8) 1
+  SET i2t_us_book = i2t_us_next
+  INSERT_BYTES i2t_us_book (6*16+8)
+  SET i2t_us_next += (6*16+8)
+  WRITE_LONG (0x492+6*4) i2t_us_book
+  WRITE_LONG (0x58e+6*4) 6
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI705~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI705 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+0*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+0*16+4) 1
+  WRITE_LONG (i2t_us_book+0*16+8) 1
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI706~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI706 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+1*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+1*16+4) 2
+  WRITE_LONG (i2t_us_book+1*16+8) 2
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI708~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI708 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+2*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+2*16+4) 3
+  WRITE_LONG (i2t_us_book+2*16+8) 3
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI709~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI709 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+3*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+3*16+4) 1
+  WRITE_LONG (i2t_us_book+3*16+8) 1
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~USWI751~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: USWI751 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+4*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+4*16+4) 1
+  WRITE_LONG (i2t_us_book+4*16+8) 1
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~USWI752~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: USWI752 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+5*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+5*16+4) 1
+  WRITE_LONG (i2t_us_book+5*16+8) 1
+  SET i2t_us_book = i2t_us_next
+  INSERT_BYTES i2t_us_book (2*16+8)
+  SET i2t_us_next += (2*16+8)
+  WRITE_LONG (0x492+7*4) i2t_us_book
+  WRITE_LONG (0x58e+7*4) 2
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI802~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI802 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+0*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+0*16+4) 2
+  WRITE_LONG (i2t_us_book+0*16+8) 2
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI808~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI808 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+1*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+1*16+4) 1
+  WRITE_LONG (i2t_us_book+1*16+8) 1
+  SET i2t_us_book = i2t_us_next
+  INSERT_BYTES i2t_us_book (5*16+8)
+  SET i2t_us_next += (5*16+8)
+  WRITE_LONG (0x492+8*4) i2t_us_book
+  WRITE_LONG (0x58e+8*4) 5
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI902~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI902 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+0*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+0*16+4) 2
+  WRITE_LONG (i2t_us_book+0*16+8) 2
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI903~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI903 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+1*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+1*16+4) 1
+  WRITE_LONG (i2t_us_book+1*16+8) 1
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~SPWI908~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: SPWI908 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+2*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+2*16+4) 1
+  WRITE_LONG (i2t_us_book+2*16+8) 1
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~USWI953~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: USWI953 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+3*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+3*16+4) 1
+  WRITE_LONG (i2t_us_book+3*16+8) 1
+  SET i2t_us_idx = (0 - 1)
+  FOR (i2t_us_row=0;i2t_us_row<IDX_LISTSPLL;++i2t_us_row) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTSPLL~ i2t_us_row 8 i2t_us_res
+   PATCH_IF ~%i2t_us_res%~ STRING_EQUAL_CASE ~USWI959~ BEGIN SET i2t_us_idx=i2t_us_row END
+  END
+  PATCH_IF i2t_us_idx=(0 - 1) BEGIN PATCH_FAIL ~Undead Saablic: USWI959 missing from LISTSPLL.~ END
+  WRITE_LONG (i2t_us_book+4*16) i2t_us_idx
+  WRITE_LONG (i2t_us_book+4*16+4) 1
+  WRITE_LONG (i2t_us_book+4*16+8) 1
+ END
+
+// Seed length variables for WeiDU 249 READ_ASCII parser lookahead.
+OUTER_SET i2t_us_len_0 = 0
+OUTER_SET i2t_us_len_1 = 0
+OUTER_SET i2t_us_len_2 = 0
+OUTER_SET i2t_us_len_3 = 0
+OUTER_SET i2t_us_len_4 = 0
+OUTER_SET i2t_us_len_5 = 0
+OUTER_SET i2t_us_len_6 = 0
+OUTER_SET i2t_us_len_7 = 0
+OUTER_SET i2t_us_len_8 = 0
+OUTER_SET i2t_us_len_9 = 0
+OUTER_SET i2t_us_len_10 = 0
+OUTER_SET i2t_us_len_11 = 0
+OUTER_SET i2t_us_len_12 = 0
+OUTER_SET i2t_us_len_13 = 0
+OUTER_SET i2t_us_len_14 = 0
+OUTER_SET i2t_us_len_15 = 0
+OUTER_SET i2t_us_len_16 = 0
+OUTER_SET i2t_us_len_17 = 0
+OUTER_SET i2t_us_len_18 = 0
+OUTER_SET i2t_us_len_19 = 0
+OUTER_SET i2t_us_len_20 = 0
+OUTER_SET i2t_us_len_21 = 0
+OUTER_SET i2t_us_len_22 = 0
+OUTER_SET i2t_us_len_23 = 0
+OUTER_SET i2t_us_len_24 = 0
+OUTER_SET i2t_us_len_25 = 0
+OUTER_SET i2t_us_len_26 = 0
+OUTER_SET i2t_us_len_27 = 0
+OUTER_SET i2t_us_len_28 = 0
+OUTER_SET i2t_us_len_29 = 0
+OUTER_SET i2t_us_len_30 = 0
+OUTER_SET i2t_us_len_31 = 0
+OUTER_SET i2t_us_len_32 = 0
+OUTER_SET i2t_us_len_33 = 0
+OUTER_SET i2t_us_len_34 = 0
+OUTER_SET i2t_us_len_35 = 0
+OUTER_SET i2t_us_len_36 = 0
+OUTER_SET i2t_us_len_37 = 0
+OUTER_SET i2t_us_len_38 = 0
+OUTER_SET i2t_us_len_39 = 0
+OUTER_SET i2t_us_len_40 = 0
+OUTER_SET i2t_us_len_41 = 0
+OUTER_SET i2t_us_len_42 = 0
+OUTER_SET i2t_us_len_43 = 0
+OUTER_SET i2t_us_len_44 = 0
+OUTER_SET i2t_us_len_45 = 0
+OUTER_SET i2t_us_len_46 = 0
+OUTER_SET i2t_us_len_47 = 0
+OUTER_SET i2t_us_len_48 = 0
+OUTER_SET i2t_us_len_49 = 0
+OUTER_SET i2t_us_len_50 = 0
+OUTER_SET i2t_us_len_51 = 0
+OUTER_SET i2t_us_len_52 = 0
+OUTER_SET i2t_us_len_53 = 0
+OUTER_SET i2t_us_len_54 = 0
+OUTER_SET i2t_us_len_55 = 0
+OUTER_SET i2t_us_len_56 = 0
+OUTER_SET i2t_us_len_57 = 0
+OUTER_SET i2t_us_len_58 = 0
+OUTER_SET i2t_us_len_59 = 0
+OUTER_SET i2t_us_len_60 = 0
+OUTER_SET i2t_us_len_61 = 0
+OUTER_SET i2t_us_len_62 = 0
+OUTER_SET i2t_us_len_63 = 0
+OUTER_SET i2t_us_len_64 = 0
+OUTER_SET i2t_us_len_65 = 0
+OUTER_SET i2t_us_len_66 = 0
+OUTER_SET i2t_us_len_67 = 0
+OUTER_SET i2t_us_len_68 = 0
+OUTER_SET i2t_us_len_69 = 0
+OUTER_SET i2t_us_len_70 = 0
+OUTER_SET i2t_us_len_71 = 0
+OUTER_SET i2t_us_len_72 = 0
+OUTER_SET i2t_us_len_73 = 0
+OUTER_SET i2t_us_len_74 = 0
+OUTER_SET i2t_us_len_75 = 0
+OUTER_SET i2t_us_len_76 = 0
+OUTER_SET i2t_us_len_77 = 0
+
+// Canonical CRE rebuild: the native loader requires every byte to belong to a section.
+// Read all sections before changing offsets; omit the obsolete Wizard tables entirely.
+COPY_EXISTING ~66DSAABL.CRE~ ~override~
+ SET i2t_us_size = 0
+ READ_LONG 0x3ba i2t_us_src
+ READ_LONG 0x4b6 i2t_us_count
+ SET i2t_us_len_0 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_0 (i2t_us_len_0)
+ SET i2t_us_size += i2t_us_len_0
+ READ_LONG 0x3be i2t_us_src
+ READ_LONG 0x4ba i2t_us_count
+ SET i2t_us_len_1 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_1 (i2t_us_len_1)
+ SET i2t_us_size += i2t_us_len_1
+ READ_LONG 0x3c2 i2t_us_src
+ READ_LONG 0x4be i2t_us_count
+ SET i2t_us_len_2 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_2 (i2t_us_len_2)
+ SET i2t_us_size += i2t_us_len_2
+ READ_LONG 0x3c6 i2t_us_src
+ READ_LONG 0x4c2 i2t_us_count
+ SET i2t_us_len_3 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_3 (i2t_us_len_3)
+ SET i2t_us_size += i2t_us_len_3
+ READ_LONG 0x3ca i2t_us_src
+ READ_LONG 0x4c6 i2t_us_count
+ SET i2t_us_len_4 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_4 (i2t_us_len_4)
+ SET i2t_us_size += i2t_us_len_4
+ READ_LONG 0x3ce i2t_us_src
+ READ_LONG 0x4ca i2t_us_count
+ SET i2t_us_len_5 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_5 (i2t_us_len_5)
+ SET i2t_us_size += i2t_us_len_5
+ READ_LONG 0x3d2 i2t_us_src
+ READ_LONG 0x4ce i2t_us_count
+ SET i2t_us_len_6 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_6 (i2t_us_len_6)
+ SET i2t_us_size += i2t_us_len_6
+ READ_LONG 0x3d6 i2t_us_src
+ READ_LONG 0x4d2 i2t_us_count
+ SET i2t_us_len_7 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_7 (i2t_us_len_7)
+ SET i2t_us_size += i2t_us_len_7
+ READ_LONG 0x3da i2t_us_src
+ READ_LONG 0x4d6 i2t_us_count
+ SET i2t_us_len_8 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_8 (i2t_us_len_8)
+ SET i2t_us_size += i2t_us_len_8
+ READ_LONG 0x3de i2t_us_src
+ READ_LONG 0x4da i2t_us_count
+ SET i2t_us_len_9 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_9 (i2t_us_len_9)
+ SET i2t_us_size += i2t_us_len_9
+ READ_LONG 0x3e2 i2t_us_src
+ READ_LONG 0x4de i2t_us_count
+ SET i2t_us_len_10 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_10 (i2t_us_len_10)
+ SET i2t_us_size += i2t_us_len_10
+ READ_LONG 0x3e6 i2t_us_src
+ READ_LONG 0x4e2 i2t_us_count
+ SET i2t_us_len_11 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_11 (i2t_us_len_11)
+ SET i2t_us_size += i2t_us_len_11
+ READ_LONG 0x3ea i2t_us_src
+ READ_LONG 0x4e6 i2t_us_count
+ SET i2t_us_len_12 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_12 (i2t_us_len_12)
+ SET i2t_us_size += i2t_us_len_12
+ READ_LONG 0x3ee i2t_us_src
+ READ_LONG 0x4ea i2t_us_count
+ SET i2t_us_len_13 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_13 (i2t_us_len_13)
+ SET i2t_us_size += i2t_us_len_13
+ READ_LONG 0x3f2 i2t_us_src
+ READ_LONG 0x4ee i2t_us_count
+ SET i2t_us_len_14 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_14 (i2t_us_len_14)
+ SET i2t_us_size += i2t_us_len_14
+ READ_LONG 0x3f6 i2t_us_src
+ READ_LONG 0x4f2 i2t_us_count
+ SET i2t_us_len_15 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_15 (i2t_us_len_15)
+ SET i2t_us_size += i2t_us_len_15
+ READ_LONG 0x3fa i2t_us_src
+ READ_LONG 0x4f6 i2t_us_count
+ SET i2t_us_len_16 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_16 (i2t_us_len_16)
+ SET i2t_us_size += i2t_us_len_16
+ READ_LONG 0x3fe i2t_us_src
+ READ_LONG 0x4fa i2t_us_count
+ SET i2t_us_len_17 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_17 (i2t_us_len_17)
+ SET i2t_us_size += i2t_us_len_17
+ READ_LONG 0x402 i2t_us_src
+ READ_LONG 0x4fe i2t_us_count
+ SET i2t_us_len_18 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_18 (i2t_us_len_18)
+ SET i2t_us_size += i2t_us_len_18
+ READ_LONG 0x406 i2t_us_src
+ READ_LONG 0x502 i2t_us_count
+ SET i2t_us_len_19 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_19 (i2t_us_len_19)
+ SET i2t_us_size += i2t_us_len_19
+ READ_LONG 0x40a i2t_us_src
+ READ_LONG 0x506 i2t_us_count
+ SET i2t_us_len_20 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_20 (i2t_us_len_20)
+ SET i2t_us_size += i2t_us_len_20
+ READ_LONG 0x40e i2t_us_src
+ READ_LONG 0x50a i2t_us_count
+ SET i2t_us_len_21 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_21 (i2t_us_len_21)
+ SET i2t_us_size += i2t_us_len_21
+ READ_LONG 0x412 i2t_us_src
+ READ_LONG 0x50e i2t_us_count
+ SET i2t_us_len_22 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_22 (i2t_us_len_22)
+ SET i2t_us_size += i2t_us_len_22
+ READ_LONG 0x416 i2t_us_src
+ READ_LONG 0x512 i2t_us_count
+ SET i2t_us_len_23 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_23 (i2t_us_len_23)
+ SET i2t_us_size += i2t_us_len_23
+ READ_LONG 0x41a i2t_us_src
+ READ_LONG 0x516 i2t_us_count
+ SET i2t_us_len_24 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_24 (i2t_us_len_24)
+ SET i2t_us_size += i2t_us_len_24
+ READ_LONG 0x41e i2t_us_src
+ READ_LONG 0x51a i2t_us_count
+ SET i2t_us_len_25 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_25 (i2t_us_len_25)
+ SET i2t_us_size += i2t_us_len_25
+ READ_LONG 0x422 i2t_us_src
+ READ_LONG 0x51e i2t_us_count
+ SET i2t_us_len_26 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_26 (i2t_us_len_26)
+ SET i2t_us_size += i2t_us_len_26
+ READ_LONG 0x426 i2t_us_src
+ READ_LONG 0x522 i2t_us_count
+ SET i2t_us_len_27 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_27 (i2t_us_len_27)
+ SET i2t_us_size += i2t_us_len_27
+ READ_LONG 0x42a i2t_us_src
+ READ_LONG 0x526 i2t_us_count
+ SET i2t_us_len_28 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_28 (i2t_us_len_28)
+ SET i2t_us_size += i2t_us_len_28
+ READ_LONG 0x42e i2t_us_src
+ READ_LONG 0x52a i2t_us_count
+ SET i2t_us_len_29 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_29 (i2t_us_len_29)
+ SET i2t_us_size += i2t_us_len_29
+ READ_LONG 0x432 i2t_us_src
+ READ_LONG 0x52e i2t_us_count
+ SET i2t_us_len_30 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_30 (i2t_us_len_30)
+ SET i2t_us_size += i2t_us_len_30
+ READ_LONG 0x436 i2t_us_src
+ READ_LONG 0x532 i2t_us_count
+ SET i2t_us_len_31 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_31 (i2t_us_len_31)
+ SET i2t_us_size += i2t_us_len_31
+ READ_LONG 0x43a i2t_us_src
+ READ_LONG 0x536 i2t_us_count
+ SET i2t_us_len_32 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_32 (i2t_us_len_32)
+ SET i2t_us_size += i2t_us_len_32
+ READ_LONG 0x43e i2t_us_src
+ READ_LONG 0x53a i2t_us_count
+ SET i2t_us_len_33 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_33 (i2t_us_len_33)
+ SET i2t_us_size += i2t_us_len_33
+ READ_LONG 0x442 i2t_us_src
+ READ_LONG 0x53e i2t_us_count
+ SET i2t_us_len_34 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_34 (i2t_us_len_34)
+ SET i2t_us_size += i2t_us_len_34
+ READ_LONG 0x446 i2t_us_src
+ READ_LONG 0x542 i2t_us_count
+ SET i2t_us_len_35 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_35 (i2t_us_len_35)
+ SET i2t_us_size += i2t_us_len_35
+ READ_LONG 0x44a i2t_us_src
+ READ_LONG 0x546 i2t_us_count
+ SET i2t_us_len_36 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_36 (i2t_us_len_36)
+ SET i2t_us_size += i2t_us_len_36
+ READ_LONG 0x44e i2t_us_src
+ READ_LONG 0x54a i2t_us_count
+ SET i2t_us_len_37 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_37 (i2t_us_len_37)
+ SET i2t_us_size += i2t_us_len_37
+ READ_LONG 0x452 i2t_us_src
+ READ_LONG 0x54e i2t_us_count
+ SET i2t_us_len_38 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_38 (i2t_us_len_38)
+ SET i2t_us_size += i2t_us_len_38
+ READ_LONG 0x456 i2t_us_src
+ READ_LONG 0x552 i2t_us_count
+ SET i2t_us_len_39 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_39 (i2t_us_len_39)
+ SET i2t_us_size += i2t_us_len_39
+ READ_LONG 0x45a i2t_us_src
+ READ_LONG 0x556 i2t_us_count
+ SET i2t_us_len_40 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_40 (i2t_us_len_40)
+ SET i2t_us_size += i2t_us_len_40
+ READ_LONG 0x45e i2t_us_src
+ READ_LONG 0x55a i2t_us_count
+ SET i2t_us_len_41 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_41 (i2t_us_len_41)
+ SET i2t_us_size += i2t_us_len_41
+ READ_LONG 0x462 i2t_us_src
+ READ_LONG 0x55e i2t_us_count
+ SET i2t_us_len_42 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_42 (i2t_us_len_42)
+ SET i2t_us_size += i2t_us_len_42
+ READ_LONG 0x466 i2t_us_src
+ READ_LONG 0x562 i2t_us_count
+ SET i2t_us_len_43 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_43 (i2t_us_len_43)
+ SET i2t_us_size += i2t_us_len_43
+ READ_LONG 0x46a i2t_us_src
+ READ_LONG 0x566 i2t_us_count
+ SET i2t_us_len_44 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_44 (i2t_us_len_44)
+ SET i2t_us_size += i2t_us_len_44
+ READ_LONG 0x46e i2t_us_src
+ READ_LONG 0x56a i2t_us_count
+ SET i2t_us_len_45 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_45 (i2t_us_len_45)
+ SET i2t_us_size += i2t_us_len_45
+ READ_LONG 0x472 i2t_us_src
+ READ_LONG 0x56e i2t_us_count
+ SET i2t_us_len_46 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_46 (i2t_us_len_46)
+ SET i2t_us_size += i2t_us_len_46
+ READ_LONG 0x476 i2t_us_src
+ READ_LONG 0x572 i2t_us_count
+ SET i2t_us_len_47 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_47 (i2t_us_len_47)
+ SET i2t_us_size += i2t_us_len_47
+ READ_LONG 0x47a i2t_us_src
+ READ_LONG 0x576 i2t_us_count
+ SET i2t_us_len_48 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_48 (i2t_us_len_48)
+ SET i2t_us_size += i2t_us_len_48
+ READ_LONG 0x47e i2t_us_src
+ READ_LONG 0x57a i2t_us_count
+ SET i2t_us_len_49 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_49 (i2t_us_len_49)
+ SET i2t_us_size += i2t_us_len_49
+ READ_LONG 0x482 i2t_us_src
+ READ_LONG 0x57e i2t_us_count
+ SET i2t_us_len_50 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_50 (i2t_us_len_50)
+ SET i2t_us_size += i2t_us_len_50
+ READ_LONG 0x486 i2t_us_src
+ READ_LONG 0x582 i2t_us_count
+ SET i2t_us_len_51 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_51 (i2t_us_len_51)
+ SET i2t_us_size += i2t_us_len_51
+ READ_LONG 0x48a i2t_us_src
+ READ_LONG 0x586 i2t_us_count
+ SET i2t_us_len_52 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_52 (i2t_us_len_52)
+ SET i2t_us_size += i2t_us_len_52
+ READ_LONG 0x48e i2t_us_src
+ READ_LONG 0x58a i2t_us_count
+ SET i2t_us_len_53 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_53 (i2t_us_len_53)
+ SET i2t_us_size += i2t_us_len_53
+ READ_LONG 0x492 i2t_us_src
+ READ_LONG 0x58e i2t_us_count
+ SET i2t_us_len_54 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_54 (i2t_us_len_54)
+ SET i2t_us_size += i2t_us_len_54
+ READ_LONG 0x496 i2t_us_src
+ READ_LONG 0x592 i2t_us_count
+ SET i2t_us_len_55 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_55 (i2t_us_len_55)
+ SET i2t_us_size += i2t_us_len_55
+ READ_LONG 0x49a i2t_us_src
+ READ_LONG 0x596 i2t_us_count
+ SET i2t_us_len_56 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_56 (i2t_us_len_56)
+ SET i2t_us_size += i2t_us_len_56
+ READ_LONG 0x49e i2t_us_src
+ READ_LONG 0x59a i2t_us_count
+ SET i2t_us_len_57 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_57 (i2t_us_len_57)
+ SET i2t_us_size += i2t_us_len_57
+ READ_LONG 0x4a2 i2t_us_src
+ READ_LONG 0x59e i2t_us_count
+ SET i2t_us_len_58 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_58 (i2t_us_len_58)
+ SET i2t_us_size += i2t_us_len_58
+ READ_LONG 0x4a6 i2t_us_src
+ READ_LONG 0x5a2 i2t_us_count
+ SET i2t_us_len_59 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_59 (i2t_us_len_59)
+ SET i2t_us_size += i2t_us_len_59
+ READ_LONG 0x4aa i2t_us_src
+ READ_LONG 0x5a6 i2t_us_count
+ SET i2t_us_len_60 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_60 (i2t_us_len_60)
+ SET i2t_us_size += i2t_us_len_60
+ READ_LONG 0x4ae i2t_us_src
+ READ_LONG 0x5aa i2t_us_count
+ SET i2t_us_len_61 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_61 (i2t_us_len_61)
+ SET i2t_us_size += i2t_us_len_61
+ READ_LONG 0x4b2 i2t_us_src
+ READ_LONG 0x5ae i2t_us_count
+ SET i2t_us_len_62 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_62 (i2t_us_len_62)
+ SET i2t_us_size += i2t_us_len_62
+ READ_LONG 0x5b2 i2t_us_src
+ READ_LONG 0x5d6 i2t_us_count
+ SET i2t_us_len_63 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_63 (i2t_us_len_63)
+ SET i2t_us_size += i2t_us_len_63
+ READ_LONG 0x5b6 i2t_us_src
+ READ_LONG 0x5da i2t_us_count
+ SET i2t_us_len_64 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_64 (i2t_us_len_64)
+ SET i2t_us_size += i2t_us_len_64
+ READ_LONG 0x5ba i2t_us_src
+ READ_LONG 0x5de i2t_us_count
+ SET i2t_us_len_65 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_65 (i2t_us_len_65)
+ SET i2t_us_size += i2t_us_len_65
+ READ_LONG 0x5be i2t_us_src
+ READ_LONG 0x5e2 i2t_us_count
+ SET i2t_us_len_66 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_66 (i2t_us_len_66)
+ SET i2t_us_size += i2t_us_len_66
+ READ_LONG 0x5c2 i2t_us_src
+ READ_LONG 0x5e6 i2t_us_count
+ SET i2t_us_len_67 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_67 (i2t_us_len_67)
+ SET i2t_us_size += i2t_us_len_67
+ READ_LONG 0x5c6 i2t_us_src
+ READ_LONG 0x5ea i2t_us_count
+ SET i2t_us_len_68 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_68 (i2t_us_len_68)
+ SET i2t_us_size += i2t_us_len_68
+ READ_LONG 0x5ca i2t_us_src
+ READ_LONG 0x5ee i2t_us_count
+ SET i2t_us_len_69 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_69 (i2t_us_len_69)
+ SET i2t_us_size += i2t_us_len_69
+ READ_LONG 0x5ce i2t_us_src
+ READ_LONG 0x5f2 i2t_us_count
+ SET i2t_us_len_70 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_70 (i2t_us_len_70)
+ SET i2t_us_size += i2t_us_len_70
+ READ_LONG 0x5d2 i2t_us_src
+ READ_LONG 0x5f6 i2t_us_count
+ SET i2t_us_len_71 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_71 (i2t_us_len_71)
+ SET i2t_us_size += i2t_us_len_71
+ READ_LONG 0x5fa i2t_us_src
+ READ_LONG 0x5fe i2t_us_count
+ SET i2t_us_len_72 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_72 (i2t_us_len_72)
+ SET i2t_us_size += i2t_us_len_72
+ READ_LONG 0x602 i2t_us_src
+ READ_LONG 0x606 i2t_us_count
+ SET i2t_us_len_73 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_73 (i2t_us_len_73)
+ SET i2t_us_size += i2t_us_len_73
+ READ_LONG 0x60a i2t_us_src
+ READ_LONG 0x60e i2t_us_count
+ SET i2t_us_len_74 = i2t_us_count*16+8
+ READ_ASCII i2t_us_src i2t_us_data_74 (i2t_us_len_74)
+ SET i2t_us_size += i2t_us_len_74
+ READ_LONG 0x612 i2t_us_src
+ SET i2t_us_len_75 = 104
+ READ_ASCII i2t_us_src i2t_us_data_75 (i2t_us_len_75)
+ SET i2t_us_size += i2t_us_len_75
+ READ_LONG 0x616 i2t_us_src
+ READ_LONG 0x61a i2t_us_count
+ SET i2t_us_len_76 = i2t_us_count*20+0
+ READ_ASCII i2t_us_src i2t_us_data_76 (i2t_us_len_76)
+ SET i2t_us_size += i2t_us_len_76
+ READ_LONG 0x61e i2t_us_src
+ READ_LONG 0x622 i2t_us_count
+ SET i2t_us_len_77 = i2t_us_count*264+0
+ READ_ASCII i2t_us_src i2t_us_data_77 (i2t_us_len_77)
+ SET i2t_us_size += i2t_us_len_77
+ DELETE_BYTES 0x62e (SOURCE_SIZE - 0x62e)
+ INSERT_BYTES 0x62e i2t_us_size
+ SET i2t_us_dst = 0x62e
+ WRITE_LONG 0x3ba i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_0%~
+ SET i2t_us_dst += i2t_us_len_0
+ WRITE_LONG 0x3be i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_1%~
+ SET i2t_us_dst += i2t_us_len_1
+ WRITE_LONG 0x3c2 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_2%~
+ SET i2t_us_dst += i2t_us_len_2
+ WRITE_LONG 0x3c6 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_3%~
+ SET i2t_us_dst += i2t_us_len_3
+ WRITE_LONG 0x3ca i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_4%~
+ SET i2t_us_dst += i2t_us_len_4
+ WRITE_LONG 0x3ce i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_5%~
+ SET i2t_us_dst += i2t_us_len_5
+ WRITE_LONG 0x3d2 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_6%~
+ SET i2t_us_dst += i2t_us_len_6
+ WRITE_LONG 0x3d6 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_7%~
+ SET i2t_us_dst += i2t_us_len_7
+ WRITE_LONG 0x3da i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_8%~
+ SET i2t_us_dst += i2t_us_len_8
+ WRITE_LONG 0x3de i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_9%~
+ SET i2t_us_dst += i2t_us_len_9
+ WRITE_LONG 0x3e2 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_10%~
+ SET i2t_us_dst += i2t_us_len_10
+ WRITE_LONG 0x3e6 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_11%~
+ SET i2t_us_dst += i2t_us_len_11
+ WRITE_LONG 0x3ea i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_12%~
+ SET i2t_us_dst += i2t_us_len_12
+ WRITE_LONG 0x3ee i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_13%~
+ SET i2t_us_dst += i2t_us_len_13
+ WRITE_LONG 0x3f2 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_14%~
+ SET i2t_us_dst += i2t_us_len_14
+ WRITE_LONG 0x3f6 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_15%~
+ SET i2t_us_dst += i2t_us_len_15
+ WRITE_LONG 0x3fa i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_16%~
+ SET i2t_us_dst += i2t_us_len_16
+ WRITE_LONG 0x3fe i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_17%~
+ SET i2t_us_dst += i2t_us_len_17
+ WRITE_LONG 0x402 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_18%~
+ SET i2t_us_dst += i2t_us_len_18
+ WRITE_LONG 0x406 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_19%~
+ SET i2t_us_dst += i2t_us_len_19
+ WRITE_LONG 0x40a i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_20%~
+ SET i2t_us_dst += i2t_us_len_20
+ WRITE_LONG 0x40e i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_21%~
+ SET i2t_us_dst += i2t_us_len_21
+ WRITE_LONG 0x412 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_22%~
+ SET i2t_us_dst += i2t_us_len_22
+ WRITE_LONG 0x416 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_23%~
+ SET i2t_us_dst += i2t_us_len_23
+ WRITE_LONG 0x41a i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_24%~
+ SET i2t_us_dst += i2t_us_len_24
+ WRITE_LONG 0x41e i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_25%~
+ SET i2t_us_dst += i2t_us_len_25
+ WRITE_LONG 0x422 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_26%~
+ SET i2t_us_dst += i2t_us_len_26
+ WRITE_LONG 0x426 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_27%~
+ SET i2t_us_dst += i2t_us_len_27
+ WRITE_LONG 0x42a i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_28%~
+ SET i2t_us_dst += i2t_us_len_28
+ WRITE_LONG 0x42e i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_29%~
+ SET i2t_us_dst += i2t_us_len_29
+ WRITE_LONG 0x432 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_30%~
+ SET i2t_us_dst += i2t_us_len_30
+ WRITE_LONG 0x436 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_31%~
+ SET i2t_us_dst += i2t_us_len_31
+ WRITE_LONG 0x43a i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_32%~
+ SET i2t_us_dst += i2t_us_len_32
+ WRITE_LONG 0x43e i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_33%~
+ SET i2t_us_dst += i2t_us_len_33
+ WRITE_LONG 0x442 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_34%~
+ SET i2t_us_dst += i2t_us_len_34
+ WRITE_LONG 0x446 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_35%~
+ SET i2t_us_dst += i2t_us_len_35
+ WRITE_LONG 0x44a i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_36%~
+ SET i2t_us_dst += i2t_us_len_36
+ WRITE_LONG 0x44e i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_37%~
+ SET i2t_us_dst += i2t_us_len_37
+ WRITE_LONG 0x452 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_38%~
+ SET i2t_us_dst += i2t_us_len_38
+ WRITE_LONG 0x456 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_39%~
+ SET i2t_us_dst += i2t_us_len_39
+ WRITE_LONG 0x45a i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_40%~
+ SET i2t_us_dst += i2t_us_len_40
+ WRITE_LONG 0x45e i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_41%~
+ SET i2t_us_dst += i2t_us_len_41
+ WRITE_LONG 0x462 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_42%~
+ SET i2t_us_dst += i2t_us_len_42
+ WRITE_LONG 0x466 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_43%~
+ SET i2t_us_dst += i2t_us_len_43
+ WRITE_LONG 0x46a i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_44%~
+ SET i2t_us_dst += i2t_us_len_44
+ WRITE_LONG 0x46e i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_45%~
+ SET i2t_us_dst += i2t_us_len_45
+ WRITE_LONG 0x472 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_46%~
+ SET i2t_us_dst += i2t_us_len_46
+ WRITE_LONG 0x476 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_47%~
+ SET i2t_us_dst += i2t_us_len_47
+ WRITE_LONG 0x47a i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_48%~
+ SET i2t_us_dst += i2t_us_len_48
+ WRITE_LONG 0x47e i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_49%~
+ SET i2t_us_dst += i2t_us_len_49
+ WRITE_LONG 0x482 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_50%~
+ SET i2t_us_dst += i2t_us_len_50
+ WRITE_LONG 0x486 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_51%~
+ SET i2t_us_dst += i2t_us_len_51
+ WRITE_LONG 0x48a i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_52%~
+ SET i2t_us_dst += i2t_us_len_52
+ WRITE_LONG 0x48e i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_53%~
+ SET i2t_us_dst += i2t_us_len_53
+ WRITE_LONG 0x492 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_54%~
+ SET i2t_us_dst += i2t_us_len_54
+ WRITE_LONG 0x496 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_55%~
+ SET i2t_us_dst += i2t_us_len_55
+ WRITE_LONG 0x49a i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_56%~
+ SET i2t_us_dst += i2t_us_len_56
+ WRITE_LONG 0x49e i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_57%~
+ SET i2t_us_dst += i2t_us_len_57
+ WRITE_LONG 0x4a2 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_58%~
+ SET i2t_us_dst += i2t_us_len_58
+ WRITE_LONG 0x4a6 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_59%~
+ SET i2t_us_dst += i2t_us_len_59
+ WRITE_LONG 0x4aa i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_60%~
+ SET i2t_us_dst += i2t_us_len_60
+ WRITE_LONG 0x4ae i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_61%~
+ SET i2t_us_dst += i2t_us_len_61
+ WRITE_LONG 0x4b2 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_62%~
+ SET i2t_us_dst += i2t_us_len_62
+ WRITE_LONG 0x5b2 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_63%~
+ SET i2t_us_dst += i2t_us_len_63
+ WRITE_LONG 0x5b6 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_64%~
+ SET i2t_us_dst += i2t_us_len_64
+ WRITE_LONG 0x5ba i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_65%~
+ SET i2t_us_dst += i2t_us_len_65
+ WRITE_LONG 0x5be i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_66%~
+ SET i2t_us_dst += i2t_us_len_66
+ WRITE_LONG 0x5c2 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_67%~
+ SET i2t_us_dst += i2t_us_len_67
+ WRITE_LONG 0x5c6 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_68%~
+ SET i2t_us_dst += i2t_us_len_68
+ WRITE_LONG 0x5ca i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_69%~
+ SET i2t_us_dst += i2t_us_len_69
+ WRITE_LONG 0x5ce i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_70%~
+ SET i2t_us_dst += i2t_us_len_70
+ WRITE_LONG 0x5d2 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_71%~
+ SET i2t_us_dst += i2t_us_len_71
+ WRITE_LONG 0x5fa i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_72%~
+ SET i2t_us_dst += i2t_us_len_72
+ WRITE_LONG 0x602 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_73%~
+ SET i2t_us_dst += i2t_us_len_73
+ WRITE_LONG 0x60a i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_74%~
+ SET i2t_us_dst += i2t_us_len_74
+ WRITE_LONG 0x612 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_75%~
+ SET i2t_us_dst += i2t_us_len_75
+ WRITE_LONG 0x616 i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_76%~
+ SET i2t_us_dst += i2t_us_len_76
+ WRITE_LONG 0x61e i2t_us_dst
+ WRITE_ASCIIE i2t_us_dst ~%i2t_us_data_77%~
+ SET i2t_us_dst += i2t_us_len_77
+
+// Insert one actor into the existing table and shift the following section offsets.
+// Append only if the actor is absent, including when this patch is applied twice.
+COPY_EXISTING ~AR6503.ARE~ ~override~
+ READ_LONG 0x64 i2t_us_off
+ READ_SHORT 0x68 i2t_us_num
+ SET i2t_us_found = 0
+ SET i2t_us_template = 0
+ FOR (i2t_us_i=0;i2t_us_i<i2t_us_num;++i2t_us_i) BEGIN
+  SET i2t_us_a = i2t_us_off+i2t_us_i*0x110
+  READ_ASCII (i2t_us_a+0x80) i2t_us_cre (8) NULL
+  PATCH_IF ~%i2t_us_cre%~ STRING_EQUAL_CASE ~66DSAABL~ BEGIN SET i2t_us_found+=1 END
+  PATCH_IF ~%i2t_us_cre%~ STRING_EQUAL_CASE ~66DGAERN~ BEGIN SET i2t_us_template=i2t_us_a END
+ END
+ PATCH_IF i2t_us_found=0 BEGIN
+  PATCH_IF i2t_us_template=0 BEGIN PATCH_FAIL ~AR6503: undead actor template missing.~ END
+  READ_ASCII i2t_us_off i2t_us_table (i2t_us_num*0x110)
+  READ_ASCII i2t_us_template i2t_us_actor (0x110)
+  SET i2t_us_a = i2t_us_off+i2t_us_num*0x110
+  INSERT_BYTES i2t_us_a 0x110
+  PATCH_FOR_EACH i2t_us_header IN 0x6c 0x70 0x78 0x80 0x88 0x8c 0x94 0x98 0xb0 0xb8 0xc0 0xc8 0xcc 0xd0 0xd4 0xdc BEGIN
+   READ_LONG i2t_us_header i2t_us_ptr
+   PATCH_IF i2t_us_ptr>=i2t_us_a BEGIN WRITE_LONG i2t_us_header (i2t_us_ptr+0x110) END
+  END
+  // Embedded CRE data, if another mod supplies any, also moves with the payload.
+  FOR (i2t_us_i=0;i2t_us_i<i2t_us_num;++i2t_us_i) BEGIN
+   SET i2t_us_old_actor = i2t_us_off+i2t_us_i*0x110
+   READ_LONG (i2t_us_old_actor+0x88) i2t_us_embedded
+   PATCH_IF i2t_us_embedded>=i2t_us_a BEGIN WRITE_LONG (i2t_us_old_actor+0x88) (i2t_us_embedded+0x110) END
+  END
+  WRITE_ASCIIE i2t_us_a ~%i2t_us_actor%~
+  WRITE_ASCII i2t_us_a ~Undead_Saablic_Tan~ #32
+  WRITE_SHORT (i2t_us_a+0x20) 890
+  WRITE_SHORT (i2t_us_a+0x22) 610
+  WRITE_SHORT (i2t_us_a+0x24) 890
+  WRITE_SHORT (i2t_us_a+0x26) 610
+  WRITE_LONG (i2t_us_a+0x30) 0
+  WRITE_ASCII (i2t_us_a+0x48) ~~ #8
+  PATCH_FOR_EACH i2t_us_slot IN 0x50 0x58 0x60 0x68 0x70 0x78 0x90 BEGIN
+   WRITE_ASCII (i2t_us_a+i2t_us_slot) ~NONE~ #8
+  END
+  WRITE_ASCII (i2t_us_a+0x68) ~I2TDSAAB~ #8
+  WRITE_ASCII (i2t_us_a+0x80) ~66DSAABL~ #8
+  WRITE_LONG (i2t_us_a+0x88) 0
+  WRITE_LONG (i2t_us_a+0x8c) 0
+  WRITE_SHORT 0x68 (i2t_us_num+1)
+ END ELSE PATCH_IF i2t_us_found!=1 BEGIN PATCH_FAIL ~AR6503: duplicate undead Saablic actors.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/undead_saablic/metamagic_feats.tpa~

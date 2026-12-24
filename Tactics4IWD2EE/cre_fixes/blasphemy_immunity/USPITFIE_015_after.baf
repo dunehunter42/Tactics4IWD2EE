@@ -1,0 +1,21 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,8,LESS_THAN)
+  Alignment(LastMarkedObject,MASK_GOOD)
+  !General(LastMarkedObject,UNDEAD)
+  !SubRace(LastMarkedObject,DWARF_GRAY)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_PANIC)
+  !GlobalTimerNotExpired("US_Blasphemy","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !CheckSpellState(LastMarkedObject,DEAFENED)
+  IEex_LuaTrigger("return I2T_CanAffectLastMarkedTarget({spell='SPPR722',opcode=45})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Blasphemy","LOCALS",48)
+    SpellNoDec(Myself,CLERIC_UNHOLY_WORD)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

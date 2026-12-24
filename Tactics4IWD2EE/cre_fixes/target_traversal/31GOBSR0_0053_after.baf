@@ -1,0 +1,101 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,0,SORCERER)
+  !Global("US_Sorcerer_Level_1","LOCALS",0)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SpellNoDec(LastMarkedObject,WIZARD_CHROMATIC_ORB)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,0,SORCERER)
+  !Global("US_Sorcerer_Level_1","LOCALS",0)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SpellNoDec(LastMarkedObject,WIZARD_CHROMATIC_ORB)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,0,SORCERER)
+  !Global("US_Sorcerer_Level_1","LOCALS",0)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SpellNoDec(LastMarkedObject,WIZARD_CHROMATIC_ORB)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,0,SORCERER)
+  !Global("US_Sorcerer_Level_1","LOCALS",0)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SpellNoDec(LastMarkedObject,WIZARD_CHROMATIC_ORB)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,0,SORCERER)
+  !Global("US_Sorcerer_Level_1","LOCALS",0)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SpellNoDec(LastMarkedObject,WIZARD_CHROMATIC_ORB)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,0,SORCERER)
+  !Global("US_Sorcerer_Level_1","LOCALS",0)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SpellNoDec(LastMarkedObject,WIZARD_CHROMATIC_ORB)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

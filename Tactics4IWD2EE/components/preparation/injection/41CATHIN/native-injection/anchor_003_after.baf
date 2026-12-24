@@ -1,0 +1,80 @@
+
+IF
+  AttackedBy([GOODCUTOFF],DEFAULT)
+  Global("TEAM_10","MYAREA",0)
+  Or(2)
+    HPPercentLT(Myself,50)
+    !See([ENEMY],0)
+THEN
+  RESPONSE #100
+    Unlock("AR4101_Door17")
+    OpenDoor("AR4101_Door17")
+    SetGlobal("TEAM_10","MYAREA",1)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_IMPERVIOUS_SANCTITY_OF_MIND)
+    ReallyForceSpell(Myself,WIZARD_FIRESHIELD_BLUE)
+    SetGlobalTimer("US_Auril_Domain_4","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_ELEMENTAL_BARRIER)
+    ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+    ReallyForceSpell(Myself,CLERIC_HOLY_POWER)
+    ReallyForceSpellRES("SPPR511",Myself)  // ~Righteous Wrath of the Faithful~
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+    ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpellRES("USPR853",Myself)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,8,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+    ReallyForceSpell(Myself,CLERIC_STRENGTH_OF_ONE)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_CHAOTIC_COMMANDS)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+END
+
+IF
+  LevelInClassGT(Myself,6,CLERIC)
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,4,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_STRENGTH_OF_ONE)
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+END
+
+IF
+  LevelInClassLT(Myself,7,CLERIC)
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,4,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_STRENGTH_OF_ONE)
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+END

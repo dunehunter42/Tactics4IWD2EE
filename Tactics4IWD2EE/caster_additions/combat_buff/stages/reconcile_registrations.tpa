@@ -1,0 +1,18 @@
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T_EquippedSpellWeapon.lua~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/automatic_only.tpa~
+END
+
+INCLUDE ~Tactics4IWD2EE/caster_additions/arcane_high_ghostform/install.tpa~
+
+// Reconcile native fallback again after all registration transforms.
+INCLUDE ~Tactics4IWD2EE/caster_additions/buff_finalize/install.tpa~
+
+INCLUDE ~Tactics4IWD2EE/caster_additions/ar6703_red/register.tpa~
+
+// Restore private encounter registrations after every plan rebuild, including potions.
+INCLUDE ~Tactics4IWD2EE/caster_additions/xuki/register.tpa~
+INCLUDE ~Tactics4IWD2EE/caster_additions/hosttower_alias/register.tpa~
+
+INCLUDE ~Tactics4IWD2EE/components/preparation/encounter_extensions/apply.tpa~
+
+APPEND ~I2TCB_NativeVariants.lua~ ~return native~

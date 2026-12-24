@@ -1,0 +1,14 @@
+COPY_EXISTING ~AR2102.ARE~ ~override~
+ READ_LONG 0x64 i2txu_base
+ READ_SHORT 0x68 i2txu_actors
+ SET i2txu_found=0
+ FOR(i2txu_i=0;i2txu_i<i2txu_actors;++i2txu_i) BEGIN
+  SET i2txu_a=i2txu_base+i2txu_i*272
+  READ_ASCII(i2txu_a+0x80) i2txu_cre (8) NULL
+  PATCH_IF ~%i2txu_cre%~ STRING_EQUAL_CASE ~21XUKI~ BEGIN
+   WRITE_ASCII(i2txu_a+0x68) ~I2TXUKIC~ #8
+   SET i2txu_found+=1
+  END
+ END
+ PATCH_IF i2txu_found!=1 BEGIN PATCH_FAIL ~Expected exactly one Xuki in AR2102.~ END
+BUT_ONLY_IF_IT_CHANGES

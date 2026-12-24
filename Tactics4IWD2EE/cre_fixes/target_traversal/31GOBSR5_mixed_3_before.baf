@@ -1,0 +1,13 @@
+IF
+  HaveSpell(WIZARD_FLAME_ARROW)
+  Or(2)
+    See([PC],0)
+    See(NearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_FLAME_ARROW,0)
+THEN
+  RESPONSE #100
+    Spell(LastMarkedObject,WIZARD_FLAME_ARROW)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

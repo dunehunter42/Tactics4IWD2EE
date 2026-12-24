@@ -1,0 +1,167 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  Global("US_Retriever_Ray_State","LOCALS",2)
+  !GlobalTimerNotExpired("US_Retriever_Ray_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Retriever_Ray_Cast","LOCALS",6)
+    SetGlobal("US_Retriever_Ray_State","LOCALS",0)
+    ReallyForceSpellRES("USMS040",LastMarkedObject)  // ~Electricity Ray~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+  RESPONSE #100
+    SetGlobalTimer("US_Retriever_Ray_Cast","LOCALS",6)
+    SetGlobal("US_Retriever_Ray_State","LOCALS",1)
+    ReallyForceSpellRES("USMS040",LastMarkedObject)  // ~Electricity Ray~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+  RESPONSE #100
+    SetGlobalTimer("US_Retriever_Ray_Cast","LOCALS",6)
+    SetGlobal("US_Retriever_Ray_State","LOCALS",3)
+    ReallyForceSpellRES("USMS040",LastMarkedObject)  // ~Electricity Ray~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  Global("US_Retriever_Ray_State","LOCALS",2)
+  !GlobalTimerNotExpired("US_Retriever_Ray_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Retriever_Ray_Cast","LOCALS",6)
+    SetGlobal("US_Retriever_Ray_State","LOCALS",0)
+    ReallyForceSpellRES("USMS040",LastMarkedObject)  // ~Electricity Ray~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+  RESPONSE #100
+    SetGlobalTimer("US_Retriever_Ray_Cast","LOCALS",6)
+    SetGlobal("US_Retriever_Ray_State","LOCALS",1)
+    ReallyForceSpellRES("USMS040",LastMarkedObject)  // ~Electricity Ray~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+  RESPONSE #100
+    SetGlobalTimer("US_Retriever_Ray_Cast","LOCALS",6)
+    SetGlobal("US_Retriever_Ray_State","LOCALS",3)
+    ReallyForceSpellRES("USMS040",LastMarkedObject)  // ~Electricity Ray~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  Global("US_Retriever_Ray_State","LOCALS",2)
+  !GlobalTimerNotExpired("US_Retriever_Ray_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Retriever_Ray_Cast","LOCALS",6)
+    SetGlobal("US_Retriever_Ray_State","LOCALS",0)
+    ReallyForceSpellRES("USMS040",LastMarkedObject)  // ~Electricity Ray~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+  RESPONSE #100
+    SetGlobalTimer("US_Retriever_Ray_Cast","LOCALS",6)
+    SetGlobal("US_Retriever_Ray_State","LOCALS",1)
+    ReallyForceSpellRES("USMS040",LastMarkedObject)  // ~Electricity Ray~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+  RESPONSE #100
+    SetGlobalTimer("US_Retriever_Ray_Cast","LOCALS",6)
+    SetGlobal("US_Retriever_Ray_State","LOCALS",3)
+    ReallyForceSpellRES("USMS040",LastMarkedObject)  // ~Electricity Ray~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  Global("US_Retriever_Ray_State","LOCALS",2)
+  !GlobalTimerNotExpired("US_Retriever_Ray_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Retriever_Ray_Cast","LOCALS",6)
+    SetGlobal("US_Retriever_Ray_State","LOCALS",0)
+    ReallyForceSpellRES("USMS040",LastMarkedObject)  // ~Electricity Ray~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+  RESPONSE #100
+    SetGlobalTimer("US_Retriever_Ray_Cast","LOCALS",6)
+    SetGlobal("US_Retriever_Ray_State","LOCALS",1)
+    ReallyForceSpellRES("USMS040",LastMarkedObject)  // ~Electricity Ray~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+  RESPONSE #100
+    SetGlobalTimer("US_Retriever_Ray_Cast","LOCALS",6)
+    SetGlobal("US_Retriever_Ray_State","LOCALS",3)
+    ReallyForceSpellRES("USMS040",LastMarkedObject)  // ~Electricity Ray~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  Global("US_Retriever_Ray_State","LOCALS",2)
+  !GlobalTimerNotExpired("US_Retriever_Ray_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Retriever_Ray_Cast","LOCALS",6)
+    SetGlobal("US_Retriever_Ray_State","LOCALS",0)
+    ReallyForceSpellRES("USMS040",LastMarkedObject)  // ~Electricity Ray~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+  RESPONSE #100
+    SetGlobalTimer("US_Retriever_Ray_Cast","LOCALS",6)
+    SetGlobal("US_Retriever_Ray_State","LOCALS",1)
+    ReallyForceSpellRES("USMS040",LastMarkedObject)  // ~Electricity Ray~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+  RESPONSE #100
+    SetGlobalTimer("US_Retriever_Ray_Cast","LOCALS",6)
+    SetGlobal("US_Retriever_Ray_State","LOCALS",3)
+    ReallyForceSpellRES("USMS040",LastMarkedObject)  // ~Electricity Ray~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  Global("US_Retriever_Ray_State","LOCALS",2)
+  !GlobalTimerNotExpired("US_Retriever_Ray_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Retriever_Ray_Cast","LOCALS",6)
+    SetGlobal("US_Retriever_Ray_State","LOCALS",0)
+    ReallyForceSpellRES("USMS040",LastMarkedObject)  // ~Electricity Ray~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+  RESPONSE #100
+    SetGlobalTimer("US_Retriever_Ray_Cast","LOCALS",6)
+    SetGlobal("US_Retriever_Ray_State","LOCALS",1)
+    ReallyForceSpellRES("USMS040",LastMarkedObject)  // ~Electricity Ray~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+  RESPONSE #100
+    SetGlobalTimer("US_Retriever_Ray_Cast","LOCALS",6)
+    SetGlobal("US_Retriever_Ray_State","LOCALS",3)
+    ReallyForceSpellRES("USMS040",LastMarkedObject)  // ~Electricity Ray~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

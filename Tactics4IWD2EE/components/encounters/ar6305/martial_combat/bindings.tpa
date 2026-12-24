@@ -1,0 +1,43 @@
+// Only the audited AR6305 actors and their CRE templates change Combat slots.
+COPY_EXISTING ~63PHAEN.CRE~ ~override~
+ READ_ASCII 0x28c i2tfm_old (8) NULL
+ PATCH_IF NOT ((~%i2tfm_old%~ STRING_EQUAL_CASE ~~) OR (~%i2tfm_old%~ STRING_EQUAL_CASE ~NONE~) OR (~%i2tfm_old%~ STRING_EQUAL_CASE ~63PHAENC~) OR (~%i2tfm_old%~ STRING_EQUAL_CASE ~I2PPHAEN~)) BEGIN PATCH_FAIL ~63PHAEN: unexpected Combat binding.~ END
+ WRITE_ASCII 0x28c ~I2PPHAEN~ #8
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR6305.ARE~ ~override~
+ READ_LONG 0x64 i2tfm_base
+ READ_SHORT 0x68 i2tfm_count
+ SET i2tfm_found=0
+ FOR (i2tfm_i=0;i2tfm_i<i2tfm_count;++i2tfm_i) BEGIN
+  SET i2tfm_a=i2tfm_base+i2tfm_i*0x110
+  READ_ASCII (i2tfm_a+0x80) i2tfm_cre (8) NULL
+  PATCH_IF ~%i2tfm_cre%~ STRING_EQUAL_CASE ~63PHAEN~ BEGIN
+   READ_ASCII (i2tfm_a+0x68) i2tfm_old (8) NULL
+   PATCH_IF NOT ((~%i2tfm_old%~ STRING_EQUAL_CASE ~63PHAENC~) OR (~%i2tfm_old%~ STRING_EQUAL_CASE ~I2PPHAEN~)) BEGIN PATCH_FAIL ~63PHAEN: unexpected actor Combat binding.~ END
+   WRITE_ASCII (i2tfm_a+0x68) ~I2PPHAEN~ #8
+   SET i2tfm_found+=1
+  END
+ END
+ PATCH_IF i2tfm_found!=1 BEGIN PATCH_FAIL ~Expected one 63PHAEN actor in AR6305.~ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~63TILZEN.CRE~ ~override~
+ READ_ASCII 0x28c i2tfm_old (8) NULL
+ PATCH_IF NOT ((~%i2tfm_old%~ STRING_EQUAL_CASE ~~) OR (~%i2tfm_old%~ STRING_EQUAL_CASE ~NONE~) OR (~%i2tfm_old%~ STRING_EQUAL_CASE ~63TILZEC~) OR (~%i2tfm_old%~ STRING_EQUAL_CASE ~I2PTILZE~)) BEGIN PATCH_FAIL ~63TILZEN: unexpected Combat binding.~ END
+ WRITE_ASCII 0x28c ~I2PTILZE~ #8
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR6305.ARE~ ~override~
+ READ_LONG 0x64 i2tfm_base
+ READ_SHORT 0x68 i2tfm_count
+ SET i2tfm_found=0
+ FOR (i2tfm_i=0;i2tfm_i<i2tfm_count;++i2tfm_i) BEGIN
+  SET i2tfm_a=i2tfm_base+i2tfm_i*0x110
+  READ_ASCII (i2tfm_a+0x80) i2tfm_cre (8) NULL
+  PATCH_IF ~%i2tfm_cre%~ STRING_EQUAL_CASE ~63TILZEN~ BEGIN
+   READ_ASCII (i2tfm_a+0x68) i2tfm_old (8) NULL
+   PATCH_IF NOT ((~%i2tfm_old%~ STRING_EQUAL_CASE ~63TILZEC~) OR (~%i2tfm_old%~ STRING_EQUAL_CASE ~I2PTILZE~)) BEGIN PATCH_FAIL ~63TILZEN: unexpected actor Combat binding.~ END
+   WRITE_ASCII (i2tfm_a+0x68) ~I2PTILZE~ #8
+   SET i2tfm_found+=1
+  END
+ END
+ PATCH_IF i2tfm_found!=1 BEGIN PATCH_FAIL ~Expected one 63TILZEN actor in AR6305.~ END
+BUT_ONLY_IF_IT_CHANGES

@@ -1,0 +1,6 @@
+// Latest user BCS order/content captured before splitting. Only reorder native attacks.
+COMPILE ~Tactics4IWD2EE/cre_fixes/xuki_split/I2T21ELF.baf~
+ACTION_IF (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 32 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 32) BEGIN
+ INCLUDE ~Tactics4IWD2EE/components/preparation/approved_bodies/21ELFMG0/install.tpa~
+END
+COMPILE ~Tactics4IWD2EE/cre_fixes/xuki_split/i2txukic.baf~

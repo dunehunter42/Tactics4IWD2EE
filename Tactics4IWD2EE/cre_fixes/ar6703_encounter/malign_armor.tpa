@@ -1,0 +1,86 @@
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+// Discipline (native feat 15): +1 Will is baked into base saves when newly learned.
+// +2 Concentration is read dynamically by native skill code; never add base skill ranks.
+// FE_15_1's three additional IWD2EE resistance effects must also exist on NPCs.
+ACTION_FOR_EACH i2pha_disc_cre IN ~67TRMAL~
+BEGIN
+  COPY_EXISTING ~%i2pha_disc_cre%.CRE~ ~override~
+    READ_LONG 0x1c0 i2pha_disc_flags
+    PATCH_IF (i2pha_disc_flags BAND 0x8000)=0 BEGIN
+      WRITE_LONG 0x1c0 (i2pha_disc_flags BOR 0x8000)
+      READ_SBYTE 0x54 i2pha_disc_will
+      WRITE_BYTE 0x54 (i2pha_disc_will+1)
+    END
+    PATCH_FOR_EACH i2pha_disc_res IN ~USGRAPP~ ~USFEINTA~ ~USKNKDO~ BEGIN
+      SET i2pha_disc_count=0
+      READ_LONG 0x61e i2pha_disc_fxoff
+      READ_LONG 0x622 i2pha_disc_fxcount
+      FOR (i2pha_disc_i=0; i2pha_disc_i<i2pha_disc_fxcount; ++i2pha_disc_i) BEGIN
+        SET i2pha_disc_fx=i2pha_disc_fxoff+i2pha_disc_i*0x108
+        READ_LONG (i2pha_disc_fx+0x08) i2pha_disc_op
+        READ_SLONG (i2pha_disc_fx+0x14) i2pha_disc_p1
+        READ_LONG (i2pha_disc_fx+0x18) i2pha_disc_p2
+        READ_LONG (i2pha_disc_fx+0x1c) i2pha_disc_timing
+        READ_LONG (i2pha_disc_fx+0x38) i2pha_disc_save
+        READ_ASCII (i2pha_disc_fx+0x28) i2pha_disc_resource (8) NULL
+        PATCH_IF (i2pha_disc_op=288 AND i2pha_disc_p1=(0 - 6) AND
+                  i2pha_disc_p2=236 AND i2pha_disc_timing=9 AND
+                  (i2pha_disc_save BAND 0x10000)!=0 AND
+                  ~%i2pha_disc_resource%~ STRING_EQUAL_CASE ~%i2pha_disc_res%~) BEGIN
+          i2pha_disc_count+=1
+        END
+      END
+      PATCH_IF i2pha_disc_count=0 BEGIN
+        LPF IWD2_ADD_CRE_EFFECT
+          INT_VAR opcode=288 target=1 timing=9 parameter1=(0 - 6) parameter2=236 savingthrow=0x10000
+          STR_VAR resource=EVAL ~%i2pha_disc_res%~ effsource=~FE_15_1~
+        END
+      END ELSE PATCH_IF i2pha_disc_count>1 BEGIN
+        PATCH_FAIL ~Duplicate Discipline resistance effects on %i2pha_disc_cre%: %i2pha_disc_res%.~
+      END
+    END
+  BUT_ONLY_IF_IT_CHANGES
+END
+
+
+
+// #2: preserve the original equipped half-plate and its appearance/effects.
+// Normal and HoF use the same USPLAT48 armor; no random replacement is involved.
+COPY_EXISTING ~USPLAT48.ITM~ ~override/I2TMLGAR.ITM~
+ WRITE_SHORT 0x1c 67 // Existing NPC armor category without a Dexterity cap.
+ READ_LONG 0x18 i2tml_flags
+ WRITE_LONG 0x18 (i2tml_flags BAND 0xfffffffb)
+ READ_LONG 0x6a i2tml_fx
+ READ_SHORT 0x6e i2tml_first
+ READ_SHORT 0x70 i2tml_count
+ FOR (i2tml_i=0;i2tml_i<i2tml_count;++i2tml_i) BEGIN
+  SET i2tml_p=i2tml_fx+(i2tml_first+i2tml_i)*48
+  READ_SHORT i2tml_p i2tml_op
+  READ_LONG (i2tml_p+8) i2tml_p2
+  READ_ASCII (i2tml_p+0x14) i2tml_res (8) NULL
+  PATCH_IF i2tml_op=288 AND i2tml_p2=241 AND ~%i2tml_res%~ STRING_EQUAL_CASE ~USEQTYPE~ BEGIN
+   WRITE_LONG (i2tml_p+0x24) ((i2tml_flags BAND 0xfffb BAND 0xffff)*65536)
+  END
+ END
+COPY_EXISTING ~67TRMAL.CRE~ ~override~
+ WRITE_BYTE 0x266 24 // Final requested STR.
+ WRITE_BYTE 0x269 24 // Final requested DEX.
+ READ_LONG 0x612 i2tml_slots
+ READ_LONG 0x616 i2tml_items
+ READ_LONG 0x61a i2tml_n
+ READ_SHORT (i2tml_slots+2) i2tml_armor
+ PATCH_IF i2tml_armor>=i2tml_n BEGIN PATCH_FAIL ~Malign armor slot missing.~ END
+ READ_ASCII (i2tml_items+i2tml_armor*20) i2tml_old (8) NULL
+ PATCH_IF ~%i2tml_old%~ STRING_EQUAL_CASE ~USPLAT48~ BEGIN
+  SET i2tml_free=0
+  FOR (i2tml_i=25;i2tml_i<49;++i2tml_i) BEGIN
+   READ_SHORT (i2tml_slots+2*i2tml_i) i2tml_ix
+   PATCH_IF i2tml_ix=0xffff BEGIN SET i2tml_free=1 END
+  END
+  PATCH_IF i2tml_free=0 BEGIN PATCH_FAIL ~No inventory space to preserve Malign armor.~ END
+  LPF IWD2_ADD_CRE_ITEM INT_VAR equip=1
+   STR_VAR item=~I2TMLGAR~ slot=~armor~ mode=~move~ flags=~identified undroppable unstealable~ END
+ END ELSE PATCH_IF NOT (~%i2tml_old%~ STRING_EQUAL_CASE ~I2TMLGAR~) BEGIN
+  PATCH_FAIL ~Unexpected Malign armor; refusing to replace it.~
+ END
+BUT_ONLY_IF_IT_CHANGES

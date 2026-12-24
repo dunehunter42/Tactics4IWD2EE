@@ -1,0 +1,21 @@
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_BLIND)
+  LevelInClassGT(Myself,14,CLERIC)
+  !GlobalTimerNotExpired("US_Laduguer_Domain_8","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Blind_Sync","GLOBAL")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Laduguer_Domain_8","LOCALS",2400)
+    SetGlobalTimer("US_Word_Blind_Sync","GLOBAL",3)
+    SpellNoDecRES("USIW808",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

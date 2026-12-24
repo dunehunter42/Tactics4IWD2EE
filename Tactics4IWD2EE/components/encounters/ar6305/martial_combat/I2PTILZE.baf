@@ -1,0 +1,113 @@
+
+IF
+  Global("I2T_I2PTILZE_Slot","LOCALS",12)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+
+// SR >=25: same potion sequence, without Burning Syrup.
+
+IF
+  Global("I2T_I2PTILZE_Slot","LOCALS",11)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+
+IF
+  StateCheck(Myself,STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_Visible","LOCALS",1)
+    Continue()
+END
+
+IF
+  CreatureHidden(Myself)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  !Detect([GOODCUTOFF])
+  !StateCheck(Myself,STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    DisplayString(Myself,16233)  // Gulp!
+    ReallyForceSpell(Myself,INNATE_INVISIBILITY_NO_FEEDBACK)
+END
+
+IF
+  TimerActive(50)
+  StateCheck(Myself,STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    RandomWalk()
+END
+
+IF
+  Global("SmokeBomb","LOCALS",0)
+  !StateCheck(Myself,STATE_INVISIBLE)
+  HPPercentLT(Myself,75)
+THEN
+  RESPONSE #100
+    SetGlobal("SmokeBomb","LOCALS",1)
+    DisplayString(Myself,16233)  // Gulp!
+    ReallyForceSpell(Myself,INNATE_INVISIBILITY_NO_FEEDBACK)
+    StartRandomTimer(50,2,3)
+END
+
+IF
+  Global("SmokeBomb","LOCALS",1)
+  !StateCheck(Myself,STATE_INVISIBLE)
+  HPPercentLT(Myself,50)
+THEN
+  RESPONSE #100
+    SetGlobal("SmokeBomb","LOCALS",2)
+    DisplayString(Myself,16233)  // Gulp!
+    ReallyForceSpell(Myself,INNATE_INVISIBILITY_NO_FEEDBACK)
+    StartRandomTimer(50,2,3)
+END
+
+IF
+  Global("I2T_I2PTILZE_Slot","LOCALS",4)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+
+IF
+  StateCheck(Myself,STATE_INVISIBLE)
+  ActionListEmpty()
+  See(WeakestOf(Myself),0)
+  !StateCheck(WeakestOf(Myself),STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  StateCheck(Myself,STATE_INVISIBLE)
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  !StateCheck(Myself,STATE_INVISIBLE)
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END

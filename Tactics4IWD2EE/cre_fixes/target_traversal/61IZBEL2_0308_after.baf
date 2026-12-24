@@ -1,0 +1,95 @@
+IF
+  See(FarthestEnemyOf(Myself),0)
+  Or(2)
+    !Range(LastMarkedObject,7,LESS_THAN)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+  !General(LastMarkedObject,UNDEAD)
+  LevelInClassGT(Myself,7,SORCERER)
+  LevelInClassLT(Myself,22,SORCERER)
+  !Global("US_Sorcerer_Level_4","LOCALS",0)
+  !GlobalTimerNotExpired("US_Suffocate","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Suffocate","LOCALS",70)
+    SpellNoDec(LastMarkedObject,WIZARD_SUFFOCATE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  Or(2)
+    !Range(LastMarkedObject,7,LESS_THAN)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+  !General(LastMarkedObject,UNDEAD)
+  LevelInClassGT(Myself,7,SORCERER)
+  LevelInClassLT(Myself,22,SORCERER)
+  !Global("US_Sorcerer_Level_4","LOCALS",0)
+  !GlobalTimerNotExpired("US_Suffocate","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Suffocate","LOCALS",70)
+    SpellNoDec(LastMarkedObject,WIZARD_SUFFOCATE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  Or(2)
+    !Range(LastMarkedObject,7,LESS_THAN)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+  !General(LastMarkedObject,UNDEAD)
+  LevelInClassGT(Myself,7,SORCERER)
+  LevelInClassLT(Myself,22,SORCERER)
+  !Global("US_Sorcerer_Level_4","LOCALS",0)
+  !GlobalTimerNotExpired("US_Suffocate","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Suffocate","LOCALS",70)
+    SpellNoDec(LastMarkedObject,WIZARD_SUFFOCATE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  Or(2)
+    !Range(LastMarkedObject,7,LESS_THAN)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+  !General(LastMarkedObject,UNDEAD)
+  LevelInClassGT(Myself,7,SORCERER)
+  LevelInClassLT(Myself,22,SORCERER)
+  !Global("US_Sorcerer_Level_4","LOCALS",0)
+  !GlobalTimerNotExpired("US_Suffocate","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Suffocate","LOCALS",70)
+    SpellNoDec(LastMarkedObject,WIZARD_SUFFOCATE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

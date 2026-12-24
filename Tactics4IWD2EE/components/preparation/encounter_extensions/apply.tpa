@@ -1,0 +1,10 @@
+// Generic extension dispatch only. Entries are owned and installed by regional encounters.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TEPREP.2DA~ BEGIN
+ COPY_EXISTING ~I2TEPREP.2DA~ ~override~
+  READ_2DA_ENTRIES_NOW i2tep_rows 3
+  FOR (i2tep_i=0;i2tep_i<i2tep_rows;++i2tep_i) BEGIN
+   READ_2DA_ENTRY_FORMER i2tep_rows i2tep_i 1 i2tep_callback
+   INNER_ACTION BEGIN INCLUDE ~%i2tep_callback%~ END
+  END
+ BUT_ONLY_IF_IT_CHANGES
+END

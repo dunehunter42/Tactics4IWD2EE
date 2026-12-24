@@ -1,0 +1,36 @@
+// Only the exact known US_Prepare groups are split. Native fear/breath actions remain.
+COPY_EXISTING ~I2TSGUAR.BCS~ ~override~
+  SET i2ts_preparations_split=0
+  SET i2ts_this_preparation=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_00_full.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_00_base.baf~ ON_MISMATCH SET i2ts_this_preparation=0 END
+  SET i2ts_preparations_split += i2ts_this_preparation
+  SET i2ts_this_preparation=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_01_full.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_01_base.baf~ ON_MISMATCH SET i2ts_this_preparation=0 END
+  SET i2ts_preparations_split += i2ts_this_preparation
+  SET i2ts_this_preparation=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_02_full.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_02_base.baf~ ON_MISMATCH SET i2ts_this_preparation=0 END
+  SET i2ts_preparations_split += i2ts_this_preparation
+  SET i2ts_this_preparation=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_03_full.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_03_base.baf~ ON_MISMATCH SET i2ts_this_preparation=0 END
+  SET i2ts_preparations_split += i2ts_this_preparation
+  SET i2ts_this_preparation=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_04_full.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_04_base.baf~ ON_MISMATCH SET i2ts_this_preparation=0 END
+  SET i2ts_preparations_split += i2ts_this_preparation
+  SET i2ts_this_preparation=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_05_full.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_05_base.baf~ ON_MISMATCH SET i2ts_this_preparation=0 END
+  SET i2ts_preparations_split += i2ts_this_preparation
+  SET i2ts_this_preparation=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_06_full.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_06_base.baf~ ON_MISMATCH SET i2ts_this_preparation=0 END
+  SET i2ts_preparations_split += i2ts_this_preparation
+  SET i2ts_this_preparation=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_07_full.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_07_base.baf~ ON_MISMATCH SET i2ts_this_preparation=0 END
+  SET i2ts_preparations_split += i2ts_this_preparation
+// Encounter-source profiles are independent of later automatic buff definitions.
+  SET i2ts_this_preparation=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/encounters/shared/summoned_casters/source_profiles/I2TSGUAR_06.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_06_base.baf~ ON_MISMATCH SET i2ts_this_preparation=0 END
+  SET i2ts_preparations_split += i2ts_this_preparation
+  SET i2ts_this_preparation=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/encounters/shared/summoned_casters/source_profiles/I2TSGUAR_07.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_07_base.baf~ ON_MISMATCH SET i2ts_this_preparation=0 END
+  SET i2ts_preparations_split += i2ts_this_preparation
+  PATCH_IF i2ts_preparations_split != 2 BEGIN PATCH_FAIL ~I2TSGUAR: unknown preparation profile; combat not replaced.~ END
+BUT_ONLY_IF_IT_CHANGES

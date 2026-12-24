@@ -1,0 +1,19 @@
+// #2: plot-hidden actors must not emit Xvim/fiend passive aura projectiles.
+// Only these two resources are suppressed. Ordinary invisibility and all other
+// spell-state224 effects remain unchanged. Revealing the actor resumes pulses.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+ COUNT_REGEXP_INSTANCES ~I2T_HiddenAuraPulseGuard~ i2tha_installed
+ PATCH_IF i2tha_installed=0 BEGIN
+  COUNT_REGEXP_INSTANCES ~if theopcode == 288 and theparameter2 == 224 then~ i2tha_entry
+  PATCH_IF i2tha_entry!=1 BEGIN PATCH_FAIL ~Expected one native periodic-spell entry.~ END
+  REPLACE_TEXTUALLY ~if theopcode == 288 and theparameter2 == 224 then~ ~if theopcode == 288 and theparameter2 == 224 and not (IEex_ReadByte(creatureData + 0x838, 0) > 0 and (theresource == "I2TXAUP" or theresource == "00CIPFND")) then -- I2T_HiddenAuraPulseGuard~
+ END ELSE PATCH_IF i2tha_installed!=1 BEGIN PATCH_FAIL ~Duplicate hidden aura pulse guard.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+// 00CIPFND is an equipped opcode417 aura, not a state224 spell resource.
+// Remove the ineffective state224 comparison left by the first version.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+ REPLACE_TEXTUALLY ~ or theresource == "00CIPFND"~ ~~
+BUT_ONLY_IF_IT_CHANGES
+COPY ~Tactics4IWD2EE/cre_fixes/hidden_aura_pulses/native_patch.lua~ ~override/I2T_HiddenAura_Patch.lua~
+APPEND ~IEex_MiscFixes_Patch.lua~ ~dofile("override/I2T_HiddenAura_Patch.lua")~ UNLESS ~dofile("override/I2T_HiddenAura_Patch.lua")~

@@ -1,0 +1,22 @@
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T60YTS')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,15,SORCERER)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+  LevelInClassGT(Myself,14,SORCERER)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    IncrementGlobal("US_Sorcerer_Level_2","LOCALS",-1)
+    ReallyForceSpellRES("SPWI212",Myself)
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    ReallyForceSpellRES("SPWI317",Myself)
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    ReallyForceSpellRES("SPWI323",Myself)
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    ReallyForceSpellRES("SPWI405",Myself)
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    ReallyForceSpellRES("SPWI305",Myself)
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    ReallyForceSpellRES("SPWI406",Myself)
+END

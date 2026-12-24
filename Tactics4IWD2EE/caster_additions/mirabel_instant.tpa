@@ -1,0 +1,6 @@
+// Tactics #0: native Mirabel preparation must not enter the casting action.
+COPY_EXISTING ~I2T53MIR.BCS~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY EXACT_MATCH ~SpellNoDecRES("USWI957",Myself)~ ~ReallyForceSpellRES("USWI957",Myself)~
+  END
+BUT_ONLY_IF_IT_CHANGES

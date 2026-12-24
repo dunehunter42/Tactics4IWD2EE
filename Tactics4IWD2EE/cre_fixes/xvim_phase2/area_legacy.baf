@@ -1,0 +1,30 @@
+// AR6500 phase two: once per encounter, controlled entirely by the area.
+IF
+    Global("I2TXV_Phase2","MYAREA",0)
+    Exists("Iyachtu_Xvim")
+    !StateCheck("Iyachtu_Xvim",STATE_DEAD)
+    !CreatureHidden("Iyachtu_Xvim")
+    Allegiance("Iyachtu_Xvim",ENEMY)
+    HPPercentLT("Iyachtu_Xvim",50)
+    !InCutsceneMode()
+THEN
+    RESPONSE #100
+        SetGlobal("I2TXV_Phase2","MYAREA",1)
+        ClearActions("Iyachtu_Xvim")
+        SpellHitEffectSprite("Iyachtu_Xvim","Iyachtu_Xvim",DIMENSION_DOOR_ORIGIN,0)
+        JumpToPointInstant("Iyachtu_Xvim",[632.546])
+        SpellHitEffectSprite("Iyachtu_Xvim","Iyachtu_Xvim",DIMENSION_DOOR_DESTINATION,0)
+        SpellCastEffect("Iyachtu_Xvim","CAS_PP2M","HIT_07","EFF_P78",GLOW_CONJURE,1,ATTACK)
+        SpellHitEffectPoint("Iyachtu_Xvim",[472.654],MONSTER_SUMMONING_CIRCLE,0)
+        CreateCreature("USSKXVM","I2TXVSlayer1",[472.654],14)
+        SpellHitEffectPoint("Iyachtu_Xvim",[472.654],MONSTER_SUMMONING_I,0)
+        SpellHitEffectPoint("Iyachtu_Xvim",[792.654],MONSTER_SUMMONING_CIRCLE,0)
+        CreateCreature("USSKXVM","I2TXVSlayer2",[792.654],2)
+        SpellHitEffectPoint("Iyachtu_Xvim",[792.654],MONSTER_SUMMONING_I,0)
+        SpellHitEffectPoint("Iyachtu_Xvim",[408.858],MONSTER_SUMMONING_CIRCLE,0)
+        CreateCreature("USSKXVM","I2TXVSlayer3",[408.858],10)
+        SpellHitEffectPoint("Iyachtu_Xvim",[408.858],MONSTER_SUMMONING_I,0)
+        SpellHitEffectPoint("Iyachtu_Xvim",[872.858],MONSTER_SUMMONING_CIRCLE,0)
+        CreateCreature("USSKXVM","I2TXVSlayer4",[872.858],6)
+        SpellHitEffectPoint("Iyachtu_Xvim",[872.858],MONSTER_SUMMONING_I,0)
+END

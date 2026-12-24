@@ -1,0 +1,23 @@
+IF
+  Global("61CurrentDay","GLOBAL",0)
+  GlobalLT("IzbelahCastSpell","MYAREA",7)
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  !CheckSpellState(Myself,DESTRUCTION)
+  LevelInClassGT(Myself,13,SORCERER)
+  !Global("US_Sorcerer_Level_7","LOCALS",0)
+  !GlobalTimerNotExpired("US_Mordenkainens_Sword","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !IEex_LuaTrigger("return I2T_EquippedWeaponFromSpell('SPWI704')")
+THEN
+  RESPONSE #100
+    IncrementGlobal("IzbelahCastSpell","MYAREA",1)
+    IncrementGlobal("US_Sorcerer_Level_7","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Mordenkainens_Sword","LOCALS",240)
+    SpellNoDec(Myself,WIZARD_MORDENKAINENS_SWORD)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

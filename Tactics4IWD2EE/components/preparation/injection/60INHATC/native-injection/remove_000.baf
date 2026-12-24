@@ -1,0 +1,13 @@
+
+IF
+  ForceMarkedSpell(MARKED_SPELL)
+  SetSpellTarget(Nothing)
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    MarkSpellAndObject("2305","Ashra",0)
+      // WIZARD_HASTE
+    MarkSpellAndObject("2408",Myself,3)
+      // WIZARD_STONESKIN
+    Continue()
+END

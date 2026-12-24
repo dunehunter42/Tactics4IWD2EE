@@ -1,0 +1,30 @@
+// Low-tier only: control sorting level = actual level +1; AOE damage wins equal scores.
+// Single-target damage and summons keep their existing trailing groups.
+COPY_EXISTING ~I2T21ELF.BCS~ ~override~
+ REPLACE_TEXTUALLY ~^CR[%WNL%]+CR$~ ~CR
+CR~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_low_weighted_before.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_low_weighted_after.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_low_weighted_after.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/21elfmg0_low_weighted_after.baf~ ON_MISMATCH REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/native_order/I2T21ELF_low_weighted_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/native_order/I2T21ELF_low_weighted_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/native_order/I2T21ELF_low_weighted_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/native_order/I2T21ELF_low_weighted_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 21ELFMG0 low-tier order; preserve user edits.~ END
+ END END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2TXUKIC.BCS~ ~override~
+ REPLACE_TEXTUALLY ~^CR[%WNL%]+CR$~ ~CR
+CR~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_low_weighted_before.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_low_weighted_after.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_low_weighted_after.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/i2txukic_low_weighted_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected I2TXUKIC low-tier order; preserve user edits.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T51HAR.BCS~ ~override~
+ REPLACE_TEXTUALLY ~^CR[%WNL%]+CR$~ ~CR
+CR~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/51harmg0_low_weighted_before.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/51harmg0_low_weighted_after.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/51harmg0_low_weighted_after.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/51harmg0_low_weighted_after.baf~ ON_MISMATCH REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/native_order/I2T51HAR_low_weighted_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/native_order/I2T51HAR_low_weighted_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/native_order/I2T51HAR_low_weighted_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/native_order/I2T51HAR_low_weighted_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 51HARMG0 low-tier order; preserve user edits.~ END
+ END END
+ END
+BUT_ONLY_IF_IT_CHANGES
+

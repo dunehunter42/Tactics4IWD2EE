@@ -1,0 +1,22 @@
+// Re-screen new/changed encounter CREs only for categories the user selected.
+ACTION_IF (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 1 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 1) BEGIN
+INCLUDE ~Tactics4IWD2EE/components/enemy_stats/high_martial_saves.tpa~
+// E grants feat bit32 to Tilzen after A's initial pass. Repair only this new
+// grant; do not rescan all earlier A targets after casting speed was added.
+INCLUDE ~Tactics4IWD2EE/components/enemy_stats/improved_initiative_functions.tph~
+COPY_EXISTING ~63TILZEN.CRE~ ~override~
+ LPF I2TPA_FIX_IMPROVED_INITIATIVE END
+BUT_ONLY_IF_IT_CHANGES
+INCLUDE ~Tactics4IWD2EE/components/enemy_stats/caster_skills.tpa~
+INCLUDE ~Tactics4IWD2EE/components/enemy_stats/caster_speed.tpa~
+INCLUDE ~Tactics4IWD2EE/components/enemy_stats/specialist_focus.tpa~
+INCLUDE ~Tactics4IWD2EE/components/enemy_stats/combat_casting2.tpa~
+INCLUDE ~Tactics4IWD2EE/components/enemy_stats/final_effect_order.tpa~
+END
+ACTION_IF (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 2 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 2) BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/halfdragon_feats.tpa~
+ INCLUDE ~Tactics4IWD2EE/components/race_class/halfdragons/cre_grants_only.tpa~
+ INCLUDE ~Tactics4IWD2EE/components/race_class/flight/install.tpa~
+END
+INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/bindings.tpa~
+INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/references.tpa~

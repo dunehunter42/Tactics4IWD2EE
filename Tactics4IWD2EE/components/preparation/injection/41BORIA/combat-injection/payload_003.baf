@@ -1,0 +1,10 @@
+
+IF
+  LevelInClassGT(Myself,14,CLERIC)
+  !LevelInClassGT(Myself,14,MAGE)
+  !GlobalTimerNotExpired("I2TPA_DivineMind","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_DivineMind","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
+END

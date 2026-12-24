@@ -1,0 +1,16 @@
+// Restore Mirror Image before Mass Haste and Executioner's Eyes refreshes.
+COPY_EXISTING ~I2T51H01.BCS~ ~override~
+ REPLACE_TEXTUALLY CASE_SENSITIVE ~CR
+
++CR
+~ ~CR
+CR
+~
+ SET i2t_harsh_sorted=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/51harsh0_restore_after.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/51harsh0_restore_after.baf~ ON_MISMATCH SET i2t_harsh_sorted=0 END
+ PATCH_IF i2t_harsh_sorted=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/casting_order/51harsh0_restore_before.baf~ ~Tactics4IWD2EE/cre_fixes/casting_order/51harsh0_restore_after.baf~ ON_MISMATCH REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/harshom_refresh/I2T51H01_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/harshom_refresh/I2T51H01_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/harshom_refresh/I2T51H01_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/harshom_refresh/I2T51H01_after.baf~ ON_MISMATCH PATCH_FAIL ~51HARSH0 buff refresh priority differs from audited input; preserve user changes.~ END
+ END END
+ END
+BUT_ONLY_IF_IT_CHANGES

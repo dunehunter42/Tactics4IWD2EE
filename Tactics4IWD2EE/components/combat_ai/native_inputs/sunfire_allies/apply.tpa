@@ -1,0 +1,24 @@
+COPY_EXISTING ~I2T50LIM.BCS~ ~override~
+ SET i2t_sunfire_native=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/sunfire_allies/I2T50LIM_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/sunfire_allies/I2T50LIM_after.baf~ ON_MISMATCH SET i2t_sunfire_native=0 END
+ PATCH_IF i2t_sunfire_native=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/sunfire_allies/I2T50LIM_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/sunfire_allies/I2T50LIM_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced Sunfire ally input.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T62MDA.BCS~ ~override~
+ SET i2t_sunfire_native=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/sunfire_allies/I2T62MDA_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/sunfire_allies/I2T62MDA_after.baf~ ON_MISMATCH SET i2t_sunfire_native=0 END
+ PATCH_IF i2t_sunfire_native=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/sunfire_allies/I2T62MDA_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/sunfire_allies/I2T62MDA_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced Sunfire ally input.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T62SAA.BCS~ ~override~
+ SET i2t_sunfire_native=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/sunfire_allies/I2T62SAA_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/sunfire_allies/I2T62SAA_after.baf~ ON_MISMATCH SET i2t_sunfire_native=0 END
+ PATCH_IF i2t_sunfire_native=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/sunfire_allies/I2T62SAA_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/sunfire_allies/I2T62SAA_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced Sunfire ally input.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+

@@ -1,0 +1,48 @@
+// Tactics #2: preserve targeting/cooldowns; replace weapon attacks with innate breath.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+COPY ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/I2THDBU.SPL~ ~override/I2THDBU.SPL~
+ SAY 0x8 ~Half-Dragon Lightning Breath~
+ SAY 0xc ~Half-Dragon Lightning Breath~
+ SAY 0x50 ~Half-Dragon Lightning Breath. Uses the original breath projectile, damage and Reflex save for total levels 1-19, 20-29 and 30 or higher. Casting time: 2.~
+COPY_EXISTING ~LISTINNT.2DA~ ~override~
+ COUNT_2DA_ROWS 2 i2thd_rows
+ SET i2thd_next=0
+ FOR (i2thd_i=0; i2thd_i<i2thd_rows; ++i2thd_i) BEGIN
+  READ_2DA_ENTRY i2thd_i 0 2 i2thd_row
+  PATCH_IF IS_AN_INT i2thd_row BEGIN
+   PATCH_IF i2thd_row>=i2thd_next BEGIN SET i2thd_next=i2thd_row+1 END
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES
+APPEND ~LISTINNT.2DA~ ~%i2thd_next% I2THDBU~ UNLESS ~I2THDBU~
+COPY ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/I2THDRD.SPL~ ~override/I2THDRD.SPL~
+ SAY 0x8 ~Half-Dragon Fire Breath~
+ SAY 0xc ~Half-Dragon Fire Breath~
+ SAY 0x50 ~Half-Dragon Fire Breath. Uses the original breath projectile, damage and Reflex save for total levels 1-19, 20-29 and 30 or higher. Casting time: 2.~
+COPY_EXISTING ~LISTINNT.2DA~ ~override~
+ COUNT_2DA_ROWS 2 i2thd_rows
+ SET i2thd_next=0
+ FOR (i2thd_i=0; i2thd_i<i2thd_rows; ++i2thd_i) BEGIN
+  READ_2DA_ENTRY i2thd_i 0 2 i2thd_row
+  PATCH_IF IS_AN_INT i2thd_row BEGIN
+   PATCH_IF i2thd_row>=i2thd_next BEGIN SET i2thd_next=i2thd_row+1 END
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES
+APPEND ~LISTINNT.2DA~ ~%i2thd_next% I2THDRD~ UNLESS ~I2THDRD~
+COPY ~Tactics4IWD2EE/cre_fixes/halfdragon_breath/I2THDBK.SPL~ ~override/I2THDBK.SPL~
+ SAY 0x8 ~Half-Dragon Acid Breath~
+ SAY 0xc ~Half-Dragon Acid Breath~
+ SAY 0x50 ~Half-Dragon Acid Breath. Uses the original breath projectile, damage and Reflex save for total levels 1-19, 20-29 and 30 or higher. Casting time: 2.~
+COPY_EXISTING ~LISTINNT.2DA~ ~override~
+ COUNT_2DA_ROWS 2 i2thd_rows
+ SET i2thd_next=0
+ FOR (i2thd_i=0; i2thd_i<i2thd_rows; ++i2thd_i) BEGIN
+  READ_2DA_ENTRY i2thd_i 0 2 i2thd_row
+  PATCH_IF IS_AN_INT i2thd_row BEGIN
+   PATCH_IF i2thd_row>=i2thd_next BEGIN SET i2thd_next=i2thd_row+1 END
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES
+APPEND ~LISTINNT.2DA~ ~%i2thd_next% I2THDBK~ UNLESS ~I2THDBK~
+LAM IWD2_INDEX_LISTS

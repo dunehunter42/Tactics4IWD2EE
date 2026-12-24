@@ -1,0 +1,20 @@
+// Match AR6500 Gelugons: neutral until the reveal cutscene executes Enemy().
+ACTION_FOR_EACH i2tcg_cre IN ~USCORNUG~ ~USCORNGR~ BEGIN
+ COPY_EXISTING ~%i2tcg_cre%.CRE~ ~override~
+  WRITE_BYTE 0x384 128
+  // Highest-priority hidden guard also protects existing cached actors whose ARE slots predate this fix.
+  WRITE_ASCII 0x274 ~00ASTIVN~ #8
+ BUT_ONLY_IF_IT_CHANGES
+END
+COPY_EXISTING ~AR6500.ARE~ ~override~
+ READ_LONG 0x64 i2tcg_actors
+ READ_SHORT 0x68 i2tcg_count
+ FOR (i2tcg_i=0;i2tcg_i<i2tcg_count;++i2tcg_i) BEGIN
+  SET i2tcg_a=i2tcg_actors+i2tcg_i*0x110
+  READ_ASCII (i2tcg_a+0x80) i2tcg_res (8) NULL
+  PATCH_IF ~%i2tcg_res%~ STRING_EQUAL_CASE ~USCORNUG~ OR ~%i2tcg_res%~ STRING_EQUAL_CASE ~USCORNGR~ BEGIN
+   WRITE_ASCII (i2tcg_a+0x60) ~00T01ET~ #8
+   WRITE_ASCII (i2tcg_a+0x78) ~00ASTIVN~ #8
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES

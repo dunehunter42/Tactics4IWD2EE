@@ -1,0 +1,42 @@
+COPY ~Tactics4IWD2EE/components/race_class/flight/combat.lua~ ~override/I2T_CombatFlight.lua~
+COPY ~Tactics4IWD2EE/components/race_class/flight/I2TFLHIT.SPL~ ~override/I2TFLHIT.SPL~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_CombatFlight.lua")~
+ UNLESS ~dofile("override/I2T_CombatFlight.lua")~
+// C: equipped combat Flight; visible enemies / incoming attacks refresh a six-second contact timer.
+// Copies preserve every existing modifier; original shared items are untouched.
+ACTION_FOR_EACH i2tfly_suffix IN ~B~ ~P~ BEGIN
+ COPY_EXISTING ~USHFMOD%i2tfly_suffix%.ITM~ ~override/I2TFLY%i2tfly_suffix%.ITM~
+  READ_LONG 0x18 i2tfly_flags
+  WRITE_LONG 0x18 ((i2tfly_flags BOR 0x10) BAND 0xfffffffb)
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=500 target=1 timing=2 resist_dispel=2 STR_VAR resource=~I2TCFLY~ END
+  // Native on-being-hit delivery, with the attacker kept as the source.
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=288 target=1 timing=2 parameter2=225 resist_dispel=2 savingthrow=0x180000 STR_VAR resource=~I2TFLHIT~ END
+END
+ACTION_FOR_EACH i2tfly_cre IN ~31SHERIN~ ~41SHERI~ ~41SHERI2~ ~41SHERI3~ ~62HADR~ ~62HADR2~ ~62HADRR~ ~63BHDR~ ~63DRACE~ ~63GRDCOM~ ~63SERAK~ ~65BHDR~ ~65BHDR2~ ~65RHDR~ ~66DSHERI~ ~66RHDR~ ~66VYXEIN~ ~673RHDR~ ~67BHDR~ ~67BHDR2~ ~67BHDR3~ ~67BHDR4~ ~67HADR~ ~67NALAK~ ~67RHDR~ ~20RNDHRP~ ~21HRP~ ~53HARPY~ ~60HARPY~ ~USHRPINF~
+BEGIN
+ COPY_EXISTING ~%i2tfly_cre%.CRE~ ~override~
+  READ_LONG 0x612 i2tfly_slots
+  READ_LONG 0x616 i2tfly_items
+  READ_LONG 0x61a i2tfly_count
+  SET i2tfly_done=0
+  // Prefer the monster modifier B; otherwise replace the common P modifier.
+  PATCH_FOR_EACH i2tfly_suffix IN ~B~ ~P~ BEGIN
+   FOR (i2tfly_slot=0;i2tfly_slot<9;++i2tfly_slot) BEGIN
+    READ_SHORT (i2tfly_slots+2*i2tfly_slot) i2tfly_ix
+    PATCH_IF i2tfly_ix<i2tfly_count AND i2tfly_done=0 BEGIN
+     SET i2tfly_entry=i2tfly_items+20*i2tfly_ix
+     READ_ASCII i2tfly_entry i2tfly_res (8) NULL
+     PATCH_IF (~%i2tfly_res%~ STRING_EQUAL_CASE ~USHFMOD%i2tfly_suffix%~ OR
+               ~%i2tfly_res%~ STRING_EQUAL_CASE ~I2TFLY%i2tfly_suffix%~) BEGIN
+      WRITE_ASCIIE i2tfly_entry ~I2TFLY%i2tfly_suffix%~ #8
+      READ_LONG (i2tfly_entry+16) i2tfly_flags
+      WRITE_LONG (i2tfly_entry+16) ((i2tfly_flags BOR 10) BAND 0xfffffffe)
+      SET i2tfly_done=1
+     END
+    END
+   END
+  END
+  PATCH_IF i2tfly_done!=1 BEGIN PATCH_FAIL ~Missing equipped monster modifier on %i2tfly_cre%.~ END
+ BUT_ONLY_IF_IT_CHANGES
+END
+

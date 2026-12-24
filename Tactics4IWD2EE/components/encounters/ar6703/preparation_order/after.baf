@@ -1,0 +1,28 @@
+IF
+  Global("I2T6703_Enemy","MYAREA",0)
+THEN
+  RESPONSE #100
+    SetGlobal("I2T6703_Enemy","MYAREA",1)
+    ChangeEnemyAlly("TrsoslMalign",ENEMY)
+    ChangeEnemyAlly("HalfOrc1",ENEMY)
+    ChangeEnemyAlly("HalfOrc2",ENEMY)
+    ChangeEnemyAlly("RedWizard1",ENEMY)
+    ChangeEnemyAlly("RedWizard2",ENEMY)
+    ChangeEnemyAlly("HalfDragon1",ENEMY)
+    ChangeEnemyAlly("HalfDragon2",ENEMY)
+    ChangeEnemyAlly("NeoOrogShaman",ENEMY)
+    ChangeEnemyAlly("SlayerKnightofXvi1",ENEMY)
+    ChangeEnemyAlly("SlayerKnightofXvi2",ENEMY)
+    ChangeEnemyAlly("RedHalfDragon",ENEMY)
+    Continue()
+END
+
+IF
+  !Global("I2TAG_Init","MYAREA",2)
+  IEex_LuaTrigger("return I2TAG_InScope()")
+THEN
+  RESPONSE #100
+    IEex_Lua("I2TAG_AreaPreBuff()")
+    SetGlobal("I2TAG_Init","MYAREA",2)
+    Continue()
+END

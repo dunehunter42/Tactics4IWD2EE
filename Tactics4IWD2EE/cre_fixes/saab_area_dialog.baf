@@ -1,0 +1,16 @@
+IF
+  Global("I2T_SaabIntro","MYAREA",0)
+  Global("62Saab2C_Talked_To_Player","MYAREA",0)
+  Exists(Player1)
+  CurrentAreaIs(Player1,6201)
+  Exists("Saablic Tan")  // Saablic Tan
+  !Dead("Saablic Tan")  // 
+  !Allegiance("Saablic Tan",ENEMY)  // Saablic Tan
+THEN
+  RESPONSE #100
+    SetGlobal("I2T_SaabIntro","MYAREA",1)
+    StartCutSceneMode()
+    ClearAllActions()
+    MultiPlayerSync()
+    StartCutScene("I2TSABIN")
+END

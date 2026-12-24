@@ -1,0 +1,57 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  HPPercentGT(LastMarkedObject,50)
+  !General(LastMarkedObject,UNDEAD)
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  IEex_LuaTrigger("return I2EEP_HaveSpellRES('USPR952')")
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  LevelInClassGT(Myself,19,CLERIC)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SpellRES("USPR952",LastMarkedObject)  // ~Mass Harm~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  General(LastMarkedObject,HUMANOID)
+  !CheckSpellState(LastMarkedObject,NEGATIVE_ENERGY_PROTECTION)
+  LevelInClassGT(Myself,14,CLERIC)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  !GlobalTimerNotExpired("US_Energy_Drain","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Energy_Drain","LOCALS",18)
+    SpellNoDecRES("USWI852",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  HPPercentGT(LastMarkedObject,50)
+  !General(LastMarkedObject,UNDEAD)
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  IEex_LuaTrigger("return I2EEP_HaveSpellRES('USPR952')")
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  LevelInClassGT(Myself,19,CLERIC)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SpellRES("USPR952",LastMarkedObject)  // ~Mass Harm~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

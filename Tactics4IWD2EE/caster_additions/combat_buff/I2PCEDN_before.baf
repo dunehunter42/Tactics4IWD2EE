@@ -1,0 +1,45 @@
+IF
+  !CheckStatGT(Myself,24,RESISTMAGIC)
+  !CreatureHidden(Myself)
+  Allegiance(Myself,ENEMY)
+  LevelGT(Myself,12)
+  See(NearestEnemyOf(Myself),0)
+  !Global("I2TPA_MartialBuff","LOCALS",1)
+THEN
+  RESPONSE #100
+    SetGlobal("I2TPA_MartialBuff","LOCALS",1)
+    DisplayString(Myself,16233)  // ~Gulp!~ [GULP]
+    ReallyForceSpellRES("I2P076FX",Myself)  // ~Burning Syrup~
+    ReallyForceSpellRES("I2P033FX",Myself)  // ~Potion of Heroism~
+    ReallyForceSpellRES("I2P081FX",Myself)  // ~Oil of Speed~
+    ReallyForceSpellRES("I2P003FX",Myself)  // ~Beetle Grease~
+    ReallyForceSpellRES("I2P002FX",Myself)  // ~Brine Solution~
+    ReallyForceSpellRES("I2P019FX",Myself)  // ~Fish Lubricant~
+    ReallyForceSpellRES("I2P070FX",Myself)  // ~Treant Sap~
+    ReallyForceSpellRES("I2P025FX",Myself)  // ~Blood Nectar~
+    ReallyForceSpellRES("I2P021FX",Myself)  // ~Musk Wine~
+    ReallyForceSpellRES("I2P084FX",Myself)  // ~Potion of Clarity~
+END
+
+
+IF
+  CheckStatGT(Myself,24,RESISTMAGIC)
+  !CreatureHidden(Myself)
+  Allegiance(Myself,ENEMY)
+  LevelGT(Myself,12)
+  See(NearestEnemyOf(Myself),0)
+  !Global("I2TPA_MartialBuff","LOCALS",1)
+THEN
+  RESPONSE #100
+    SetGlobal("I2TPA_MartialBuff","LOCALS",1)
+    DisplayString(Myself,16233)  // ~Gulp!~ [GULP]
+    ReallyForceSpellRES("I2P033FX",Myself)  // ~Potion of Heroism~
+    ReallyForceSpellRES("I2P081FX",Myself)  // ~Oil of Speed~
+    ReallyForceSpellRES("I2P003FX",Myself)  // ~Beetle Grease~
+    ReallyForceSpellRES("I2P002FX",Myself)  // ~Brine Solution~
+    ReallyForceSpellRES("I2P019FX",Myself)  // ~Fish Lubricant~
+    ReallyForceSpellRES("I2P070FX",Myself)  // ~Treant Sap~
+    ReallyForceSpellRES("I2P025FX",Myself)  // ~Blood Nectar~
+    ReallyForceSpellRES("I2P021FX",Myself)  // ~Musk Wine~
+    ReallyForceSpellRES("I2P084FX",Myself)  // ~Potion of Clarity~
+END

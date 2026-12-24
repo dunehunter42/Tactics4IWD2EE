@@ -1,0 +1,16 @@
+IF
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  HaveSpell(WIZARD_MORDENKAINENS_SWORD)
+  !CheckSpellState(Myself,DESTRUCTION)
+  !HasItem("BBODISA",Myself)  // ~Black Blade of Disaster~
+  LevelInClassGT(Myself,12,CLERIC)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !IEex_LuaTrigger("return I2T_EquippedWeaponFromSpell('SPWI704')")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(Myself,WIZARD_MORDENKAINENS_SWORD)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

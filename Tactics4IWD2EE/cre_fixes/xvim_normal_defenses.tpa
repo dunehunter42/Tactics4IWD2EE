@@ -1,0 +1,55 @@
+// Tactics #2: Xvim's normal / HoF defenses use native fiend DR callbacks.
+ACTION_FOR_EACH i2tx_def_item IN ~USCIXVIM~ ~USHFCIXV~ BEGIN
+ COPY_EXISTING ~%i2tx_def_item%.ITM~ ~override~
+  // Remove the previous unconditional physical-resistance package and SR marker.
+  LPF DELETE_EFFECT INT_VAR check_globals=1 check_headers=0
+    STR_VAR match_resource=~I2TXNRES~ END
+  LPF DELETE_EFFECT INT_VAR check_globals=1 check_headers=0 match_opcode=502 match_parameter2=13
+    STR_VAR match_resource=~MEDAMSLV~ END
+  // Direct IWD2EE fire / acid immunity. No damage absorption or periodic polling.
+  PATCH_FOR_EACH i2tx_element IN 1 8 BEGIN
+   LPF DELETE_EFFECT INT_VAR check_globals=1 check_headers=0
+     match_opcode=288 match_parameter1=i2tx_element match_parameter2=214 END
+   LPF ADD_ITEM_EQEFFECT INT_VAR opcode=288 target=1 timing=2
+     parameter1=i2tx_element parameter2=214 resist_dispel=2 probability1=100 END
+  END
+  SET i2tx_sr=45
+  SET i2tx_dr=20
+  SET i2tx_fort=50
+  PATCH_IF ~%i2tx_def_item%~ STRING_EQUAL_CASE ~USHFCIXV~ BEGIN
+   SET i2tx_sr=60
+   SET i2tx_dr=35
+   SET i2tx_fort=75
+   // Replace its original additive +15, rather than adding it a second time.
+   LPF DELETE_EFFECT INT_VAR check_globals=1 check_headers=0 match_opcode=166
+     match_parameter1=15 match_parameter2=0 END
+  END
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=166 target=1 timing=2
+    parameter1=i2tx_sr parameter2=1 resist_dispel=2 probability1=100
+    STR_VAR resource=~I2TXNRES~ END
+  LPF DELETE_EFFECT INT_VAR check_globals=1 check_headers=0
+    STR_VAR match_resource=~I2TXFORT~ END
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=288 target=1 timing=2
+    parameter1=i2tx_fort parameter2=224 resist_dispel=2 probability1=100
+    STR_VAR resource=~I2TXFORT~ END
+  // MEDAMSLV type13: reduce weapon damage unless the weapon has the Good flag.
+  // The same function handles the existing demon/devil items; no new Lua hook.
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=502 target=1 timing=2
+    parameter1=i2tx_dr parameter2=13 resist_dispel=2 probability1=100
+    STR_VAR resource=~MEDAMSLV~ END
+ BUT_ONLY_IF_IT_CHANGES
+END
+// The base template had 5 missile resistance; avoid leaving an unconditional
+// physical layer underneath the new Good-bypassable racial reduction.
+COPY_EXISTING ~65IYTXM.CRE~ ~override~
+ // Remove legacy enchantment-based DR (5 = 25/+5); retain equipment DR/Good only.
+ WRITE_BYTE 0x59 45 // Normal base SR; HoF equipment sets 60.
+ WRITE_BYTE 0x1bc 0
+ WRITE_BYTE 0x5c 0
+ WRITE_BYTE 0x5d 0
+ WRITE_BYTE 0x5e 0
+ WRITE_BYTE 0x5f 0
+BUT_ONLY_IF_IT_CHANGES
+
+COPY ~Tactics4IWD2EE/cre_fixes/xvim_fortification.lua~ ~override/I2T_XvimFortification.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_XvimFortification.lua")~ UNLESS ~dofile("override/I2T_XvimFortification.lua")~

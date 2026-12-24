@@ -1,0 +1,49 @@
+// Remove the unconditional chase only from these four undead bosses.
+// ARE actor scripts can override the otherwise empty CRE script slots.
+COPY_EXISTING ~66DGAERN.CRE~ ~override~
+              ~66DSHERI.CRE~ ~override~
+              ~66DHARSH.CRE~ ~override~
+              ~66DGUTH.CRE~ ~override~
+ PATCH_FOR_EACH i2t_ud_slot IN 0x1ac 0x1b4 0x274 0x27c 0x284 0x28c 0x294 BEGIN
+  READ_ASCII i2t_ud_slot i2t_ud_script (8) NULL
+  PATCH_IF ~%i2t_ud_script%~ STRING_EQUAL_CASE ~00AMVFPE~ BEGIN
+   WRITE_ASCII i2t_ud_slot ~NONE~ #8
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+// Beastlord retains USDHARSH; remove only his general melee-attack fallback.
+COPY_EXISTING ~66DHARSH.CRE~ ~override~
+ PATCH_FOR_EACH i2t_ud_slot IN 0x1ac 0x1b4 0x274 0x27c 0x284 0x28c 0x294 BEGIN
+  READ_ASCII i2t_ud_slot i2t_ud_script (8) NULL
+  PATCH_IF ~%i2t_ud_script%~ STRING_EQUAL_CASE ~00AATGHN~ BEGIN
+   WRITE_ASCII i2t_ud_slot ~NONE~ #8
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING_REGEXP GLOB ~^.*\.are$~ ~override~
+ PATCH_IF SOURCE_SIZE>=0x6a BEGIN
+  READ_LONG 0x64 i2t_ud_actors
+  READ_SHORT 0x68 i2t_ud_count
+  PATCH_IF i2t_ud_actors+i2t_ud_count*0x110<=SOURCE_SIZE BEGIN
+   FOR(i2t_ud_i=0;i2t_ud_i<i2t_ud_count;++i2t_ud_i)BEGIN
+    SET i2t_ud_a=i2t_ud_actors+i2t_ud_i*0x110
+    READ_ASCII(i2t_ud_a+0x80) i2t_ud_cre (8) NULL
+    PATCH_IF (~%i2t_ud_cre%~ STRING_EQUAL_CASE ~66DGAERN~)
+          OR (~%i2t_ud_cre%~ STRING_EQUAL_CASE ~66DSHERI~)
+          OR (~%i2t_ud_cre%~ STRING_EQUAL_CASE ~66DHARSH~)
+          OR (~%i2t_ud_cre%~ STRING_EQUAL_CASE ~66DGUTH~) BEGIN
+     PATCH_FOR_EACH i2t_ud_slot IN 0x50 0x58 0x60 0x68 0x70 0x78 0x90 BEGIN
+      READ_ASCII(i2t_ud_a+i2t_ud_slot) i2t_ud_script (8) NULL
+      PATCH_IF (~%i2t_ud_script%~ STRING_EQUAL_CASE ~00AMVFPE~)
+                OR ((~%i2t_ud_cre%~ STRING_EQUAL_CASE ~66DHARSH~)
+                AND (~%i2t_ud_script%~ STRING_EQUAL_CASE ~00AATGHN~)) BEGIN
+       WRITE_ASCII(i2t_ud_a+i2t_ud_slot) ~NONE~ #8
+      END
+     END
+    END
+   END
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES

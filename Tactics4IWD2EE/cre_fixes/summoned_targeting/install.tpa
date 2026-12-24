@@ -1,0 +1,66 @@
+// Tactics #2: Dismissal/Banishment only target actual summoned creatures.
+// Native STATE_SUMMONED_CREATURE; nearest through sixth, original actions preserved.
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T21ELF.BCS~ BEGIN
+// O184: native-only legacy edit. The old installation later replaced this
+// body with E O202; keep that final encounter source authoritative.
+ACTION_IF NOT (i2te_xuki) BEGIN
+COPY_EXISTING ~I2T21ELF.BCS~ ~override~
+ SET i2tst_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summoned_targeting/21ELFMG0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summoned_targeting/21ELFMG0_after.baf~ ON_MISMATCH SET i2tst_already=0 END
+ PATCH_IF i2tst_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summoned_targeting/21ELFMG0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summoned_targeting/21ELFMG0_after.baf~ ON_MISMATCH PATCH_FAIL ~21ELFMG0: Dismissal/Banishment branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T53DRW.BCS~ BEGIN
+COPY_EXISTING ~I2T53DRW.BCS~ ~override~
+ SET i2tst_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summoned_targeting/53DRWITC_after.baf~ ~Tactics4IWD2EE/cre_fixes/summoned_targeting/53DRWITC_after.baf~ ON_MISMATCH SET i2tst_already=0 END
+ PATCH_IF i2tst_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summoned_targeting/53DRWITC_before.baf~ ~Tactics4IWD2EE/cre_fixes/summoned_targeting/53DRWITC_after.baf~ ON_MISMATCH PATCH_FAIL ~53DRWITC: Dismissal/Banishment branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T53MAL.BCS~ BEGIN
+COPY_EXISTING ~I2T53MAL.BCS~ ~override~
+ SET i2tst_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summoned_targeting/53MALAVC_after.baf~ ~Tactics4IWD2EE/cre_fixes/summoned_targeting/53MALAVC_after.baf~ ON_MISMATCH SET i2tst_already=0 END
+ PATCH_IF i2tst_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summoned_targeting/53MALAVC_before.baf~ ~Tactics4IWD2EE/cre_fixes/summoned_targeting/53MALAVC_after.baf~ ON_MISMATCH PATCH_FAIL ~53MALAVC: Dismissal/Banishment branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T53SOR.BCS~ BEGIN
+COPY_EXISTING ~I2T53SOR.BCS~ ~override~
+ SET i2tst_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summoned_targeting/53SORAPC_after.baf~ ~Tactics4IWD2EE/cre_fixes/summoned_targeting/53SORAPC_after.baf~ ON_MISMATCH SET i2tst_already=0 END
+ PATCH_IF i2tst_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summoned_targeting/53SORAPC_before.baf~ ~Tactics4IWD2EE/cre_fixes/summoned_targeting/53SORAPC_after.baf~ ON_MISMATCH PATCH_FAIL ~53SORAPC: Dismissal/Banishment branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T61THO.BCS~ BEGIN
+COPY_EXISTING ~I2T61THO.BCS~ ~override~
+ SET i2tst_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summoned_targeting/61THORAS_after.baf~ ~Tactics4IWD2EE/cre_fixes/summoned_targeting/61THORAS_after.baf~ ON_MISMATCH SET i2tst_already=0 END
+ PATCH_IF i2tst_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summoned_targeting/61THORAS_before.baf~ ~Tactics4IWD2EE/cre_fixes/summoned_targeting/61THORAS_after.baf~ ON_MISMATCH PATCH_FAIL ~61THORAS: Dismissal/Banishment branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T65IYA.BCS~ BEGIN
+COPY_EXISTING ~I2T65IYA.BCS~ ~override~
+ SET i2tst_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summoned_targeting/65IYACHC_after.baf~ ~Tactics4IWD2EE/cre_fixes/summoned_targeting/65IYACHC_after.baf~ ON_MISMATCH SET i2tst_already=0 END
+ PATCH_IF i2tst_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summoned_targeting/65IYACHC_before.baf~ ~Tactics4IWD2EE/cre_fixes/summoned_targeting/65IYACHC_after.baf~ ON_MISMATCH PATCH_FAIL ~65IYACHC: Dismissal/Banishment branch differs from audited source.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END

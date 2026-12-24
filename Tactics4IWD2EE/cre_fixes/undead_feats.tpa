@@ -1,0 +1,32 @@
+// Tactics #2: undead Guthma Grapple / Unarmed Abilities III; undead Gaernat Sneak Attack III.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+LAM IWD2_INDEX_LISTS
+COPY_EXISTING ~66DGUTH.CRE~ ~override~
+ READ_BYTE (0x1a8+82) i2t_uf_rank
+ PATCH_IF i2t_uf_rank<3 BEGIN
+  LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=3 STR_VAR name=~ME_IMPROVED_UNARMED_ABILITIES~ END
+ END
+ READ_LONG 0x61e i2t_uf_off
+ READ_LONG 0x622 i2t_uf_count
+ SET i2t_uf_grapple=0
+ FOR (i2t_uf_i=0;i2t_uf_i<i2t_uf_count;++i2t_uf_i) BEGIN
+  SET i2t_uf_p=i2t_uf_off+i2t_uf_i*264
+  READ_LONG (i2t_uf_p+8) i2t_uf_op
+  PATCH_IF i2t_uf_op=187 BEGIN
+   READ_ASCII (i2t_uf_p+0xa0) i2t_uf_name (32) NULL
+   PATCH_IF ~%i2t_uf_name%~ STRING_EQUAL_CASE ~ME_GRAPPLE~ BEGIN
+    WRITE_LONG (i2t_uf_p+0x14) 1
+    SET i2t_uf_grapple+=1
+   END
+  END
+ END
+ PATCH_IF i2t_uf_grapple=0 BEGIN
+  LPF IWD2_ADD_CRE_EFFECT INT_VAR opcode=187 target=0 timing=1 parameter1=1 STR_VAR effvar=~ME_GRAPPLE~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~66DGAERN.CRE~ ~override~
+ READ_BYTE (0x1a8+80) i2t_uf_rank
+ PATCH_IF i2t_uf_rank<3 BEGIN
+  LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=3 STR_VAR name=~ME_IMPROVED_SNEAK_ATTACK~ END
+ END
+BUT_ONLY_IF_IT_CHANGES

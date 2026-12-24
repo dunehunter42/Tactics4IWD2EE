@@ -1,0 +1,32 @@
+// Component #2: Sseth's Scales casts at speed 1.
+ACTION_FOR_EACH i2psc_spell IN ~USIP652~ BEGIN
+  COPY_EXISTING ~%i2psc_spell%.SPL~ ~override~
+    READ_LONG 0x64 i2psc_headers
+    READ_SHORT 0x68 i2psc_count
+    PATCH_IF i2psc_count = 0 OR i2psc_headers + i2psc_count * 0x28 > SOURCE_SIZE BEGIN
+      PATCH_FAIL ~Unexpected spell ability layout: %i2psc_spell%.~
+    END
+    FOR (i2psc_i=0; i2psc_i<i2psc_count; ++i2psc_i) BEGIN
+      WRITE_SHORT (i2psc_headers+i2psc_i*0x28+0x12) 1
+    END
+    // IWD2EE's MEONCAST callback stores the casting time in the Special field.
+    READ_LONG 0x6a i2psc_effects
+    FOR (i2psc_e=i2psc_effects; i2psc_e+0x30<=SOURCE_SIZE; i2psc_e+=0x30) BEGIN
+      READ_SHORT i2psc_e i2psc_opcode
+      READ_ASCII (i2psc_e+0x14) i2psc_resource (8) NULL
+      PATCH_IF i2psc_opcode = 500 AND ~%i2psc_resource%~ STRING_EQUAL_CASE ~MEONCAST~ BEGIN
+        WRITE_LONG (i2psc_e+0x2c) 1
+      END
+    END
+    PATCH_FOR_EACH i2psc_desc_offset IN 0x50 0x54 BEGIN
+      READ_LONG i2psc_desc_offset i2psc_strref
+      PATCH_IF i2psc_strref != 0xffffffff BEGIN
+        GET_STRREF i2psc_strref i2psc_description
+        INNER_PATCH_SAVE i2psc_description ~%i2psc_description%~ BEGIN
+          REPLACE_TEXTUALLY CASE_INSENSITIVE ~Casting Time:[ %TAB%]*[0-9]+~ ~Casting Time: 1~
+        END
+        SAY_EVALUATED i2psc_desc_offset ~%i2psc_description%~
+      END
+    END
+  BUT_ONLY_IF_IT_CHANGES
+END

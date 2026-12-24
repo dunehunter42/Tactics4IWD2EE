@@ -1,0 +1,20 @@
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T51H01')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,12,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_HARSHOM_ANIMAL_GROWTH)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_SPIRIT_ARMOR)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL_10_RADIUS)
+    ReallyForceSpellRES("USMANTL3",Myself)  // ~Mantle~
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    ReallyForceSpellRES("USWI552",Myself)  // ~Ghostform~
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
+END

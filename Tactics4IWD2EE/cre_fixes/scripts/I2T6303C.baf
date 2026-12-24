@@ -1,0 +1,802 @@
+IF
+  Allegiance(Myself,ENEMY)
+  Global("SH_No_Demons","GLOBAL",1)
+  Or(21)
+    CurrentAreaIs(Myself,6301)
+    CurrentAreaIs(Myself,6302)
+    CurrentAreaIs(Myself,6303)
+    CurrentAreaIs(Myself,6304)
+    CurrentAreaIs(Myself,6305)
+    CurrentAreaIs(Myself,6400)
+    CurrentAreaIs(Myself,6401)
+    CurrentAreaIs(Myself,6402)
+    CurrentAreaIs(Myself,6403)
+    CurrentAreaIs(Myself,6500)
+    CurrentAreaIs(Myself,6501)
+    CurrentAreaIs(Myself,6502)
+    CurrentAreaIs(Myself,6503)
+    CurrentAreaIs(Myself,6600)
+    CurrentAreaIs(Myself,6601)
+    CurrentAreaIs(Myself,6602)
+    CurrentAreaIs(Myself,6603)
+    CurrentAreaIs(Myself,6700)
+    CurrentAreaIs(Myself,6701)
+    CurrentAreaIs(Myself,6702)
+    CurrentAreaIs(Myself,6703)
+THEN
+  RESPONSE #100
+    SpellHitEffectSprite(Myself,Myself,CONE_OF_COLD,0)
+    DestroySelf()
+END
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T6303C')")
+  See(NearestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_FIRESHIELD_RED)
+END
+
+IF
+  Global("BattleSquareState","MYAREA",0)
+  !CurrentAreaIs(Myself,6500)
+  HPPercentLT(Myself,66)
+  See(NearestEnemyOf(Myself),0)
+  !StateCheck(Myself,STATE_SUMMONED_CREATURE)
+  !GlobalTimerNotExpired("US_Gate_In_Allies","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Gate_In_Allies","LOCALS",2400)
+    ReallyForceSpell(Myself,INNATE_SUMMONED_CORNUGON_SUMMONING)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,20,MAGICDAMAGERESISTANCE)
+  LevelLT(Myself,18)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Soul_Eater","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Soul_Eater","LOCALS",60)
+    SpellNoDec(LastMarkedObject,WIZARD_SOUL_EATER)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,20,MAGICDAMAGERESISTANCE)
+  LevelLT(Myself,18)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Soul_Eater","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Soul_Eater","LOCALS",60)
+    SpellNoDec(LastMarkedObject,WIZARD_SOUL_EATER)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,20,MAGICDAMAGERESISTANCE)
+  LevelLT(Myself,18)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Soul_Eater","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Soul_Eater","LOCALS",60)
+    SpellNoDec(LastMarkedObject,WIZARD_SOUL_EATER)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,20,MAGICDAMAGERESISTANCE)
+  LevelGT(Myself,17)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Soul_Eater","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Soul_Eater","LOCALS",30)
+    SpellNoDec(LastMarkedObject,WIZARD_SOUL_EATER)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,20,MAGICDAMAGERESISTANCE)
+  LevelGT(Myself,17)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Soul_Eater","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Soul_Eater","LOCALS",30)
+    SpellNoDec(LastMarkedObject,WIZARD_SOUL_EATER)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,20,MAGICDAMAGERESISTANCE)
+  LevelGT(Myself,17)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Soul_Eater","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Soul_Eater","LOCALS",30)
+    SpellNoDec(LastMarkedObject,WIZARD_SOUL_EATER)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FarthestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,20,RESISTFIRE)
+  LevelLT(Myself,28)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Fireball","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Fireball","LOCALS",24)
+    SpellNoDec(LastMarkedObject,WIZARD_FIREBALL)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,20,RESISTFIRE)
+  LevelLT(Myself,28)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Fireball","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Fireball","LOCALS",24)
+    SpellNoDec(LastMarkedObject,WIZARD_FIREBALL)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,20,RESISTFIRE)
+  LevelLT(Myself,28)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Fireball","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Fireball","LOCALS",24)
+    SpellNoDec(LastMarkedObject,WIZARD_FIREBALL)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,20,RESISTFIRE)
+  LevelLT(Myself,28)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Fireball","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Fireball","LOCALS",24)
+    SpellNoDec(LastMarkedObject,WIZARD_FIREBALL)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,5,LESS_THAN)
+  CheckStatLT(LastMarkedObject,30,RESISTFIRE)
+  LevelGT(Myself,27)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Fireball","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Fireball","LOCALS",24)
+    SpellNoDec(Myself,WIZARD_SUNFIRE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,5,LESS_THAN)
+  CheckStatLT(LastMarkedObject,30,RESISTFIRE)
+  LevelGT(Myself,27)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Fireball","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Fireball","LOCALS",24)
+    SpellNoDec(Myself,WIZARD_SUNFIRE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,5,LESS_THAN)
+  CheckStatLT(LastMarkedObject,30,RESISTFIRE)
+  LevelGT(Myself,27)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Fireball","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Fireball","LOCALS",24)
+    SpellNoDec(Myself,WIZARD_SUNFIRE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FarthestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,20,RESISTELECTRICITY)
+  LevelLT(Myself,28)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Lightning_Bolt","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Lightning_Bolt","LOCALS",24)
+    SpellNoDec(LastMarkedObject,WIZARD_LIGHTNING_BOLT)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FarthestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,40,RESISTELECTRICITY)
+  LevelGT(Myself,27)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Lightning_Bolt","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Lightning_Bolt","LOCALS",36)
+    SpellNoDec(LastMarkedObject,WIZARD_CHAIN_LIGHTNING)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,EXALTATION)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  LevelLT(Myself,20)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Confusion","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Confusion","LOCALS",48)
+    SpellNoDec(LastMarkedObject,WIZARD_CONFUSION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,EXALTATION)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  LevelLT(Myself,20)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Confusion","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Confusion","LOCALS",48)
+    SpellNoDec(LastMarkedObject,WIZARD_CONFUSION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,EXALTATION)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  LevelLT(Myself,20)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Confusion","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Confusion","LOCALS",48)
+    SpellNoDec(LastMarkedObject,WIZARD_CONFUSION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,EXALTATION)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  LevelLT(Myself,20)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Confusion","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Confusion","LOCALS",48)
+    SpellNoDec(LastMarkedObject,WIZARD_CONFUSION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,EXALTATION)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  LevelLT(Myself,20)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Confusion","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Confusion","LOCALS",48)
+    SpellNoDec(LastMarkedObject,WIZARD_CONFUSION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,EXALTATION)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  LevelLT(Myself,20)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Confusion","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Confusion","LOCALS",48)
+    SpellNoDec(LastMarkedObject,WIZARD_CONFUSION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FarthestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,30,RESISTCOLD)
+  !CheckSpellState(LastMarkedObject,EXALTATION)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_FEEBLEMINDED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  LevelGT(Myself,19)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Stygian","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Stygian","LOCALS",120)
+    SpellNoDecRES("USIW751",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,30,RESISTCOLD)
+  !CheckSpellState(LastMarkedObject,EXALTATION)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_FEEBLEMINDED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  LevelGT(Myself,19)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Stygian","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Stygian","LOCALS",120)
+    SpellNoDecRES("USIW751",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,30,RESISTCOLD)
+  !CheckSpellState(LastMarkedObject,EXALTATION)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_FEEBLEMINDED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  LevelGT(Myself,19)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Stygian","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Stygian","LOCALS",120)
+    SpellNoDecRES("USIW751",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  CheckStatLT(LastMarkedObject,30,RESISTCOLD)
+  !CheckSpellState(LastMarkedObject,EXALTATION)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_FEEBLEMINDED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  LevelGT(Myself,19)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Stygian","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Stygian","LOCALS",120)
+    SpellNoDecRES("USIW751",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  Or(2)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_CONFUSED)
+  CheckStatLT(LastMarkedObject,10,RESISTFIRE)
+  !CheckSpellState(LastMarkedObject,SHROUD_OF_FLAME)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Shroud_of_Flame","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Shroud_of_Flame","LOCALS",60)
+    SpellNoDec(LastMarkedObject,WIZARD_SHROUD_OF_FLAME)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  Or(2)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_CONFUSED)
+  CheckStatLT(LastMarkedObject,10,RESISTFIRE)
+  !CheckSpellState(LastMarkedObject,SHROUD_OF_FLAME)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Shroud_of_Flame","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Shroud_of_Flame","LOCALS",60)
+    SpellNoDec(LastMarkedObject,WIZARD_SHROUD_OF_FLAME)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  Or(2)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_CONFUSED)
+  CheckStatLT(LastMarkedObject,10,RESISTFIRE)
+  !CheckSpellState(LastMarkedObject,SHROUD_OF_FLAME)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Shroud_of_Flame","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Shroud_of_Flame","LOCALS",60)
+    SpellNoDec(LastMarkedObject,WIZARD_SHROUD_OF_FLAME)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  Or(2)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_CONFUSED)
+  CheckStatLT(LastMarkedObject,10,RESISTFIRE)
+  !CheckSpellState(LastMarkedObject,SHROUD_OF_FLAME)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Shroud_of_Flame","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Shroud_of_Flame","LOCALS",60)
+    SpellNoDec(LastMarkedObject,WIZARD_SHROUD_OF_FLAME)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  Or(2)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_CONFUSED)
+  CheckStatLT(LastMarkedObject,10,RESISTFIRE)
+  !CheckSpellState(LastMarkedObject,SHROUD_OF_FLAME)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Shroud_of_Flame","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Shroud_of_Flame","LOCALS",60)
+    SpellNoDec(LastMarkedObject,WIZARD_SHROUD_OF_FLAME)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  Or(2)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_CONFUSED)
+  CheckStatLT(LastMarkedObject,10,RESISTFIRE)
+  !CheckSpellState(LastMarkedObject,SHROUD_OF_FLAME)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Shroud_of_Flame","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Shroud_of_Flame","LOCALS",60)
+    SpellNoDec(LastMarkedObject,WIZARD_SHROUD_OF_FLAME)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,10,RESISTFIRE)
+  !CheckSpellState(LastMarkedObject,SHROUD_OF_FLAME)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Shroud_of_Flame","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Shroud_of_Flame","LOCALS",60)
+    SpellNoDec(LastMarkedObject,WIZARD_SHROUD_OF_FLAME)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,10,RESISTFIRE)
+  !CheckSpellState(LastMarkedObject,SHROUD_OF_FLAME)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Shroud_of_Flame","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Shroud_of_Flame","LOCALS",60)
+    SpellNoDec(LastMarkedObject,WIZARD_SHROUD_OF_FLAME)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,10,RESISTFIRE)
+  !CheckSpellState(LastMarkedObject,SHROUD_OF_FLAME)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Shroud_of_Flame","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Shroud_of_Flame","LOCALS",60)
+    SpellNoDec(LastMarkedObject,WIZARD_SHROUD_OF_FLAME)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,10,RESISTFIRE)
+  !CheckSpellState(LastMarkedObject,SHROUD_OF_FLAME)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Shroud_of_Flame","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Shroud_of_Flame","LOCALS",60)
+    SpellNoDec(LastMarkedObject,WIZARD_SHROUD_OF_FLAME)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,10,RESISTFIRE)
+  !CheckSpellState(LastMarkedObject,SHROUD_OF_FLAME)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Shroud_of_Flame","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Shroud_of_Flame","LOCALS",60)
+    SpellNoDec(LastMarkedObject,WIZARD_SHROUD_OF_FLAME)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,10,RESISTFIRE)
+  !CheckSpellState(LastMarkedObject,SHROUD_OF_FLAME)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Shroud_of_Flame","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Shroud_of_Flame","LOCALS",60)
+    SpellNoDec(LastMarkedObject,WIZARD_SHROUD_OF_FLAME)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See([0.0.TANARI.0.0.0.CHAOTIC_EVIL.10747904],0)
+  !Range(LastMarkedObject,6,LESS_THAN)
+THEN
+  RESPONSE #100
+    ReallyForceSpellRES("USMS001",LastMarkedObject)  // ~Teleport Without Error~
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See([0.0.TANARI.0.0.0.CHAOTIC_EVIL.10747904],0)
+  Range(LastMarkedObject,6,LESS_THAN)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !Range(LastMarkedObject,6,LESS_THAN)
+THEN
+  RESPONSE #100
+    ReallyForceSpellRES("USMS001",LastMarkedObject)  // ~Teleport Without Error~
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,LESS_THAN)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+

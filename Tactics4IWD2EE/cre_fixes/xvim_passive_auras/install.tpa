@@ -1,0 +1,19 @@
+// Tactics #2: always-active equipped aura, using native periodic-spell state224.
+COPY ~Tactics4IWD2EE/cre_fixes/xvim_passive_auras/auras.lua~ ~override/I2T_XvimAuras.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_XvimAuras.lua")~ UNLESS ~dofile("override/I2T_XvimAuras.lua")~
+COPY ~Tactics4IWD2EE/cre_fixes/xvim_passive_auras/I2TXAUP.SPL~ ~override/I2TXAUP.SPL~
+COPY ~Tactics4IWD2EE/cre_fixes/xvim_passive_auras/I2TXAUC.SPL~ ~override/I2TXAUC.SPL~
+COPY ~Tactics4IWD2EE/cre_fixes/xvim_passive_auras/I2TXADS.SPL~ ~override/I2TXADS.SPL~
+ SAY NAME1 ~Aura of Despair~
+ SAY NAME2 ~Aura of Despair~
+ SAY UNIDENTIFIED_DESC ~Aura of Despair: enemies within the wearer's sight suffer -4 to all saving throws. No saving throw or spell resistance. The penalty is refreshed while in the aura and fades within two seconds of leaving it.~
+COPY ~Tactics4IWD2EE/cre_fixes/xvim_passive_auras/I2TXAEV.SPL~ ~override/I2TXAEV.SPL~
+ SAY NAME1 ~Aura of Evil~
+ SAY NAME2 ~Aura of Evil~
+ SAY UNIDENTIFIED_DESC ~Aura of Evil: enemies within the wearer's sight suffer -2 to attack rolls. No saving throw or spell resistance. The penalty is refreshed while in the aura and fades within two seconds of leaving it.~
+ACTION_FOR_EACH i2txa_item IN ~USCIXVIM~ ~USHFCIXV~ BEGIN
+ COPY_EXISTING ~%i2txa_item%.ITM~ ~override~
+  LPF DELETE_EFFECT INT_VAR check_globals=1 check_headers=0 match_opcode=288 match_parameter2=224 STR_VAR match_resource=~I2TXAUP~ END
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=288 target=1 timing=2 parameter1=1 parameter2=224 resist_dispel=2 STR_VAR resource=~I2TXAUP~ END
+ BUT_ONLY_IF_IT_CHANGES
+END

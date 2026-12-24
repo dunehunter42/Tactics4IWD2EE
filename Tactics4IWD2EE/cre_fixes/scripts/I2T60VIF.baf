@@ -1,0 +1,921 @@
+IF
+  Allegiance(Myself,ENEMY)
+  Global("I2TPA_Ambush","LOCALS",0)
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    SetGlobal("I2TPA_Ambush","LOCALS",1)
+    ReallyForceSpell(Myself,INNATE_INVISIBILITY_NO_FEEDBACK)
+    StartRandomTimer(52,1,2)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  Global("I2TPA_Ambush","LOCALS",1)
+  TimerActive(52)
+THEN
+  RESPONSE #100
+    RandomWalk()
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  Global("I2TPA_Ambush","LOCALS",1)
+  !TimerActive(52)
+THEN
+  RESPONSE #100
+    SetGlobal("I2TPA_Ambush","LOCALS",2)
+    Continue()
+END
+
+IF
+  SubRace(Myself,DWARF_GRAY)
+  Allegiance(Myself,ENEMY)
+  LevelGT(Myself,9)
+  See(NearestEnemyOf(Myself),0)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Duergar_Enlarge","LOCALS")
+  IEex_LuaTrigger("return IEex_HasMeleeWeaponEquipped(Myself)")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Duergar_Enlarge","LOCALS",2400)
+    SpellNoDecRES("USDUEREN",Myself)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  SubRace(Myself,DWARF_GRAY)
+  Allegiance(Myself,ENEMY)
+  !See(NearestEnemyOf(Myself),0)
+  !StateCheck(Myself,STATE_INVISIBLE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Duergar_Invis","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Duergar_Invis","LOCALS",2400)
+    SpellNoDec(Myself,INNATE_INVISIBILITY)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  CheckStatGT(Myself,4,CLASSLEVELROGUE)
+  !Detect([GOODCUTOFF])
+  !StateCheck(Myself,STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    ReallyForceSpell(Myself,INNATE_INVISIBILITY_NO_FEEDBACK)
+END
+
+IF
+  LevelInClassGT(Myself,0,BARBARIAN)
+  LevelInClassLT(Myself,4,BARBARIAN)
+  !GlobalTimerNotExpired("US_Rage_Reset","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Rage_Reset","LOCALS",2400)
+    SetGlobal("US_Rage_Count","LOCALS",1)
+END
+
+IF
+  LevelInClassGT(Myself,3,BARBARIAN)
+  LevelInClassLT(Myself,8,BARBARIAN)
+  !GlobalTimerNotExpired("US_Rage_Reset","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Rage_Reset","LOCALS",2400)
+    SetGlobal("US_Rage_Count","LOCALS",2)
+END
+
+IF
+  LevelInClassGT(Myself,7,BARBARIAN)
+  LevelInClassLT(Myself,12,BARBARIAN)
+  !GlobalTimerNotExpired("US_Rage_Reset","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Rage_Reset","LOCALS",2400)
+    SetGlobal("US_Rage_Count","LOCALS",3)
+END
+
+IF
+  LevelInClassGT(Myself,11,BARBARIAN)
+  LevelInClassLT(Myself,16,BARBARIAN)
+  !GlobalTimerNotExpired("US_Rage_Reset","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Rage_Reset","LOCALS",2400)
+    SetGlobal("US_Rage_Count","LOCALS",4)
+END
+
+IF
+  LevelInClassGT(Myself,15,BARBARIAN)
+  LevelInClassLT(Myself,20,BARBARIAN)
+  !GlobalTimerNotExpired("US_Rage_Reset","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Rage_Reset","LOCALS",2400)
+    SetGlobal("US_Rage_Count","LOCALS",5)
+END
+
+IF
+  LevelInClassGT(Myself,19,BARBARIAN)
+  LevelInClassLT(Myself,24,BARBARIAN)
+  !GlobalTimerNotExpired("US_Rage_Reset","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Rage_Reset","LOCALS",2400)
+    SetGlobal("US_Rage_Count","LOCALS",6)
+END
+
+IF
+  LevelInClassGT(Myself,23,BARBARIAN)
+  LevelInClassLT(Myself,28,BARBARIAN)
+  !GlobalTimerNotExpired("US_Rage_Reset","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Rage_Reset","LOCALS",2400)
+    SetGlobal("US_Rage_Count","LOCALS",7)
+END
+
+IF
+  LevelInClassGT(Myself,27,BARBARIAN)
+  !GlobalTimerNotExpired("US_Rage_Reset","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Rage_Reset","LOCALS",2400)
+    SetGlobal("US_Rage_Count","LOCALS",8)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,14,BARBARIAN)
+  !CheckSpellState(Myself,BARBARIAN_RAGE)
+  !CheckSpellState(Myself,GREATER_BARBARIAN_RAGE)
+  GlobalGT("US_Rage_Count","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    IncrementGlobal("US_Rage_Count","LOCALS",-1)
+    SpellNoDec(Myself,INNATE_BARBARIAN_RAGE_GREATER)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassLT(Myself,15,BARBARIAN)
+  !CheckSpellState(Myself,BARBARIAN_RAGE)
+  !CheckSpellState(Myself,GREATER_BARBARIAN_RAGE)
+  GlobalGT("US_Rage_Count","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    IncrementGlobal("US_Rage_Count","LOCALS",-1)
+    SpellNoDec(Myself,INNATE_BARBARIAN_RAGE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  Or(2)
+    General(Myself,HUMANOID)
+    Race(Myself,YUANTI)
+  LevelInClassGT(Myself,20,FIGHTER)
+  !CheckSpellState(Myself,KAI)
+  !CheckSpellState(Myself,EXECUTIONERS_EYES)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Maximize","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Maximize","LOCALS",2400)
+    SpellNoDec(Myself,INNATE_MAXIMIZE_ATTACKS)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  GlobalGT("ME_WHIRLWIND_ATTACK","LOCALS",1)
+  See(FourthNearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),7,LESS_THAN)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Whirlwind_Attack","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Whirlwind_Attack","LOCALS",7)
+    ForceSpellRES("USWHIRLI",Myself)  // ~Improved Whirlwind Attack~
+  RESPONSE #50
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Whirlwind_Attack","LOCALS",24)
+    ForceSpellRES("USWHIRLI",Myself)  // ~Improved Whirlwind Attack~
+END
+
+IF
+  GlobalGT("ME_WHIRLWIND_ATTACK","LOCALS",1)
+  See(ThirdNearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),7,LESS_THAN)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Whirlwind_Attack","LOCALS")
+THEN
+  RESPONSE #50
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Whirlwind_Attack","LOCALS",7)
+    ForceSpellRES("USWHIRLI",Myself)  // ~Improved Whirlwind Attack~
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Whirlwind_Attack","LOCALS",24)
+    ForceSpellRES("USWHIRLI",Myself)  // ~Improved Whirlwind Attack~
+END
+
+IF
+  GlobalGT("ME_WHIRLWIND_ATTACK","LOCALS",1)
+  See(SecondNearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),7,LESS_THAN)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Whirlwind_Attack","LOCALS")
+THEN
+  RESPONSE #25
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Whirlwind_Attack","LOCALS",7)
+    ForceSpellRES("USWHIRLI",Myself)  // ~Improved Whirlwind Attack~
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Whirlwind_Attack","LOCALS",30)
+    ForceSpellRES("USWHIRLI",Myself)  // ~Improved Whirlwind Attack~
+  RESPONSE #100
+    SetGlobalTimer("US_Whirlwind_Attack","LOCALS",18)
+END
+
+IF
+  GlobalGT("ME_WHIRLWIND_ATTACK","LOCALS",0)
+  See(FourthNearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),2,LESS_THAN)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Whirlwind_Attack","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Whirlwind_Attack","LOCALS",7)
+    ForceSpellRES("USWHIRLA",Myself)  // ~Whirlwind Attack~
+  RESPONSE #50
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Whirlwind_Attack","LOCALS",24)
+    ForceSpellRES("USWHIRLA",Myself)  // ~Whirlwind Attack~
+END
+
+IF
+  GlobalGT("ME_WHIRLWIND_ATTACK","LOCALS",0)
+  See(ThirdNearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),2,LESS_THAN)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Whirlwind_Attack","LOCALS")
+THEN
+  RESPONSE #50
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Whirlwind_Attack","LOCALS",7)
+    ForceSpellRES("USWHIRLA",Myself)  // ~Whirlwind Attack~
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Whirlwind_Attack","LOCALS",24)
+    ForceSpellRES("USWHIRLA",Myself)  // ~Whirlwind Attack~
+END
+
+IF
+  Global("ME_KNOCKDOWN","LOCALS",2)
+  See(NearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Knockdown","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Knockdown","LOCALS",12)
+    SpellNoDecRES("USKNKDI",LastSeenBy(Myself))
+  RESPONSE #100
+    SetGlobalTimer("US_Knockdown","LOCALS",12)
+END
+
+IF
+  Global("ME_KNOCKDOWN","LOCALS",2)
+  See(SecondNearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Knockdown","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Knockdown","LOCALS",12)
+    SpellNoDecRES("USKNKDI",LastSeenBy(Myself))
+  RESPONSE #100
+    SetGlobalTimer("US_Knockdown","LOCALS",12)
+END
+
+IF
+  Global("ME_KNOCKDOWN","LOCALS",2)
+  See(ThirdNearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Knockdown","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Knockdown","LOCALS",12)
+    SpellNoDecRES("USKNKDI",LastSeenBy(Myself))
+  RESPONSE #100
+    SetGlobalTimer("US_Knockdown","LOCALS",12)
+END
+
+IF
+  GlobalGT("ME_WHIRLWIND_ATTACK","LOCALS",0)
+  See(SecondNearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),2,LESS_THAN)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Whirlwind_Attack","LOCALS")
+THEN
+  RESPONSE #25
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Whirlwind_Attack","LOCALS",7)
+    ForceSpellRES("USWHIRLA",Myself)  // ~Whirlwind Attack~
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Whirlwind_Attack","LOCALS",30)
+    ForceSpellRES("USWHIRLA",Myself)  // ~Whirlwind Attack~
+  RESPONSE #100
+    SetGlobalTimer("US_Whirlwind_Attack","LOCALS",18)
+END
+
+IF
+  Global("ME_FEINT","LOCALS",2)
+  See(NearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Feint","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Feint","LOCALS",30)
+    SpellNoDecRES("USFEINI",LastSeenBy(Myself))
+  RESPONSE #100
+    SetGlobalTimer("US_Feint","LOCALS",30)
+END
+
+IF
+  Global("ME_FEINT","LOCALS",2)
+  See(SecondNearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Feint","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Feint","LOCALS",30)
+    SpellNoDecRES("USFEINI",LastSeenBy(Myself))
+  RESPONSE #100
+    SetGlobalTimer("US_Feint","LOCALS",30)
+END
+
+IF
+  Global("ME_FEINT","LOCALS",2)
+  See(ThirdNearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Feint","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Feint","LOCALS",30)
+    SpellNoDecRES("USFEINI",LastSeenBy(Myself))
+  RESPONSE #100
+    SetGlobalTimer("US_Feint","LOCALS",30)
+END
+
+IF
+  Global("ME_KNOCKDOWN","LOCALS",1)
+  See(NearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Knockdown","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Knockdown","LOCALS",12)
+    SpellNoDecRES("USKNKDO",LastSeenBy(Myself))
+  RESPONSE #100
+    SetGlobalTimer("US_Knockdown","LOCALS",12)
+END
+
+IF
+  Global("ME_KNOCKDOWN","LOCALS",1)
+  See(SecondNearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Knockdown","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Knockdown","LOCALS",12)
+    SpellNoDecRES("USKNKDO",LastSeenBy(Myself))
+  RESPONSE #100
+    SetGlobalTimer("US_Knockdown","LOCALS",12)
+END
+
+IF
+  Global("ME_KNOCKDOWN","LOCALS",1)
+  See(ThirdNearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Knockdown","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Knockdown","LOCALS",12)
+    SpellNoDecRES("USKNKDO",LastSeenBy(Myself))
+  RESPONSE #100
+    SetGlobalTimer("US_Knockdown","LOCALS",12)
+END
+
+IF
+  Global("ME_FEINT","LOCALS",1)
+  See(NearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Feint","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Feint","LOCALS",30)
+    SpellNoDecRES("USFEINT",LastSeenBy(Myself))
+  RESPONSE #100
+    SetGlobalTimer("US_Feint","LOCALS",30)
+END
+
+IF
+  Global("ME_FEINT","LOCALS",1)
+  See(SecondNearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Feint","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Feint","LOCALS",30)
+    SpellNoDecRES("USFEINT",LastSeenBy(Myself))
+  RESPONSE #100
+    SetGlobalTimer("US_Feint","LOCALS",30)
+END
+
+IF
+  Global("ME_FEINT","LOCALS",1)
+  See(ThirdNearestEnemyOf(Myself),0)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Feint","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Feint","LOCALS",30)
+    SpellNoDecRES("USFEINT",LastSeenBy(Myself))
+  RESPONSE #100
+    SetGlobalTimer("US_Feint","LOCALS",30)
+END
+
+IF
+  Global("ME_GRAPPLE","LOCALS",2)
+  See(NearestEnemyOf(Myself),0)
+  Or(5)
+    LevelInClassGT(LastSeenBy(Myself),0,MAGE)
+    LevelInClassGT(LastSeenBy(Myself),0,SORCERER)
+    LevelInClassGT(LastSeenBy(Myself),0,BARD)
+    LevelInClassGT(LastSeenBy(Myself),0,CLERIC)
+    LevelInClassGT(LastSeenBy(Myself),0,DRUID)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  !StateCheck(LastSeenBy(Myself),STATE_CONFUSED)
+  !StateCheck(LastSeenBy(Myself),STATE_SILENCED)
+  !CheckSpellState(LastSeenBy(Myself),ME_GRAPPLE)
+  !CheckSpellState(LastSeenBy(Myself),FREE_ACTION)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Grapple","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Grapple","LOCALS",9)
+    SpellNoDecRES("USGRAPP",LastSeenBy(Myself))
+END
+
+IF
+  Global("ME_GRAPPLE","LOCALS",2)
+  See(SecondNearestEnemyOf(Myself),0)
+  Or(5)
+    LevelInClassGT(LastSeenBy(Myself),0,MAGE)
+    LevelInClassGT(LastSeenBy(Myself),0,SORCERER)
+    LevelInClassGT(LastSeenBy(Myself),0,BARD)
+    LevelInClassGT(LastSeenBy(Myself),0,CLERIC)
+    LevelInClassGT(LastSeenBy(Myself),0,DRUID)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  !StateCheck(LastSeenBy(Myself),STATE_CONFUSED)
+  !StateCheck(LastSeenBy(Myself),STATE_SILENCED)
+  !CheckSpellState(LastSeenBy(Myself),ME_GRAPPLE)
+  !CheckSpellState(LastSeenBy(Myself),FREE_ACTION)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Grapple","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Grapple","LOCALS",9)
+    SpellNoDecRES("USGRAPP",LastSeenBy(Myself))
+END
+
+IF
+  Global("ME_GRAPPLE","LOCALS",2)
+  See(ThirdNearestEnemyOf(Myself),0)
+  Or(5)
+    LevelInClassGT(LastSeenBy(Myself),0,MAGE)
+    LevelInClassGT(LastSeenBy(Myself),0,SORCERER)
+    LevelInClassGT(LastSeenBy(Myself),0,BARD)
+    LevelInClassGT(LastSeenBy(Myself),0,CLERIC)
+    LevelInClassGT(LastSeenBy(Myself),0,DRUID)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  !StateCheck(LastSeenBy(Myself),STATE_CONFUSED)
+  !StateCheck(LastSeenBy(Myself),STATE_SILENCED)
+  !CheckSpellState(LastSeenBy(Myself),ME_GRAPPLE)
+  !CheckSpellState(LastSeenBy(Myself),FREE_ACTION)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Grapple","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Grapple","LOCALS",9)
+    SpellNoDecRES("USGRAPP",LastSeenBy(Myself))
+END
+
+IF
+  Global("ME_GRAPPLE","LOCALS",1)
+  See(NearestEnemyOf(Myself),0)
+  Or(5)
+    LevelInClassGT(LastSeenBy(Myself),0,MAGE)
+    LevelInClassGT(LastSeenBy(Myself),0,SORCERER)
+    LevelInClassGT(LastSeenBy(Myself),0,BARD)
+    LevelInClassGT(LastSeenBy(Myself),0,CLERIC)
+    LevelInClassGT(LastSeenBy(Myself),0,DRUID)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  !StateCheck(LastSeenBy(Myself),STATE_CONFUSED)
+  !StateCheck(LastSeenBy(Myself),STATE_SILENCED)
+  !CheckSpellState(LastSeenBy(Myself),ME_GRAPPLE)
+  !CheckSpellState(LastSeenBy(Myself),FREE_ACTION)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Grapple","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Grapple","LOCALS",18)
+    SpellNoDecRES("USGRAPP",LastSeenBy(Myself))
+END
+
+IF
+  Global("ME_GRAPPLE","LOCALS",1)
+  See(SecondNearestEnemyOf(Myself),0)
+  Or(5)
+    LevelInClassGT(LastSeenBy(Myself),0,MAGE)
+    LevelInClassGT(LastSeenBy(Myself),0,SORCERER)
+    LevelInClassGT(LastSeenBy(Myself),0,BARD)
+    LevelInClassGT(LastSeenBy(Myself),0,CLERIC)
+    LevelInClassGT(LastSeenBy(Myself),0,DRUID)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  !StateCheck(LastSeenBy(Myself),STATE_CONFUSED)
+  !StateCheck(LastSeenBy(Myself),STATE_SILENCED)
+  !CheckSpellState(LastSeenBy(Myself),ME_GRAPPLE)
+  !CheckSpellState(LastSeenBy(Myself),FREE_ACTION)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Grapple","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Grapple","LOCALS",18)
+    SpellNoDecRES("USGRAPP",LastSeenBy(Myself))
+END
+
+IF
+  Global("ME_GRAPPLE","LOCALS",1)
+  See(ThirdNearestEnemyOf(Myself),0)
+  Or(5)
+    LevelInClassGT(LastSeenBy(Myself),0,MAGE)
+    LevelInClassGT(LastSeenBy(Myself),0,SORCERER)
+    LevelInClassGT(LastSeenBy(Myself),0,BARD)
+    LevelInClassGT(LastSeenBy(Myself),0,CLERIC)
+    LevelInClassGT(LastSeenBy(Myself),0,DRUID)
+  Range(LastSeenBy(Myself),3,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  !StateCheck(LastSeenBy(Myself),STATE_CONFUSED)
+  !StateCheck(LastSeenBy(Myself),STATE_SILENCED)
+  !CheckSpellState(LastSeenBy(Myself),ME_GRAPPLE)
+  !CheckSpellState(LastSeenBy(Myself),FREE_ACTION)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Grapple","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Grapple","LOCALS",18)
+    SpellNoDecRES("USGRAPP",LastSeenBy(Myself))
+END
+
+IF
+  Global("ME_ENVENOM_WEAPON","LOCALS",1)
+  See(NearestEnemyOf(Myself),0)
+  !General(LastSeenBy(Myself),UNDEAD)
+  CheckStatLT(LastSeenBy(Myself),2,RESISTPOISON)
+  LevelInClassLT(LastSeenBy(Myself),9,DRUID)
+  LevelInClassLT(LastSeenBy(Myself),11,MONK)
+  !GlobalTimerNotExpired("US_Envenom_Weapon","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Envenom_Weapon","LOCALS",2400)
+    SpellNoDec(Myself,INNATE_COAT_WEAPON_WITH_POISON)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  ActionListEmpty()
+  See(WeakestOf(Myself),0)
+  !StateCheck(LastMarkedObject,STATE_INVISIBLE)
+  !IsAnimationID(Myself,MONK_MALE_HUMAN)
+  !IsAnimationID(Myself,MONK_FEMALE_HUMAN)
+  LevelInClassGT(Myself,2,MONK)
+THEN
+  RESPONSE #100
+    SelectWeaponAbility(SLOT_FIST,0)
+    AttackOneRound(LastMarkedObject)
+END
+
+
+IF
+  Allegiance(Myself,ENEMY)
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself),0)
+  !IsAnimationID(Myself,MONK_MALE_HUMAN)
+  !IsAnimationID(Myself,MONK_FEMALE_HUMAN)
+  LevelInClassGT(Myself,2,MONK)
+THEN
+  RESPONSE #100
+    SelectWeaponAbility(SLOT_FIST,0)
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  ActionListEmpty()
+  See(WeakestOf(Myself),0)
+  !StateCheck(LastMarkedObject,STATE_INVISIBLE)
+  Or(2)
+    IsAnimationID(Myself,MONK_MALE_HUMAN)
+    IsAnimationID(Myself,MONK_FEMALE_HUMAN)
+  LevelInClassGT(Myself,2,MONK)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+
+IF
+  Allegiance(Myself,ENEMY)
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself),0)
+  Or(2)
+    IsAnimationID(Myself,MONK_MALE_HUMAN)
+    IsAnimationID(Myself,MONK_FEMALE_HUMAN)
+  LevelInClassGT(Myself,2,MONK)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  Global("buff","LOCALS",0)
+  HaveSpell(INNATE_CHAMELEON_POWER)
+  SetLastMarkedObject(Myself)
+  IsSpellTargetValid(LastMarkedObject,INNATE_CHAMELEON_POWER,0)
+THEN
+  RESPONSE #100
+    SetGlobal("buff","LOCALS",1)
+    ForceSpell(LastMarkedObject,INNATE_CHAMELEON_POWER)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  !Detect([GOODCUTOFF])
+  !StateCheck(Myself,STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    ReallyForceSpell(Myself,INNATE_INVISIBILITY_NO_FEEDBACK)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  ActionListEmpty()
+  See(WeakestOf(Myself),0)
+  !StateCheck(LastMarkedObject,STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+
+IF
+  Allegiance(Myself,ENEMY)
+  ActionListEmpty()
+  Or(9)
+    See(NearestEnemyOf(Myself),0)
+    See("Heartless_Dead1",0)  // Heartless_Dead1
+    See("Heartless_Dead2",0)  // Heartless_Dead2
+    See("Heartless_Dead3",0)  // Heartless_Dead3
+    See("Heartless_Dead4",0)  // Heartless_Dead4
+    See("Heartless_Dead5",0)  // Heartless_Dead5
+    See("Heartless_Dead6",0)  // Heartless_Dead6
+    See("Heartless_Dead7",0)  // Heartless_Dead7
+    See("Heartless_Dead8",0)  // Heartless_Dead8
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  ActionListEmpty()
+  !StateCheck(Myself,STATE_INVISIBLE)
+  See(WeakestOf(Myself),0)
+  !StateCheck(LastMarkedObject,STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    BackStab(LastMarkedObject)
+END
+
+
+
+IF
+  Allegiance(Myself,ENEMY)
+  ActionListEmpty()
+  !StateCheck(Myself,STATE_INVISIBLE)
+  Or(9)
+    See(NearestEnemyOf(Myself),0)
+    See("Heartless_Dead1",0)  // Heartless_Dead1
+    See("Heartless_Dead2",0)  // Heartless_Dead2
+    See("Heartless_Dead3",0)  // Heartless_Dead3
+    See("Heartless_Dead4",0)  // Heartless_Dead4
+    See("Heartless_Dead5",0)  // Heartless_Dead5
+    See("Heartless_Dead6",0)  // Heartless_Dead6
+    See("Heartless_Dead7",0)  // Heartless_Dead7
+    See("Heartless_Dead8",0)  // Heartless_Dead8
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    BackStab(LastMarkedObject)
+END
+

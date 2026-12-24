@@ -1,0 +1,25 @@
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  !StateCheck(LastMarkedObject,STATE_BLIND)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  LevelInClassGT(Myself,15,SORCERER)
+  !Global("US_Sorcerer_Level_8","LOCALS",0)
+  !GlobalTimerNotExpired("US_Symbol_Stun","LOCALS")
+  !GlobalTimerNotExpired("US_Symbol_Stun_Sync","GLOBAL")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_8","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Symbol_Stun","LOCALS",60)
+    SetGlobalTimer("US_Symbol_Stun_Sync","GLOBAL",18)
+    SpellNoDec(LastMarkedObject,CLERIC_SYMBOL_OF_STUNNING)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

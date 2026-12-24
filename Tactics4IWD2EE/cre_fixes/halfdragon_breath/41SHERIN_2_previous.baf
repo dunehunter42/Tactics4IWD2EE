@@ -1,0 +1,18 @@
+IF
+  NumTimesTalkedToGT(0)
+  LevelGT(Myself,29)
+  Global("SheriFirstAttack","MYAREA",0)
+THEN
+  RESPONSE #100
+    SetCreatureAreaFlag(Myself,INVULNERABLE,FALSE)
+    SetCriticalPathObject(Myself,FALSE)
+    Enemy()
+    SetGlobal("TEAM_2","MYAREA",1)
+    SetGlobal("TEAM_7","MYAREA",1)
+    SetGlobalTimer("US_Half_Dragon_Breath","LOCALS",24)
+    ForceSpellRES("I2THDBU",LastMarkedObject)
+    EquipMostDamagingMelee()
+    StartRandomTimer(100,20,30)
+    ReturnToSavedLocation(5)
+    SetGlobal("SheriFirstAttack","MYAREA",1)
+END

@@ -1,0 +1,12 @@
+// Undead Saablic Tan; owned by the Brutai and undead champions encounter.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+LAM IWD2_INDEX_LISTS
+ACTION_FOR_EACH i2t_sq_cre IN ~66DSAABL~ BEGIN
+ COPY_EXISTING ~%i2t_sq_cre%.CRE~ ~override~
+  READ_BYTE (0x1a8+89) i2t_sq_rank
+  PATCH_IF i2t_sq_rank<1 BEGIN
+   SET thecurrenteffectoffset=0
+   LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=1 STR_VAR name=~ME_QUICKEN_SPELL~ END
+  END
+ BUT_ONLY_IF_IT_CHANGES
+END

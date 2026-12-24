@@ -1,0 +1,9 @@
+// Shared dependencies of the encounter combat body; definitions only, no CRE feats or spells.
+INCLUDE ~Tactics4IWD2EE/components/shared_runtime/counterspell/install.tpa~
+INCLUDE ~Tactics4IWD2EE/components/shared_runtime/random_timer/install.tpa~
+// Preserve an existing encounter combat body when preparation is installed later.
+// Migrate only the exact audited legacy file left in the installation baseline.
+ACTION_IF (NOT FILE_EXISTS_IN_GAME ~I2T67RWZ.BCS~) OR
+          (FILE_EXISTS ~override/I2T67RWZ.BCS~ AND FILE_MD5 ~override/I2T67RWZ.BCS~ ~29ef3af21a4f0396b9269f492b6df5ee~) BEGIN
+ COMPILE ~Tactics4IWD2EE/components/encounters/ar6703/red_wizards/I2T67RWZ.baf~
+END

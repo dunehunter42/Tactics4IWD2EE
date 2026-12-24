@@ -1,0 +1,316 @@
+IF
+  LevelInClass(Myself,1,DRUID)
+  !GlobalTimerNotExpired("US_Shaman_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Shaman_Rest","LOCALS",2400)
+    SetGlobal("US_Shaman_Level_1","LOCALS",3)
+END
+
+
+IF
+  LevelInClass(Myself,2,DRUID)
+  !GlobalTimerNotExpired("US_Shaman_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Shaman_Rest","LOCALS",2400)
+    SetGlobal("US_Shaman_Level_1","LOCALS",4)
+END
+
+
+IF
+  LevelInClass(Myself,3,DRUID)
+  !GlobalTimerNotExpired("US_Shaman_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Shaman_Rest","LOCALS",2400)
+    SetGlobal("US_Shaman_Level_1","LOCALS",5)
+END
+
+
+IF
+  LevelInClass(Myself,4,DRUID)
+  !GlobalTimerNotExpired("US_Shaman_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Shaman_Rest","LOCALS",2400)
+    SetGlobal("US_Shaman_Level_1","LOCALS",5)
+    SetGlobal("US_Shaman_Level_2","LOCALS",3)
+END
+
+
+IF
+  LevelInClass(Myself,5,DRUID)
+  !GlobalTimerNotExpired("US_Shaman_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Shaman_Rest","LOCALS",2400)
+    SetGlobal("US_Shaman_Level_1","LOCALS",6)
+    SetGlobal("US_Shaman_Level_2","LOCALS",4)
+END
+
+
+IF
+  LevelInClass(Myself,6,DRUID)
+  !GlobalTimerNotExpired("US_Shaman_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Shaman_Rest","LOCALS",2400)
+    SetGlobal("US_Shaman_Level_1","LOCALS",6)
+    SetGlobal("US_Shaman_Level_2","LOCALS",5)
+    SetGlobal("US_Shaman_Level_3","LOCALS",3)
+END
+
+
+IF
+  LevelInClass(Myself,7,DRUID)
+  !GlobalTimerNotExpired("US_Shaman_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Shaman_Rest","LOCALS",2400)
+    SetGlobal("US_Shaman_Level_1","LOCALS",6)
+    SetGlobal("US_Shaman_Level_2","LOCALS",5)
+    SetGlobal("US_Shaman_Level_3","LOCALS",4)
+END
+
+
+IF
+  LevelInClass(Myself,8,DRUID)
+  !GlobalTimerNotExpired("US_Shaman_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Shaman_Rest","LOCALS",2400)
+    SetGlobal("US_Shaman_Level_1","LOCALS",6)
+    SetGlobal("US_Shaman_Level_2","LOCALS",6)
+    SetGlobal("US_Shaman_Level_3","LOCALS",5)
+    SetGlobal("US_Shaman_Level_4","LOCALS",3)
+END
+
+
+IF
+  LevelInClass(Myself,9,DRUID)
+  !GlobalTimerNotExpired("US_Shaman_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Shaman_Rest","LOCALS",2400)
+    SetGlobal("US_Shaman_Level_1","LOCALS",6)
+    SetGlobal("US_Shaman_Level_2","LOCALS",6)
+    SetGlobal("US_Shaman_Level_3","LOCALS",5)
+    SetGlobal("US_Shaman_Level_4","LOCALS",4)
+END
+
+
+IF
+  LevelInClass(Myself,10,DRUID)
+  !GlobalTimerNotExpired("US_Shaman_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Shaman_Rest","LOCALS",2400)
+    SetGlobal("US_Shaman_Level_1","LOCALS",6)
+    SetGlobal("US_Shaman_Level_2","LOCALS",6)
+    SetGlobal("US_Shaman_Level_3","LOCALS",6)
+    SetGlobal("US_Shaman_Level_4","LOCALS",5)
+    SetGlobal("US_Shaman_Level_5","LOCALS",3)
+END
+
+
+IF
+  LevelInClass(Myself,11,DRUID)
+  !GlobalTimerNotExpired("US_Shaman_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Shaman_Rest","LOCALS",2400)
+    SetGlobal("US_Shaman_Level_1","LOCALS",6)
+    SetGlobal("US_Shaman_Level_2","LOCALS",6)
+    SetGlobal("US_Shaman_Level_3","LOCALS",6)
+    SetGlobal("US_Shaman_Level_4","LOCALS",5)
+    SetGlobal("US_Shaman_Level_5","LOCALS",4)
+END
+
+
+IF
+  LevelInClass(Myself,12,DRUID)
+  !GlobalTimerNotExpired("US_Shaman_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Shaman_Rest","LOCALS",2400)
+    SetGlobal("US_Shaman_Level_1","LOCALS",6)
+    SetGlobal("US_Shaman_Level_2","LOCALS",6)
+    SetGlobal("US_Shaman_Level_3","LOCALS",6)
+    SetGlobal("US_Shaman_Level_4","LOCALS",6)
+    SetGlobal("US_Shaman_Level_5","LOCALS",5)
+    SetGlobal("US_Shaman_Level_6","LOCALS",3)
+END
+
+
+IF
+  LevelInClass(Myself,13,DRUID)
+  !GlobalTimerNotExpired("US_Shaman_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Shaman_Rest","LOCALS",2400)
+    SetGlobal("US_Shaman_Level_1","LOCALS",6)
+    SetGlobal("US_Shaman_Level_2","LOCALS",6)
+    SetGlobal("US_Shaman_Level_3","LOCALS",6)
+    SetGlobal("US_Shaman_Level_4","LOCALS",6)
+    SetGlobal("US_Shaman_Level_5","LOCALS",5)
+    SetGlobal("US_Shaman_Level_6","LOCALS",4)
+END
+
+
+IF
+  LevelInClass(Myself,14,DRUID)
+  !GlobalTimerNotExpired("US_Shaman_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Shaman_Rest","LOCALS",2400)
+    SetGlobal("US_Shaman_Level_1","LOCALS",6)
+    SetGlobal("US_Shaman_Level_2","LOCALS",6)
+    SetGlobal("US_Shaman_Level_3","LOCALS",6)
+    SetGlobal("US_Shaman_Level_4","LOCALS",6)
+    SetGlobal("US_Shaman_Level_5","LOCALS",6)
+    SetGlobal("US_Shaman_Level_6","LOCALS",5)
+    SetGlobal("US_Shaman_Level_7","LOCALS",3)
+END
+
+
+IF
+  LevelInClass(Myself,15,DRUID)
+  !GlobalTimerNotExpired("US_Shaman_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Shaman_Rest","LOCALS",2400)
+    SetGlobal("US_Shaman_Level_1","LOCALS",6)
+    SetGlobal("US_Shaman_Level_2","LOCALS",6)
+    SetGlobal("US_Shaman_Level_3","LOCALS",6)
+    SetGlobal("US_Shaman_Level_4","LOCALS",6)
+    SetGlobal("US_Shaman_Level_5","LOCALS",6)
+    SetGlobal("US_Shaman_Level_6","LOCALS",5)
+    SetGlobal("US_Shaman_Level_7","LOCALS",4)
+END
+
+
+IF
+  LevelInClass(Myself,16,DRUID)
+  !GlobalTimerNotExpired("US_Shaman_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Shaman_Rest","LOCALS",2400)
+    SetGlobal("US_Shaman_Level_1","LOCALS",6)
+    SetGlobal("US_Shaman_Level_2","LOCALS",6)
+    SetGlobal("US_Shaman_Level_3","LOCALS",6)
+    SetGlobal("US_Shaman_Level_4","LOCALS",6)
+    SetGlobal("US_Shaman_Level_5","LOCALS",6)
+    SetGlobal("US_Shaman_Level_6","LOCALS",6)
+    SetGlobal("US_Shaman_Level_7","LOCALS",5)
+    SetGlobal("US_Shaman_Level_8","LOCALS",3)
+END
+
+
+IF
+  LevelInClass(Myself,17,DRUID)
+  !GlobalTimerNotExpired("US_Shaman_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Shaman_Rest","LOCALS",2400)
+    SetGlobal("US_Shaman_Level_1","LOCALS",6)
+    SetGlobal("US_Shaman_Level_2","LOCALS",6)
+    SetGlobal("US_Shaman_Level_3","LOCALS",6)
+    SetGlobal("US_Shaman_Level_4","LOCALS",6)
+    SetGlobal("US_Shaman_Level_5","LOCALS",6)
+    SetGlobal("US_Shaman_Level_6","LOCALS",6)
+    SetGlobal("US_Shaman_Level_7","LOCALS",5)
+    SetGlobal("US_Shaman_Level_8","LOCALS",4)
+END
+
+
+IF
+  LevelInClass(Myself,18,DRUID)
+  !GlobalTimerNotExpired("US_Shaman_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Shaman_Rest","LOCALS",2400)
+    SetGlobal("US_Shaman_Level_1","LOCALS",6)
+    SetGlobal("US_Shaman_Level_2","LOCALS",6)
+    SetGlobal("US_Shaman_Level_3","LOCALS",6)
+    SetGlobal("US_Shaman_Level_4","LOCALS",6)
+    SetGlobal("US_Shaman_Level_5","LOCALS",6)
+    SetGlobal("US_Shaman_Level_6","LOCALS",6)
+    SetGlobal("US_Shaman_Level_7","LOCALS",6)
+    SetGlobal("US_Shaman_Level_8","LOCALS",5)
+    SetGlobal("US_Shaman_Level_9","LOCALS",3)
+END
+
+
+IF
+  LevelInClass(Myself,19,DRUID)
+  !GlobalTimerNotExpired("US_Shaman_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Shaman_Rest","LOCALS",2400)
+    SetGlobal("US_Shaman_Level_1","LOCALS",6)
+    SetGlobal("US_Shaman_Level_2","LOCALS",6)
+    SetGlobal("US_Shaman_Level_3","LOCALS",6)
+    SetGlobal("US_Shaman_Level_4","LOCALS",6)
+    SetGlobal("US_Shaman_Level_5","LOCALS",6)
+    SetGlobal("US_Shaman_Level_6","LOCALS",6)
+    SetGlobal("US_Shaman_Level_7","LOCALS",6)
+    SetGlobal("US_Shaman_Level_8","LOCALS",5)
+    SetGlobal("US_Shaman_Level_9","LOCALS",4)
+END
+
+
+IF
+  LevelInClassGT(Myself,19,DRUID)
+  !GlobalTimerNotExpired("US_Shaman_Rest","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Shaman_Rest","LOCALS",2400)
+    SetGlobal("US_Shaman_Level_1","LOCALS",6)
+    SetGlobal("US_Shaman_Level_2","LOCALS",6)
+    SetGlobal("US_Shaman_Level_3","LOCALS",6)
+    SetGlobal("US_Shaman_Level_4","LOCALS",6)
+    SetGlobal("US_Shaman_Level_5","LOCALS",6)
+    SetGlobal("US_Shaman_Level_6","LOCALS",6)
+    SetGlobal("US_Shaman_Level_7","LOCALS",6)
+    SetGlobal("US_Shaman_Level_8","LOCALS",6)
+    SetGlobal("US_Shaman_Level_9","LOCALS",5)
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T31GOB')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,17,DRUID)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    IncrementGlobal("US_Shaman_Level_7","LOCALS",-1)
+    IncrementGlobal("US_Shaman_Level_7","LOCALS",-1)
+    IncrementGlobal("US_Shaman_Level_4","LOCALS",-1)
+    IncrementGlobal("US_Shaman_Level_3","LOCALS",-1)
+    ReallyForceSpell(Myself,CLERIC_AURA_OF_VITALITY)
+    ReallyForceSpell(Myself,CLERIC_IMPERVIOUS_SANCTITY_OF_MIND)
+    ReallyForceSpell(Myself,WIZARD_DEATH_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_BLINK)
+    IncrementGlobal("US_Shaman_Level_7","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_ELEMENTAL_BARRIER)
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T31GOB')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,5,DRUID)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    IncrementGlobal("US_Shaman_Level_2","LOCALS",-1)
+    IncrementGlobal("US_Shaman_Level_2","LOCALS",-1)
+    IncrementGlobal("US_Shaman_Level_3","LOCALS",-1)
+    ReallyForceSpell(Myself,CLERIC_BARKSKIN)
+    ReallyForceSpell(Myself,CLERIC_MINOR_ELEMENTAL_BARRIER)
+    ReallyForceSpell(Myself,WIZARD_BLINK)
+END

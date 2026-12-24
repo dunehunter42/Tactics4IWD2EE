@@ -1,0 +1,40 @@
+// Private payloads copied from Cera Sumat's installed Unholy-equivalent chain.
+// Keep its native magic damage, discard its extra undead/fiend bonuses, and exclude Not Good.
+COPY ~Tactics4IWD2EE/cre_fixes/xvim_ghosttouch/I2TXUN2.SPL~ ~override/I2TXUN2.SPL~
+COPY ~Tactics4IWD2EE/cre_fixes/xvim_ghosttouch/I2TXUN4.SPL~ ~override/I2TXUN4.SPL~
+// #2: private weapons only; original dropped swords remain unchanged.
+ACTION_FOR_EACH i2txw_item IN ~I2TXVSWN~ ~I2TXVSWH~ BEGIN
+ OUTER_SET i2txw_bonus=6
+ OUTER_SPRINT i2txw_damage ~EFFUHC1~ // Legacy child effect to remove.
+ OUTER_SPRINT i2txw_payload ~I2TXUN2~
+ ACTION_IF ~%i2txw_item%~ STRING_EQUAL_CASE ~I2TXVSWH~ BEGIN
+  OUTER_SET i2txw_bonus=12
+  OUTER_SPRINT i2txw_damage ~USMGD4D6~ // Legacy child effect to remove.
+  OUTER_SPRINT i2txw_payload ~I2TXUN4~
+ END
+ COPY_EXISTING ~%i2txw_item%.ITM~ ~override~
+  WRITE_LONG 0x60 i2txw_bonus
+  READ_LONG 0x64 i2txw_abilities
+  READ_SHORT 0x68 i2txw_count
+  FOR (i2txw_i=0;i2txw_i<i2txw_count;++i2txw_i) BEGIN
+   SET i2txw_a=i2txw_abilities+i2txw_i*56
+   READ_BYTE i2txw_a i2txw_type
+   PATCH_IF i2txw_type=1 BEGIN
+    WRITE_SHORT (i2txw_a+0x14) i2txw_bonus // Weapon attack bonus; 0x10 is projectile type, not THAC0.
+    WRITE_SHORT (i2txw_a+0x1a) i2txw_bonus // Weapon damage bonus.
+   END
+  END
+  LPF DELETE_EFFECT INT_VAR check_globals=0 check_headers=1 match_opcode=402 match_parameter2=33
+   STR_VAR match_resource=EVAL ~%i2txw_damage%~ END
+  // Exactly Cera Sumat's native MESPELL -> MESPLPR2 -> EXDAMAGE chain.
+  // Encode the private 8-byte SPL resref in parameter1/parameter2 as MESPELL expects.
+  SET i2txw_p1=1481912905
+  SET i2txw_p2=3296853
+  PATCH_IF ~%i2txw_item%~ STRING_EQUAL_CASE ~I2TXVSWH~ BEGIN SET i2txw_p2=3427925 END
+  LPF DELETE_EFFECT INT_VAR check_globals=0 check_headers=1 match_opcode=500
+    match_parameter1=i2txw_p1 match_parameter2=i2txw_p2 STR_VAR match_resource=~MESPELL~ END
+  LPF ADD_ITEM_EFFECT INT_VAR type=1 opcode=500 target=2 timing=0 duration=0 resist_dispel=2
+    parameter1=i2txw_p1 parameter2=i2txw_p2 STR_VAR resource=~MESPELL~ END
+ BUT_ONLY_IF_IT_CHANGES
+END
+

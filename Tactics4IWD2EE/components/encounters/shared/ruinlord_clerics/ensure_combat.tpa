@@ -1,0 +1,33 @@
+// Keep existing private combat policies when preparation is installed later.
+// Exact legacy snapshot migration only; changed or newly generated AI is retained.
+ACTION_IF (NOT FILE_EXISTS_IN_GAME ~I2TRUINC.BCS~) OR
+          (FILE_EXISTS ~override/I2TRUINC.BCS~ AND FILE_MD5 ~override/I2TRUINC.BCS~ ~df3c9c4016807585d97e60ca3b8d7a5f~) BEGIN
+  COMPILE ~Tactics4IWD2EE/components/encounters/shared/ruinlord_clerics/I2TRUINC.baf~
+END
+
+COPY_EXISTING ~AR6501.ARE~ ~override~
+              ~AR6502.ARE~ ~override~
+  READ_LONG 0x64 i2ts_base
+  READ_SHORT 0x68 i2ts_count
+  SET i2ts_found = 0
+  FOR (i2ts_i = 0; i2ts_i < i2ts_count; ++i2ts_i) BEGIN
+    SET i2ts_actor = i2ts_base + i2ts_i * 0x110
+    READ_ASCII (i2ts_actor + 0x80) i2ts_cre (8) NULL
+    PATCH_IF (~%i2ts_cre%~ STRING_EQUAL_CASE ~65ORRUIN~) BEGIN
+      READ_ASCII (i2ts_actor + 0x68) i2ts_old (8) NULL
+      PATCH_IF NOT ((~%i2ts_old%~ STRING_EQUAL_CASE ~I2T62NOR~) OR
+                    (~%i2ts_old%~ STRING_EQUAL_CASE ~65NORSHC~) OR
+                    (~%i2ts_old%~ STRING_EQUAL_CASE ~I2TRUINC~)) BEGIN
+        PATCH_FAIL ~Unexpected Ruinlord combat binding.~
+      END
+      WRITE_ASCII (i2ts_actor + 0x68) ~I2TRUINC~ #8
+      READ_ASCII (i2ts_actor + 0x90) i2ts_aux (8) NULL
+      PATCH_IF (~%i2ts_aux%~ STRING_EQUAL_CASE ~65CLERPB~) BEGIN WRITE_ASCII (i2ts_actor + 0x90) ~~ #8 END
+      SET i2ts_found += 1
+    END
+  END
+  PATCH_IF ((~%SOURCE_RES%~ STRING_EQUAL_CASE ~AR6501~ AND i2ts_found != 1) OR
+            (~%SOURCE_RES%~ STRING_EQUAL_CASE ~AR6502~ AND i2ts_found != 3)) BEGIN
+    PATCH_FAIL ~Unexpected number of Ruinlords in audited areas.~
+  END
+BUT_ONLY_IF_IT_CHANGES

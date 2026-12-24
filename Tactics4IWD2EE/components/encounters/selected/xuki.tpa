@@ -1,0 +1,17 @@
+// Improved Xuki
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+
+OUTER_SET i2te_xuki=1
+
+OUTER_SET i2te_any=1
+
+// Original encounter operation O202.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/xuki_split/install.tpa~
+
+OUTER_SET i2t_alias_limit=1
+OUTER_SPRINT i2t_alias_cre_pattern ~^\(21XUKI\)\.CRE$~
+OUTER_SPRINT i2t_alias_are_pattern ~^\(AR2102\)\.ARE$~
+OUTER_SPRINT i2t_alias_bcs_pattern ~^\(I2T21ELF\|I2TXUKIC\)\.BCS$~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/after_encounters.tpa~
+OUTER_SET i2t_alias_limit=0

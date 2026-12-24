@@ -1,0 +1,842 @@
+// #3 final Chain Lightning clustered selection: 3 eligible party members, radius250.
+// Player-commanded 53PCGLMC is excluded. Equivalent traversals only are merged.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T00CRN.BCS~ BEGIN
+ COPY_EXISTING ~I2T00CRN.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00CRNE_2d969427d7d9_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00CRNE_2d969427d7d9_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00CRNE_ed650f52c155_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00CRNE_2d969427d7d9_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00CRNE_d61fe03b447a_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00CRNE_2d969427d7d9_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00CRNE_e5f61c82c45e_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00CRNE_2d969427d7d9_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00CRNE_ed650f52c155_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00CRNE_d61fe03b447a_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00CRNE_e5f61c82c45e_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~00CRNE: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T00SCR.BCS~ BEGIN
+ COPY_EXISTING ~I2T00SCR.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00SCRN_6ca54eb8e8f6_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00SCRN_6ca54eb8e8f6_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00SCRN_d45b93e3644d_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00SCRN_6ca54eb8e8f6_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00SCRN_4020c1e8a0f6_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00SCRN_6ca54eb8e8f6_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00SCRN_e1c21ddef6a4_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00SCRN_6ca54eb8e8f6_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00SCRN_d45b93e3644d_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00SCRN_4020c1e8a0f6_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/00SCRN_e1c21ddef6a4_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~00SCRN: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41SHE.BCS~ BEGIN
+ COPY_EXISTING ~I2T41SHE.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/41SHERIN_0c3144f6d701_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/41SHERIN_0c3144f6d701_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/41SHERIN_2d306457fe43_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/41SHERIN_0c3144f6d701_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/41SHERIN_e01db9df0e71_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/41SHERIN_0c3144f6d701_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/41SHERIN_f4c21ed9272a_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/41SHERIN_0c3144f6d701_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/41SHERIN_2d306457fe43_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/41SHERIN_e01db9df0e71_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/41SHERIN_f4c21ed9272a_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~41SHERIN: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~53LITEG1.BCS~ BEGIN
+ COPY_EXISTING ~53LITEG1.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG1_7236aa48dde8_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG1_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG1_9ab226cad1dc_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG1_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG1_405eda358a1b_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG1_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG1_72777038279e_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG1_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG1_9ab226cad1dc_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG1_405eda358a1b_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG1_72777038279e_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~53LITEG1: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~53LITEG2.BCS~ BEGIN
+ COPY_EXISTING ~53LITEG2.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG2_7236aa48dde8_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG2_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG2_9ab226cad1dc_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG2_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG2_405eda358a1b_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG2_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG2_72777038279e_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG2_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG2_9ab226cad1dc_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG2_405eda358a1b_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG2_72777038279e_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~53LITEG2: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~53LITEG3.BCS~ BEGIN
+ COPY_EXISTING ~53LITEG3.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG3_7236aa48dde8_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG3_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG3_9ab226cad1dc_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG3_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG3_405eda358a1b_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG3_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG3_72777038279e_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG3_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG3_9ab226cad1dc_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG3_405eda358a1b_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG3_72777038279e_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~53LITEG3: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~53LITEG4.BCS~ BEGIN
+ COPY_EXISTING ~53LITEG4.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG4_7236aa48dde8_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG4_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG4_9ab226cad1dc_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG4_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG4_405eda358a1b_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG4_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG4_72777038279e_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG4_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG4_9ab226cad1dc_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG4_405eda358a1b_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG4_72777038279e_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~53LITEG4: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~53LITEG5.BCS~ BEGIN
+ COPY_EXISTING ~53LITEG5.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG5_7236aa48dde8_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG5_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG5_9ab226cad1dc_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG5_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG5_405eda358a1b_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG5_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG5_72777038279e_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG5_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG5_9ab226cad1dc_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG5_405eda358a1b_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG5_72777038279e_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~53LITEG5: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~53LITEG6.BCS~ BEGIN
+ COPY_EXISTING ~53LITEG6.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG6_7236aa48dde8_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG6_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG6_9ab226cad1dc_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG6_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG6_405eda358a1b_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG6_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG6_72777038279e_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG6_7236aa48dde8_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG6_9ab226cad1dc_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG6_405eda358a1b_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/53LITEG6_72777038279e_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~53LITEG6: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T60PBS.BCS~ BEGIN
+ COPY_EXISTING ~I2T60PBS.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSO2C_0cf40bdacb83_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSO2C_0cf40bdacb83_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSO2C_7a623d4e9ab2_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSO2C_0cf40bdacb83_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSO2C_75907d6dcb67_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSO2C_0cf40bdacb83_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSO2C_a7c4936afab6_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSO2C_0cf40bdacb83_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSO2C_7a623d4e9ab2_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSO2C_75907d6dcb67_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSO2C_a7c4936afab6_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~60PBSO2C: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T60P01.BCS~ BEGIN
+ COPY_EXISTING ~I2T60P01.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSORC_0cf40bdacb83_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSORC_0cf40bdacb83_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSORC_7a623d4e9ab2_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSORC_0cf40bdacb83_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSORC_75907d6dcb67_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSORC_0cf40bdacb83_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSORC_a7c4936afab6_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSORC_0cf40bdacb83_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSORC_7a623d4e9ab2_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSORC_75907d6dcb67_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/60PBSORC_a7c4936afab6_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~60PBSORC: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T61RAK.BCS~ BEGIN
+ COPY_EXISTING ~I2T61RAK.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/61RAKSHA_a380cd666b5e_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/61RAKSHA_a380cd666b5e_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/61RAKSHA_935a80e49c5b_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/61RAKSHA_a380cd666b5e_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/61RAKSHA_5a1248c8b84a_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/61RAKSHA_a380cd666b5e_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/61RAKSHA_15e8478bb9b1_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/61RAKSHA_a380cd666b5e_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/61RAKSHA_935a80e49c5b_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/61RAKSHA_5a1248c8b84a_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/61RAKSHA_15e8478bb9b1_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~61RAKSHA: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T62MDA.BCS~ BEGIN
+ COPY_EXISTING ~I2T62MDA.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62MDARFC_ee72f67a062e_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62MDARFC_ee72f67a062e_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62MDARFC_b914664feae6_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62MDARFC_ee72f67a062e_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62MDARFC_e549e03d3144_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62MDARFC_ee72f67a062e_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62MDARFC_72b4b88ea5c7_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62MDARFC_ee72f67a062e_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62MDARFC_b914664feae6_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62MDARFC_e549e03d3144_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62MDARFC_72b4b88ea5c7_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~62MDARFC: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T62RED.BCS~ BEGIN
+ COPY_EXISTING ~I2T62RED.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62REDW3C_197282b00473_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62REDW3C_197282b00473_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62REDW3C_28c298196bd6_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62REDW3C_197282b00473_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62REDW3C_28c298196bd6_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~62REDW3C: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T62SAA.BCS~ BEGIN
+ COPY_EXISTING ~I2T62SAA.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62SAAB2C_ee72f67a062e_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62SAAB2C_ee72f67a062e_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62SAAB2C_b914664feae6_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62SAAB2C_ee72f67a062e_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62SAAB2C_e549e03d3144_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62SAAB2C_ee72f67a062e_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62SAAB2C_72b4b88ea5c7_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62SAAB2C_ee72f67a062e_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62SAAB2C_b914664feae6_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62SAAB2C_e549e03d3144_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/62SAAB2C_72b4b88ea5c7_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~62SAAB2C: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T6303C.BCS~ BEGIN
+ COPY_EXISTING ~I2T6303C.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/6303CRNC_2d969427d7d9_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/6303CRNC_2d969427d7d9_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/6303CRNC_ed650f52c155_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/6303CRNC_2d969427d7d9_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/6303CRNC_d61fe03b447a_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/6303CRNC_2d969427d7d9_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/6303CRNC_e5f61c82c45e_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/6303CRNC_2d969427d7d9_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/6303CRNC_ed650f52c155_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/6303CRNC_d61fe03b447a_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/6303CRNC_e5f61c82c45e_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~6303CRNC: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63BUV.BCS~ BEGIN
+ COPY_EXISTING ~I2T63BUV.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63BUVAIC_197282b00473_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63BUVAIC_197282b00473_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63BUVAIC_7720196afcf1_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63BUVAIC_197282b00473_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63BUVAIC_da6c1f6e5c35_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63BUVAIC_197282b00473_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63BUVAIC_3707448647c8_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63BUVAIC_197282b00473_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63BUVAIC_7720196afcf1_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63BUVAIC_da6c1f6e5c35_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63BUVAIC_3707448647c8_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~63BUVAIC: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63CED.BCS~ BEGIN
+ COPY_EXISTING ~I2T63CED.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63CEDRIC_197282b00473_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63CEDRIC_197282b00473_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63CEDRIC_7720196afcf1_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63CEDRIC_197282b00473_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63CEDRIC_da6c1f6e5c35_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63CEDRIC_197282b00473_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63CEDRIC_3707448647c8_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63CEDRIC_197282b00473_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63CEDRIC_7720196afcf1_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63CEDRIC_da6c1f6e5c35_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63CEDRIC_3707448647c8_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~63CEDRIC: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63THA.BCS~ BEGIN
+ COPY_EXISTING ~I2T63THA.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63THAYMC_197282b00473_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63THAYMC_197282b00473_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63THAYMC_7720196afcf1_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63THAYMC_197282b00473_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63THAYMC_da6c1f6e5c35_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63THAYMC_197282b00473_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63THAYMC_3707448647c8_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63THAYMC_197282b00473_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63THAYMC_7720196afcf1_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63THAYMC_da6c1f6e5c35_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63THAYMC_3707448647c8_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~63THAYMC: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63VES.BCS~ BEGIN
+ COPY_EXISTING ~I2T63VES.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63VESEC_197282b00473_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63VESEC_197282b00473_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63VESEC_7720196afcf1_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63VESEC_197282b00473_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63VESEC_da6c1f6e5c35_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63VESEC_197282b00473_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63VESEC_3707448647c8_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63VESEC_197282b00473_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63VESEC_7720196afcf1_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63VESEC_da6c1f6e5c35_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/63VESEC_3707448647c8_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~63VESEC: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T67RWZ.BCS~ BEGIN
+ COPY_EXISTING ~I2T67RWZ.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/67RWZRDC_197282b00473_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/67RWZRDC_197282b00473_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/67RWZRDC_28c298196bd6_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/67RWZRDC_197282b00473_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/67RWZRDC_28c298196bd6_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~67RWZRDC: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TDSAAB.BCS~ BEGIN
+ COPY_EXISTING ~I2TDSAAB.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TDSAAB_ee72f67a062e_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TDSAAB_ee72f67a062e_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TDSAAB_b914664feae6_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TDSAAB_ee72f67a062e_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TDSAAB_e549e03d3144_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TDSAAB_ee72f67a062e_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TDSAAB_72b4b88ea5c7_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TDSAAB_ee72f67a062e_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TDSAAB_b914664feae6_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TDSAAB_e549e03d3144_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TDSAAB_72b4b88ea5c7_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~I2TDSAAB: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TPSERA.BCS~ BEGIN
+ COPY_EXISTING ~I2TPSERA.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TPSERA_724e99a34cfd_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TPSERA_724e99a34cfd_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TPSERA_1f6b35753d2a_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TPSERA_724e99a34cfd_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TPSERA_8b2c1b35d81d_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TPSERA_724e99a34cfd_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TPSERA_3601f530a984_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TPSERA_724e99a34cfd_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TPSERA_1f6b35753d2a_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TPSERA_8b2c1b35d81d_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/I2TPSERA_3601f530a984_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~I2TPSERA: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSCFU.BCS~ BEGIN
+ COPY_EXISTING ~I2TUSCFU.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USCFURY_89385fe8274a_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USCFURY_89385fe8274a_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USCFURY_48453cec1025_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USCFURY_89385fe8274a_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USCFURY_ff369640e9ca_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USCFURY_89385fe8274a_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USCFURY_6d4ca8550012_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USCFURY_89385fe8274a_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USCFURY_48453cec1025_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USCFURY_ff369640e9ca_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USCFURY_6d4ca8550012_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~USCFURY: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSHDR.BCS~ BEGIN
+ COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USHDRBLU_0c3144f6d701_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USHDRBLU_0c3144f6d701_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USHDRBLU_2d306457fe43_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USHDRBLU_0c3144f6d701_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USHDRBLU_e01db9df0e71_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USHDRBLU_0c3144f6d701_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USHDRBLU_f4c21ed9272a_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USHDRBLU_0c3144f6d701_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USHDRBLU_2d306457fe43_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USHDRBLU_e01db9df0e71_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USHDRBLU_f4c21ed9272a_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~USHDRBLU: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSNAL.BCS~ BEGIN
+ COPY_EXISTING ~I2TUSNAL.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USNALAK_a380cd666b5e_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USNALAK_a380cd666b5e_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USNALAK_935a80e49c5b_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USNALAK_a380cd666b5e_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USNALAK_5a1248c8b84a_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USNALAK_a380cd666b5e_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USNALAK_15e8478bb9b1_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USNALAK_a380cd666b5e_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USNALAK_935a80e49c5b_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USNALAK_5a1248c8b84a_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USNALAK_15e8478bb9b1_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~USNALAK: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSWIT.BCS~ BEGIN
+ COPY_EXISTING ~I2TUSWIT.BCS~ ~override~
+ SET i2tclc_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USWITCHL_80ed9078b135_after.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USWITCHL_80ed9078b135_after.baf~ ON_MISMATCH SET i2tclc_done=0 END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USWITCHL_dca767d81fc2_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USWITCHL_80ed9078b135_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USWITCHL_30f9d0d8c3a3_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USWITCHL_80ed9078b135_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=0 BEGIN
+  SET i2tclc_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USWITCHL_0c0b234e5160_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USWITCHL_80ed9078b135_after.baf~ ON_MISMATCH SET i2tclc_applied=0 END
+  PATCH_IF i2tclc_applied=1 BEGIN SET i2tclc_done=1 END
+ END
+ PATCH_IF i2tclc_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USWITCHL_dca767d81fc2_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USWITCHL_30f9d0d8c3a3_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/USWITCHL_0c0b234e5160_before.baf~ ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/empty.baf~ ON_MISMATCH SET i2tclc_absent=1 END
+ END
+ // These are casting-action fields; HaveSpell trigger fields are different.
+ COUNT_REGEXP_INSTANCES ~^2603 0 0 0 0~ i2tclc_cast
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'~ i2tclc_match
+ PATCH_IF i2tclc_cast!=i2tclc_match BEGIN
+  PATCH_FAIL ~USWITCHL: unknown Chain Lightning casting block; refusing incomplete clustered migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END

@@ -1,0 +1,30 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,DRUID)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_BARKSKIN)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,WIZARD_TROLLISH_FORTITUDE)
+    ReallyForceSpell(Myself,WIZARD_ELEMENTAL_BARRIER)
+    ReallyForceSpell(Myself,CLERIC_AURA_OF_VITALITY)
+    ReallyForceSpell(Myself,WIZARD_STONESKIN)
+    ReallyForceSpellRES("USWI954",Myself)  // ~Living Lightning~
+END
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,10,DRUID)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_BARKSKIN)
+    ReallyForceSpell(Myself,CLERIC_STORM_SHELL)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,WIZARD_TROLLISH_FORTITUDE)
+    ReallyForceSpell(Myself,WIZARD_STONESKIN)
+END

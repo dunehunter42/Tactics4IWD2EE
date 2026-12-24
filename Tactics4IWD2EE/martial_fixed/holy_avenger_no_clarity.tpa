@@ -1,0 +1,8 @@
+// Dedicated Special 1 scripts: no other CRE/ARE users in the audited install.
+ACTION_FOR_EACH i2phc_script IN ~I2PKAERV~ ~I2PKAIRN~ ~I2PJAIGE~ ~I2PKHREE~ BEGIN
+  COPY_EXISTING ~%i2phc_script%.BCS~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~ReallyForceSpellRES("I2P084FX",Myself)~ ~~
+    END
+    BUT_ONLY_IF_IT_CHANGES
+END

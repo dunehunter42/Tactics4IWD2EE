@@ -1,0 +1,60 @@
+// Extra Marilith at fixed points; all original snake containers remain intact.
+COPY_EXISTING ~USMARILI.CRE~ ~override/I2PTHMAR.CRE~
+  WRITE_ASCII 0x284 ~I2TUSMAR~ #8
+  WRITE_ASCII 0x394 ~I2PTHMAR~ #32
+BUT_ONLY_IF_IT_CHANGES
+
+COPY ~Tactics4IWD2EE/cre_fixes/thorasskus_facing.lua~ ~override/I2P_ThorFacing.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2P_ThorFacing.lua")~
+  UNLESS ~dofile("override/I2P_ThorFacing.lua")~
+
+// A private snake variant adds approach behavior without changing other snakes.
+COPY_EXISTING ~61SNAGIA.CRE~ ~override/I2PTHSNA.CRE~
+  WRITE_ASCII 0x27c ~I2PTHSN~ #8
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~USSNAGIA.BCS~ ~override/I2PTHSN.BCS~
+EXTEND_BOTTOM ~I2PTHSN.BCS~ ~Tactics4IWD2EE/cre_fixes/scripts/I2PTHCH.baf~
+
+// Native fixed containers and Sticks to Snakes inventory spawns use the private CRE.
+COPY_EXISTING ~61PST2SN.BCS~ ~override~
+              ~I2T61T01.BCS~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY CASE_INSENSITIVE ~61snagia~ ~I2PTHSNA~
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+// This is Thorasskus's native extra script; locals persist across save/reload.
+EXTEND_TOP ~I2T61T01.BCS~ ~Tactics4IWD2EE/cre_fixes/scripts/I2PTHAD.baf~
+
+// Remove only Thorasskus's shared psionic and general combat slots.
+// Leave both shared BCS resources and every other actor untouched.
+COPY_EXISTING ~AR6103.ARE~ ~override~
+  READ_LONG 0x64 i2pth_actor_offset
+  READ_SHORT 0x68 i2pth_actor_count
+  SET i2pth_found = 0
+  FOR (i2pth_i = 0; i2pth_i < i2pth_actor_count; ++i2pth_i) BEGIN
+    SET i2pth_actor = i2pth_actor_offset + i2pth_i * 0x110
+    READ_ASCII (i2pth_actor + 0x80) i2pth_cre (8) NULL
+    PATCH_IF ~%i2pth_cre%~ STRING_EQUAL_CASE ~61THORAS~ BEGIN
+      READ_ASCII (i2pth_actor + 0x60) i2pth_class_script (8) NULL
+      PATCH_IF NOT (~%i2pth_class_script%~ STRING_EQUAL_CASE ~61YUANPS~) BEGIN
+        PATCH_FAIL ~Thorasskus: unexpected AR6103 class script.~
+      END
+      WRITE_ASCII (i2pth_actor + 0x60) ~~ #8
+      READ_ASCII (i2pth_actor + 0x58) i2pth_general_script (8) NULL
+      PATCH_IF NOT (~%i2pth_general_script%~ STRING_EQUAL_CASE ~00AATGN~) BEGIN
+        PATCH_FAIL ~Thorasskus: unexpected AR6103 general script.~
+      END
+      WRITE_ASCII (i2pth_actor + 0x58) ~~ #8
+      SET i2pth_found = i2pth_found + 1
+    END
+  END
+  PATCH_IF i2pth_found != 1 BEGIN PATCH_FAIL ~Thorasskus: expected one AR6103 actor.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+// The user's complete latest combat script is authoritative for component #2.
+COPY ~Tactics4IWD2EE/cre_fixes/scripts/I2T61THO.bcs~ ~override/I2T61THO.BCS~
+
+// Keep the native team AI before hostility; SPECIAL_1 clears it at combat start.
+// BCS-level initialization also handles existing saved instances on next combat.
+EXTEND_TOP ~I2T61T01.BCS~ ~Tactics4IWD2EE/cre_fixes/scripts/I2PTHNT.baf~

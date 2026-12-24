@@ -1,0 +1,21 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  !LevelInClassGT(LastMarkedObject,0,PALADIN)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,RESIST_FATIGUE)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  HaveSpell(WIZARD_HORROR)
+  LevelInClassGT(Myself,3,SORCERER)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Horror_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Horror_Sync","GLOBAL",4)
+    Spell(LastMarkedObject,WIZARD_HORROR)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

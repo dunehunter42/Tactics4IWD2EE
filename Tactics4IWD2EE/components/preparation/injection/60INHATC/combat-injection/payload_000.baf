@@ -1,0 +1,21 @@
+
+IF
+  ForceMarkedSpell(MARKED_SPELL)
+  SetSpellTarget(Nothing)
+  See(NearestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("I2TPA_Seen","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_Seen","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpellRES("USWI552",Myself)  // Ghostform
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
+    MarkSpellAndObject("2305","Ashra",0)
+      // WIZARD_HASTE
+    MarkSpellAndObject("2408",Myself,3)
+      // WIZARD_STONESKIN
+    Continue()
+END

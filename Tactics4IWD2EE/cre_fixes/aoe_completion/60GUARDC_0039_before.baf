@@ -1,0 +1,20 @@
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  !CheckSpellState(LastMarkedObject,FREE_ACTION)
+  !CheckSpellState(LastMarkedObject,ME_FLYING)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  LevelInClassLT(Myself,24,SORCERER)
+  !GlobalTimerNotExpired("US_Plant_Growth","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Plant_Growth","LOCALS",105)
+    SpellNoDecRES("I2PGPLNT",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

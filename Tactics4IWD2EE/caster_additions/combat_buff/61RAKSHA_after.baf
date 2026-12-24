@@ -1,0 +1,208 @@
+
+
+
+
+IF
+  LevelInClassGT(Myself,14,MAGE)
+  !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    ReallyForceSpell(Myself,WIZARD_NON_DETECTION)
+    ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
+    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
+END
+
+
+IF
+  Allegiance(Myself,ENEMY)
+  OpenState("AR6102_Trees",TRUE)  // AR6102_Trees
+THEN
+  RESPONSE #100
+    SetGlobal("61RakshasaOfferValid","GLOBAL",0)
+    SpellHitEffectSprite(Myself,Myself,ILLUSION,0)
+    Polymorph(Rakshasa)
+    SetApparentNameSTRREF(Myself,27113)  // ~Rakshasa Maharajah~
+    SetRegularNameSTRREF(Myself,27113)  // ~Rakshasa Maharajah~
+    SpellHitEffectPoint(Myself,[160.1312],ILLUSION,0)
+    SpellHitEffectPoint(Myself,[256.1088],ILLUSION,0)
+    SpellHitEffectPoint(Myself,[352.1248],ILLUSION,0)
+    SpellHitEffectPoint(Myself,[352.1504],ILLUSION,0)
+    SpellHitEffectPoint(Myself,[512.1152],ILLUSION,0)
+    HideCreature("03_Jaguar_01",FALSE)
+    HideCreature("03_Jaguar_02",FALSE)
+    HideCreature("03_Jaguar_03",FALSE)
+    HideCreature("03_Jaguar_04",FALSE)
+    HideCreature("03_Jaguar_05",FALSE)
+    HideCreature("03_Jaguar_06",FALSE)
+    Deactivate("jungleoasis")
+    CloseDoor("AR6102_Trees")
+END
+
+
+IF
+  Allegiance(Myself,ENEMY)
+  Global("GaveSpeech","LOCALS",0)
+  See(Player1,0)
+  !CheckSpellState(LastMarkedObject,HELD)
+THEN
+  RESPONSE #100
+    Dialogue(LastMarkedObject)
+END
+
+
+IF
+  Allegiance(Myself,ENEMY)
+  Global("GaveSpeech","LOCALS",0)
+  See(Player2,0)
+  !CheckSpellState(LastMarkedObject,HELD)
+THEN
+  RESPONSE #100
+    Dialogue(LastMarkedObject)
+END
+
+
+IF
+  Allegiance(Myself,ENEMY)
+  Global("GaveSpeech","LOCALS",0)
+  See(Player3,0)
+  !CheckSpellState(LastMarkedObject,HELD)
+THEN
+  RESPONSE #100
+    Dialogue(LastMarkedObject)
+END
+
+
+IF
+  Allegiance(Myself,ENEMY)
+  Global("GaveSpeech","LOCALS",0)
+  See(Player4,0)
+  !CheckSpellState(LastMarkedObject,HELD)
+THEN
+  RESPONSE #100
+    Dialogue(LastMarkedObject)
+END
+
+
+IF
+  Allegiance(Myself,ENEMY)
+  Global("GaveSpeech","LOCALS",0)
+  See(Player5,0)
+  !CheckSpellState(LastMarkedObject,HELD)
+THEN
+  RESPONSE #100
+    Dialogue(LastMarkedObject)
+END
+
+
+IF
+  Allegiance(Myself,ENEMY)
+  Global("GaveSpeech","LOCALS",0)
+  See(Player6,0)
+  !CheckSpellState(LastMarkedObject,HELD)
+THEN
+  RESPONSE #100
+    Dialogue(LastMarkedObject)
+END
+
+
+IF
+  Allegiance(Myself,ENEMY)
+  Global("GaveSpeech","LOCALS",0)
+  !See([PC],0)
+THEN
+  RESPONSE #100
+    ClearSpriteEffects(Myself)
+    MoveToObject(NearestPC)
+END
+
+
+IF
+  Allegiance(Myself,ENEMY)
+  !IsHeartOfFuryModeOn()
+  !GlobalTimerNotExpired("US_Jaguar_Timer","GLOBAL")
+  GlobalLT("US_Jaguars_Created","GLOBAL",30)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Jaguar_Timer","GLOBAL",6)
+    IncrementGlobal("US_Jaguars_Created","GLOBAL",2)
+    CreateCreature("61Jaguar","",[352.1632],8)  // ~Ferocious Jaguar~
+    CreateCreature("61Jaguar","",[1152.1024],4)  // ~Ferocious Jaguar~
+END
+
+
+IF
+  Allegiance(Myself,ENEMY)
+  IsHeartOfFuryModeOn()
+  !GlobalTimerNotExpired("US_Jaguar_Timer","GLOBAL")
+  GlobalLT("US_Jaguars_Created","GLOBAL",90)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Jaguar_Timer","GLOBAL",6)
+    IncrementGlobal("US_Jaguars_Created","GLOBAL",6)
+    CreateCreature("61Jaguar","",[352.1632],8)  // ~Ferocious Jaguar~
+    CreateCreature("61Jaguar","",[352.1632],8)  // ~Ferocious Jaguar~
+    CreateCreature("61Jaguar","",[352.1632],8)  // ~Ferocious Jaguar~
+    CreateCreature("61Jaguar","",[1152.1024],4)  // ~Ferocious Jaguar~
+    CreateCreature("61Jaguar","",[1152.1024],4)  // ~Ferocious Jaguar~
+    CreateCreature("61Jaguar","",[1152.1024],4)  // ~Ferocious Jaguar~
+END
+
+
+IF
+  !TimerActive(101)
+THEN
+  RESPONSE #100
+    Rest()
+    StartTimer(101,2400)
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T61RAK')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,28,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    ReallyForceSpell(Myself,WIZARD_CATS_GRACE)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+    ReallyForceSpell(Myself,WIZARD_STONESKIN)
+    ReallyForceSpell(Myself,WIZARD_FIRESHIELD_RED)
+    ReallyForceSpell(Myself,WIZARD_FIRESHIELD_BLUE)
+    ReallyForceSpell(Myself,WIZARD_AEGIS)
+    ReallyForceSpellRES("USES004",Myself)  // ~Epic Mage Armor~
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpellRES("USWI552",Myself)  // ~Ghostform~
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    ReallyForceSpell(Myself,WIZARD_SPIRIT_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T61RAK')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_CATS_GRACE)
+    ReallyForceSpell(Myself,WIZARD_SPIRIT_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_STONESKIN)
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_HASTE)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpellRES("USWI552",Myself)  // ~Ghostform~
+    ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    ReallyForceSpell(Myself,WIZARD_SEVEN_EYES)
+    ReallyForceSpell(Myself,WIZARD_GLOBE_OF_INVULNERABILITY)
+END

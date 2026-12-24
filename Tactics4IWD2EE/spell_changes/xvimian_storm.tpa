@@ -1,0 +1,20 @@
+// Xvimian Storm: double every damage pulse; preserve timing, saves and targeting.
+COPY_EXISTING ~USES008.SPL~ ~override~
+  READ_LONG 0x6a i2txs_effects
+  SET i2txs_count = 0
+  FOR (i2txs_e = i2txs_effects; i2txs_e + 0x30 <= SOURCE_SIZE; i2txs_e += 0x30) BEGIN
+    READ_SHORT i2txs_e i2txs_opcode
+    READ_ASCII (i2txs_e + 0x14) i2txs_resource (8) NULL
+    PATCH_IF i2txs_opcode = 500 AND ~%i2txs_resource%~ STRING_EQUAL_CASE ~EXDAMAGE~ BEGIN
+      READ_LONG (i2txs_e + 4) i2txs_dice
+      PATCH_IF i2txs_dice != 0x50600 AND i2txs_dice != 0xa0600 BEGIN
+        PATCH_FAIL ~Unexpected Xvimian Storm damage; expected 5d6 or 10d6.~
+      END
+      WRITE_LONG (i2txs_e + 4) 0xa0600
+      SET i2txs_count += 1
+    END
+  END
+  PATCH_IF i2txs_count != 8 BEGIN
+    PATCH_FAIL ~Unexpected Xvimian Storm damage pulse count; expected eight.~
+  END
+BUT_ONLY_IF_IT_CHANGES

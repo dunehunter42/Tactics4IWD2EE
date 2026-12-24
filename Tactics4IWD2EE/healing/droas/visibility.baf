@@ -1,0 +1,8 @@
+IF
+  StateCheck(Myself,STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_Visible","LOCALS",1)
+    Continue()
+END
+

@@ -1,0 +1,39 @@
+// Only wrap the three continuation effects; leave damage/projectiles intact.
+ACTION_FOR_EACH i2pmm_spell IN ~USES014D~ ~USES014E~ ~USES014F~ BEGIN
+  ACTION_IF ~%i2pmm_spell%~ STRING_EQUAL_CASE ~USES014D~ BEGIN
+    OUTER_SPRINT i2pmm_child ~USES014E~
+    OUTER_SET i2pmm_index=1
+  END ELSE ACTION_IF ~%i2pmm_spell%~ STRING_EQUAL_CASE ~USES014E~ BEGIN
+    OUTER_SPRINT i2pmm_child ~USES014F~
+    OUTER_SET i2pmm_index=2
+  END ELSE BEGIN
+    OUTER_SPRINT i2pmm_child ~USES014G~
+    OUTER_SET i2pmm_index=3
+  END
+  COPY_EXISTING ~%i2pmm_spell%.SPL~ ~override~
+    READ_LONG 0x6a i2pmm_fx
+    SET i2pmm_found=0
+    FOR (i2pmm_o=i2pmm_fx; i2pmm_o+48<=SOURCE_SIZE; i2pmm_o+=48) BEGIN
+      READ_SHORT i2pmm_o i2pmm_op
+      READ_ASCII (i2pmm_o+0x14) i2pmm_res (8) NULL
+      PATCH_IF i2pmm_op=430 AND (~%i2pmm_res%~ STRING_EQUAL_CASE ~%i2pmm_child%~) BEGIN
+        READ_LONG (i2pmm_o+4) i2pmm_p1
+        READ_LONG (i2pmm_o+8) i2pmm_p2
+        READ_BYTE (i2pmm_o+0xc) i2pmm_time
+        PATCH_IF i2pmm_p1!=0 OR i2pmm_p2!=71 OR i2pmm_time!=1 BEGIN
+          PATCH_FAIL ~Unsupported Many Missiles continuation parameters.~
+        END
+        WRITE_SHORT i2pmm_o 500
+        WRITE_LONG (i2pmm_o+4) 71
+        WRITE_LONG (i2pmm_o+8) i2pmm_index
+        WRITE_ASCII (i2pmm_o+0x14) ~I2PMMFOL~ #8
+        SET i2pmm_found+=1
+      END
+    END
+    PATCH_IF i2pmm_found!=1 BEGIN
+      PATCH_FAIL ~Expected exactly one Many Missiles continuation effect.~
+    END
+  BUT_ONLY_IF_IT_CHANGES
+END
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/many_missiles_guard.lua~ ~override/I2P_ManyMissilesGuard.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2P_ManyMissilesGuard.lua")~ UNLESS ~I2P_ManyMissilesGuard.lua~

@@ -1,0 +1,8 @@
+IF
+  !CreatureHidden(Myself)
+  Global("GroupBuff1TimerStarted","MYAREA",0)
+THEN
+  RESPONSE #100
+    SetGlobal("GroupBuff1TimerStarted","MYAREA",1)
+    SetGlobalTimer("GroupBuff1Timer","MYAREA",21)
+END

@@ -1,0 +1,39 @@
+// #2: private copies preserve normal/HoF armor, enchantments and appearance.
+COPY_EXISTING ~USPLAT51.ITM~ ~override/I2TBARN.ITM~
+              ~USPLAT59.ITM~ ~override/I2TBARH.ITM~
+ WRITE_SHORT 0x1c 67 // Same NPC armor category as Holy Avenger armor: no Dexterity cap.
+ READ_LONG 0x18 i2tba_flags
+ WRITE_LONG 0x18 (i2tba_flags BAND 0xfffffffb) // Not droppable.
+ READ_LONG 0x6a i2tba_fx
+ READ_SHORT 0x6e i2tba_first
+ READ_SHORT 0x70 i2tba_count
+ FOR (i2tba_i=0;i2tba_i<i2tba_count;++i2tba_i) BEGIN
+  SET i2tba_p=i2tba_fx+(i2tba_first+i2tba_i)*48
+  READ_SHORT i2tba_p i2tba_op
+  READ_LONG (i2tba_p+8) i2tba_p2
+  READ_ASCII (i2tba_p+0x14) i2tba_res (8) NULL
+  PATCH_IF i2tba_op=288 AND i2tba_p2=241 AND (~%i2tba_res%~ STRING_EQUAL_CASE ~USEQTYPE~) BEGIN
+   WRITE_LONG (i2tba_p+0x24) ((i2tba_flags BAND 0xfffb BAND 0xffff)*65536)
+  END
+ END
+COPY_EXISTING ~USRHF004.ITM~ ~override/I2TBARR.ITM~
+APPEND ~RT_NORM.2DA~ ~I2TBARR I2TBARN~ UNLESS ~I2TBARR~
+APPEND ~RT_FURY.2DA~ ~I2TBARR I2TBARH~ UNLESS ~I2TBARR~
+COPY_EXISTING ~65BRUTAI.CRE~ ~override~
+ READ_LONG 0x612 i2tba_slots
+ READ_LONG 0x616 i2tba_items
+ READ_LONG 0x61a i2tba_n
+ READ_SHORT (i2tba_slots+2) i2tba_index
+ PATCH_IF i2tba_index>=i2tba_n BEGIN PATCH_FAIL ~Brutai armor slot missing.~ END
+ SET i2tba_item=i2tba_items+i2tba_index*20
+ READ_ASCII i2tba_item i2tba_old (8) NULL
+ PATCH_MATCH ~%i2tba_old%~ WITH
+  ~USRHF004~ BEGIN WRITE_ASCII i2tba_item ~I2TBARR~ #8 END
+  ~USPLAT51~ BEGIN WRITE_ASCII i2tba_item ~I2TBARN~ #8 END
+  ~USPLAT59~ BEGIN WRITE_ASCII i2tba_item ~I2TBARH~ #8 END
+  ~I2TBARR~ ~I2TBARN~ ~I2TBARH~ BEGIN END
+  DEFAULT PATCH_FAIL ~Unexpected Brutai armor; preserved instead of replacing unrelated equipment.~
+ END
+ READ_LONG (i2tba_item+16) i2tba_creflags
+ WRITE_LONG (i2tba_item+16) (i2tba_creflags BOR 8) // Undroppable at the CRE instance level too.
+BUT_ONLY_IF_IT_CHANGES

@@ -1,0 +1,26 @@
+// Use the main spell's localized names; do not change any gameplay effects.
+COPY_EXISTING ~USWI256.SPL~ ~override~
+  READ_LONG 0x08 i2pdn_name1
+  READ_LONG 0x0c i2pdn_name2
+BUT_ONLY_IF_IT_CHANGES
+ACTION_FOR_EACH i2pdn_res IN ~USWI256E~ ~USWI256D~ ~USIN190D~ ~USMNKDRD~ ~USMS035D~ ~USMS043D~ BEGIN
+  // Some special variants are supplied by other mods; patch only present resources.
+  ACTION_IF FILE_EXISTS_IN_GAME ~%i2pdn_res%.SPL~ BEGIN
+    COPY_EXISTING ~%i2pdn_res%.SPL~ ~override~
+      WRITE_LONG 0x08 i2pdn_name1
+      WRITE_LONG 0x0c i2pdn_name2
+    BUT_ONLY_IF_IT_CHANGES
+  END
+END
+
+// Contagious Fear resolves saves through USPR727D; use the main spell name.
+COPY_EXISTING ~SPPR727.SPL~ ~override~
+  READ_LONG 0x08 i2pcf_name1
+  READ_LONG 0x0c i2pcf_name2
+BUT_ONLY_IF_IT_CHANGES
+ACTION_FOR_EACH i2pcf_res IN ~USPR727D~ ~USPR727E~ BEGIN
+  COPY_EXISTING ~%i2pcf_res%.SPL~ ~override~
+    WRITE_LONG 0x08 i2pcf_name1
+    WRITE_LONG 0x0c i2pcf_name2
+  BUT_ONLY_IF_IT_CHANGES
+END

@@ -1,0 +1,25 @@
+// #2: avoid one-frame appearance before native 65YQUOG2 death cleanup.
+COPY_EXISTING ~65YQUOG.CRE~ ~override~ ~65WELP.CRE~ ~override~ ~65GOBWLP.CRE~ ~override~
+ WRITE_BYTE 0x29c 1
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR6500.ARE~ ~override~
+ READ_LONG 0x64 i2ty_actoroff
+ READ_SHORT 0x68 i2ty_actorcount
+ FOR (i2ty_i=0;i2ty_i<i2ty_actorcount;++i2ty_i) BEGIN
+  SET i2ty_p=i2ty_actoroff+i2ty_i*0x110
+  READ_ASCII (i2ty_p+0x80) i2ty_cre (8) NULL
+  PATCH_IF (~%i2ty_cre%~ STRING_EQUAL_CASE ~65YQUOG~ OR ~%i2ty_cre%~ STRING_EQUAL_CASE ~65WELP~ OR ~%i2ty_cre%~ STRING_EQUAL_CASE ~65GOBWLP~) BEGIN
+   READ_LONG (i2ty_p+0x88) i2ty_embedded
+   READ_LONG (i2ty_p+0x8c) i2ty_size
+   PATCH_IF i2ty_embedded>0 AND i2ty_size>0x29c BEGIN WRITE_BYTE (i2ty_embedded+0x29c) 1 END
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR6500.BCS~ ~override~
+ COUNT_REGEXP_INSTANCES ~I2TYQ_ENTRY~ i2ty_entry_count
+BUT_ONLY_IF_IT_CHANGES
+ACTION_IF i2ty_entry_count=0 BEGIN
+ EXTEND_TOP ~AR6500.BCS~ ~Tactics4IWD2EE/cre_fixes/ar6500_yquog_entry/reveal.baf~
+END ELSE ACTION_IF i2ty_entry_count!=2 BEGIN
+ FAIL ~Unexpected partial Yquog entry sequence.~
+END

@@ -1,0 +1,10 @@
+// Restore automatic preparations at their original positions, without compiling combat AI.
+COPY_EXISTING ~I2TARGSC.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/private_scripts/i2targsc/000_buff_marker.baf~ ~Tactics4IWD2EE/components/preparation/private_scripts/i2targsc/000_buff_payload.baf~
+    ON_MISMATCH
+      // The original private script can already contain this exact automatic
+      // group; B preserves it. Validate that input instead of recompiling AI.
+      REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/private_scripts/i2targsc/000_existing_owned.baf~ ~Tactics4IWD2EE/components/preparation/private_scripts/i2targsc/000_existing_owned.baf~
+        ON_MISMATCH PATCH_FAIL ~Missing I2TARGSC preparation slot or audited existing automatic group.~ END
+    END
+BUT_ONLY_IF_IT_CHANGES

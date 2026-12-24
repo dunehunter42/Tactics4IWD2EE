@@ -1,0 +1,7 @@
+// Explicit empty slot: never blocks a lower script and never restores a default.
+IF
+    False()
+THEN
+    RESPONSE #100
+        NoAction()
+END

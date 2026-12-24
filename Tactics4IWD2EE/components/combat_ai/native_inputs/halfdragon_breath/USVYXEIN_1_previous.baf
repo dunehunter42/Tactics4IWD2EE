@@ -1,0 +1,10 @@
+IF
+  !GlobalTimerNotExpired("US_Half_Dragon_Breath","LOCALS")
+  See(NearestEnemyOf(Myself),0)
+  LevelGT(Myself,19)
+  LevelLT(Myself,30)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Half_Dragon_Breath","LOCALS",9)
+    ForceSpellRES("I2THDRD",LastSeenBy(Myself))
+END

@@ -1,0 +1,76 @@
+// IWD2EE derives casting speed from opcode 288 / state 193.
+// Add one private, permanent source effect; do not add a competing opcode 189.
+DEFINE_PATCH_FUNCTION I2P_CASTER_SPEED BEGIN
+  READ_BYTE 0x94 i2pcs_sorcerer
+  SET i2pcs_bonus=0
+  PATCH_FOR_EACH i2pcs_class_offset IN 0x8d 0x8e 0x95 BEGIN
+    READ_BYTE i2pcs_class_offset i2pcs_level
+    PATCH_IF i2pcs_level >= 29 BEGIN SET i2pcs_rank=3 END
+    ELSE PATCH_IF i2pcs_level >= 24 BEGIN SET i2pcs_rank=2 END
+    ELSE PATCH_IF i2pcs_level >= 19 BEGIN SET i2pcs_rank=1 END
+    ELSE BEGIN SET i2pcs_rank=0 END
+    PATCH_IF i2pcs_rank > i2pcs_bonus BEGIN SET i2pcs_bonus=i2pcs_rank END
+  END
+  PATCH_IF i2pcs_sorcerer >= 30 BEGIN SET i2pcs_rank=3 END
+  ELSE PATCH_IF i2pcs_sorcerer >= 25 BEGIN SET i2pcs_rank=2 END
+  ELSE PATCH_IF i2pcs_sorcerer >= 20 BEGIN SET i2pcs_rank=1 END
+  ELSE BEGIN SET i2pcs_rank=0 END
+  PATCH_IF i2pcs_rank > i2pcs_bonus BEGIN SET i2pcs_bonus=i2pcs_rank END
+  PATCH_IF i2pcs_bonus > 0 BEGIN
+    READ_BYTE 0x33 i2pcs_version
+    READ_LONG 0x61e i2pcs_offset
+    READ_LONG 0x622 i2pcs_count
+    PATCH_IF i2pcs_version != 1 OR i2pcs_offset+i2pcs_count*0x108 != SOURCE_SIZE BEGIN
+      PATCH_FAIL ~Caster speed: unsupported CRE effect layout.~
+    END
+    SET i2pcs_owned_count=0
+    FOR (i2pcs_i=0; i2pcs_i<i2pcs_count; ++i2pcs_i) BEGIN
+      SET i2pcs_e=i2pcs_offset+i2pcs_i*0x108
+      READ_ASCII (i2pcs_e+0x8c) i2pcs_parent (8) NULL
+      PATCH_IF ~%i2pcs_parent%~ STRING_EQUAL_CASE ~I2PCSACC~ BEGIN
+        SET i2pcs_owned_count+=1
+        SET i2pcs_owned=i2pcs_e
+        READ_LONG (i2pcs_e+0x08) i2pcs_op
+        READ_LONG (i2pcs_e+0x18) i2pcs_state
+        READ_LONG (i2pcs_e+0x1c) i2pcs_timing
+        PATCH_IF i2pcs_op != 288 OR i2pcs_state != 193 OR i2pcs_timing != 9 BEGIN
+          PATCH_FAIL ~Caster speed: unexpected private effect.~
+        END
+      END
+    END
+    PATCH_IF i2pcs_owned_count > 1 BEGIN PATCH_FAIL ~Caster speed: duplicate private effects.~ END
+    PATCH_IF i2pcs_owned_count = 0 BEGIN
+      SET i2pcs_owned=SOURCE_SIZE
+      INSERT_BYTES i2pcs_owned 0x108
+      WRITE_ASCII i2pcs_owned ~EFF V2.0~ #8
+      WRITE_LONG (i2pcs_owned+0x08) 288
+      WRITE_LONG (i2pcs_owned+0x0c) 2
+      WRITE_LONG (i2pcs_owned+0x18) 193
+      WRITE_LONG (i2pcs_owned+0x1c) 9 // Permanent, not dispellable.
+      WRITE_SHORT (i2pcs_owned+0x24) 100
+      WRITE_ASCII (i2pcs_owned+0x28) ~I2PCSACC~ #8
+      WRITE_LONG (i2pcs_owned+0x40) 2
+      WRITE_ASCII (i2pcs_owned+0x8c) ~I2PCSACC~ #8
+      PATCH_FOR_EACH i2pcs_invalid IN 0x78 0x7c 0x80 0x84 0x9c BEGIN
+        WRITE_LONG (i2pcs_owned+i2pcs_invalid) 0xffffffff
+      END
+      WRITE_LONG 0x622 (i2pcs_count+1)
+    END
+    WRITE_LONG (i2pcs_owned+0x14) i2pcs_bonus
+  END
+END
+
+// Approved named NPC resources only; ordinary priests and unresolved variants excluded.
+ACTION_FOR_EACH i2pcs_cre IN
+  ~41NICK~ ~41ONDABO~ ~53ELDERB~ ~53MALAVO~ ~60ATALA~
+  ~60INHEIN~ ~60OJAIHA~ ~61ARCHON~ ~61IZBEL2~ ~61IZBELA~
+  ~61RAKSHA~ ~61THORAS~ ~62KRATU~ ~62MDARF~ ~62SAABL1~
+  ~62SAABL2~ ~63BUVAI~ ~63ERADRU~ ~63GADU~ ~63ISAIR~
+  ~63ISAIR2~ ~63MADAE~ ~63MADAE2~ ~63ORRICF~ ~63VESE~
+  ~64ORRICH~ ~64ORRICK~ ~65BRUTAI~ ~65GARUK~ ~65RUCOL~
+  ~66DHARSH~ ~67TORAL~
+BEGIN
+  COPY_EXISTING ~%i2pcs_cre%.CRE~ ~override~
+    LPF I2P_CASTER_SPEED END
+  BUT_ONLY_IF_IT_CHANGES
+END

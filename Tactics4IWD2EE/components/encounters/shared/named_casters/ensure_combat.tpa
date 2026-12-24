@@ -1,0 +1,12 @@
+// Named combat snapshots are encounter-owned; preparation may request missing bodies.
+// Rebuild only an exact audited legacy snapshot, or a missing resource.
+ACTION_IF (NOT FILE_EXISTS_IN_GAME ~I2TJESZC.BCS~) OR
+          (FILE_EXISTS ~override/I2TJESZC.BCS~ AND FILE_MD5 ~override/I2TJESZC.BCS~ ~c716a9ee6415383395d41207b339355f~) BEGIN
+  COMPILE ~Tactics4IWD2EE/components/encounters/shared/named_casters/I2TJESZC.baf~
+END
+// Rebuild only an exact audited legacy snapshot, or a missing resource.
+ACTION_IF (NOT FILE_EXISTS_IN_GAME ~I2TRENGC.BCS~) OR
+          (FILE_EXISTS ~override/I2TRENGC.BCS~ AND FILE_MD5 ~override/I2TRENGC.BCS~ ~6279999c41a205fab8f89444fc445899~) BEGIN
+  COMPILE ~Tactics4IWD2EE/components/encounters/shared/named_casters/I2TRENGC.baf~
+END
+INCLUDE ~Tactics4IWD2EE/components/encounters/shared/named_casters/bindings.tpa~

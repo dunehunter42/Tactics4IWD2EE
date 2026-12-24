@@ -1,0 +1,39 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_CHAOS)
+  LevelInClassGT(Myself,10,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Chaos_Sync","GLOBAL")
+  IEex_LuaTrigger("return IEex_MatchAOE(3,200,{pconly=true,strict=true,spell='SPWI509',target={{'not',{'general',4}},{'not',{'spellState',104}},{'not',{'spellState',41}},{'not',{'spellState',129}},{'not',{'state',2147483648}},{'not',{'state',32}},{'not',{'state',8}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Chaos_Sync","GLOBAL",35)
+    Spell(LastMarkedObject,WIZARD_CHAOS)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_POWER_WORD_BLIND)
+  LevelInClassGT(Myself,14,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Blind","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Blind_Sync","GLOBAL")
+  IEex_LuaTrigger("return IEex_MatchAOE(2,150,{pconly=true,strict=true,spell='SPWI808',opcode=74,target={{'not',{'state',262144}},{'not',{'state',2147483648}},{'not',{'state',32}},{'not',{'state',8}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Word_Blind","LOCALS",35)
+    SetGlobalTimer("US_Word_Blind_Sync","GLOBAL",14)
+    Spell(LastMarkedObject,WIZARD_POWER_WORD_BLIND)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

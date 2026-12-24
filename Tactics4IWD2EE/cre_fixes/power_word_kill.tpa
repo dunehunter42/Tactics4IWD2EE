@@ -1,0 +1,101 @@
+// Single owner of Power Word Kill target gates. Keep all native actions/timers.
+COPY_EXISTING ~I2THDRBK.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/00HADRBK_before.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/00HADRBK_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T00HAD.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/00HADRRD_before.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/00HADRRD_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T50BAR.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/50BARS00_before.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/50BARS00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T50B01.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/50BARS01_before.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/50BARS01_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T50B02.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/50BARSG0_before.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/50BARSG0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~50BARSH0.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/50BARSH0_before.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/50BARSH0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T50HAD.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/50HADBR0_before.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/50HADBR0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53MIR.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/53MIRABC_before.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/53MIRABC_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T61RAK.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/61RAKSHA_before.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/61RAKSHA_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T62MDA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/62MDARFC_before.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/62MDARFC_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T62RED.BCS~ ~override~
+  // This legacy branch is superseded by the exact approved #3 factory input.
+  PATCH_IF INDEX_BUFFER(~I2T_ApprovedCombat~)<0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/62REDW3C_before.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/62REDW3C_after.baf~
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T62SAA.BCS~ ~override~
+ SET i2t_saab_word_found=0
+ PATCH_IF i2t_saab_word_found=0 BEGIN
+  SET i2t_saab_word_found=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/62SAAB2C_before.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/62SAAB2C_after.baf~ ON_MISMATCH SET i2t_saab_word_found=0 END
+ END
+ PATCH_IF i2t_saab_word_found=0 BEGIN
+  SET i2t_saab_word_found=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/power_word_kill/62SAAB2C_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/power_word_kill/62SAAB2C_after.baf~ ON_MISMATCH SET i2t_saab_word_found=0 END
+ END
+ PATCH_IF i2t_saab_word_found=0 BEGIN
+  SET i2t_saab_word_found=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/62SAAB2C_after.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/62SAAB2C_after.baf~ ON_MISMATCH SET i2t_saab_word_found=0 END
+ END
+ PATCH_IF i2t_saab_word_found=0 BEGIN
+  SET i2t_saab_word_found=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/power_word_kill/62SAAB2C_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/power_word_kill/62SAAB2C_after.baf~ ON_MISMATCH SET i2t_saab_word_found=0 END
+ END
+ PATCH_IF i2t_saab_word_found=0 BEGIN PATCH_FAIL ~Saablic word spell: unknown native or enhanced input; preserve current combat.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63CED.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/63CEDRIC_before.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/63CEDRIC_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63DRA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/63DRACEC_before.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/63DRACEC_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~63ISAIC1.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/63ISAIC1_before.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/63ISAIC1_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63ISA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/63ISAIRC_before.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/63ISAIRC_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63THA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/63THAYMC_before.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/63THAYMC_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63VES.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/63VESEC_before.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/63VESEC_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2TUSBLA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/USBLADES_before.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/USBLADES_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2TUSNAL.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/power_word_kill/USNALAK_before.baf~ ~Tactics4IWD2EE/cre_fixes/power_word_kill/USNALAK_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+

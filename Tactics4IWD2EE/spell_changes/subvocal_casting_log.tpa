@@ -1,0 +1,17 @@
+COPY ~Tactics4IWD2EE/spell_changes/subvocal_casting_log.lua~ ~override/I2T_SVocal.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_SVocal.lua")~ UNLESS ~I2T_SVocal.lua~
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2TSVOC(effectData, creatureData)~) < 0 BEGIN
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~function MEONCAST(effectData, creatureData)~) < 0 OR
+             INDEX_BUFFER(CASE_SENSITIVE ~local lowestClassSpellLevel = 10~) < 0 BEGIN
+      PATCH_FAIL ~Expected IWD2EE MEONCAST hook was not found.~
+    END
+    REPLACE_TEXTUALLY CASE_SENSITIVE
+      ~local lowestClassSpellLevel = 10~
+      ~I2TSVOC(effectData, creatureData)
+	local lowestClassSpellLevel = 10~
+  END
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2TSVOC(effectData, creatureData)~) < 0 BEGIN
+    PATCH_FAIL ~Subvocal Casting log hook was not installed.~
+  END
+  BUT_ONLY_IF_IT_CHANGES

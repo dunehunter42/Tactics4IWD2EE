@@ -1,0 +1,14 @@
+IF
+  IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpellRES("USWI958",Myself)  // ~Improved Haste~
+    ReallyForceSpell(Myself,WIZARD_SEE_INVISIBILITY)
+    ReallyForceSpell(Myself,CLERIC_DRAW_UPON_HOLY_MIGHT)
+    ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+    ReallyForceSpellRES("USPR853",Myself)  // ~Unholy Aura~
+    ReallyForceSpell(Myself,WIZARD_AEGIS)
+END

@@ -1,0 +1,32 @@
+// The producer may already have separated automatic spells from combat.
+ACTION_IF FILE_CONTAINS_EVALUATED (~I2T60GUA.BCS~ ~I2TA_60GUARDC_0~) BEGIN
+ COPY_EXISTING ~I2T60GUA.BCS~ ~override/I2TSGUAR.BCS~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/60GUARDC/000_base.baf~ ~Tactics4IWD2EE/components/combat_ai/approved_bodies/native_empty.baf~
+ PATCH_IF INDEX_BUFFER(~I2T_GuardianChase~)>=0 BEGIN
+  // Guardian pursuit has already moved from the area flag to LOCALS. Preserve
+  // that completed change when deriving the final summon; never restore TEAM_5.
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/encounters/shared/summoned_casters/source_profiles/guardian_local_1_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_06_local_base.baf~ ON_MISMATCH PATCH_FAIL ~Unknown final Guardian preparation skeleton after pursuit conversion.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/encounters/shared/summoned_casters/source_profiles/guardian_local_2_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_07_local_base.baf~ ON_MISMATCH PATCH_FAIL ~Unknown final Guardian preparation skeleton after pursuit conversion.~ END
+ END ELSE BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/60GUARDC/001_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_06_base.baf~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/60GUARDC/002_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_07_base.baf~
+ END
+END ELSE BEGIN
+COPY_EXISTING ~I2T60GUA.BCS~ ~override/I2TSGUAR.BCS~
+  DECOMPILE_AND_PATCH BEGIN
+    // #1 may have coordinated the source before #3 clones it. Rebind the clone later.
+    REPLACE_TEXTUALLY ~IEex_LuaTrigger("return not I2TCB_Owns('I2T60GUA')")~ ~~
+    REPLACE_TEXTUALLY ~Or(2)[ %TAB%%LNL%%MNL%%WNL%]+!IEex_LuaTrigger("return[ %TAB%%LNL%%MNL%%WNL%]+I2TAG_InScope()")[ %TAB%%LNL%%MNL%%WNL%]+Global("I2TAG_Init","MYAREA",2)~ ~~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+Global("I2TAG_NPCInit","LOCALS",0)[ %TAB%%LNL%%MNL%%WNL%]+IEex_LuaTrigger("return[ %TAB%%LNL%%MNL%%WNL%]+I2TAG_InScope()")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("I2TAG_NPCInit","LOCALS",1)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("I2TAG_Grace","LOCALS",1)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+GlobalTimerNotExpired("I2TAG_Grace","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+Global("I2TAG_NPCInit","LOCALS",1)[ %TAB%%LNL%%MNL%%WNL%]+IEex_LuaTrigger("return[ %TAB%%LNL%%MNL%%WNL%]+I2TAG_InScope()")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+NoAction()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+Global("I2TAG_NPCInit","LOCALS",0)[ %TAB%%LNL%%MNL%%WNL%]+IEex_LuaTrigger("return[ %TAB%%LNL%%MNL%%WNL%]+I2TAG_InScope()")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobal("I2TAG_NPCInit","LOCALS",1)[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("I2TAG_Grace","LOCALS",1)[ %TAB%%LNL%%MNL%%WNL%]+Continue()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+GlobalTimerNotExpired("I2TAG_Grace","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+Global("I2TAG_NPCInit","LOCALS",1)[ %TAB%%LNL%%MNL%%WNL%]+IEex_LuaTrigger("return[ %TAB%%LNL%%MNL%%WNL%]+I2TAG_InScope()")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+NoAction()[ %TAB%%LNL%%MNL%%WNL%]+END~ ~~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+Or(2)[ %TAB%%LNL%%MNL%%WNL%]+!IEex_LuaTrigger("return[ %TAB%%LNL%%MNL%%WNL%]+I2TAG_InScope()")[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("I2TAG_Grace","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)[ %TAB%%LNL%%MNL%%WNL%]+ReallyForceSpell(Myself,WIZARD_ARMOR)[ %TAB%%LNL%%MNL%%WNL%]+IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)[ %TAB%%LNL%%MNL%%WNL%]+ReallyForceSpell(Myself,WIZARD_SHIELD)[ %TAB%%LNL%%MNL%%WNL%]+IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})")[ %TAB%%LNL%%MNL%%WNL%]+END~ ~~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)[ %TAB%%LNL%%MNL%%WNL%]+ReallyForceSpell(Myself,WIZARD_ARMOR)[ %TAB%%LNL%%MNL%%WNL%]+IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)[ %TAB%%LNL%%MNL%%WNL%]+ReallyForceSpell(Myself,WIZARD_SHIELD)[ %TAB%%LNL%%MNL%%WNL%]+IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})")[ %TAB%%LNL%%MNL%%WNL%]+END~ ~~
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+OR(2)[ %TAB%%LNL%%MNL%%WNL%]+!IEex_LuaTrigger("return[ %TAB%%LNL%%MNL%%WNL%]+I2TAG_InScope()")[ %TAB%%LNL%%MNL%%WNL%]+!GlobalTimerNotExpired("I2TAG_Grace","LOCALS")[ %TAB%%LNL%%MNL%%WNL%]+THEN[ %TAB%%LNL%%MNL%%WNL%]+RESPONSE[ %TAB%%LNL%%MNL%%WNL%]+#100[ %TAB%%LNL%%MNL%%WNL%]+SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)[ %TAB%%LNL%%MNL%%WNL%]+IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)[ %TAB%%LNL%%MNL%%WNL%]+ReallyForceSpell(Myself,WIZARD_ARMOR)[ %TAB%%LNL%%MNL%%WNL%]+IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)[ %TAB%%LNL%%MNL%%WNL%]+ReallyForceSpell(Myself,WIZARD_SHIELD)[ %TAB%%LNL%%MNL%%WNL%]+IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})")[ %TAB%%LNL%%MNL%%WNL%]+END~ ~~
+    PATCH_IF INDEX_BUFFER(~I2TPA_PreBuff~)>=0 OR INDEX_BUFFER(~I2TAG_~)>=0 OR INDEX_BUFFER(~I2TA_~)>=0 BEGIN PATCH_FAIL ~Summon-only script still contains prebuff logic.~ END
+  END
+// Always emit a new private resource even when the source needed no cleanup.
+INCLUDE ~Tactics4IWD2EE/components/encounters/shared/summoned_casters/i2tsguar_strip.tpa~
+
+END

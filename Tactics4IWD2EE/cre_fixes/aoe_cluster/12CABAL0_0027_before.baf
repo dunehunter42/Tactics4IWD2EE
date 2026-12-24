@@ -1,0 +1,22 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !StateCheck(LastMarkedObject,STATE_PANIC)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !CheckSpellState(LastMarkedObject,RESIST_FATIGUE)
+  LevelInClassGT(Myself,3,SORCERER)
+  !Global("US_Sorcerer_Level_2","LOCALS",0)
+  !GlobalTimerNotExpired("US_Horror","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_2","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Horror","LOCALS",21)
+    SpellNoDec(LastMarkedObject,WIZARD_HORROR)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

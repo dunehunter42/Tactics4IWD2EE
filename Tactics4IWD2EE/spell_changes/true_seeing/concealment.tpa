@@ -1,0 +1,57 @@
+// Tactics #3: True Seeing bypasses target concealment, including protected illusions.
+COPY ~Tactics4IWD2EE/spell_changes/true_seeing/concealment.lua~ ~override/I2T_TSConcealment.lua~
+COPY ~Tactics4IWD2EE/spell_changes/true_seeing/concealment_patch.lua~ ~override/I2T_TSConcealment_Patch.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_TSConcealment.lua")~ UNLESS ~I2T_TSConcealment.lua~
+APPEND ~IEex_MiscFixes_Patch.lua~ ~dofile("override/I2T_TSConcealment_Patch.lua")~ UNLESS ~I2T_TSConcealment_Patch.lua~
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+ REPLACE_TEXTUALLY CASE_SENSITIVE ~~~~~local concealment = 0[
+]+	if bit[.]band(stateValue, 0x20000000) > 0 then[
+]+		concealment = 20[
+]+	end[
+]+	if (bit[.]band(stateValue, 0x10) > 0 and IEex_GetActorStat(sourceID, 81) == 0) or bit[.]band(sourceStateValue, 0x40000) > 0 then[
+]+		concealment = 50[
+]+	end~~~~~ ~~~~~local ignoreTargetConcealment = bit.band(stateValue, 0x20000010) ~= 0 and I2T_TrueSeeingIgnoresConcealment(sourceData)
+	local concealment = 0
+	if bit.band(stateValue, 0x20000000) > 0 and not ignoreTargetConcealment then
+		concealment = 20
+	end
+	if (bit.band(stateValue, 0x10) > 0 and IEex_GetActorStat(sourceID, 81) == 0 and not ignoreTargetConcealment) or bit.band(sourceStateValue, 0x40000) > 0 then
+		concealment = 50
+	end~~~~~
+ REPLACE_TEXTUALLY CASE_SENSITIVE ~~~~~local concealment = 0[
+]+					if bit[.]band(stateValue, 0x20000000) > 0 then[
+]+						concealment = 20[
+]+					end[
+]+					if (bit[.]band(stateValue, 0x10) > 0 and IEex_GetActorStat(sourceID, 81) == 0) or bit[.]band(sourceStateValue, 0x40000) > 0 then[
+]+						concealment = 50[
+]+					end~~~~~ ~~~~~local ignoreTargetConcealment = bit.band(stateValue, 0x20000010) ~= 0 and I2T_TrueSeeingIgnoresConcealment(sourceData)
+					local concealment = 0
+					if bit.band(stateValue, 0x20000000) > 0 and not ignoreTargetConcealment then
+						concealment = 20
+					end
+					if (bit.band(stateValue, 0x10) > 0 and IEex_GetActorStat(sourceID, 81) == 0 and not ignoreTargetConcealment) or bit.band(sourceStateValue, 0x40000) > 0 then
+						concealment = 50
+					end~~~~~
+ REPLACE_TEXTUALLY CASE_SENSITIVE ~~~~~local concealment = 0[
+]+							if bit[.]band(stateValue, 0x20000000) > 0 then[
+]+								concealment = 20[
+]+							end[
+]+							if (bit[.]band(stateValue, 0x10) > 0 and IEex_GetActorStat(playerID, 81) == 0) or bit[.]band(sourceStateValue, 0x40000) > 0 then[
+]+								concealment = 50[
+]+							end~~~~~ ~~~~~local ignoreTargetConcealment = bit.band(stateValue, 0x20000010) ~= 0 and I2T_TrueSeeingIgnoresConcealment(playerData)
+							local concealment = 0
+							if bit.band(stateValue, 0x20000000) > 0 and not ignoreTargetConcealment then
+								concealment = 20
+							end
+							if (bit.band(stateValue, 0x10) > 0 and IEex_GetActorStat(playerID, 81) == 0 and not ignoreTargetConcealment) or bit.band(sourceStateValue, 0x40000) > 0 then
+								concealment = 50
+							end~~~~~
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~SPWI203.SPL~ ~override~
+ READ_STRREF 0x50 i2t_tsc_desc
+  PATCH_IF (~%i2t_tsc_desc%~ STRING_CONTAINS_REGEXP ~The caster also ignores all concealment~) != 0 BEGIN
+   SAY 0x50 ~%i2t_tsc_desc%
+
+The caster also ignores all concealment protecting a target when attacking, including Improved Invisibility, Blur, and Cloak of Greater Blur, even if the target is protected by Nondetection. This does not remove miss chances caused by the caster's own blindness.~
+  END
+BUT_ONLY_IF_IT_CHANGES

@@ -1,0 +1,278 @@
+// Tactics #2: during Aura Cleansing, keep casting instead of fleeing or attacking on US_Cast.
+// Preserve all original range, hit, weapon, form and action conditions.
+COPY_EXISTING ~I2T11PHA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/11PHAEN0_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/11PHAEN0_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/11PHAEN0_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/11PHAEN0_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 11PHAEN0.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T41MYS.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/41MYSTIC_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/41MYSTIC_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/41MYSTIC_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/41MYSTIC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 41MYSTIC.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T50LIM.BCS~ ~override~
+ SET i2t_native_dispatch=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/50LIMHA1_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/50LIMHA1_before.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/50LIMHA1_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/50LIMHA1_after.baf~ ON_MISMATCH SET i2t_native_dispatch=0 END
+ END
+ PATCH_IF i2t_native_dispatch=1 BEGIN
+
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/50LIMHA1_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/50LIMHA1_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/50LIMHA1_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/50LIMHA1_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 50LIMHA1.~ END
+
+ END ELSE BEGIN
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T50LIM_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T50LIM_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T50LIM_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T50LIM_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced compatibility profile.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+// O177: native-only legacy edit. The old installation later replaced this
+// body with E O204; keep that final encounter source authoritative.
+ACTION_IF NOT (i2te_harshom) BEGIN
+COPY_EXISTING ~I2T51HAR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/51HARMG0_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/51HARMG0_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/51HARMG0_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/51HARMG0_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 51HARMG0.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+COPY_EXISTING ~I2T51H01.BCS~ ~override~
+ SET i2t_native_dispatch=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/51HARSH0_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/51HARSH0_before.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/51HARSH0_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/51HARSH0_after.baf~ ON_MISMATCH SET i2t_native_dispatch=0 END
+ END
+ PATCH_IF i2t_native_dispatch=1 BEGIN
+
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/51HARSH0_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/51HARSH0_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/51HARSH0_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/51HARSH0_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 51HARSH0.~ END
+
+ END ELSE BEGIN
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T51H01_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T51H01_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T51H01_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T51H01_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced compatibility profile.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53DES.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/53DESAT2_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/53DESAT2_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/53DESAT2_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/53DESAT2_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 53DESAT2.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53DRW.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/53DRWITC_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/53DRWITC_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/53DRWITC_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/53DRWITC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 53DRWITC.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53IMP.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/53IMPHRC_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/53IMPHRC_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/53IMPHRC_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/53IMPHRC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 53IMPHRC.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53MAJ.BCS~ ~override~
+ SET i2t_native_dispatch=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MAJRAC_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MAJRAC_before.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MAJRAC_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MAJRAC_after.baf~ ON_MISMATCH SET i2t_native_dispatch=0 END
+ END
+ PATCH_IF i2t_native_dispatch=1 BEGIN
+
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MAJRAC_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MAJRAC_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MAJRAC_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MAJRAC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 53MAJRAC.~ END
+
+ END ELSE BEGIN
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T53MAJ_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T53MAJ_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T53MAJ_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T53MAJ_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced compatibility profile.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53MAL.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MALAVC_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MALAVC_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MALAVC_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MALAVC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 53MALAVC.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53MIR.BCS~ ~override~
+ SET i2t_native_dispatch=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MIRABC_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MIRABC_before.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MIRABC_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MIRABC_after.baf~ ON_MISMATCH SET i2t_native_dispatch=0 END
+ END
+ PATCH_IF i2t_native_dispatch=1 BEGIN
+
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MIRABC_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MIRABC_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MIRABC_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MIRABC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 53MIRABC.~ END
+
+ END ELSE BEGIN
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T53MIR_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T53MIR_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T53MIR_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T53MIR_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced compatibility profile.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53MYR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MYRVEC_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MYRVEC_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MYRVEC_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/53MYRVEC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 53MYRVEC.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53SOR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/53SORAPC_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/53SORAPC_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/53SORAPC_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/53SORAPC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 53SORAPC.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T60ATA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/60ATALA_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/60ATALA_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/60ATALA_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/60ATALA_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 60ATALA.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T60CCA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/60CCABAC_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/60CCABAC_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/60CCABAC_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/60CCABAC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 60CCABAC.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T60I02.BCS~ ~override~
+ SET i2t_native_dispatch=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/60INHEIN_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/60INHEIN_before.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/60INHEIN_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/60INHEIN_after.baf~ ON_MISMATCH SET i2t_native_dispatch=0 END
+ END
+ PATCH_IF i2t_native_dispatch=1 BEGIN
+
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/60INHEIN_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/60INHEIN_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/60INHEIN_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/60INHEIN_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 60INHEIN.~ END
+
+ END ELSE BEGIN
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T60I02_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T60I02_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T60I02_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T60I02_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced compatibility profile.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T61THO.BCS~ ~override~
+ SET i2t_native_dispatch=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/61THORAS_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/61THORAS_before.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/61THORAS_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/61THORAS_after.baf~ ON_MISMATCH SET i2t_native_dispatch=0 END
+ END
+ PATCH_IF i2t_native_dispatch=1 BEGIN
+
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/61THORAS_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/61THORAS_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/61THORAS_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/61THORAS_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 61THORAS.~ END
+
+ END ELSE BEGIN
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T61THO_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T61THO_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T61THO_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T61THO_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced compatibility profile.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T62MDA.BCS~ ~override~
+ SET i2t_native_dispatch=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/62MDARFC_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/62MDARFC_before.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/62MDARFC_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/62MDARFC_after.baf~ ON_MISMATCH SET i2t_native_dispatch=0 END
+ END
+ PATCH_IF i2t_native_dispatch=1 BEGIN
+
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/62MDARFC_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/62MDARFC_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/62MDARFC_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/62MDARFC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 62MDARFC.~ END
+
+ END ELSE BEGIN
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T62MDA_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T62MDA_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T62MDA_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T62MDA_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced compatibility profile.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T62RED.BCS~ ~override~
+ SET i2t_native_dispatch=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/62REDW3C_approved_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/62REDW3C_approved_before.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/62REDW3C_approved_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/62REDW3C_approved_after.baf~ ON_MISMATCH SET i2t_native_dispatch=0 END
+ END
+ PATCH_IF i2t_native_dispatch=1 BEGIN
+
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/62REDW3C_approved_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/62REDW3C_approved_after.baf~ ON_MISMATCH SET i2tar_approved=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/62REDW3C_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/62REDW3C_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ SET i2tar_valid=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/62REDW3C_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/62REDW3C_after.baf~ ON_MISMATCH SET i2tar_valid=0 END
+ PATCH_IF i2tar_valid=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/62REDW3C_approved_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/62REDW3C_approved_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 62REDW3C.~ END
+ END
+
+ END ELSE BEGIN
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T62RED_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T62RED_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T62RED_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T62RED_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced compatibility profile.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T62SAA.BCS~ ~override~
+ SET i2t_native_dispatch=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/62SAAB2C_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/62SAAB2C_before.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/62SAAB2C_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/62SAAB2C_after.baf~ ON_MISMATCH SET i2t_native_dispatch=0 END
+ END
+ PATCH_IF i2t_native_dispatch=1 BEGIN
+
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/62SAAB2C_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/62SAAB2C_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/62SAAB2C_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/62SAAB2C_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 62SAAB2C.~ END
+
+ END ELSE BEGIN
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T62SAA_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T62SAA_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T62SAA_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2T62SAA_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced compatibility profile.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63BUV.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/63BUVAIC_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/63BUVAIC_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/63BUVAIC_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/63BUVAIC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 63BUVAIC.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63CED.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/63CEDRIC_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/63CEDRIC_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/63CEDRIC_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/63CEDRIC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 63CEDRIC.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63MOU.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/63MOURNC_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/63MOURNC_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/63MOURNC_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/63MOURNC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 63MOURNC.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63THA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/63THAYMC_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/63THAYMC_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/63THAYMC_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/63THAYMC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 63THAYMC.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63VES.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/63VESEC_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/63VESEC_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/63VESEC_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/63VESEC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: 63VESEC.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2TDSAAB.BCS~ ~override~
+ SET i2t_native_dispatch=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/I2TDSAAB_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/I2TDSAAB_before.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/I2TDSAAB_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/I2TDSAAB_after.baf~ ON_MISMATCH SET i2t_native_dispatch=0 END
+ END
+ PATCH_IF i2t_native_dispatch=1 BEGIN
+
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/I2TDSAAB_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/I2TDSAAB_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/I2TDSAAB_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/I2TDSAAB_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: I2TDSAAB.~ END
+
+ END ELSE BEGIN
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2TDSAAB_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2TDSAAB_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2TDSAAB_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2TDSAAB_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced compatibility profile.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2TUSDHA.BCS~ ~override~
+ SET i2t_native_dispatch=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/USDHARSH_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/USDHARSH_before.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/USDHARSH_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/USDHARSH_after.baf~ ON_MISMATCH SET i2t_native_dispatch=0 END
+ END
+ PATCH_IF i2t_native_dispatch=1 BEGIN
+
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/USDHARSH_before.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/USDHARSH_after.baf~ ON_MISMATCH SET i2tar_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aura_runaway/USDHARSH_after.baf~ ~Tactics4IWD2EE/cre_fixes/aura_runaway/USDHARSH_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected US_Cast retreat block: USDHARSH.~ END
+
+ END ELSE BEGIN
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2TUSDHA_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2TUSDHA_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2TUSDHA_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/aura_retreat/I2TUSDHA_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced compatibility profile.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+

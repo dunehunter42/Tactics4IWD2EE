@@ -1,0 +1,142 @@
+// Improved Iyachtu Xvim encounter
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+
+OUTER_SET i2te_xvim=1
+
+OUTER_SET i2te_any=1
+
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~I2TSKXVM.BCS~ BEGIN
+
+ INCLUDE ~Tactics4IWD2EE/components/encounters/shared/summoned_casters/i2tskxvm_refresh.tpa~
+
+END
+
+INCLUDE ~Tactics4IWD2EE/components/encounters/shared/summoned_casters/i2tskxvm_binding.tpa~
+
+// Original encounter operation O031.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/instant_boss_spells.tpa~
+
+// Original encounter operation O055.
+
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6500/concentration.tpa~
+
+// Original encounter operation O064.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/ar6500_gelugon_slow/install.tpa~
+
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/xvim_polymorph.tpa~
+
+// Original encounter operation O120.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/divine_blast/install.tpa~
+
+// Original encounter operation O121.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/frightful_presence/install.tpa~
+
+// Original encounter operation O122.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/divine_shield/install.tpa~
+
+// Original encounter operation O123.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/xvim_souleating_marker.tpa~
+
+// Original encounter operation O125.
+
+COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2T65IYA.baf~
+
+// Original encounter operation O127.
+
+INCLUDE ~Tactics4IWD2EE/caster_additions/xvim_combat_buffs/install.tpa~
+
+// Original encounter operation O128.
+
+INCLUDE ~Tactics4IWD2EE/caster_additions/tyrantfog/install.tpa~
+
+// Original encounter operation O129.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/iyachtu_quicken.tpa~
+
+// Original encounter operation O130.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/xvim_ghosttouch/install.tpa~
+
+// Original encounter operation O131.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/xvim_normal_defenses.tpa~
+
+// Original encounter operation O132.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/xvim_freedom.tpa~
+
+// Original encounter operation O133.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/xvim_improved_smiting.tpa~
+
+// Original encounter operation O134.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/xvim_reflex_force.tpa~
+
+// Original encounter operation O135.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/xvim_passive_auras/install.tpa~
+
+// Original encounter operation O136.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/hidden_aura_pulses/install.tpa~
+
+// Original encounter operation O137.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/xvim_luck.tpa~
+
+// Original encounter operation O173.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/ar6500_yquog_entry/install.tpa~
+
+// Original encounter operation O174.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/xvim_opening_hostile/install.tpa~
+
+// Original encounter operation O175.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/ar6500_cornugons/install.tpa~
+
+// The private Cornugons use this combat body even without the named fiend encounter.
+
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~I2T6303C.BCS~ BEGIN COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2T6303C.baf~ END
+
+// Original encounter operation O176.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/xvim_phase2/install.tpa~
+
+// Original encounter operation O187.
+
+COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2TUSSKX.baf~
+
+// Original encounter operation O190.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/xvim_casting/install.tpa~
+
+// Original encounter operation O191.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/xvim_runtime_dependencies.tpa~
+
+// Original encounter operation O219.
+
+INCLUDE ~Tactics4IWD2EE/components/encounters/shared/summoned_casters/i2tskxvm_final_refresh.tpa~
+
+// Original encounter operation O224.
+
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6500/preparation_order/install.tpa~
+
+
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/xvim_combat_casting.tpa~
+
+OUTER_SET i2t_alias_limit=1
+OUTER_SPRINT i2t_alias_cre_pattern ~^\(63PFINH\|63PFINN\|65IYTXM\|65YQUOG\|USCORNGR\|USCORNUG\|USHGELGR\|USHGELUG\|USSKXVM\)\.CRE$~
+OUTER_SPRINT i2t_alias_are_pattern ~^\(AR6500\)\.ARE$~
+OUTER_SPRINT i2t_alias_bcs_pattern ~^\(AR6500\|I2T65IYA\|I2TSKXVM\|I2TUSSKX\|I2TXVCUT\)\.BCS$~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/after_encounters.tpa~
+OUTER_SET i2t_alias_limit=0

@@ -1,0 +1,13 @@
+// EXVISEFF must reuse one inactive static, not activate the entire pool.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~if not inactiveExists and bit.band(appearanceFlags, 0x1) == 0 then~) < 0 BEGIN
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~if bit.band(appearanceFlags, 0x1) == 0 then[ %TAB%%LNL%%MNL%]*inactiveExists = true~) < 0 BEGIN
+      PATCH_FAIL ~Expected EXVISEFF inactive-static reuse branch was not found.~
+    END
+    REPLACE_TEXTUALLY CASE_SENSITIVE
+      ~if bit.band(appearanceFlags, 0x1) == 0 then\([ %TAB%%LNL%%MNL%]*inactiveExists = true\)~
+      ~if not inactiveExists and bit.band(appearanceFlags, 0x1) == 0 then\1~
+  END
+BUT_ONLY_IF_IT_CHANGES
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/teleport_field_visuals.lua~ ~override/I2P_TeleportFieldVisuals.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2P_TeleportFieldVisuals.lua")~ UNLESS ~I2P_TeleportFieldVisuals.lua~

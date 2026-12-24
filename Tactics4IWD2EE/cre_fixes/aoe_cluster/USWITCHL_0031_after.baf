@@ -1,0 +1,21 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  CreatureHidden(Myself)
+  !TimerActive(5)
+  LevelInClassGT(Myself,11,SORCERER)
+  !Global("US_Sorcerer_Level_6","LOCALS",0)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Soul_Eater","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(2,120,{pconly=true,strict=true,spell='USMS015',target={{'not',{'general',4}},{'stat',73,20,'lt'}}})")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_6","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Soul_Eater","LOCALS",35)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,TRUE)
+    HideCreature(Myself,FALSE)
+    SpellNoDecRES("USMS015",LastMarkedObject)
+    XEquipItem("00CIWSP2",Myself,SLOT_AMULET,FALSE)
+    HideCreature(Myself,TRUE)
+    StartRandomTimer(5,3,7)
+END

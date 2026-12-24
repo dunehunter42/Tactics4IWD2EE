@@ -1,0 +1,9 @@
+// Shared fallback: create missing summon AI; never rebuild an existing private combat body.
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~I2TSKXVM.BCS~ BEGIN
+  INCLUDE ~Tactics4IWD2EE/components/encounters/shared/summoned_casters/i2tskxvm_refresh.tpa~
+END
+INCLUDE ~Tactics4IWD2EE/components/encounters/shared/summoned_casters/i2tskxvm_binding.tpa~
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~I2TSGUAR.BCS~ BEGIN
+  INCLUDE ~Tactics4IWD2EE/components/encounters/shared/summoned_casters/i2tsguar_refresh.tpa~
+END
+INCLUDE ~Tactics4IWD2EE/components/encounters/shared/summoned_casters/i2tsguar_binding.tpa~

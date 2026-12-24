@@ -1,0 +1,40 @@
+// Keep fist item flags; exclude fists only from the extra two-handed PA bonus.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~local i2eepPowerAttackFist~) < 0 BEGIN
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~if ex_double_power_attack_damage_for_two_handed_weapons and powerAttackCount > 0 then~) < 0 OR
+             INDEX_BUFFER(CASE_SENSITIVE ~if headerType == 1 and bit.band~) < 0 BEGIN
+      PATCH_FAIL ~Expected IWD2EE two-handed Power Attack logic was not found.~
+    END
+    REPLACE_TEXTUALLY CASE_SENSITIVE
+      ~if headerType == 1 and bit.band(itemFlags, 0x2) > 0 then~
+      ~local i2eepPowerAttackFist = weaponSlot == 10
+					or string.sub(weaponRES, 1, 6) == "USMFIS"
+					or string.sub(weaponRES, 1, 6) == "USMFII"
+					or string.sub(weaponRES, 1, 7) == "00MFIST"
+				if headerType == 1 and bit.band(itemFlags, 0x2) > 0 and not i2eepPowerAttackFist then~
+  END
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~local i2eepPowerAttackFist~) < 0 BEGIN
+    PATCH_FAIL ~Power Attack fist exclusion was not applied.~
+  END
+  BUT_ONLY_IF_IT_CHANGES
+
+// The record screen independently doubles the PA line and removes the extra
+// two-handed bonus from two damage displays. Match the runtime fist exclusion.
+COPY_EXISTING ~IEex_Gui_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~local i2eepPowerAttackFist~) < 0 BEGIN
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~powerAttackString~) < 0 OR
+             INDEX_BUFFER(CASE_SENSITIVE ~damageBonus = damageBonus - powerAttackCount~) < 0 BEGIN
+      PATCH_FAIL ~Expected IWD2EE record-screen Power Attack logic was not found.~
+    END
+    REPLACE_TEXTUALLY CASE_SENSITIVE
+      ~if headerType == 1 and bit.band(itemFlags, 0x2) > 0 then~
+      ~local i2eepPowerAttackFist = weaponSlot == 10
+							or string.sub(weaponRES, 1, 6) == "USMFIS"
+							or string.sub(weaponRES, 1, 6) == "USMFII"
+							or string.sub(weaponRES, 1, 7) == "00MFIST"
+						if headerType == 1 and bit.band(itemFlags, 0x2) > 0 and not i2eepPowerAttackFist then~
+  END
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~local i2eepPowerAttackFist~) < 0 BEGIN
+    PATCH_FAIL ~Record-screen Power Attack fist exclusion was not applied.~
+  END
+  BUT_ONLY_IF_IT_CHANGES

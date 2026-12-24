@@ -1,0 +1,65 @@
+// #2 final pass: only audited positive US_Cast retreat blocks.
+// Preserve actions and all other conditions; canonical range is directly after See.
+ACTION_FOR_EACH i2trr_script IN ~I2T11PHA~ ~I2T41MYS~ ~I2T50LIM~ ~I2T51HAR~ ~I2T51H01~ ~I2T53DES~ ~I2T53DRW~ ~I2T53IMP~ ~I2T53MAJ~ ~I2T53MAL~ ~I2T53MIR~ ~I2T53MYR~ ~I2T53SOR~ ~I2T60ATA~ ~I2T60I02~ ~I2T61THO~ ~I2T62MDA~ ~I2T62RED~ ~I2T62SAA~ ~I2T63BUV~ ~I2T63CED~ ~I2T63MOU~ ~I2T63THA~ ~I2T63VES~ ~I2T67RWZ~ ~I2TDSAAB~ ~I2TUSDHA~ BEGIN
+ ACTION_IF FILE_EXISTS_IN_GAME ~%i2trr_script%.BCS~ BEGIN
+ COPY_EXISTING ~%i2trr_script%.BCS~ ~override~
+  SET i2trr_hits=0
+  SET i2trr_end=RINDEX_BUFFER(~^SC~)
+  SET i2trr_start=RINDEX_BUFFER(~^CR[%LNL%%MNL%]+CO~)
+  WHILE i2trr_start>=0 BEGIN
+   SET i2trr_size=i2trr_end - i2trr_start
+   READ_ASCII i2trr_start i2trr_old (i2trr_size)
+   SPRINT i2trr_new ~%i2trr_old%~
+   PATCH_IF INDEX(~US_Cast~ ~%i2trr_old%~)>=0 BEGIN
+    SET i2trr_match=0
+    INNER_PATCH_SAVE i2trr_new ~SC%LNL%%i2trr_old%SC%LNL%~ BEGIN
+     DECOMPILE_BCS_TO_BAF
+     PATCH_IF INDEX_BUFFER(~See(NearestEnemyOf(Myself),0)~)>=0
+      AND INDEX_BUFFER(~^[ %TAB%]*GlobalTimerNotExpired("US_Cast","LOCALS")~)>=0
+      AND INDEX_BUFFER(~RunAwayFromNoLeaveArea(LastMarkedObject,~)>=0 BEGIN
+      SET i2trr_match=1
+      REPLACE_TEXTUALLY ~^[ %TAB%]*Range(NearestEnemyOf(Myself),6,LESS_THAN)[ %TAB%]*[%LNL%%MNL%]+~ ~~
+      REPLACE_TEXTUALLY ~^[ %TAB%]*Range(LastMarkedObject,6,LESS_THAN)[ %TAB%]*[%LNL%%MNL%]+~ ~~
+      REPLACE_TEXTUALLY EXACT_MATCH ~See(NearestEnemyOf(Myself),0)~ ~See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,LESS_THAN)~
+      COMPILE_BAF_TO_BCS
+      SET i2trr_inner_length=BUFFER_LENGTH - 6
+      READ_ASCII 3 i2trr_inner (i2trr_inner_length)
+     END
+    END
+    PATCH_IF i2trr_match=1 BEGIN
+     i2trr_hits += 1
+     SPRINT i2trr_new ~%i2trr_inner%~
+    END ELSE BEGIN SPRINT i2trr_new ~%i2trr_old%~ END
+   END
+   PATCH_IF NOT (~%i2trr_old%~ STRING_EQUAL ~%i2trr_new%~) BEGIN
+    DELETE_BYTES i2trr_start i2trr_size
+    SET i2trr_length=STRING_LENGTH ~%i2trr_new%~
+    INSERT_BYTES i2trr_start i2trr_length
+    WRITE_ASCIIE i2trr_start ~%i2trr_new%~ (i2trr_length)
+   END
+   SET i2trr_end=i2trr_start
+   PATCH_IF i2trr_start>0 BEGIN SET i2trr_start=RINDEX_BUFFER(~^CR[%LNL%%MNL%]+CO~ (i2trr_start - 1)) END
+   ELSE BEGIN SET i2trr_start=(0 - 1) END
+  END
+  SET i2trr_native_absent=0
+PATCH_IF i2trr_hits=0 AND (~%i2trr_script%~ STRING_EQUAL_CASE ~I2T51H01~) BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/retreat_absent/I2T51H01_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/retreat_absent/I2T51H01_before.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native no-retreat script.~ END
+ SET i2trr_native_absent=1
+END
+PATCH_IF i2trr_hits=0 AND (~%i2trr_script%~ STRING_EQUAL_CASE ~I2T60I02~) BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/retreat_absent/I2T60I02_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/retreat_absent/I2T60I02_before.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native no-retreat script.~ END
+ SET i2trr_native_absent=1
+END
+PATCH_IF i2trr_hits=0 AND (~%i2trr_script%~ STRING_EQUAL_CASE ~I2T61THO~) BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/retreat_absent/I2T61THO_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/retreat_absent/I2T61THO_before.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native no-retreat script.~ END
+ SET i2trr_native_absent=1
+END
+PATCH_IF i2trr_hits=0 AND (~%i2trr_script%~ STRING_EQUAL_CASE ~I2TUSDHA~) BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/retreat_absent/I2TUSDHA_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/retreat_absent/I2TUSDHA_before.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native no-retreat script.~ END
+ SET i2trr_native_absent=1
+END
+PATCH_IF i2trr_hits!=1 AND i2trr_native_absent=0 BEGIN PATCH_FAIL ~Unexpected US_Cast retreat block count in %i2trr_script%.~ END
+ BUT_ONLY_IF_IT_CHANGES
+ END
+END

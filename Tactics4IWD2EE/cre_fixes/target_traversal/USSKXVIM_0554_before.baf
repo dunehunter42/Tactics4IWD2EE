@@ -1,0 +1,19 @@
+IF
+  False()
+  See(NearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,DEATH_WARD)
+  !GlobalTimerNotExpired("US_Power_Word_Kill","LOCALS")
+  LevelInClassGT(Myself,20,PALADIN)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Power_Word_Kill","LOCALS",48)
+    SpellNoDec(LastMarkedObject,WIZARD_POWER_WORD_KILL)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

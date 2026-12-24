@@ -1,0 +1,16 @@
+// Use the same hidden see-invisible helmet as Madae; preserve other gear.
+ACTION_FOR_EACH i2p_isair IN ~63ISAIR~ ~63ISAIR2~ BEGIN
+  COPY_EXISTING ~%i2p_isair%.CRE~ ~override~
+    READ_LONG 0x612 i2p_slots
+    READ_LONG 0x616 i2p_items
+    READ_SHORT i2p_slots i2p_helmet
+    PATCH_IF i2p_helmet = 0xffff BEGIN
+      LPF IWD2_ADD_CRE_ITEM INT_VAR equip=0 STR_VAR item=~00CIHEL1~ slot=~helmet~ mode=~replace~ END
+    END ELSE BEGIN
+      READ_ASCII (i2p_items + i2p_helmet * 0x14) i2p_helmet_item (8) NULL
+      PATCH_IF NOT (~%i2p_helmet_item%~ STRING_EQUAL_CASE ~00CIHEL1~) BEGIN
+        PATCH_FAIL ~%i2p_isair%: helmet slot conflict.~
+      END
+    END
+  BUT_ONLY_IF_IT_CHANGES
+END

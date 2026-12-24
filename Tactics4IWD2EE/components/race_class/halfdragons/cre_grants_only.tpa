@@ -1,0 +1,60 @@
+ACTION_FOR_EACH i2thd_cre IN ~41SHERI~ ~41SHERI2~ ~41SHERI3~ ~63GRDCOM~ ~63SERAK~ ~66DSHERI~
+BEGIN
+ COPY_EXISTING ~%i2thd_cre%.CRE~ ~override~
+  SET i2thd_index = (0 - 1)
+  FOR (i2thd_i=1; i2thd_i<IDX_LISTINNT; ++i2thd_i) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTINNT~ i2thd_i 1 i2thd_resource
+   PATCH_IF ~%i2thd_resource%~ STRING_EQUAL_CASE ~I2THDBU~ BEGIN SET i2thd_index=i2thd_i - 1 END
+  END
+  PATCH_IF i2thd_index<0 BEGIN PATCH_FAIL ~Missing I2THDBU innate index.~ END
+  READ_LONG 0x5fa i2thd_abilities
+  READ_LONG 0x5fe i2thd_count
+  SET i2thd_found=0
+  FOR (i2thd_i=0; i2thd_i<i2thd_count; ++i2thd_i) BEGIN
+   READ_LONG (i2thd_abilities+i2thd_i*16) i2thd_known
+   PATCH_IF i2thd_known=i2thd_index BEGIN i2thd_found+=1 END
+  END
+  PATCH_IF i2thd_found=0 BEGIN LPF IWD2_CRE_ABILITY INT_VAR num=1 index=i2thd_index STR_VAR resource=~I2THDBU~ END END
+  LPF IWD2_REMOVE_CRE_ITEM STR_VAR item=~00CWSHE0 00CWSHE1 USCWHDU2 USCWHDU3 00CWSHE2 USCWHDR2 USCWHDR3 00CWSHE3 USCWHDB2 USCWHDB3~ END
+ BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_FOR_EACH i2thd_cre IN ~62HADRR~ ~65RHDR~ ~66RHDR~ ~66VYXEIN~ ~673RHDR~ ~67NALAK~ ~67RHDR~
+BEGIN
+ COPY_EXISTING ~%i2thd_cre%.CRE~ ~override~
+  SET i2thd_index = (0 - 1)
+  FOR (i2thd_i=1; i2thd_i<IDX_LISTINNT; ++i2thd_i) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTINNT~ i2thd_i 1 i2thd_resource
+   PATCH_IF ~%i2thd_resource%~ STRING_EQUAL_CASE ~I2THDRD~ BEGIN SET i2thd_index=i2thd_i - 1 END
+  END
+  PATCH_IF i2thd_index<0 BEGIN PATCH_FAIL ~Missing I2THDRD innate index.~ END
+  READ_LONG 0x5fa i2thd_abilities
+  READ_LONG 0x5fe i2thd_count
+  SET i2thd_found=0
+  FOR (i2thd_i=0; i2thd_i<i2thd_count; ++i2thd_i) BEGIN
+   READ_LONG (i2thd_abilities+i2thd_i*16) i2thd_known
+   PATCH_IF i2thd_known=i2thd_index BEGIN i2thd_found+=1 END
+  END
+  PATCH_IF i2thd_found=0 BEGIN LPF IWD2_CRE_ABILITY INT_VAR num=1 index=i2thd_index STR_VAR resource=~I2THDRD~ END END
+  LPF IWD2_REMOVE_CRE_ITEM STR_VAR item=~00CWSHE0 00CWSHE1 USCWHDU2 USCWHDU3 00CWSHE2 USCWHDR2 USCWHDR3 00CWSHE3 USCWHDB2 USCWHDB3~ END
+ BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_FOR_EACH i2thd_cre IN ~62HADR~ ~62HADR2~ ~63BHDR~ ~63DRACE~ ~65BHDR~ ~65BHDR2~ ~67BHDR~ ~67BHDR2~ ~67BHDR3~ ~67BHDR4~ ~67HADR~
+BEGIN
+ COPY_EXISTING ~%i2thd_cre%.CRE~ ~override~
+  SET i2thd_index = (0 - 1)
+  FOR (i2thd_i=1; i2thd_i<IDX_LISTINNT; ++i2thd_i) BEGIN
+   READ_2DA_ENTRY_FORMER ~IDX_LISTINNT~ i2thd_i 1 i2thd_resource
+   PATCH_IF ~%i2thd_resource%~ STRING_EQUAL_CASE ~I2THDBK~ BEGIN SET i2thd_index=i2thd_i - 1 END
+  END
+  PATCH_IF i2thd_index<0 BEGIN PATCH_FAIL ~Missing I2THDBK innate index.~ END
+  READ_LONG 0x5fa i2thd_abilities
+  READ_LONG 0x5fe i2thd_count
+  SET i2thd_found=0
+  FOR (i2thd_i=0; i2thd_i<i2thd_count; ++i2thd_i) BEGIN
+   READ_LONG (i2thd_abilities+i2thd_i*16) i2thd_known
+   PATCH_IF i2thd_known=i2thd_index BEGIN i2thd_found+=1 END
+  END
+  PATCH_IF i2thd_found=0 BEGIN LPF IWD2_CRE_ABILITY INT_VAR num=1 index=i2thd_index STR_VAR resource=~I2THDBK~ END END
+  LPF IWD2_REMOVE_CRE_ITEM STR_VAR item=~00CWSHE0 00CWSHE1 USCWHDU2 USCWHDU3 00CWSHE2 USCWHDR2 USCWHDR3 00CWSHE3 USCWHDB2 USCWHDB3~ END
+ BUT_ONLY_IF_IT_CHANGES
+END

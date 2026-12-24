@@ -1,0 +1,30 @@
+// Opt-in character scripts; the Lua gates require the corresponding script name.
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/scripts/I2PSTAY.BS~ ~scripts/I2PSTAY.BS~
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/scripts/I2PSWAP.BS~ ~scripts/I2PSWAP.BS~
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/I2P_Stay_State.lua~ ~override/I2P_Stay_State.lua~
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/I2P_Stay_Patch.lua~ ~override/I2P_Stay_Patch.lua~
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/I2P_BracerSwap.lua~ ~override/I2P_BracerSwap.lua~
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~dofile("override/I2P_Stay_State.lua")~) < 0 BEGIN
+    SET i2pps_end = BUFFER_LENGTH
+    INSERT_BYTES i2pps_end (STRING_LENGTH ~
+dofile("override/I2P_Stay_State.lua")
+dofile("override/I2P_BracerSwap.lua")
+~)
+    WRITE_ASCII i2pps_end ~
+dofile("override/I2P_Stay_State.lua")
+dofile("override/I2P_BracerSwap.lua")
+~
+  END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~IEex_MiscFixes_Patch.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~dofile("override/I2P_Stay_Patch.lua")~) < 0 BEGIN
+    SET i2pps_end = BUFFER_LENGTH
+    INSERT_BYTES i2pps_end (STRING_LENGTH ~
+dofile("override/I2P_Stay_Patch.lua")
+~)
+    WRITE_ASCII i2pps_end ~
+dofile("override/I2P_Stay_Patch.lua")
+~
+  END
+BUT_ONLY_IF_IT_CHANGES

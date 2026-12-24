@@ -1,0 +1,27 @@
+// Remove only this actor's automatic default dialogue; shared 00ADGPFC is unchanged.
+COPY_EXISTING ~AR6201.ARE~ ~override~
+  READ_ASCII 0xa4 i2tsad_area_script (8) NULL
+  PATCH_IF NOT (~%i2tsad_area_script%~ STRING_EQUAL_CASE ~~ OR ~%i2tsad_area_script%~ STRING_EQUAL_CASE ~AR6201~) BEGIN
+    PATCH_FAIL ~Unexpected AR6201 area script.~
+  END
+  WRITE_ASCII 0xa4 ~AR6201~ #8
+  READ_LONG 0x64 i2tsad_actors
+  READ_SHORT 0x68 i2tsad_count
+  SET i2tsad_found = 0
+  FOR (i2tsad_i = 0; i2tsad_i < i2tsad_count; ++i2tsad_i) BEGIN
+    SET i2tsad_actor = i2tsad_actors + i2tsad_i * 0x110
+    READ_ASCII i2tsad_actor i2tsad_name (32) NULL
+    READ_ASCII (i2tsad_actor + 0x80) i2tsad_cre (8) NULL
+    PATCH_IF ~%i2tsad_name%~ STRING_EQUAL_CASE ~Saablic Tan~ AND ~%i2tsad_cre%~ STRING_EQUAL_CASE ~62SAABL2~ BEGIN
+      READ_ASCII (i2tsad_actor + 0x90) i2tsad_default (8) NULL
+      PATCH_IF NOT (~%i2tsad_default%~ STRING_EQUAL_CASE ~~ OR ~%i2tsad_default%~ STRING_EQUAL_CASE ~00ADGPFC~) BEGIN
+        PATCH_FAIL ~Unexpected Saablic default script in AR6201.~
+      END
+      WRITE_ASCII (i2tsad_actor + 0x90) ~~ #8
+      SET i2tsad_found += 1
+    END
+  END
+  PATCH_IF i2tsad_found != 1 BEGIN PATCH_FAIL ~Expected exactly one Saablic Tan in AR6201.~ END
+BUT_ONLY_IF_IT_CHANGES
+COMPILE ~Tactics4IWD2EE/cre_fixes/i2tsabin.baf~
+EXTEND_BOTTOM ~AR6201.BCS~ ~Tactics4IWD2EE/cre_fixes/saab_area_dialog.baf~

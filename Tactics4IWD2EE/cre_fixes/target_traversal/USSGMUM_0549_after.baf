@@ -1,0 +1,113 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,5,LESS_THAN)
+  !General(LastMarkedObject,UNDEAD)
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  HaveSpell(CLERIC_CAUSE_CRITICAL_WOUNDS)
+  !CheckSpellState(Myself,DESTRUCTION)
+  LevelInClassGT(Myself,6,CLERIC)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_CAUSE_CRITICAL_WOUNDS)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,5,LESS_THAN)
+  !General(LastMarkedObject,UNDEAD)
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  HaveSpell(CLERIC_CAUSE_CRITICAL_WOUNDS)
+  !CheckSpellState(Myself,DESTRUCTION)
+  LevelInClassGT(Myself,6,CLERIC)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_CAUSE_CRITICAL_WOUNDS)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,5,LESS_THAN)
+  !General(LastMarkedObject,UNDEAD)
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  HaveSpell(CLERIC_CAUSE_CRITICAL_WOUNDS)
+  !CheckSpellState(Myself,DESTRUCTION)
+  LevelInClassGT(Myself,6,CLERIC)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_CAUSE_CRITICAL_WOUNDS)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,5,LESS_THAN)
+  !General(LastMarkedObject,UNDEAD)
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  HaveSpell(CLERIC_CAUSE_CRITICAL_WOUNDS)
+  !CheckSpellState(Myself,DESTRUCTION)
+  LevelInClassGT(Myself,6,CLERIC)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_CAUSE_CRITICAL_WOUNDS)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,5,LESS_THAN)
+  !General(LastMarkedObject,UNDEAD)
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  HaveSpell(CLERIC_CAUSE_CRITICAL_WOUNDS)
+  !CheckSpellState(Myself,DESTRUCTION)
+  LevelInClassGT(Myself,6,CLERIC)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_CAUSE_CRITICAL_WOUNDS)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,5,LESS_THAN)
+  !General(LastMarkedObject,UNDEAD)
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  HaveSpell(CLERIC_CAUSE_CRITICAL_WOUNDS)
+  !CheckSpellState(Myself,DESTRUCTION)
+  LevelInClassGT(Myself,6,CLERIC)
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_CAUSE_CRITICAL_WOUNDS)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

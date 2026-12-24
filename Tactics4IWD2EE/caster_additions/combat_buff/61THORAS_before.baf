@@ -1,0 +1,104 @@
+
+
+
+
+IF
+  !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)
+    ReallyForceSpell(Myself,CLERIC_BLESS)
+    ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
+    ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
+    ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
+    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
+END
+
+
+IF
+  Global("CurrentForm","LOCALS",1)
+  Global("ChangeForm","LOCALS",0)
+  Or(2)
+    !See([ENEMY],0)
+    HPPercentLT(Myself,75)
+THEN
+  RESPONSE #100
+    Spell(Myself,CLERIC_SANCTUARY)
+    SpellHitEffectSprite(Myself,Myself,ALTERATION,0)
+    Polymorph(Snake)
+    SetGlobal("CurrentForm","LOCALS",2)
+END
+
+
+IF
+  Global("CurrentForm","LOCALS",3)
+THEN
+  RESPONSE #100
+    SpellHitEffectSprite(Myself,Myself,ALTERATION,0)
+    Polymorph("""""Yuan Ti, Priest""""")
+    OpenDoor("AR6103_RockDoor1")
+    OpenDoor("AR6103_RockDoor2")
+    SetGlobal("CurrentForm","LOCALS",4)
+END
+
+
+IF
+  Global("CurrentForm","LOCALS",4)
+  Global("TEAM_2","MYAREA",0)
+  Or(2)
+    OpenState("AR6103_Bridge",FALSE)  // AR6103_Bridge
+    OpenState("AR6103_Treasure_Room",TRUE)  // AR6103_Treasure_Room
+THEN
+  RESPONSE #100
+    SetGlobal("TEAM_2","MYAREA",1)
+END
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,28,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    SetGlobalTimer("US_Sseth_Domain_6","LOCALS",2400)
+    ReallyForceSpellRES("USIP652",Myself)  // ~Sseth's Scales~
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+
+    ReallyForceSpell(Myself,CLERIC_MAGIC_RESISTANCE)
+    ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+
+    ReallyForceSpellRES("USPR853",Myself)  // ~Unholy Aura~
+END
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    SetGlobalTimer("US_Sseth_Domain_6","LOCALS",2400)
+    ReallyForceSpellRES("USIP652",Myself)  // ~Sseth's Scales~
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+
+    ReallyForceSpell(Myself,CLERIC_MAGIC_RESISTANCE)
+    ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+
+    ReallyForceSpellRES("USPR853",Myself)  // ~Unholy Aura~
+END

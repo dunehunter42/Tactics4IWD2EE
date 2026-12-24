@@ -1,0 +1,22 @@
+// Tactics #2: grant the three native save feats and their NPC save bonuses.
+// Preserve custom base saves; only add a bonus when the corresponding feat is new.
+ACTION_FOR_EACH i2t_usf_cre IN ~66DGUTH~ ~66DSHERI~ BEGIN
+ COPY_EXISTING ~%i2t_usf_cre%.CRE~ ~override~
+  READ_LONG 0x1c0 i2t_usf_f1
+  READ_LONG 0x1c4 i2t_usf_f2
+  PATCH_IF (i2t_usf_f1 BAND 0x04000000)=0 BEGIN
+   READ_SBYTE 0x52 i2t_usf_save
+   WRITE_BYTE 0x52 (i2t_usf_save+3)
+  END
+  PATCH_IF (i2t_usf_f2 BAND 0x00000008)=0 BEGIN
+   READ_SBYTE 0x53 i2t_usf_save
+   WRITE_BYTE 0x53 (i2t_usf_save+3)
+  END
+  PATCH_IF (i2t_usf_f2 BAND 0x00000004)=0 BEGIN
+   READ_SBYTE 0x54 i2t_usf_save
+   WRITE_BYTE 0x54 (i2t_usf_save+3)
+  END
+  WRITE_LONG 0x1c0 (i2t_usf_f1 BOR 0x04000000)
+  WRITE_LONG 0x1c4 (i2t_usf_f2 BOR 0x0000000c)
+ BUT_ONLY_IF_IT_CHANGES
+END

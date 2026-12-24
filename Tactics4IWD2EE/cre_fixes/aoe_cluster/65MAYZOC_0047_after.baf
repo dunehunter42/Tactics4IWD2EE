@@ -1,0 +1,16 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_CLOUD_OF_PESTILENCE)
+  LevelInClassGT(Myself,6,CLERIC)
+  Or(2)
+  !CheckStat(Myself,0,AURACLEANSING)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(3,200,{pconly=true,strict=true,spell='SPPR417',target={{'class',7,0,'eq'},{'class',6,5,'lt'},{'not',{'general',4}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,CLERIC_CLOUD_OF_PESTILENCE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

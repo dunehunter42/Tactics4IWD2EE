@@ -1,0 +1,10 @@
+IF
+  !TimerActive(51)
+  See(SecondNearestEnemyOf(Myself),0)
+  IsHeartOfFuryModeOn()
+THEN
+  RESPONSE #100
+    ReallyForceSpell(LastSeenBy(Myself),WIZARD_CHAIN_LIGHTNING)
+    Wait(1)
+    StartTimer(51,5)
+END

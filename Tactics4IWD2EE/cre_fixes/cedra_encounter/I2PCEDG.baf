@@ -1,0 +1,90 @@
+// Private Cedra guards: skill casts respect aura and do not interrupt queued attacks.
+IF
+  Global("6001_Fight","GLOBAL",1)
+  Allegiance(Myself,ENEMY)
+  !CreatureHidden(Myself)
+  ActionListEmpty()
+  Global("ME_KNOCKDOWN","LOCALS",2)
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,3,LESS_THAN)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_SLEEPING)
+  Or(2)
+  !CheckStat(Myself,0,AURACLEANSING)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Knockdown","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Knockdown","LOCALS",12)
+    SpellNoDecRES("USKNKDI",LastMarkedObject)
+END
+
+IF
+  Global("6001_Fight","GLOBAL",1)
+  Allegiance(Myself,ENEMY)
+  !CreatureHidden(Myself)
+  ActionListEmpty()
+  Global("ME_KNOCKDOWN","LOCALS",2)
+  See(SecondNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,3,LESS_THAN)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_SLEEPING)
+  Or(2)
+  !CheckStat(Myself,0,AURACLEANSING)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Knockdown","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Knockdown","LOCALS",12)
+    SpellNoDecRES("USKNKDI",LastMarkedObject)
+END
+
+IF
+  Global("6001_Fight","GLOBAL",1)
+  Allegiance(Myself,ENEMY)
+  !CreatureHidden(Myself)
+  ActionListEmpty()
+  Global("ME_KNOCKDOWN","LOCALS",2)
+  See(ThirdNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,3,LESS_THAN)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_SLEEPING)
+  Or(2)
+  !CheckStat(Myself,0,AURACLEANSING)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Knockdown","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Knockdown","LOCALS",12)
+    SpellNoDecRES("USKNKDI",LastMarkedObject)
+END
+
+IF
+  Global("6001_Fight","GLOBAL",1)
+  Allegiance(Myself,ENEMY)
+  !CreatureHidden(Myself)
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  Global("6001_Fight","GLOBAL",1)
+  Allegiance(Myself,ENEMY)
+  !CreatureHidden(Myself)
+  ActionListEmpty()
+  !See(NearestEnemyOf(Myself),0)
+  Exists(NearestPC)
+THEN
+  RESPONSE #100
+    MoveToObject(NearestPC)
+END

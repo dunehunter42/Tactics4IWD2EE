@@ -1,0 +1,607 @@
+// Ground-centered blue summoning sigil matching the requested visual.
+COPY ~Tactics4IWD2EE/cre_fixes/telekinesis/I2PTKRG.BAM~ ~override/I2PTKRG.BAM~
+
+COPY ~Tactics4IWD2EE/cre_fixes/telekinesis/I2PTKNS.SPL~ ~override/I2PTKNS.SPL~
+  // Show only the private blue sigil; omit the native green Conjuration glow.
+  WRITE_SHORT 0x22 0
+  // Visual only: blue summoning sigil only on the target.
+  LPF ADD_SPELL_EFFECT INT_VAR opcode=500 target=2 timing=1 resist_dispel=2
+    STR_VAR resource=~I2PTKPOR~ END
+  SAY NAME1 ~Telekinesis~
+  SAY NAME2 ~Telekinesis~
+  SAY 0x50 ~Telekinesis: instant innate ability. Will DC 30 (42 in Heart of Fury) negates. Raises one visible enemy about 20 screen pixels for one round, then starts pulling it beside the caster once raised, without an Armor Class bonus. Voluntary movement is prevented for one round; attacking and casting remain available.~
+  SAY 0x54 ~Telekinesis: instant innate ability. Will DC 30 (42 in Heart of Fury) negates. Raises one visible enemy about 20 screen pixels for one round, then starts pulling it beside the caster once raised, without an Armor Class bonus. Voluntary movement is prevented for one round; attacking and casting remain available.~
+COPY ~Tactics4IWD2EE/cre_fixes/telekinesis/I2PTKNSH.SPL~ ~override/I2PTKNSH.SPL~
+  // Show only the private blue sigil; omit the native green Conjuration glow.
+  WRITE_SHORT 0x22 0
+  // Visual only: blue summoning sigil only on the target.
+  LPF ADD_SPELL_EFFECT INT_VAR opcode=500 target=2 timing=1 resist_dispel=2
+    STR_VAR resource=~I2PTKPOR~ END
+  SAY NAME1 ~Telekinesis~
+  SAY NAME2 ~Telekinesis~
+  SAY 0x50 ~Telekinesis: instant innate ability. Will DC 30 (42 in Heart of Fury) negates. Raises one visible enemy about 20 screen pixels for one round, then starts pulling it beside the caster once raised, without an Armor Class bonus. Voluntary movement is prevented for one round; attacking and casting remain available.~
+  SAY 0x54 ~Telekinesis: instant innate ability. Will DC 30 (42 in Heart of Fury) negates. Raises one visible enemy about 20 screen pixels for one round, then starts pulling it beside the caster once raised, without an Armor Class bonus. Voluntary movement is prevented for one round; attacking and casting remain available.~
+COPY ~Tactics4IWD2EE/cre_fixes/telekinesis/I2PTKFX.SPL~ ~override/I2PTKFX.SPL~
+  SAY NAME1 ~Telekinesis~
+  SAY NAME2 ~Telekinesis~
+  SAY 0x50 ~Telekinesis: instant innate ability. Will DC 30 (42 in Heart of Fury) negates. Raises one visible enemy about 20 screen pixels for one round, then starts pulling it beside the caster once raised, without an Armor Class bonus. Voluntary movement is prevented for one round; attacking and casting remain available.~
+  SAY 0x54 ~Telekinesis: instant innate ability. Will DC 30 (42 in Heart of Fury) negates. Raises one visible enemy about 20 screen pixels for one round, then starts pulling it beside the caster once raised, without an Armor Class bonus. Voluntary movement is prevented for one round; attacking and casting remain available.~
+// Only the failed-save payload stops voluntary movement; native MEWINGBU still pulls.
+  LPF ADD_SPELL_EFFECT INT_VAR opcode=176 target=2 timing=0 duration=6
+    parameter1=0 parameter2=2 resist_dispel=2 END
+COPY ~Tactics4IWD2EE/cre_fixes/telekinesis/I2PTKPUL.SPL~ ~override/I2PTKPUL.SPL~
+  SAY NAME1 ~Telekinesis~
+  SAY NAME2 ~Telekinesis~
+  SAY 0x50 ~Telekinesis: instant innate ability. Will DC 30 (42 in Heart of Fury) negates. Raises one visible enemy about 20 screen pixels for one round, then starts pulling it beside the caster once raised, without an Armor Class bonus. Voluntary movement is prevented for one round; attacking and casting remain available.~
+  SAY 0x54 ~Telekinesis: instant innate ability. Will DC 30 (42 in Heart of Fury) negates. Raises one visible enemy about 20 screen pixels for one round, then starts pulling it beside the caster once raised, without an Armor Class bonus. Voluntary movement is prevented for one round; attacking and casting remain available.~
+COPY_EXISTING ~I2T53ELD.BCS~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    COUNT_REGEXP_INSTANCES ~IF[ %TAB%%LNL%%MNL%%WNL%]+Or(2)[ %TAB%%LNL%%MNL%%WNL%]+ActionListEmpty()[ %TAB%%LNL%%MNL%%WNL%]+IEex_LuaTrigger("return I2PEBStaleAttack()")[ %TAB%%LNL%%MNL%%WNL%]+See(NearestEnemyOf(Myself),0)[ %TAB%%LNL%%MNL%%WNL%]+!Range(LastMarkedObject,7,GREATER_THAN)[ %TAB%%LNL%%MNL%%WNL%]+Or(5)~ i2ptk_attack_count
+    PATCH_IF i2ptk_attack_count != 1 BEGIN PATCH_FAIL ~Telekinesis: expected one Elder Brain melee fallback.~ END
+    REPLACE_TEXTUALLY ~IF[ %TAB%%LNL%%MNL%%WNL%]+Or(2)[ %TAB%%LNL%%MNL%%WNL%]+ActionListEmpty()[ %TAB%%LNL%%MNL%%WNL%]+IEex_LuaTrigger("return I2PEBStaleAttack()")[ %TAB%%LNL%%MNL%%WNL%]+See(NearestEnemyOf(Myself),0)[ %TAB%%LNL%%MNL%%WNL%]+!Range(LastMarkedObject,7,GREATER_THAN)[ %TAB%%LNL%%MNL%%WNL%]+Or(5)~ ~IF
+  !IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  Or(5)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Telekinesis","LOCALS",12)
+    ReallyForceSpellRES("I2PTKNS",LastMarkedObject)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(SecondNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  Or(5)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Telekinesis","LOCALS",12)
+    ReallyForceSpellRES("I2PTKNS",LastMarkedObject)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(ThirdNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  Or(5)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Telekinesis","LOCALS",12)
+    ReallyForceSpellRES("I2PTKNS",LastMarkedObject)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(FourthNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  Or(5)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Telekinesis","LOCALS",12)
+    ReallyForceSpellRES("I2PTKNS",LastMarkedObject)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(FifthNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  Or(5)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Telekinesis","LOCALS",12)
+    ReallyForceSpellRES("I2PTKNS",LastMarkedObject)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  See(SixthNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  Or(5)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Telekinesis","LOCALS",12)
+    ReallyForceSpellRES("I2PTKNS",LastMarkedObject)
+END
+
+// Filter using native See/Range triggers, then choose the weakest eligible enemy.
+IF
+  !IsHeartOfFuryModeOn()
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+  IEex_LuaTrigger("return I2PEBTKBegin()")
+THEN
+  RESPONSE #100
+    Continue()
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBTKConsider()")
+THEN
+  RESPONSE #100
+    Continue()
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+  See(SecondNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBTKConsider()")
+THEN
+  RESPONSE #100
+    Continue()
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+  See(ThirdNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBTKConsider()")
+THEN
+  RESPONSE #100
+    Continue()
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+  See(FourthNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBTKConsider()")
+THEN
+  RESPONSE #100
+    Continue()
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+  See(FifthNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBTKConsider()")
+THEN
+  RESPONSE #100
+    Continue()
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+  See(SixthNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBTKConsider()")
+THEN
+  RESPONSE #100
+    Continue()
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+  IEex_LuaTrigger("return I2PEBTKSelect()")
+  See(LastMarkedObject,0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Telekinesis","LOCALS",12)
+    ReallyForceSpellRES("I2PTKNS",LastMarkedObject)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  Or(5)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Telekinesis","LOCALS",3)
+    ReallyForceSpellRES("I2PTKNSH",LastMarkedObject)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(SecondNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  Or(5)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Telekinesis","LOCALS",3)
+    ReallyForceSpellRES("I2PTKNSH",LastMarkedObject)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(ThirdNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  Or(5)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Telekinesis","LOCALS",3)
+    ReallyForceSpellRES("I2PTKNSH",LastMarkedObject)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(FourthNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  Or(5)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Telekinesis","LOCALS",3)
+    ReallyForceSpellRES("I2PTKNSH",LastMarkedObject)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(FifthNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  Or(5)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Telekinesis","LOCALS",3)
+    ReallyForceSpellRES("I2PTKNSH",LastMarkedObject)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  See(SixthNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  Or(5)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Telekinesis","LOCALS",3)
+    ReallyForceSpellRES("I2PTKNSH",LastMarkedObject)
+END
+
+// Filter using native See/Range triggers, then choose the weakest eligible enemy.
+IF
+  IsHeartOfFuryModeOn()
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+  IEex_LuaTrigger("return I2PEBTKBegin()")
+THEN
+  RESPONSE #100
+    Continue()
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBTKConsider()")
+THEN
+  RESPONSE #100
+    Continue()
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+  See(SecondNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBTKConsider()")
+THEN
+  RESPONSE #100
+    Continue()
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+  See(ThirdNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBTKConsider()")
+THEN
+  RESPONSE #100
+    Continue()
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+  See(FourthNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBTKConsider()")
+THEN
+  RESPONSE #100
+    Continue()
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+  See(FifthNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBTKConsider()")
+THEN
+  RESPONSE #100
+    Continue()
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+  See(SixthNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBTKConsider()")
+THEN
+  RESPONSE #100
+    Continue()
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+  IEex_LuaTrigger("return I2PEBTKSelect()")
+  See(LastMarkedObject,0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Telekinesis","LOCALS",3)
+    ReallyForceSpellRES("I2PTKNSH",LastMarkedObject)
+END
+
+IF
+  !IsHeartOfFuryModeOn()
+  !See(NearestEnemyOf(Myself),0)
+  IEex_LuaTrigger("return I2PEBControlled(true)")
+  See(LastMarkedObject,0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Telekinesis","LOCALS",12)
+    ReallyForceSpellRES("I2PTKNS",LastMarkedObject)
+END
+
+IF
+  IsHeartOfFuryModeOn()
+  !See(NearestEnemyOf(Myself),0)
+  IEex_LuaTrigger("return I2PEBControlled(true)")
+  See(LastMarkedObject,0)
+  Range(LastMarkedObject,6,GREATER_THAN)
+  !GlobalTimerNotExpired("US_Telekinesis","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Telekinesis","LOCALS",3)
+    ReallyForceSpellRES("I2PTKNSH",LastMarkedObject)
+END
+
+IF
+  Or(2)
+    ActionListEmpty()
+    IEex_LuaTrigger("return I2PEBStaleAttack()")
+  See(NearestEnemyOf(Myself),0)
+  !Range(LastMarkedObject,7,GREATER_THAN)
+  Or(5)~
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~LISTINNT.2DA~ ~override~
+  COUNT_2DA_COLS i2ptk_cols
+  COUNT_2DA_ROWS i2ptk_cols i2ptk_rows
+  SET i2ptk_next=0
+  FOR (i2ptk_i=0; i2ptk_i<i2ptk_rows; ++i2ptk_i) BEGIN
+    READ_2DA_ENTRY i2ptk_i 0 i2ptk_cols i2ptk_label
+    PATCH_IF IS_AN_INT i2ptk_label BEGIN
+      PATCH_IF i2ptk_label>=i2ptk_next BEGIN SET i2ptk_next=i2ptk_label+1 END
+    END
+  END
+  READ_BYTE (SOURCE_SIZE - 1) i2tir_last_byte
+  PATCH_IF i2tir_last_byte!=10 BEGIN INSERT_BYTES SOURCE_SIZE 1 WRITE_BYTE (SOURCE_SIZE - 1) 10 END
+  SET i2ptk_end=SOURCE_SIZE
+  INSERT_BYTES i2ptk_end (STRING_LENGTH ~%i2ptk_next% I2PTKNS%WNL%~)
+  WRITE_ASCIIE i2ptk_end ~%i2ptk_next% I2PTKNS%WNL%~
+BUT_ONLY_IF_IT_CHANGES
+  UNLESS ~I2PTKNS~
+LAM IWD2_INDEX_LISTS
+COPY_EXISTING ~53ELDERB.CRE~ ~override~
+  LPF IWD2_CRE_ABILITY INT_VAR num=1 STR_VAR resource=~I2PTKNS~ END
+BUT_ONLY_IF_IT_CHANGES

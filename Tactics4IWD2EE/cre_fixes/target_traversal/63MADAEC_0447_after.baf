@@ -1,0 +1,95 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,15,RESISTACID)
+  LevelInClassGT(Myself,6,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_4_Madae","GLOBAL")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_4_Madae","GLOBAL",2400)
+    SpellNoDecRES("USIW424",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,15,RESISTACID)
+  LevelInClassGT(Myself,6,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_4_Madae","GLOBAL")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_4_Madae","GLOBAL",2400)
+    SpellNoDecRES("USIW424",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,15,RESISTACID)
+  LevelInClassGT(Myself,6,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_4_Madae","GLOBAL")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_4_Madae","GLOBAL",2400)
+    SpellNoDecRES("USIW424",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,15,RESISTACID)
+  LevelInClassGT(Myself,6,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_4_Madae","GLOBAL")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_4_Madae","GLOBAL",2400)
+    SpellNoDecRES("USIW424",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,15,RESISTACID)
+  LevelInClassGT(Myself,6,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_4_Madae","GLOBAL")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_4_Madae","GLOBAL",2400)
+    SpellNoDecRES("USIW424",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,15,RESISTACID)
+  LevelInClassGT(Myself,6,CLERIC)
+  !GlobalTimerNotExpired("US_Xvim_Domain_4_Madae","GLOBAL")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_4_Madae","GLOBAL",2400)
+    SpellNoDecRES("USIW424",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

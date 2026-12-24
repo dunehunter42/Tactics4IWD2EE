@@ -1,0 +1,19 @@
+IF
+  GlobalTimerNotExpired("US_Prepare","LOCALS")
+  !StateCheck(Myself,STATE_MIRRORIMAGE)
+  LevelInClassGT(Myself,3,SORCERER)
+  !Global("US_Sorcerer_Level_2","LOCALS",0)
+  !GlobalTimerNotExpired("US_Mirror_Image","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_2","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Mirror_Image","LOCALS",12)
+    SpellNoDec(Myself,WIZARD_MIRROR_IMAGE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

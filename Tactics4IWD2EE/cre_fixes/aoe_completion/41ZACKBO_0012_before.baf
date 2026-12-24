@@ -1,0 +1,11 @@
+IF
+  HaveSpell(WIZARD_HOLD_PERSON)
+  AttackedBy([ENEMY.HUMANOID],DEFAULT)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_HOLD_PERSON,0)
+THEN
+  RESPONSE #100
+    Spell(LastMarkedObject,WIZARD_HOLD_PERSON)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

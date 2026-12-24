@@ -1,0 +1,12 @@
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,11,SORCERER)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+  Global("I2TS_I2TSGUAR_B5","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    SetGlobal("TEAM_5","MYAREA",1)
+    // Tactics4IWD2EE: combat buffs
+END

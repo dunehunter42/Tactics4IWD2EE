@@ -1,0 +1,10 @@
+// Native inputs retain #1 automatic definitions; owned #3 inputs use reserved slots.
+ACTION_IF FILE_CONTAINS_EVALUATED (~I2T50DRA.BCS~ ~I2TA_50DRAWY0_~) BEGIN
+// Automatic additions only; never reconstruct an existing combat body.
+COPY_EXISTING ~I2T50DRA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/50DRAWY0/000_base.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/50DRAWY0/000_buff.baf~ ON_MISMATCH SET i2ta_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/50DRAWY0/000_buff.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/50DRAWY0/000_buff.baf~ ON_MISMATCH PATCH_FAIL ~50DRAWY0: unknown automatic preparation slot; retain finished combat AI for review.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/50DRAWY0/001_base.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/50DRAWY0/001_buff.baf~ ON_MISMATCH SET i2ta_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/approved_bodies/50DRAWY0/001_buff.baf~ ~Tactics4IWD2EE/components/preparation/approved_bodies/50DRAWY0/001_buff.baf~ ON_MISMATCH PATCH_FAIL ~50DRAWY0: unknown automatic preparation slot; retain finished combat AI for review.~ END
+BUT_ONLY_IF_IT_CHANGES
+END

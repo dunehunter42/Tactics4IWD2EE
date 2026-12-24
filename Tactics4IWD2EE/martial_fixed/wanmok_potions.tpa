@@ -1,0 +1,53 @@
+// Data assignment only. Reuse the common Martial High script; no actor-name
+// checks are added to shared combat scripts or to the runtime coordinator.
+ACTION_FOR_EACH i2twm_target IN ~62WANMOK~ ~I2S62WAN~ BEGIN
+ ACTION_IF FILE_EXISTS_IN_GAME ~%i2twm_target%.CRE~ BEGIN
+COPY_EXISTING ~%i2twm_target%.CRE~ ~override~
+  READ_ASCII 0x1b4 i2twm_old_special1 (8) NULL
+  PATCH_IF NOT ((~%i2twm_old_special1%~ STRING_EQUAL_CASE ~None~) OR
+                (~%i2twm_old_special1%~ STRING_EQUAL_CASE ~~) OR
+                (~%i2twm_old_special1%~ STRING_EQUAL_CASE ~I2PWHIGH~)) BEGIN
+    PATCH_FAIL ~Wanmok Special 1 is occupied by an unexpected script.~
+  END
+  WRITE_ASCII 0x1b4 ~I2PWHIGH~ #8
+BUT_ONLY_IF_IT_CHANGES
+ END
+END
+COPY_EXISTING ~AR6201.ARE~ ~override~
+  READ_LONG 0x64 i2twm_base
+  READ_SHORT 0x68 i2twm_count
+  SET i2twm_found=0
+  FOR (i2twm_i=0; i2twm_i<i2twm_count; ++i2twm_i) BEGIN
+    SET i2twm_actor=i2twm_base+i2twm_i*0x110
+    READ_ASCII (i2twm_actor+0x80) i2twm_cre (8) NULL
+    PATCH_IF ((~%i2twm_cre%~ STRING_EQUAL_CASE ~62WANMOK~) OR
+              (~%i2twm_cre%~ STRING_EQUAL_CASE ~I2S62WAN~)) BEGIN
+      READ_ASCII (i2twm_actor+0x58) i2twm_old_special1 (8) NULL
+      READ_ASCII (i2twm_actor+0x50) i2twm_old_override (8) NULL
+      PATCH_IF NOT ((~%i2twm_old_special1%~ STRING_EQUAL_CASE ~~) OR
+                    (~%i2twm_old_special1%~ STRING_EQUAL_CASE ~None~) OR
+                    (~%i2twm_old_special1%~ STRING_EQUAL_CASE ~I2PWHIGH~)) BEGIN
+        PATCH_FAIL ~AR6201 Wanmok Special 1 is occupied.~
+      END
+      PATCH_IF NOT ((~%i2twm_old_override%~ STRING_EQUAL_CASE ~~) OR
+                    (~%i2twm_old_override%~ STRING_EQUAL_CASE ~None~) OR
+                    (~%i2twm_old_override%~ STRING_EQUAL_CASE ~I2PHHIGH~)) BEGIN
+        PATCH_FAIL ~AR6201 Wanmok Override is occupied.~
+      END
+      WRITE_ASCII (i2twm_actor+0x58) ~I2PWHIGH~ #8
+      WRITE_ASCII (i2twm_actor+0x50) ~I2PHHIGH~ #8
+      SET i2twm_found+=1
+    END
+  END
+  PATCH_IF i2twm_found!=1 BEGIN PATCH_FAIL ~Expected exactly one Wanmok actor in AR6201.~ END
+BUT_ONLY_IF_IT_CHANGES
+ACTION_FOR_EACH i2tpa_cre IN ~62WANMOK~ ~I2S62WAN~ BEGIN
+ ACTION_IF FILE_EXISTS_IN_GAME ~%i2tpa_cre%.CRE~ BEGIN
+OUTER_SPRINT i2tpa_potion ~00POTN07~
+OUTER_SPRINT i2tpa_heal_script ~I2PHHIGH~
+OUTER_SET i2tpa_assign_cre_override = 1
+OUTER_SET i2tpa_min_level = 13
+OUTER_SET i2tpa_max_level = 255
+LAUNCH_ACTION_MACRO I2TPA_GIVE_HEALING
+ END
+END

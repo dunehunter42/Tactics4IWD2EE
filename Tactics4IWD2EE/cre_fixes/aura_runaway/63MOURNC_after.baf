@@ -1,0 +1,8 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  GlobalTimerNotExpired("US_Cast","LOCALS")
+  CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    RunAwayFromNoLeaveArea(LastMarkedObject,30)
+END

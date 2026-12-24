@@ -1,0 +1,25 @@
+// Replace exactly the central Feyr; leave placement and TEAM_2 encounter intact.
+COPY_EXISTING ~AR6701.ARE~ ~override~
+  READ_LONG 0x64 i2t6701_actors
+  READ_SHORT 0x68 i2t6701_count
+  SET i2t6701_matches=0
+  FOR (i2t6701_i=0; i2t6701_i<i2t6701_count; ++i2t6701_i) BEGIN
+    SET i2t6701_a=i2t6701_actors+i2t6701_i*0x110
+    READ_ASCII (i2t6701_a+0x80) i2t6701_cre (8) NULL
+    READ_SHORT (i2t6701_a+0x20) i2t6701_x
+    READ_SHORT (i2t6701_a+0x22) i2t6701_y
+    PATCH_IF ~%i2t6701_cre%~ STRING_EQUAL_CASE ~67FEYR~ AND i2t6701_x=391 AND i2t6701_y=432 BEGIN
+      READ_ASCII (i2t6701_a+0x60) i2t6701_class (8) NULL
+      READ_ASCII (i2t6701_a+0x68) i2t6701_combat (8) NULL
+      PATCH_IF NOT (~%i2t6701_class%~ STRING_EQUAL_CASE ~I2TUSFEY~) OR NOT (~%i2t6701_combat%~ STRING_EQUAL_CASE ~00AATGN~) BEGIN
+        PATCH_FAIL ~Unexpected central AR6701 Feyr script binding.~
+      END
+      WRITE_ASCII (i2t6701_a+0x80) ~67GFYR~ #8
+      // Ordinary Feyr's class script would supersede the Greater Feyr skill.
+      WRITE_ASCII (i2t6701_a+0x60) ~~ #8
+      WRITE_ASCII (i2t6701_a+0x68) ~I2T00GFE~ #8
+      SET i2t6701_matches+=1
+    END
+  END
+  PATCH_IF i2t6701_matches!=1 BEGIN PATCH_FAIL ~Expected one central AR6701 Feyr at 391,432.~ END
+BUT_ONLY_IF_IT_CHANGES

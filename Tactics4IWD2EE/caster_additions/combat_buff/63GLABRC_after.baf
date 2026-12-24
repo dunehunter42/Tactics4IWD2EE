@@ -1,0 +1,36 @@
+IF
+  Global("SH_No_Demons","GLOBAL",1)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+
+IF
+  CreatureHidden(Myself)
+  Global("SH_SGem_Destroyed","GLOBAL",1)
+THEN
+  RESPONSE #100
+    HideCreature(Myself,FALSE)
+    Continue()
+END
+
+
+IF
+  CreatureHidden(Myself)
+  Global("SH_SGem_Destroyed","GLOBAL",0)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T63GLA')")
+  See(NearestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+END

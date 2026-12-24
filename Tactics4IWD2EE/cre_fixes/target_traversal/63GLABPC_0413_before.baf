@@ -1,0 +1,15 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,10,RESISTFIRE)
+  !CheckSpellState(LastMarkedObject,SHROUD_OF_FLAME)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Shroud_of_Flame","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Shroud_of_Flame","LOCALS",60)
+    SpellNoDec(LastMarkedObject,WIZARD_SHROUD_OF_FLAME)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

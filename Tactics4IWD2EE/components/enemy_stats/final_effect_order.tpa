@@ -1,0 +1,35 @@
+// Preserve the old append order when E inserts effects after A. This moves only
+// A's existing, source-tagged records; it never adds/recalculates an effect.
+// These ten resources were confirmed by the full old/new effect-array audit.
+ACTION_FOR_EACH i2t_order_cre IN
+ ~53ELDERB~ ~60ATALA~ ~60INHEIN~ ~60JAIGER~ ~60KAIRN~ ~62MDARF~
+ ~63ISAIR~ ~63ISAIR2~ ~63MADAE~ ~63MADAE2~
+BEGIN
+ COPY_EXISTING ~%i2t_order_cre%.CRE~ ~override~
+  READ_LONG 0x61e i2t_order_start
+  READ_LONG 0x622 i2t_order_count
+  PATCH_IF i2t_order_start+i2t_order_count*0x108!=BUFFER_LENGTH BEGIN
+   PATCH_FAIL ~Unexpected CRE effect layout during final append-order preservation.~
+  END
+  SPRINT i2t_order_keep ~~
+  SPRINT i2t_order_late ~~
+  FOR (i2t_order_i=0;i2t_order_i<i2t_order_count;++i2t_order_i) BEGIN
+   SET i2t_order_at=i2t_order_start+i2t_order_i*0x108
+   READ_ASCII i2t_order_at i2t_order_fx (0x108)
+   READ_ASCII (i2t_order_at+0x8c) i2t_order_parent (8) NULL
+   SET i2t_order_move=0
+   PATCH_IF ~%i2t_order_parent%~ STRING_EQUAL_CASE ~I2PCSACC~ BEGIN SET i2t_order_move=1 END
+   PATCH_IF (~%i2t_order_parent%~ STRING_EQUAL_CASE ~FE_32_1~) AND
+    ((~%i2t_order_cre%~ STRING_EQUAL_CASE ~60INHEIN~) OR
+     (~%i2t_order_cre%~ STRING_EQUAL_CASE ~60JAIGER~) OR
+     (~%i2t_order_cre%~ STRING_EQUAL_CASE ~60KAIRN~) OR
+     (~%i2t_order_cre%~ STRING_EQUAL_CASE ~62MDARF~)) BEGIN SET i2t_order_move=1 END
+   PATCH_IF i2t_order_move=1 BEGIN
+    SPRINT i2t_order_late ~%i2t_order_late%%i2t_order_fx%~
+   END ELSE BEGIN
+    SPRINT i2t_order_keep ~%i2t_order_keep%%i2t_order_fx%~
+   END
+  END
+  WRITE_ASCIIE i2t_order_start ~%i2t_order_keep%%i2t_order_late%~
+ BUT_ONLY_IF_IT_CHANGES
+END

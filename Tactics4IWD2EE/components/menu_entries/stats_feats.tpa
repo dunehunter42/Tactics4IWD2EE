@@ -1,0 +1,23 @@
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+// A: selected category only.
+
+// O011: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/components/enemy_stats/saving_throw_feats.tpa~
+
+// O050: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/components/enemy_stats/high_martial_saves.tpa~
+
+// O053: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/components/enemy_stats/improved_initiative.tpa~
+
+// O054: cre_fixes/caster_skills.tpa
+INCLUDE ~Tactics4IWD2EE/components/enemy_stats/caster_skills.tpa~
+
+// O070: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/components/enemy_stats/caster_speed.tpa~
+
+// O071: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/components/enemy_stats/specialist_focus.tpa~
+
+// O197: cre_fixes/combat_casting2/install.tpa
+INCLUDE ~Tactics4IWD2EE/components/enemy_stats/combat_casting2.tpa~

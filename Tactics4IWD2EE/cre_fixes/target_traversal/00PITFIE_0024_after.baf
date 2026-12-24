@@ -1,0 +1,79 @@
+IF
+  See(FarthestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,60,RESISTCOLD)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,TANARI)
+  LevelGT(Myself,27)
+  !GlobalTimerNotExpired("US_Stygian","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Stygian_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Stygian","LOCALS",60)
+    SetGlobalTimer("US_Stygian_Sync","GLOBAL",9)
+    SpellNoDecRES("USIW751",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,60,RESISTCOLD)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,TANARI)
+  LevelGT(Myself,27)
+  !GlobalTimerNotExpired("US_Stygian","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Stygian_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Stygian","LOCALS",60)
+    SetGlobalTimer("US_Stygian_Sync","GLOBAL",9)
+    SpellNoDecRES("USIW751",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,60,RESISTCOLD)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,TANARI)
+  LevelGT(Myself,27)
+  !GlobalTimerNotExpired("US_Stygian","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Stygian_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Stygian","LOCALS",60)
+    SetGlobalTimer("US_Stygian_Sync","GLOBAL",9)
+    SpellNoDecRES("USIW751",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,60,RESISTCOLD)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,TANARI)
+  LevelGT(Myself,27)
+  !GlobalTimerNotExpired("US_Stygian","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Stygian_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Stygian","LOCALS",60)
+    SetGlobalTimer("US_Stygian_Sync","GLOBAL",9)
+    SpellNoDecRES("USIW751",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

@@ -1,0 +1,62 @@
+// These four resources have no ARE callers outside AR5102. Normal/HoF share CREs.
+// Exclude Harshom and the non-combat area helper.
+COPY_EXISTING ~51HSTMU.CRE~ ~override~
+              ~51HNTMN.CRE~ ~override~
+              ~51BEAWA.CRE~ ~override~
+              ~51CATBA.CRE~ ~override~
+ WRITE_BYTE 0x384 255
+BUT_ONLY_IF_IT_CHANGES
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T_BuffNative.lua~ BEGIN
+ COPY_EXISTING ~I2T_BuffNative.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2THG_RecipientOnly~)<0 BEGIN
+   REPLACE_TEXTUALLY EXACT_MATCH ~ if not projectiles[res] then return false end~ ~ if not projectiles[res] then return false end
+ -- I2THG_RecipientOnly: an ineligible caster must not immunize the launch.
+ -- Keep native Animal Growth targeting and all recipient effects unchanged.
+ if res=="SPWI597" and not (IEex_ReadByte(IEex_GetActorShare(id)+0x25,0)==2) then
+  return launch(id,res,casterlvl,false,true)
+ end~
+  END
+ BUT_ONLY_IF_IT_CHANGES
+END
+INCLUDE ~Tactics4IWD2EE/cre_fixes/equipped_spell_weapon/load.tpa~
+
+// Animal CREs used alignment0, which asserts in CRuleTables' alignment-name lookup
+// when Ctrl+Q brings them into the party. Preserve already valid alignments.
+COPY_EXISTING ~51BEAWA.CRE~ ~override~ ~51CATBA.CRE~ ~override~
+ READ_BYTE 0x38f i2t51_alignment
+ PATCH_IF i2t51_alignment=0 BEGIN WRITE_BYTE 0x38f 0x22 END
+BUT_ONLY_IF_IT_CHANGES
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T_BuffNative.lua~ BEGIN
+ COPY_EXISTING ~I2T_BuffNative.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2THG_GhostformDelivery~)<0 BEGIN
+   REPLACE_TEXTUALLY EXACT_MATCH ~I2TN_Loaded=true~ ~I2TN_Loaded=true
+-- I2THG_GhostformDelivery: only the private spell crosses from Harshom to animals.
+if type(ex_ethereal_sources)=="table" then ex_ethereal_sources["SPWI597"]=true end~
+  END
+ BUT_ONLY_IF_IT_CHANGES
+END
+
+// Place the western Battle Cat at the user's marked northern position.
+COPY_EXISTING ~AR5102.ARE~ ~override~
+ READ_LONG 0x64 i2t51_actor_offset
+ READ_SHORT 0x68 i2t51_actor_count
+ FOR (i2t51_i=0;i2t51_i<i2t51_actor_count;i2t51_i+=1) BEGIN
+  SET i2t51_actor=i2t51_actor_offset+i2t51_i*0x110
+  READ_ASCII i2t51_actor i2t51_dv (32) NULL
+  READ_ASCII (i2t51_actor+0x80) i2t51_cre (8) NULL
+  PATCH_IF (~%i2t51_dv%~ STRING_EQUAL_CASE ~01_51CTABA_18~ AND ~%i2t51_cre%~ STRING_EQUAL_CASE ~51CATBA~) BEGIN
+   WRITE_SHORT (i2t51_actor+0x20) 1200
+   WRITE_SHORT (i2t51_actor+0x22) 450
+   WRITE_SHORT (i2t51_actor+0x24) 1200
+   WRITE_SHORT (i2t51_actor+0x26) 450
+  END
+  PATCH_IF (~%i2t51_dv%~ STRING_EQUAL_CASE ~01_51BEAWA_08~ AND ~%i2t51_cre%~ STRING_EQUAL_CASE ~51BEAWA~) BEGIN
+   WRITE_SHORT (i2t51_actor+0x20) 1245
+   WRITE_SHORT (i2t51_actor+0x22) 480
+   WRITE_SHORT (i2t51_actor+0x24) 1245
+   WRITE_SHORT (i2t51_actor+0x26) 480
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES

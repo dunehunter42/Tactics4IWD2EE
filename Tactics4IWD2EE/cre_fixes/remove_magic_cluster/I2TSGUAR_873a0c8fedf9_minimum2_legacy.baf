@@ -1,0 +1,19 @@
+IF
+  Global("US_Spell_Revisions_Installed","GLOBAL",1)
+  LevelInClassGT(Myself,5,SORCERER)
+  !Global("US_Sorcerer_Level_3","LOCALS",0)
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(2,150,{pconly=true,strict=true,spell='I2PW352',target={{'any',{'spellState',201},{'stat',88,0,'gt'},{'stat',17,39,'gt'},{'spellState',119},{'spellState',29},{'spellState',41},{'spellState',129}},{'not',{'state',32}},{'not',{'state',8}}}})")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",30)
+    SpellNoDecRES("I2PW352",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

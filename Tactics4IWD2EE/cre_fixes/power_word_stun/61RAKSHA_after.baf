@@ -1,0 +1,467 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  !HPGT(LastMarkedObject,150)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_PANIC)
+
+
+
+
+
+
+
+
+  HaveSpell(WIZARD_POWER_WORD_STUN)
+  LevelInClassGT(Myself,12,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Word_Stun","LOCALS",14)
+    SetGlobalTimer("US_Word_Stun_Sync","GLOBAL",7)
+    Spell(LastMarkedObject,WIZARD_POWER_WORD_STUN)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  !HPGT(LastMarkedObject,150)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_PANIC)
+
+
+
+
+
+
+
+
+  HaveSpell(WIZARD_POWER_WORD_STUN)
+  LevelInClassGT(Myself,12,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Word_Stun","LOCALS",14)
+    SetGlobalTimer("US_Word_Stun_Sync","GLOBAL",7)
+    Spell(LastMarkedObject,WIZARD_POWER_WORD_STUN)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  !HPGT(LastMarkedObject,150)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_PANIC)
+
+
+
+
+
+
+
+
+  HaveSpell(WIZARD_POWER_WORD_STUN)
+  LevelInClassGT(Myself,12,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Word_Stun","LOCALS",14)
+    SetGlobalTimer("US_Word_Stun_Sync","GLOBAL",7)
+    Spell(LastMarkedObject,WIZARD_POWER_WORD_STUN)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  !HPGT(LastMarkedObject,150)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_PANIC)
+
+
+
+
+
+
+
+
+  HaveSpell(WIZARD_POWER_WORD_STUN)
+  LevelInClassGT(Myself,12,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Word_Stun","LOCALS",14)
+    SetGlobalTimer("US_Word_Stun_Sync","GLOBAL",7)
+    Spell(LastMarkedObject,WIZARD_POWER_WORD_STUN)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  !HPGT(LastMarkedObject,150)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_PANIC)
+
+
+
+
+
+
+
+
+  HaveSpell(WIZARD_POWER_WORD_STUN)
+  LevelInClassGT(Myself,12,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Word_Stun","LOCALS",14)
+    SetGlobalTimer("US_Word_Stun_Sync","GLOBAL",7)
+    Spell(LastMarkedObject,WIZARD_POWER_WORD_STUN)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  !HPGT(LastMarkedObject,150)
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_PANIC)
+
+
+
+
+
+
+
+
+  HaveSpell(WIZARD_POWER_WORD_STUN)
+  LevelInClassGT(Myself,12,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Word_Stun","LOCALS",14)
+    SetGlobalTimer("US_Word_Stun_Sync","GLOBAL",7)
+    Spell(LastMarkedObject,WIZARD_POWER_WORD_STUN)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  IEex_LuaTrigger("return I2T_WillLowestForSpell('SPWI705')")
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_PANIC)
+
+
+
+
+
+
+
+
+  HaveSpell(WIZARD_POWER_WORD_STUN)
+  LevelInClassGT(Myself,12,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Word_Stun","LOCALS",14)
+    SetGlobalTimer("US_Word_Stun_Sync","GLOBAL",7)
+    Spell(LastMarkedObject,WIZARD_POWER_WORD_STUN)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  IEex_LuaTrigger("return I2T_WillLowestForSpell('SPWI705')")
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_PANIC)
+
+
+
+
+
+
+
+
+  HaveSpell(WIZARD_POWER_WORD_STUN)
+  LevelInClassGT(Myself,12,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Word_Stun","LOCALS",14)
+    SetGlobalTimer("US_Word_Stun_Sync","GLOBAL",7)
+    Spell(LastMarkedObject,WIZARD_POWER_WORD_STUN)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  IEex_LuaTrigger("return I2T_WillLowestForSpell('SPWI705')")
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_PANIC)
+
+
+
+
+
+
+
+
+  HaveSpell(WIZARD_POWER_WORD_STUN)
+  LevelInClassGT(Myself,12,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Word_Stun","LOCALS",14)
+    SetGlobalTimer("US_Word_Stun_Sync","GLOBAL",7)
+    Spell(LastMarkedObject,WIZARD_POWER_WORD_STUN)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  IEex_LuaTrigger("return I2T_WillLowestForSpell('SPWI705')")
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_PANIC)
+
+
+
+
+
+
+
+
+  HaveSpell(WIZARD_POWER_WORD_STUN)
+  LevelInClassGT(Myself,12,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Word_Stun","LOCALS",14)
+    SetGlobalTimer("US_Word_Stun_Sync","GLOBAL",7)
+    Spell(LastMarkedObject,WIZARD_POWER_WORD_STUN)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  IEex_LuaTrigger("return I2T_WillLowestForSpell('SPWI705')")
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_PANIC)
+
+
+
+
+
+
+
+
+  HaveSpell(WIZARD_POWER_WORD_STUN)
+  LevelInClassGT(Myself,12,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Word_Stun","LOCALS",14)
+    SetGlobalTimer("US_Word_Stun_Sync","GLOBAL",7)
+    Spell(LastMarkedObject,WIZARD_POWER_WORD_STUN)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  IEex_LuaTrigger("return I2T_WillLowestForSpell('SPWI705')")
+  !General(LastMarkedObject,UNDEAD)
+  !CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+  !CheckSpellState(LastMarkedObject,MIND_BLANK)
+  !CheckSpellState(LastMarkedObject,BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,GREATER_BARBARIAN_RAGE)
+  !CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  !StateCheck(LastMarkedObject,STATE_PANIC)
+
+
+
+
+
+
+
+
+  HaveSpell(WIZARD_POWER_WORD_STUN)
+  LevelInClassGT(Myself,12,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Stun_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Word_Stun","LOCALS",14)
+    SetGlobalTimer("US_Word_Stun_Sync","GLOBAL",7)
+    Spell(LastMarkedObject,WIZARD_POWER_WORD_STUN)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

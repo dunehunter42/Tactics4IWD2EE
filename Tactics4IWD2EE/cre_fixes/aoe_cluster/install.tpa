@@ -1,0 +1,29 @@
+// Fix only the missing function-local target ID; preserve the shared loader.
+ACTION_IF FILE_CONTAINS ~override/IEex_Projectile_State.lua~ ~I2T_ANIMUS_BLIZZARD~ BEGIN
+ COPY ~Tactics4IWD2EE/cre_fixes/aoe_cluster/geometry-high.lua~ ~override/I2T_AOEGeometry.lua~
+END ELSE BEGIN
+ COPY ~Tactics4IWD2EE/cre_fixes/aoe_cluster/geometry-base.lua~ ~override/I2T_AOEGeometry.lua~
+END
+COPY ~Tactics4IWD2EE/cre_fixes/aoe_cluster/cluster.lua~ ~override/I2T_AOECluster.lua~
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+ // Remove historical zero padding left by a fixed-length loader append.
+ INNER_PATCH_SAVE i2t_loader_zero ~x~ BEGIN WRITE_BYTE 0 0 END
+ SET i2t_loader_nul=INDEX_BUFFER(CASE_SENSITIVE ~%i2t_loader_zero%~)
+ WHILE i2t_loader_nul>=0 BEGIN
+  DELETE_BYTES i2t_loader_nul 1
+  SET i2t_loader_nul=INDEX_BUFFER(CASE_SENSITIVE ~%i2t_loader_zero%~)
+ END
+ PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~local checkID = currentID -- I2T AOE target fix~)<0 BEGIN
+  REPLACE_TEXTUALLY CASE_SENSITIVE ~function IEex_CheckTarget(sourceID, currentID, check)~ ~function IEex_CheckTarget(sourceID, currentID, check)
+ local checkID = currentID -- I2T AOE target fix~
+ END
+ PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~dofile("override/I2T_AOECluster.lua")~)<0 BEGIN
+  SPRINT i2taoe_append ~
+dofile("override/I2T_AOECluster.lua")
+~
+  SET i2taoe_end=BUFFER_LENGTH
+  INSERT_BYTES i2taoe_end (STRING_LENGTH ~%i2taoe_append%~)
+  WRITE_ASCIIE i2taoe_end ~%i2taoe_append%~
+ END
+BUT_ONLY_IF_IT_CHANGES
+INCLUDE ~Tactics4IWD2EE/cre_fixes/aoe_cluster/scripts.tpa~

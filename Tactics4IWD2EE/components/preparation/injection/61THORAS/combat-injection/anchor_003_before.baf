@@ -1,0 +1,11 @@
+
+IF
+  Global("CurrentForm","LOCALS",4)
+  Global("TEAM_2","MYAREA",0)
+  Or(2)
+    OpenState("AR6103_Bridge",FALSE)  // AR6103_Bridge
+    OpenState("AR6103_Treasure_Room",TRUE)  // AR6103_Treasure_Room
+THEN
+  RESPONSE #100
+    SetGlobal("TEAM_2","MYAREA",1)
+END

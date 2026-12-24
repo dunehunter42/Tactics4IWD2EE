@@ -1,0 +1,15 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassLT(Myself,30,CLERIC)
+  LevelInClassGT(Myself,19,CLERIC)
+  !GlobalTimerNotExpired("US_Madae_Ruin","GLOBAL")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Madae_Ruin","GLOBAL",2400)
+    SpellNoDecRES("USES001",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

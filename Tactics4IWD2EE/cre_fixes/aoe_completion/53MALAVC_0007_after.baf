@@ -1,0 +1,17 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,26,MAGE)
+  !GlobalTimerNotExpired("US_Epic_Pestilence","LOCALS")
+  Or(2)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !CheckStat(Myself,0,AURACLEANSING)
+  IEex_LuaTrigger("return IEex_MatchAOE(4,300,{pconly=true,strict=true,spell='USES006',opcode=78,target={{'not',{'general',4}},{'not',{'race',152}},{'class',7,1,'lt'},{'class',6,5,'lt'}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Epic_Pestilence","LOCALS",2400)
+    SpellNoDecRES("USES006",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

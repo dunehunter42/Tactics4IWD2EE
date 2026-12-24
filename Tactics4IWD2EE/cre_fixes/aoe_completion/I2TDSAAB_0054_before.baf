@@ -1,0 +1,24 @@
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  !CheckStatGT(LastMarkedObject,0,SEEINVISIBLE)
+  !StateCheck(LastMarkedObject,STATE_BLIND)
+  !StateCheck(LastMarkedObject,STATE_CONFUSED)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  HaveSpell(WIZARD_POWER_WORD_BLIND)
+  LevelInClassGT(Myself,14,MAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Blind","LOCALS")
+  !GlobalTimerNotExpired("US_Word_Blind_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Word_Blind","LOCALS",35)
+    SetGlobalTimer("US_Word_Blind_Sync","GLOBAL",14)
+    Spell(LastMarkedObject,WIZARD_POWER_WORD_BLIND)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

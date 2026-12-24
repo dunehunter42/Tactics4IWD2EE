@@ -1,0 +1,9 @@
+IF
+  IsScriptName("Pudu",Myself)
+  !CreatureHidden(Myself)
+  NumberOfTimesTalkedTo(0)
+THEN
+  RESPONSE #100
+    SetDialogueRange(300)
+    Dialogue([PC])
+END

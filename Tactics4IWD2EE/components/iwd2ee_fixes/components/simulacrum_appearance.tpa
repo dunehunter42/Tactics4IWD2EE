@@ -1,0 +1,35 @@
+// Patch #46: only MESIMULA; no gameplay stats or unrelated clone functions.
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/simulacrum_appearance.lua~ ~override/I2P_SimAppearance.lua~
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+ PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2PSimAppearanceCapture(targetID, summonerID)~)<0 BEGIN
+  SET i2ps_start=INDEX_BUFFER(CASE_SENSITIVE ~function MESIMULA(effectData, creatureData)~)
+  SET i2ps_stop=INDEX_BUFFER(CASE_SENSITIVE ~function MESIMUL2(effectData, creatureData)~)
+  PATCH_IF i2ps_start<0 OR i2ps_stop<=i2ps_start BEGIN PATCH_FAIL ~MESIMULA boundary mismatch.~ END
+  READ_ASCII i2ps_start i2ps_original (i2ps_stop - i2ps_start)
+  INNER_PATCH_SAVE i2ps_patched ~%i2ps_original%~ BEGIN
+   COUNT_REGEXP_INSTANCES ~if i <= 8 or i >= 42 then~ i2ps_matches
+   PATCH_IF i2ps_matches!=1 BEGIN PATCH_FAIL ~MESIMULA item loop mismatch.~ END
+   REPLACE_TEXTUALLY CASE_SENSITIVE ~if i <= 8 or i >= 42 then~ ~~~~~if (i <= 8 or i >= 42) and i ~= 1 and i ~= 6 then~~~~~
+   COUNT_REGEXP_INSTANCES ~if thetiming == 9 then~ i2ps_matches
+   PATCH_IF i2ps_matches!=1 BEGIN PATCH_FAIL ~MESIMULA permanent effect loop mismatch.~ END
+   REPLACE_TEXTUALLY CASE_SENSITIVE ~if thetiming == 9 then~ ~if thetiming == 9 and not (IEex_ReadDword(eData + 0x90) == 2 and (IEex_ReadDword(eData + 0xA4) == 1 or IEex_ReadDword(eData + 0xA4) == 6)) then~
+   SET i2ps_end=BUFFER_LENGTH
+   READ_BYTE(i2ps_end - 1) i2ps_byte
+   WHILE i2ps_byte=10 OR i2ps_byte=13 BEGIN
+    SET i2ps_end = i2ps_end - 1
+    READ_BYTE(i2ps_end - 1) i2ps_byte
+   END
+   SET i2ps_end = i2ps_end - 3
+   READ_ASCII i2ps_end i2ps_tail (3)
+   PATCH_IF NOT ~%i2ps_tail%~ STRING_EQUAL ~end~ BEGIN PATCH_FAIL ~MESIMULA final end mismatch.~ END
+   INSERT_BYTES i2ps_end 47
+   WRITE_ASCII i2ps_end ~	I2PSimAppearanceCapture(targetID, summonerID)
+~
+  END
+  DELETE_BYTES i2ps_start (i2ps_stop - i2ps_start)
+  SET i2ps_len=STRING_LENGTH ~%i2ps_patched%~
+  INSERT_BYTES i2ps_start i2ps_len
+  WRITE_ASCIIE i2ps_start ~%i2ps_patched%~
+ END
+BUT_ONLY_IF_IT_CHANGES
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2P_SimAppearance.lua")~ UNLESS ~I2P_SimAppearance.lua~

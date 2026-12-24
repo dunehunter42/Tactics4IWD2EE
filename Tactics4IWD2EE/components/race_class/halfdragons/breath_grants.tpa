@@ -1,0 +1,4 @@
+INCLUDE ~Tactics4IWD2EE/components/race_class/halfdragons/cre_grants_only.tpa~
+// Complete the ability conversion even without generic combat AI.
+INCLUDE ~Tactics4IWD2EE/components/race_class/halfdragons/breath_use_native.tpa~
+COPY ~Tactics4IWD2EE/components/race_class/halfdragons/conversion_selected.2da~ ~override/I2THDBR.2DA~

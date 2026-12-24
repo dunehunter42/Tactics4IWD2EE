@@ -1,0 +1,26 @@
+// Tactics #0 shared prebuff; #2 refreshes it after replacing the combat BCS.
+COPY ~Tactics4IWD2EE/caster_additions/tyrantfog/runtime.lua~ ~override/I2T_Tyrantfog.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_Tyrantfog.lua")~ UNLESS ~dofile("override/I2T_Tyrantfog.lua")~
+COPY ~Tactics4IWD2EE/caster_additions/tyrantfog/I2TTYRFG.SPL~ ~override/I2TTYRFG.SPL~
+ SAY 0x08 ~Tyrantfog~
+ SAY 0x0c ~Tyrantfog~
+ SAY 0x50 ~Tyrantfog
+Range: Self
+Duration: 24 hours
+Area of Effect: Caster
+Saving Throw: None
+
+The caster gains a bonus to attack rolls, Generic Armor Class and all saving throws equal to their divine rank at the time of casting. Tyrantfog cannot be dispelled. Repeated applications refresh the effect without stacking.~
+// Reserved disabled slots mean the optional automatic-buff component is absent.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T65IYA.BCS~ AND
+ NOT FILE_CONTAINS_EVALUATED (~I2T65IYA.BCS~ ~I2TA_65IYACHC_~) BEGIN
+ COPY_EXISTING ~I2T65IYA.BCS~ ~override~
+  REPLACE_TEXTUALLY EXACT_MATCH ~86400 0 0 0 0"LOCALSI2TPA_Tyrantfog"~ ~7200 0 0 0 0"LOCALSI2TPA_Tyrantfog"~
+  COUNT_REGEXP_INSTANCES ~I2TPA_Tyrantfog~ i2ttf_count
+  PATCH_IF i2ttf_count=0 BEGIN
+   INNER_ACTION BEGIN
+    EXTEND_TOP ~I2T65IYA.BCS~ ~Tactics4IWD2EE/caster_additions/tyrantfog/prebuff.baf~
+   END
+  END
+ BUT_ONLY_IF_IT_CHANGES
+END

@@ -1,0 +1,6 @@
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/force_spell_signed_time.lua~ ~override/I2P_ForceSpellTime_Patch.lua~
+COPY_EXISTING ~IEex_MiscFixes_Patch.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2P_ForceSpellTime_Patch.lua~) < 0 BEGIN
+    APPEND_FILE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/force_spell_signed_time_loader.lua~
+  END
+BUT_ONLY_IF_IT_CHANGES

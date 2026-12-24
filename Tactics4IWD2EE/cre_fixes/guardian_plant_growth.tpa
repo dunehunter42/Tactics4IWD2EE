@@ -1,0 +1,15 @@
+// Guardian-only Plant Growth: guaranteed seven-second entanglement, Power 3.
+// Keep the native projectile and directly apply the native target effects.
+COPY ~Tactics4IWD2EE/cre_fixes/I2PGPLNT.SPL~ ~override/I2PGPLNT.SPL~
+COPY ~Tactics4IWD2EE/cre_fixes/I2PGPLND.SPL~ ~override/I2PGPLND.SPL~
+COPY_EXISTING ~USCIGUAR.ITM~ ~override~
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=206 target=1 timing=2 resist_dispel=2
+    STR_VAR resource=~I2PGPLND~ END
+BUT_ONLY_IF_IT_CHANGES
+
+// Plant Growth has no self-targeted area-creation effect: blocking the direct
+// hit on Guardian does not prevent it from launching the original projectile.
+COPY_EXISTING ~USCIGUAR.ITM~ ~override~
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode=206 target=1 timing=2 resist_dispel=2
+    STR_VAR resource=~I2PGPLNT~ END
+BUT_ONLY_IF_IT_CHANGES

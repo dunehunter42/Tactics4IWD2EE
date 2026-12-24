@@ -1,0 +1,111 @@
+// Visuals only: preserve True Seeing's detection, duration and casting behavior.
+COPY_EXISTING ~SPWI203.SPL~ ~override~
+  READ_LONG 0x08 i2pts_name
+BUT_ONLY
+OUTER_SET i2pts_icon=0
+OUTER_SET i2pts_found=0
+COPY_EXISTING ~STATDESC.2DA~ ~override~
+  COUNT_2DA_ROWS 2 i2pts_rows
+  FOR (i2pts_i=0; i2pts_i<i2pts_rows; ++i2pts_i) BEGIN
+    READ_2DA_ENTRY i2pts_i 0 2 i2pts_id
+    READ_2DA_ENTRY i2pts_i 1 2 i2pts_ref
+    PATCH_IF IS_AN_INT ~%i2pts_id%~ AND IS_AN_INT ~%i2pts_ref%~ BEGIN
+      PATCH_IF %i2pts_id% >= i2pts_icon BEGIN SET i2pts_icon = %i2pts_id% + 1 END
+    PATCH_IF %i2pts_ref% = i2pts_name BEGIN SET i2pts_found = %i2pts_id% END
+    END
+  END
+BUT_ONLY
+ACTION_IF i2pts_found>0 BEGIN OUTER_SET i2pts_icon=i2pts_found END
+ACTION_IF i2pts_icon+65>=255 BEGIN FAIL ~No free STATES font glyph for True Seeing.~ END
+APPEND ~STATDESC.2DA~ ~%i2pts_icon% %i2pts_name%~ UNLESS ~^[ %TAB%]*%i2pts_icon%[ %TAB%]+~
+
+ACTION_FOR_EACH i2pts_bam IN ~STATES~ ~STATES2~ BEGIN
+  INCLUDE ~Tactics4IWD2EE/spell_changes/true_seeing/colors.tpa~
+  COPY_EXISTING ~%i2pts_bam%.BAM~ ~override~
+    READ_ASCII 0 i2pts_sig (4)
+    PATCH_IF ~%i2pts_sig%~ STRING_EQUAL ~BAMC~ BEGIN
+      READ_LONG 8 i2pts_uncompressed
+      DECOMPRESS_REPLACE_FILE 12 (SOURCE_SIZE - 12) i2pts_uncompressed
+    END
+    READ_ASCII 0 i2pts_sig (8)
+    PATCH_IF NOT ~%i2pts_sig%~ STRING_EQUAL ~BAM V1  ~ BEGIN PATCH_FAIL ~Unexpected STATES BAM format.~ END
+    READ_SHORT 8 i2pts_fc
+    READ_BYTE 10 i2pts_cc
+    READ_BYTE 11 i2pts_key
+    READ_LONG 12 i2pts_fo
+    READ_LONG 16 i2pts_po
+    READ_LONG 20 i2pts_lo
+    PATCH_IF i2pts_icon+65>=i2pts_cc BEGIN PATCH_FAIL ~Missing STATES font cycle.~ END
+    FOR (i2pts_c=0; i2pts_c<i2pts_colors; ++i2pts_c) BEGIN
+      SET i2pts_best=0x7fffffff
+      FOR (i2pts_p=0; i2pts_p<256; ++i2pts_p) BEGIN
+        READ_BYTE (i2pts_po+i2pts_p*4) i2pts_b
+        READ_BYTE (i2pts_po+i2pts_p*4+1) i2pts_g
+        READ_BYTE (i2pts_po+i2pts_p*4+2) i2pts_r
+        SET i2pts_cr = $i2pts_r("%i2pts_c%")
+        SET i2pts_cg = $i2pts_g("%i2pts_c%")
+        SET i2pts_cb = $i2pts_b("%i2pts_c%")
+        SET i2pts_dist = (i2pts_b - i2pts_cb) * (i2pts_b - i2pts_cb) + (i2pts_g - i2pts_cg) * (i2pts_g - i2pts_cg) + (i2pts_r - i2pts_cr) * (i2pts_r - i2pts_cr)
+        PATCH_IF i2pts_p!=i2pts_key AND i2pts_dist<i2pts_best BEGIN
+          SET i2pts_best=i2pts_dist
+          SET $i2pts_map("%i2pts_c%") =i2pts_p
+        END
+      END
+    END
+    // Append a frame; leave every pre-existing frame and unrelated cycle intact.
+    SET i2pts_insert=i2pts_fo+i2pts_fc*12
+    INSERT_BYTES i2pts_insert 12
+    FOR (i2pts_i=0; i2pts_i<i2pts_fc; ++i2pts_i) BEGIN
+      READ_LONG (i2pts_fo+i2pts_i*12+8) i2pts_off
+      WRITE_LONG (i2pts_fo+i2pts_i*12+8) ((i2pts_off BAND 0x80000000) BOR ((i2pts_off BAND 0x7fffffff)+12))
+    END
+    WRITE_SHORT 8 (i2pts_fc+1)
+    WRITE_LONG 16 (i2pts_po+12)
+    WRITE_LONG 20 (i2pts_lo+12)
+    READ_SHORT (i2pts_insert+12+(i2pts_icon+65)*4) i2pts_count
+    READ_SHORT (i2pts_insert+12+(i2pts_icon+65)*4+2) i2pts_first
+    PATCH_IF i2pts_count!=1 BEGIN PATCH_FAIL ~Unexpected icon font cycle length.~ END
+    WRITE_SHORT (i2pts_lo+12+i2pts_first*2) i2pts_fc
+    SET i2pts_data=BUFFER_LENGTH
+    INSERT_BYTES i2pts_data (i2pts_w*i2pts_h)
+    WRITE_SHORT i2pts_insert i2pts_w
+    WRITE_SHORT (i2pts_insert+2) i2pts_h
+    WRITE_SHORT (i2pts_insert+4) 0
+    WRITE_SHORT (i2pts_insert+6) i2pts_h
+    WRITE_LONG (i2pts_insert+8) (i2pts_data BOR 0x80000000)
+    PATCH_INCLUDE ~Tactics4IWD2EE/spell_changes/true_seeing/%i2pts_bam%.tpp~
+END
+
+COPY ~Tactics4IWD2EE/spell_changes/true_seeing/I2PTSEYE.BAM~ ~override~
+COPY ~Tactics4IWD2EE/spell_changes/true_seeing/true_seeing.lua~ ~override/I2E_TrueSeeing.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2E_TrueSeeing.lua")~ UNLESS ~I2E_TrueSeeing.lua~
+// Optional visual category owns both spells and supports either install order.
+ACTION_FOR_EACH i2pts_spell IN ~SPWI203~ ~I2TXBP03~ BEGIN
+ ACTION_IF FILE_EXISTS_IN_GAME ~%i2pts_spell%.SPL~ BEGIN
+COPY_EXISTING ~%i2pts_spell%.SPL~ ~override~
+  READ_LONG 0x6a i2pts_fx
+  SET i2pts_added=0
+  FOR (i2pts_e=i2pts_fx; i2pts_e+48<=SOURCE_SIZE; i2pts_e+=48) BEGIN
+    READ_SHORT i2pts_e i2pts_op
+    READ_ASCII (i2pts_e+20) i2pts_res (8) NULL
+    PATCH_IF i2pts_op=500 AND ~%i2pts_res%~ STRING_EQUAL_CASE ~I2ETSEYE~ BEGIN SET i2pts_added=1 END
+    PATCH_IF i2pts_op=193 BEGIN
+      READ_BYTE (i2pts_e+2) i2pts_target
+      READ_BYTE (i2pts_e+12) i2pts_timing
+      READ_BYTE (i2pts_e+13) i2pts_resist
+      READ_LONG (i2pts_e+14) i2pts_duration
+    END
+  END
+  PATCH_IF i2pts_added=0 BEGIN
+    LPF ADD_SPELL_EFFECT INT_VAR opcode=142 target=i2pts_target timing=i2pts_timing
+      duration=i2pts_duration resist_dispel=i2pts_resist parameter2=i2pts_icon END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode=500 target=i2pts_target timing=1 resist_dispel=2
+      STR_VAR resource=~I2ETSEYE~ END
+  END
+BUT_ONLY_IF_IT_CHANGES
+ END
+END
+
+// Clear transient eyes reconstructed from saved areas; no polling or spell changes.
+COPY ~Tactics4IWD2EE/spell_changes/true_seeing/true_seeing_patch.lua~ ~override/I2T_TrueSeeing_Patch.lua~
+APPEND ~IEex_MiscFixes_Patch.lua~ ~dofile("override/I2T_TrueSeeing_Patch.lua")~ UNLESS ~I2T_TrueSeeing_Patch.lua~

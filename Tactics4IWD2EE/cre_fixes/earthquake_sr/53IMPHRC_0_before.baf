@@ -1,0 +1,18 @@
+IF
+  HaveSpell(CLERIC_TREMOR)
+  See(FarthestEnemyOf(Myself),0)
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+  IEex_LuaTrigger("return IEex_MatchAOE(3,200,{['pconly'] = true, ['opcode'] = 419, ['spell'] = 'SPPR719'})")
+  LevelInClassGT(Myself,16,MAGE)
+  !GlobalTimerNotExpired("US_Earthquake","LOCALS")
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Earthquake","LOCALS",60)
+    Spell(LastMarkedObject,CLERIC_TREMOR)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

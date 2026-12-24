@@ -1,0 +1,9 @@
+IF
+  CheckStat(Myself,0,AURACLEANSING)
+  HaveSpell(WIZARD_MORDENKAINENS_SWORD)
+  See(NearestEnemyOf(Myself),0)
+  GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    RunAwayFromNoLeaveArea(LastMarkedObject,15)
+END

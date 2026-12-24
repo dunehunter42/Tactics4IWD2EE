@@ -1,0 +1,35 @@
+IF
+    Exists("I2T6603Monk1")
+THEN
+    RESPONSE #100
+        CutSceneId("I2T6603Monk1")
+        Wait(1)
+        DestroySelf()
+END
+
+IF
+    Exists("I2T6603Monk2")
+THEN
+    RESPONSE #100
+        CutSceneId("I2T6603Monk2")
+        Wait(1)
+        DestroySelf()
+END
+
+IF
+    Exists("I2T6603Monk3")
+THEN
+    RESPONSE #100
+        CutSceneId("I2T6603Monk3")
+        Wait(1)
+        DestroySelf()
+END
+
+IF
+    Exists("I2T6603Monk4")
+THEN
+    RESPONSE #100
+        CutSceneId("I2T6603Monk4")
+        Wait(1)
+        DestroySelf()
+END

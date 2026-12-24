@@ -1,0 +1,27 @@
+// Match existing fiend innate sight via equipped 00CISEE2.
+// These variants have no free ring/amulet slot; use their empty helmet slot.
+ACTION_FOR_EACH i2p_fiend IN ~63GLABSR~ ~00SPITFI~ ~41PFIEND~ ~41SPITFI~ ~63PITFND~ ~00SCRN~ ~00SDCRN~ ~00SSCRN~ ~00SSHCRN~ ~41CORNUG~ ~41SCRN~ ~41SDCRN~ ~41SSCRN~ ~41SSHCRN~ ~65CORN~ BEGIN
+  COPY_EXISTING ~%i2p_fiend%.CRE~ ~override~
+    READ_LONG 0x612 i2p_slots
+    READ_LONG 0x616 i2p_items
+    READ_LONG 0x61a i2p_count
+    READ_SHORT i2p_slots i2p_helmet
+    SET i2p_has_sight = 0
+    FOR (i2p_i = 0; i2p_i < i2p_count; ++i2p_i) BEGIN
+      READ_ASCII (i2p_items + i2p_i * 0x14) i2p_item (8) NULL
+      PATCH_IF (~%i2p_item%~ STRING_EQUAL_CASE ~00CISEE1~ OR
+                ~%i2p_item%~ STRING_EQUAL_CASE ~00CISEE2~) BEGIN
+        FOR (i2p_slot = 0; i2p_slot < 9; ++i2p_slot) BEGIN
+          READ_SHORT (i2p_slots + i2p_slot * 2) i2p_index
+          PATCH_IF i2p_index = i2p_i BEGIN SET i2p_has_sight = 1 END
+        END
+      END
+    END
+    PATCH_IF i2p_has_sight = 0 BEGIN
+      PATCH_IF i2p_helmet != 0xffff BEGIN
+        PATCH_FAIL ~%i2p_fiend%: helmet slot is occupied; cannot add innate sight safely.~
+      END
+      LPF IWD2_ADD_CRE_ITEM INT_VAR equip=0 STR_VAR item=~00CISEE2~ slot=~helmet~ mode=~replace~ END
+    END
+  BUT_ONLY_IF_IT_CHANGES
+END

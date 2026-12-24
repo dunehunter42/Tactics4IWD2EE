@@ -1,0 +1,31 @@
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+    PATCH_IF (INDEX_BUFFER(CASE_SENSITIVE ~function MESMITEH(effectData, creatureData)~) < 0) BEGIN
+        PATCH_FAIL ~IWD2EE Smite Evil Lua function was not found.~
+    END
+
+    REPLACE_TEXTUALLY CASE_SENSITIVE ~\["opcode"\] = 178,[%WNL%%MNL%%LNL%]+\["target"\] = 2,[%WNL%%MNL%%LNL%]+\["timing"\] = 0,[%WNL%%MNL%%LNL%]+\["duration"\] = duration,[%WNL%%MNL%%LNL%]+\["parameter1"\] = 3,[%WNL%%MNL%%LNL%]+\["parameter2"\] = 8,[%WNL%%MNL%%LNL%]+\["parameter3"\] = charismaBonus,[%WNL%%MNL%%LNL%]+\["parent_resource"\] = "USSMITEH",~ ~["opcode"] = 54,
+["target"] = 2,
+["timing"] = 0,
+["duration"] = duration,
+["parameter1"] = 0,
+["parameter2"] = 0,
+["parameter3"] = math.max(0, charismaBonus),
+["parent_resource"] = "USSMITEH",~
+
+    REPLACE_TEXTUALLY CASE_SENSITIVE ~%TAB%%TAB%if IEex_IsSprite(actionTargetID, false) then[%WNL%%MNL%%LNL%%TAB% ]+if isLauncher then~ ~		if IEex_IsSprite(actionTargetID, false) then
+			-- Smite's attack bonus is applied here so it stacks with Fiendslayer
+			-- without affecting attacks against non-evil creatures.
+			if not isRanged and bit.band(IEex_ReadByte(actionTargetData + 0x35, 0x0), 0x3) == 0x3 then
+				local smiteAttackBonus = 0
+				IEex_IterateActorEffects(targetID, function(eData)
+					if IEex_ReadDword(eData + 0x10) == 54 and IEex_ReadLString(eData + 0x94, 8) == "USSMITEH" then
+						smiteAttackBonus = math.max(smiteAttackBonus, IEex_ReadDword(eData + 0x60))
+					end
+				end)
+				attackBonus = attackBonus + smiteAttackBonus
+			end
+			if isLauncher then~
+    PATCH_IF (INDEX_BUFFER(CASE_SENSITIVE ~smiteAttackBonus = math.max~) < 0 OR
+              INDEX_BUFFER(CASE_SENSITIVE ~math.max(0, charismaBonus)~) < 0) BEGIN
+        PATCH_FAIL ~Smite Evil patch did not match this IWD2EE Lua version.~
+    END

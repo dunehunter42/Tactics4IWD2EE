@@ -1,0 +1,18 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_FLAYING)
+  LevelInClassGT(Myself,8,MAGE)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  !CheckSpellState(LastMarkedObject,IRON_BODY)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_FLAYING)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

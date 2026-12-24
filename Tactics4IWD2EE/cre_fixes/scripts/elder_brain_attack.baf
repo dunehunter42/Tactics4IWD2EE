@@ -1,0 +1,315 @@
+IF
+  Or(2)
+    ActionListEmpty()
+    IEex_LuaTrigger("return I2PEBStaleAttack()")
+  See(NearestEnemyOf(Myself),0)
+  !Range(LastMarkedObject,7,GREATER_THAN)
+  Or(5)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  Or(2)
+    ActionListEmpty()
+    IEex_LuaTrigger("return I2PEBStaleAttack()")
+  See(SecondNearestEnemyOf(Myself),0)
+  !Range(LastMarkedObject,7,GREATER_THAN)
+  Or(5)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  Or(2)
+    ActionListEmpty()
+    IEex_LuaTrigger("return I2PEBStaleAttack()")
+  See(ThirdNearestEnemyOf(Myself),0)
+  !Range(LastMarkedObject,7,GREATER_THAN)
+  Or(5)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  Or(2)
+    ActionListEmpty()
+    IEex_LuaTrigger("return I2PEBStaleAttack()")
+  See(FourthNearestEnemyOf(Myself),0)
+  !Range(LastMarkedObject,7,GREATER_THAN)
+  Or(5)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  Or(2)
+    ActionListEmpty()
+    IEex_LuaTrigger("return I2PEBStaleAttack()")
+  See(FifthNearestEnemyOf(Myself),0)
+  !Range(LastMarkedObject,7,GREATER_THAN)
+  Or(5)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  Or(2)
+    ActionListEmpty()
+    IEex_LuaTrigger("return I2PEBStaleAttack()")
+  See(SixthNearestEnemyOf(Myself),0)
+  !Range(LastMarkedObject,7,GREATER_THAN)
+  Or(5)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  Or(2)
+    ActionListEmpty()
+    IEex_LuaTrigger("return I2PEBStaleAttack()")
+  See(WeakestOf(Myself),0)
+  !Range(LastMarkedObject,7,GREATER_THAN)
+  !StateCheck(LastMarkedObject,STATE_CHARMED)
+  !CheckSpellState(LastMarkedObject,CHARMED)
+  !CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+  !CheckSpellState(LastMarkedObject,DOMINATED)
+  !CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  Or(2)
+    ActionListEmpty()
+    IEex_LuaTrigger("return I2PEBStaleAttack()")
+  See(NearestEnemyOf(Myself),0)
+  !Range(LastMarkedObject,7,GREATER_THAN)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  Or(2)
+    ActionListEmpty()
+    IEex_LuaTrigger("return I2PEBStaleAttack()")
+  Or(2)
+    !Exists(NearestEnemyOf(Myself))
+    Range(NearestEnemyOf(Myself),7,GREATER_THAN)
+  See(Player1,0)
+  !Range(LastMarkedObject,7,GREATER_THAN)
+  Or(10)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+    StateCheck(LastMarkedObject,STATE_CHARMED)
+    CheckSpellState(LastMarkedObject,CHARMED)
+    CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+    CheckSpellState(LastMarkedObject,DOMINATED)
+    CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBDiag('selected-p1',true)")
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  Or(2)
+    ActionListEmpty()
+    IEex_LuaTrigger("return I2PEBStaleAttack()")
+  Or(2)
+    !Exists(NearestEnemyOf(Myself))
+    Range(NearestEnemyOf(Myself),7,GREATER_THAN)
+  See(Player2,0)
+  !Range(LastMarkedObject,7,GREATER_THAN)
+  Or(10)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+    StateCheck(LastMarkedObject,STATE_CHARMED)
+    CheckSpellState(LastMarkedObject,CHARMED)
+    CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+    CheckSpellState(LastMarkedObject,DOMINATED)
+    CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBDiag('selected-p2',true)")
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  Or(2)
+    ActionListEmpty()
+    IEex_LuaTrigger("return I2PEBStaleAttack()")
+  Or(2)
+    !Exists(NearestEnemyOf(Myself))
+    Range(NearestEnemyOf(Myself),7,GREATER_THAN)
+  See(Player3,0)
+  !Range(LastMarkedObject,7,GREATER_THAN)
+  Or(10)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+    StateCheck(LastMarkedObject,STATE_CHARMED)
+    CheckSpellState(LastMarkedObject,CHARMED)
+    CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+    CheckSpellState(LastMarkedObject,DOMINATED)
+    CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBDiag('selected-p3',true)")
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  Or(2)
+    ActionListEmpty()
+    IEex_LuaTrigger("return I2PEBStaleAttack()")
+  Or(2)
+    !Exists(NearestEnemyOf(Myself))
+    Range(NearestEnemyOf(Myself),7,GREATER_THAN)
+  See(Player4,0)
+  !Range(LastMarkedObject,7,GREATER_THAN)
+  Or(10)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+    StateCheck(LastMarkedObject,STATE_CHARMED)
+    CheckSpellState(LastMarkedObject,CHARMED)
+    CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+    CheckSpellState(LastMarkedObject,DOMINATED)
+    CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBDiag('selected-p4',true)")
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  Or(2)
+    ActionListEmpty()
+    IEex_LuaTrigger("return I2PEBStaleAttack()")
+  Or(2)
+    !Exists(NearestEnemyOf(Myself))
+    Range(NearestEnemyOf(Myself),7,GREATER_THAN)
+  See(Player5,0)
+  !Range(LastMarkedObject,7,GREATER_THAN)
+  Or(10)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+    StateCheck(LastMarkedObject,STATE_CHARMED)
+    CheckSpellState(LastMarkedObject,CHARMED)
+    CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+    CheckSpellState(LastMarkedObject,DOMINATED)
+    CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBDiag('selected-p5',true)")
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  Or(2)
+    ActionListEmpty()
+    IEex_LuaTrigger("return I2PEBStaleAttack()")
+  Or(2)
+    !Exists(NearestEnemyOf(Myself))
+    Range(NearestEnemyOf(Myself),7,GREATER_THAN)
+  See(Player6,0)
+  !Range(LastMarkedObject,7,GREATER_THAN)
+  Or(10)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+    StateCheck(LastMarkedObject,STATE_CHARMED)
+    CheckSpellState(LastMarkedObject,CHARMED)
+    CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+    CheckSpellState(LastMarkedObject,DOMINATED)
+    CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBDiag('selected-p6',true)")
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+IF
+  Or(2)
+    ActionListEmpty()
+    IEex_LuaTrigger("return I2PEBStaleAttack()")
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END

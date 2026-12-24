@@ -1,0 +1,8 @@
+// Final copy: inherit every current #3 spell/buff/order fix before separating timers.
+COPY_EXISTING ~I2T51HAR.BCS~ ~override~
+ REPLACE_TEXTUALLY EXACT_MATCH ~US_Dispel_Sync"~ ~US_Dispel_Sync0"~
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T51HAR.BCS~ ~override/51HARMG1.BCS~
+ REPLACE_TEXTUALLY EXACT_MATCH ~US_Dispel_Sync0"~ ~US_Dispel_Sync1"~
+ REPLACE_TEXTUALLY EXACT_MATCH ~I2T51HAR~ ~51HARMG1~
+

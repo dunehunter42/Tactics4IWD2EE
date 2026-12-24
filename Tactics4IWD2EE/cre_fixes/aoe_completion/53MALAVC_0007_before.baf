@@ -1,0 +1,20 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,ELEMENTAL)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  LevelInClassGT(Myself,26,MAGE)
+  !GlobalTimerNotExpired("US_Epic_Pestilence","LOCALS")
+  Or(2)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !CheckStat(Myself,0,AURACLEANSING)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Epic_Pestilence","LOCALS",2400)
+    SpellNoDecRES("USES006",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

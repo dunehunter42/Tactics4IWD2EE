@@ -1,0 +1,18 @@
+// AR6703 RedWizard1/2 share this Normal/HoF template.
+COPY_EXISTING ~67REDWI3.CRE~ ~override~
+ SAY NAME1 ~Thayvian Archmage~
+ SAY NAME2 ~Thayvian Archmage~
+ READ_LONG 0x1c0 i2trwa_f1
+ READ_LONG 0x1c4 i2trwa_f2
+ // NPC save fields include native feat bonuses. Add only newly acquired bonuses.
+ PATCH_IF (i2trwa_f1 BAND 0x04000000)=0 BEGIN
+  READ_SBYTE 0x52 i2trwa_fort
+  WRITE_BYTE 0x52 (i2trwa_fort+3)
+  WRITE_LONG 0x1c0 (i2trwa_f1 BOR 0x04000000)
+ END
+ PATCH_IF (i2trwa_f2 BAND 0x00000004)=0 BEGIN
+  READ_SBYTE 0x54 i2trwa_will
+  WRITE_BYTE 0x54 (i2trwa_will+3)
+  WRITE_LONG 0x1c4 (i2trwa_f2 BOR 0x00000004)
+ END
+BUT_ONLY_IF_IT_CHANGES

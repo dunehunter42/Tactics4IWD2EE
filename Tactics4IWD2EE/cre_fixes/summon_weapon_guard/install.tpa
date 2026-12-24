@@ -1,0 +1,701 @@
+// Tactics #2: all audited standalone weapon-summoning casts; preserve every native action.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T00DDR.BCS~ BEGIN
+COPY_EXISTING ~I2T00DDR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/00DDRW0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/00DDRW0_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/00DDRW0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/00DDRW0_0_after.baf~ ON_MISMATCH PATCH_FAIL ~00DDRW0: unexpected weapon summon block 0; review latest script.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/00DDRW0_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/00DDRW0_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/00DDRW0_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/00DDRW0_1_after.baf~ ON_MISMATCH PATCH_FAIL ~00DDRW0: unexpected weapon summon block 1; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~20EMMAC.BCS~ BEGIN
+COPY_EXISTING ~20EMMAC.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/20EMMAC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/20EMMAC_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/20EMMAC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/20EMMAC_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/20EMMAC_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/20EMMAC_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/20EMMAC_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/20EMMAC_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~20EMMAC: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T20ORC.BCS~ BEGIN
+COPY_EXISTING ~I2T20ORC.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/20ORCSH1_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/20ORCSH1_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/20ORCSH1_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/20ORCSH1_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/20ORCSH1_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/20ORCSH1_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/20ORCSH1_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/20ORCSH1_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~20ORCSH1: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T21ELF.BCS~ BEGIN
+// O160: native-only legacy edit. The old installation later replaced this
+// body with E O202; keep that final encounter source authoritative.
+ACTION_IF NOT (i2te_xuki) BEGIN
+COPY_EXISTING ~I2T21ELF.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/21ELFMG0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/21ELFMG0_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/21ELFMG0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/21ELFMG0_0_after.baf~ ON_MISMATCH PATCH_FAIL ~21ELFMG0: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~30ORCS0.BCS~ BEGIN
+COPY_EXISTING ~30ORCS0.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30ORCS0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30ORCS0_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30ORCS0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30ORCS0_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30ORCS0_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30ORCS0_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30ORCS0_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30ORCS0_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~30ORCS0: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T30ORC.BCS~ BEGIN
+COPY_EXISTING ~I2T30ORC.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30ORCS1_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30ORCS1_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30ORCS1_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30ORCS1_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30ORCS1_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30ORCS1_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30ORCS1_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30ORCS1_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~30ORCS1: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T30TRU.BCS~ BEGIN
+COPY_EXISTING ~I2T30TRU.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30TRUGN0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30TRUGN0_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30TRUGN0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30TRUGN0_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30TRUGN0_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30TRUGN0_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30TRUGN0_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30TRUGN0_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~30TRUGN0: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T30WCH.BCS~ BEGIN
+COPY_EXISTING ~I2T30WCH.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30WCHDR0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30WCHDR0_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30WCHDR0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/30WCHDR0_0_after.baf~ ON_MISMATCH PATCH_FAIL ~30WCHDR0: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T31G01.BCS~ BEGIN
+COPY_EXISTING ~I2T31G01.BCS~ ~override~
+ // Native and enhanced preparation profiles are validated separately.
+ SET i2tw_native_input=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_native_before.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ PATCH_IF i2tw_native_input=0 BEGIN
+  SET i2tw_native_input=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_native_after.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ END
+ PATCH_IF i2tw_native_input=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_native_after.baf~ ON_MISMATCH PATCH_FAIL ~31GOBSR0: unknown native weapon preparation 0.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_1_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_1_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_1_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_1_native_after.baf~ ON_MISMATCH PATCH_FAIL ~31GOBSR0: unknown native weapon preparation 1.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_2_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_2_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_2_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_2_after.baf~ ON_MISMATCH PATCH_FAIL ~31GOBSR0: unknown native weapon recast.~ END
+ END ELSE BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_0_after.baf~ ON_MISMATCH PATCH_FAIL ~31GOBSR0: unexpected weapon summon block 0; review latest script.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_1_after.baf~ ON_MISMATCH PATCH_FAIL ~31GOBSR0: unexpected weapon summon block 1; review latest script.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_2_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_2_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_2_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31GOBSR0_2_after.baf~ ON_MISMATCH PATCH_FAIL ~31GOBSR0: unexpected weapon summon block 2; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T31ORC.BCS~ BEGIN
+COPY_EXISTING ~I2T31ORC.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS00_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS00_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS00_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS00_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS00_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS00_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS00_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS00_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~31ORCS00: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T31O01.BCS~ BEGIN
+COPY_EXISTING ~I2T31O01.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS01_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS01_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS01_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS01_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS01_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS01_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS01_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS01_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~31ORCS01: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T31O02.BCS~ BEGIN
+COPY_EXISTING ~I2T31O02.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS02_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS02_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS02_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS02_0_after.baf~ ON_MISMATCH PATCH_FAIL ~31ORCS02: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T31O03.BCS~ BEGIN
+COPY_EXISTING ~I2T31O03.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS03_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS03_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS03_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS03_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS03_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS03_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS03_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS03_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~31ORCS03: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~31ORCS04.BCS~ BEGIN
+COPY_EXISTING ~31ORCS04.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS04_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS04_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS04_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS04_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS04_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS04_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS04_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS04_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~31ORCS04: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~31ORCS05.BCS~ BEGIN
+COPY_EXISTING ~31ORCS05.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS05_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS05_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS05_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS05_0_after.baf~ ON_MISMATCH PATCH_FAIL ~31ORCS05: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~31ORCS06.BCS~ BEGIN
+COPY_EXISTING ~31ORCS06.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS06_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS06_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS06_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS06_0_after.baf~ ON_MISMATCH PATCH_FAIL ~31ORCS06: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T31O04.BCS~ BEGIN
+COPY_EXISTING ~I2T31O04.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS07_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS07_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS07_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS07_0_after.baf~ ON_MISMATCH PATCH_FAIL ~31ORCS07: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T31O05.BCS~ BEGIN
+COPY_EXISTING ~I2T31O05.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS08_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS08_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS08_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS08_0_after.baf~ ON_MISMATCH PATCH_FAIL ~31ORCS08: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T31O06.BCS~ BEGIN
+COPY_EXISTING ~I2T31O06.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS09_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS09_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS09_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS09_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS09_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS09_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS09_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS09_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~31ORCS09: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T31O07.BCS~ BEGIN
+COPY_EXISTING ~I2T31O07.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS10_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS10_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS10_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS10_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS10_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS10_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS10_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCS10_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~31ORCS10: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T31O08.BCS~ BEGIN
+COPY_EXISTING ~I2T31O08.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH0_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH0_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH0_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH0_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH0_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH0_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~31ORCSH0: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T31O09.BCS~ BEGIN
+COPY_EXISTING ~I2T31O09.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH4_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH4_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH4_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH4_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH4_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH4_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH4_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH4_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~31ORCSH4: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T31O0A.BCS~ BEGIN
+COPY_EXISTING ~I2T31O0A.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH5_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH5_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH5_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH5_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH5_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH5_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH5_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/31ORCSH5_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~31ORCSH5: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41BIS.BCS~ BEGIN
+COPY_EXISTING ~I2T41BIS.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41BISHOP_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41BISHOP_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41BISHOP_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41BISHOP_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41BISHOP_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41BISHOP_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41BISHOP_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41BISHOP_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~41BISHOP: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41MYS.BCS~ BEGIN
+COPY_EXISTING ~I2T41MYS.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41MYSTIC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41MYSTIC_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41MYSTIC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41MYSTIC_0_after.baf~ ON_MISMATCH PATCH_FAIL ~41MYSTIC: unexpected weapon summon block 0; review latest script.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41MYSTIC_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41MYSTIC_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41MYSTIC_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41MYSTIC_1_after.baf~ ON_MISMATCH PATCH_FAIL ~41MYSTIC: unexpected weapon summon block 1; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41NEC.BCS~ BEGIN
+COPY_EXISTING ~I2T41NEC.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41NECROM_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41NECROM_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41NECROM_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41NECROM_0_after.baf~ ON_MISMATCH PATCH_FAIL ~41NECROM: unexpected weapon summon block 0; review latest script.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41NECROM_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41NECROM_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41NECROM_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41NECROM_1_after.baf~ ON_MISMATCH PATCH_FAIL ~41NECROM: unexpected weapon summon block 1; review latest script.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41NECROM_2_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41NECROM_2_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41NECROM_2_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/41NECROM_2_after.baf~ ON_MISMATCH PATCH_FAIL ~41NECROM: unexpected weapon summon block 2; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T50BAR.BCS~ BEGIN
+COPY_EXISTING ~I2T50BAR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~50BARS00: unexpected weapon summon block 0; review latest script.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_1_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_1_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_1_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_1_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_1_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~50BARS00: unexpected weapon summon block 1; review latest script.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_2_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_2_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_2_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_2_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_2_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_2_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_2_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS00_2_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~50BARS00: unexpected weapon summon block 2; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T50B01.BCS~ BEGIN
+COPY_EXISTING ~I2T50B01.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~50BARS01: unexpected weapon summon block 0; review latest script.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_1_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_1_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_1_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_1_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_1_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~50BARS01: unexpected weapon summon block 1; review latest script.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_2_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_2_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_2_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_2_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_2_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_2_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_2_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARS01_2_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~50BARS01: unexpected weapon summon block 2; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T50B02.BCS~ BEGIN
+COPY_EXISTING ~I2T50B02.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~50BARSG0: unexpected weapon summon block 0; review latest script.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_1_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_1_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_1_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_1_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_1_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~50BARSG0: unexpected weapon summon block 1; review latest script.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_2_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_2_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_2_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_2_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_2_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_2_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_2_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSG0_2_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~50BARSG0: unexpected weapon summon block 2; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~50BARSH0.BCS~ BEGIN
+COPY_EXISTING ~50BARSH0.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~50BARSH0: unexpected weapon summon block 0; review latest script.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_1_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_1_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_1_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_1_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_1_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~50BARSH0: unexpected weapon summon block 1; review latest script.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_2_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_2_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_2_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_2_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_2_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_2_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_2_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50BARSH0_2_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~50BARSH0: unexpected weapon summon block 2; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T50HAD.BCS~ BEGIN
+COPY_EXISTING ~I2T50HAD.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~50HADBR0: unexpected weapon summon block 0; review latest script.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_1_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_1_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_1_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_1_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_1_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~50HADBR0: unexpected weapon summon block 1; review latest script.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_2_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_2_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_2_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_2_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_2_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_2_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_2_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/50HADBR0_2_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~50HADBR0: unexpected weapon summon block 2; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T51DUE.BCS~ BEGIN
+COPY_EXISTING ~I2T51DUE.BCS~ ~override~
+ // Preserve native preparation when the automatic-buff component is absent.
+ SET i2tw_native_input=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_native_before.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ PATCH_IF i2tw_native_input=0 BEGIN
+  SET i2tw_native_input=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_native_after.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ END
+ PATCH_IF i2tw_native_input=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_native_after.baf~ ON_MISMATCH PATCH_FAIL ~51DUECL0: unknown native weapon preparation 0.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_1_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_1_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_1_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_1_native_after.baf~ ON_MISMATCH PATCH_FAIL ~51DUECL0: unknown native weapon preparation 1.~ END
+ END ELSE BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_0_after.baf~ ON_MISMATCH PATCH_FAIL ~51DUECL0: unexpected weapon summon block 0; review latest script.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51DUECL0_1_after.baf~ ON_MISMATCH PATCH_FAIL ~51DUECL0: unexpected weapon summon block 1; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T51H01.BCS~ BEGIN
+COPY_EXISTING ~I2T51H01.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51HARSH0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51HARSH0_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51HARSH0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51HARSH0_0_after.baf~ ON_MISMATCH PATCH_FAIL ~51HARSH0: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T51ZAM.BCS~ BEGIN
+COPY_EXISTING ~I2T51ZAM.BCS~ ~override~
+ // Preserve native preparation when the automatic-buff component is absent.
+ SET i2tw_native_input=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_native_before.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ PATCH_IF i2tw_native_input=0 BEGIN
+  SET i2tw_native_input=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_native_after.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ END
+ PATCH_IF i2tw_native_input=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_native_after.baf~ ON_MISMATCH PATCH_FAIL ~51ZAMA0: unknown native weapon preparation 0.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_1_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_1_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_1_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_1_native_after.baf~ ON_MISMATCH PATCH_FAIL ~51ZAMA0: unknown native weapon preparation 1.~ END
+ END ELSE BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_0_after.baf~ ON_MISMATCH PATCH_FAIL ~51ZAMA0: unexpected weapon summon block 0; review latest script.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/51ZAMA0_1_after.baf~ ON_MISMATCH PATCH_FAIL ~51ZAMA0: unexpected weapon summon block 1; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T52DUE.BCS~ BEGIN
+COPY_EXISTING ~I2T52DUE.BCS~ ~override~
+ // Preserve native preparation when the automatic-buff component is absent.
+ SET i2tw_native_input=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_native_before.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ PATCH_IF i2tw_native_input=0 BEGIN
+  SET i2tw_native_input=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_native_after.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ END
+ PATCH_IF i2tw_native_input=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_native_after.baf~ ON_MISMATCH PATCH_FAIL ~52DUELC0: unknown native weapon preparation 0.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_1_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_1_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_1_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_1_native_after.baf~ ON_MISMATCH PATCH_FAIL ~52DUELC0: unknown native weapon preparation 1.~ END
+ END ELSE BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_0_after.baf~ ON_MISMATCH PATCH_FAIL ~52DUELC0: unexpected weapon summon block 0; review latest script.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC0_1_after.baf~ ON_MISMATCH PATCH_FAIL ~52DUELC0: unexpected weapon summon block 1; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T52D01.BCS~ BEGIN
+COPY_EXISTING ~I2T52D01.BCS~ ~override~
+ // Preserve native preparation when the automatic-buff component is absent.
+ SET i2tw_native_input=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_native_before.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ PATCH_IF i2tw_native_input=0 BEGIN
+  SET i2tw_native_input=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_native_after.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ END
+ PATCH_IF i2tw_native_input=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_native_after.baf~ ON_MISMATCH PATCH_FAIL ~52DUELC1: unknown native weapon preparation 0.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_1_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_1_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_1_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_1_native_after.baf~ ON_MISMATCH PATCH_FAIL ~52DUELC1: unknown native weapon preparation 1.~ END
+ END ELSE BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_0_after.baf~ ON_MISMATCH PATCH_FAIL ~52DUELC1: unexpected weapon summon block 0; review latest script.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52DUELC1_1_after.baf~ ON_MISMATCH PATCH_FAIL ~52DUELC1: unexpected weapon summon block 1; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T52ZAM.BCS~ BEGIN
+COPY_EXISTING ~I2T52ZAM.BCS~ ~override~
+ // Preserve native preparation when the automatic-buff component is absent.
+ SET i2tw_native_input=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_native_before.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ PATCH_IF i2tw_native_input=0 BEGIN
+  SET i2tw_native_input=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_native_after.baf~ ON_MISMATCH SET i2tw_native_input=0 END
+ END
+ PATCH_IF i2tw_native_input=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_native_after.baf~ ON_MISMATCH PATCH_FAIL ~52ZAMA0: unknown native weapon preparation 0.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_1_native_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_1_native_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_1_native_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_1_native_after.baf~ ON_MISMATCH PATCH_FAIL ~52ZAMA0: unknown native weapon preparation 1.~ END
+ END ELSE BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_0_after.baf~ ON_MISMATCH PATCH_FAIL ~52ZAMA0: unexpected weapon summon block 0; review latest script.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/52ZAMA0_1_after.baf~ ON_MISMATCH PATCH_FAIL ~52ZAMA0: unexpected weapon summon block 1; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T53DRW.BCS~ BEGIN
+COPY_EXISTING ~I2T53DRW.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53DRWITC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53DRWITC_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53DRWITC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53DRWITC_0_after.baf~ ON_MISMATCH PATCH_FAIL ~53DRWITC: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T53IMP.BCS~ BEGIN
+COPY_EXISTING ~I2T53IMP.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53IMPHRC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53IMPHRC_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53IMPHRC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53IMPHRC_0_after.baf~ ON_MISMATCH PATCH_FAIL ~53IMPHRC: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T53MAJ.BCS~ BEGIN
+COPY_EXISTING ~I2T53MAJ.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53MAJRAC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53MAJRAC_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53MAJRAC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53MAJRAC_0_after.baf~ ON_MISMATCH PATCH_FAIL ~53MAJRAC: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T53MIR.BCS~ BEGIN
+COPY_EXISTING ~I2T53MIR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53MIRABC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53MIRABC_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53MIRABC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53MIRABC_0_after.baf~ ON_MISMATCH PATCH_FAIL ~53MIRABC: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T53SOR.BCS~ BEGIN
+COPY_EXISTING ~I2T53SOR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53SORAPC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53SORAPC_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53SORAPC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53SORAPC_0_after.baf~ ON_MISMATCH PATCH_FAIL ~53SORAPC: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T53S01.BCS~ BEGIN
+COPY_EXISTING ~I2T53S01.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53SORNC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53SORNC_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53SORNC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53SORNC_0_after.baf~ ON_MISMATCH PATCH_FAIL ~53SORNC: unexpected weapon summon block 0; review latest script.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53SORNC_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53SORNC_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53SORNC_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53SORNC_1_after.baf~ ON_MISMATCH PATCH_FAIL ~53SORNC: unexpected weapon summon block 1; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T53VII.BCS~ BEGIN
+COPY_EXISTING ~I2T53VII.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53VIIZRC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53VIIZRC_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53VIIZRC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/53VIIZRC_0_after.baf~ ON_MISMATCH PATCH_FAIL ~53VIIZRC: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T60ABP.BCS~ BEGIN
+COPY_EXISTING ~I2T60ABP.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60ABPRIC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60ABPRIC_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60ABPRIC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60ABPRIC_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60ABPRIC_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60ABPRIC_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60ABPRIC_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60ABPRIC_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~60ABPRIC: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T60CED.BCS~ BEGIN
+COPY_EXISTING ~I2T60CED.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60CEDRAC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60CEDRAC_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60CEDRAC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60CEDRAC_0_after.baf~ ON_MISMATCH PATCH_FAIL ~60CEDRAC: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T60OJA.BCS~ BEGIN
+COPY_EXISTING ~I2T60OJA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60OJAIHC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60OJAIHC_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60OJAIHC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60OJAIHC_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60OJAIHC_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60OJAIHC_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60OJAIHC_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60OJAIHC_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~60OJAIHC: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T60YTP.BCS~ BEGIN
+COPY_EXISTING ~I2T60YTP.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60YTPR2C_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60YTPR2C_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60YTPR2C_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60YTPR2C_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60YTPR2C_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60YTPR2C_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60YTPR2C_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60YTPR2C_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~60YTPR2C: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T60Y01.BCS~ BEGIN
+COPY_EXISTING ~I2T60Y01.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60YTPRIC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60YTPRIC_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60YTPRIC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60YTPRIC_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60YTPRIC_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60YTPRIC_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60YTPRIC_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60YTPRIC_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~60YTPRIC: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T60YTS.BCS~ BEGIN
+COPY_EXISTING ~I2T60YTS.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60YTSORC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60YTSORC_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60YTSORC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/60YTSORC_0_after.baf~ ON_MISMATCH PATCH_FAIL ~60YTSORC: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~61IZBEL2.BCS~ BEGIN
+COPY_EXISTING ~61IZBEL2.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61IZBEL2_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61IZBEL2_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61IZBEL2_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61IZBEL2_0_after.baf~ ON_MISMATCH PATCH_FAIL ~61IZBEL2: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T61IZB.BCS~ BEGIN
+COPY_EXISTING ~I2T61IZB.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61IZBELA_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61IZBELA_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61IZBELA_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61IZBELA_0_after.baf~ ON_MISMATCH PATCH_FAIL ~61IZBELA: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T61THO.BCS~ BEGIN
+COPY_EXISTING ~I2T61THO.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61THORAS_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61THORAS_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61THORAS_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61THORAS_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61THORAS_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61THORAS_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61THORAS_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61THORAS_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~61THORAS: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T61YAP.BCS~ BEGIN
+COPY_EXISTING ~I2T61YAP.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61YAPRIE_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61YAPRIE_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61YAPRIE_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61YAPRIE_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61YAPRIE_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61YAPRIE_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61YAPRIE_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61YAPRIE_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~61YAPRIE: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T61YHP.BCS~ BEGIN
+COPY_EXISTING ~I2T61YHP.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61YHPRIE_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61YHPRIE_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61YHPRIE_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61YHPRIE_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61YHPRIE_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61YHPRIE_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61YHPRIE_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61YHPRIE_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~61YHPRIE: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T61YHS.BCS~ BEGIN
+COPY_EXISTING ~I2T61YHS.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61YHSORC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61YHSORC_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61YHSORC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/61YHSORC_0_after.baf~ ON_MISMATCH PATCH_FAIL ~61YHSORC: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~63ISAIC1.BCS~ BEGIN
+COPY_EXISTING ~63ISAIC1.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/63ISAIC1_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/63ISAIC1_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/63ISAIC1_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/63ISAIC1_0_after.baf~ ON_MISMATCH PATCH_FAIL ~63ISAIC1: unexpected weapon summon block 0; review latest script.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/63ISAIC1_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/63ISAIC1_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/63ISAIC1_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/63ISAIC1_1_after.baf~ ON_MISMATCH PATCH_FAIL ~63ISAIC1: unexpected weapon summon block 1; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63ISA.BCS~ BEGIN
+COPY_EXISTING ~I2T63ISA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/63ISAIRC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/63ISAIRC_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/63ISAIRC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/63ISAIRC_0_after.baf~ ON_MISMATCH PATCH_FAIL ~63ISAIRC: unexpected weapon summon block 0; review latest script.~ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/63ISAIRC_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/63ISAIRC_1_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/63ISAIRC_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/63ISAIRC_1_after.baf~ ON_MISMATCH PATCH_FAIL ~63ISAIRC: unexpected weapon summon block 1; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TJESZC.BCS~ BEGIN
+COPY_EXISTING ~I2TJESZC.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/I2TJESZC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/I2TJESZC_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/I2TJESZC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/I2TJESZC_0_after.baf~ ON_MISMATCH PATCH_FAIL ~I2TJESZC: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSADE.BCS~ BEGIN
+COPY_EXISTING ~I2TUSADE.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/USADEIZB_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/USADEIZB_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/USADEIZB_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/USADEIZB_0_after.baf~ ON_MISMATCH PATCH_FAIL ~USADEIZB: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSA02.BCS~ BEGIN
+COPY_EXISTING ~I2TUSA02.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/USADEVEN_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/USADEVEN_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ SET i2tw_verified=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/USADEVEN_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/USADEVEN_0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+ PATCH_IF i2tw_verified=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/USADEVEN_0_aura_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/USADEVEN_0_aura_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/USADEVEN_0_aura_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/USADEVEN_0_aura_after.baf~ ON_MISMATCH PATCH_FAIL ~USADEVEN: unexpected weapon summon block 0; review latest script.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSDHA.BCS~ BEGIN
+COPY_EXISTING ~I2TUSDHA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/USDHARSH_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/USDHARSH_0_after.baf~ ON_MISMATCH SET i2tw_already=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/USDHARSH_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/USDHARSH_0_after.baf~ ON_MISMATCH PATCH_FAIL ~USDHARSH: unexpected weapon summon block 0; review latest script.~ END
+BUT_ONLY_IF_IT_CHANGES
+END

@@ -1,0 +1,26 @@
+// Private arcane copy. No LISTSPLL entry, scroll, memorization or player grant.
+COPY_EXISTING ~USPR554.SPL~ ~override/SPWI597.SPL~
+ WRITE_SHORT 0x1c 1 // Wizard spell; preserve level, geometry and all recipient effects.
+ READ_LONG 0x6a i2thg_fx
+ READ_SHORT 0x70 i2thg_cast_count
+ FOR(i2thg_i=0;i2thg_i<i2thg_cast_count;++i2thg_i) BEGIN
+  SET i2thg_e=i2thg_fx+i2thg_i*48
+  READ_SHORT i2thg_e i2thg_op
+  READ_ASCII (i2thg_e+20) i2thg_res (8) NULL
+  PATCH_IF i2thg_op=500 AND ~%i2thg_res%~ STRING_EQUAL_CASE ~MEONCAST~ BEGIN
+   WRITE_ASCII (i2thg_e+4) ~SPWI597~ #8
+  END
+ END
+APPEND ~SPELL.IDS~ ~2597 WIZARD_HARSHOM_ANIMAL_GROWTH~ UNLESS ~WIZARD_HARSHOM_ANIMAL_GROWTH~
+
+COPY_EXISTING ~51HARSHO.CRE~ ~override~
+ WRITE_BYTE 0x26a 14
+ READ_BYTE 0x1e4 i2thg_toughness
+ PATCH_IF i2thg_toughness<1 BEGIN WRITE_BYTE 0x1e4 1 END
+ WRITE_LONG 0x1c8 (THIS BOR 0x00000020)
+BUT_ONLY_IF_IT_CHANGES
+
+// Publish the encounter extension; automatic delivery belongs to preparation.
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar5102/harshom/preparation/install.tpa~
+INCLUDE ~Tactics4IWD2EE/caster_additions/harshom_growth/receipt_log.tpa~
+INCLUDE ~Tactics4IWD2EE/cre_fixes/harshom_growth/trace_filter.tpa~

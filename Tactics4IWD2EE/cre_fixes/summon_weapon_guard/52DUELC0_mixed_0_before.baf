@@ -1,0 +1,18 @@
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T52DUE')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,8,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_CLOAK_OF_FEAR)
+    ReallyForceSpell(Myself,CLERIC_MINOR_ELEMENTAL_BARRIER)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_FIRE)
+    ReallyForceSpell(Myself,CLERIC_MAGIC_RESISTANCE)
+    ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
+    SetGlobalTimer("US_Laduguer_Domain_1","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_SPIRITUAL_HAMMER)
+    SetGlobalTimer("US_Laduguer_Domain_2","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_STRENGTH)
+END

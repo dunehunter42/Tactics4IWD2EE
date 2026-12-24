@@ -1,0 +1,11 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,7,PALADIN)
+  !GlobalTimerNotExpired("I2TPA_PaladinCombat","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_PaladinCombat","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_DRAW_UPON_HOLY_MIGHT)
+    ReallyForceSpellRES("USPR151",Myself)  // ~Divine Shield~
+    ReallyForceSpell(Myself,CLERIC_HOLY_POWER)
+END

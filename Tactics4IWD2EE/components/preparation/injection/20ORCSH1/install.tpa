@@ -1,0 +1,81 @@
+// Injection only: remove recognized old automatic groups and add buff blocks at audited combat gaps.
+OUTER_SET i2ti_done=0
+COPY_EXISTING ~I2T20ORC.BCS~ ~override~
+ SET i2ti_complete=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/payload_000.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/payload_000.baf~ ON_MISMATCH SET i2ti_complete=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/payload_001.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/payload_001.baf~ ON_MISMATCH SET i2ti_complete=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/payload_002.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/payload_002.baf~ ON_MISMATCH SET i2ti_complete=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/payload_003.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/payload_003.baf~ ON_MISMATCH SET i2ti_complete=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/payload_004.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/payload_004.baf~ ON_MISMATCH SET i2ti_complete=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/payload_005.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/payload_005.baf~ ON_MISMATCH SET i2ti_complete=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/payload_006.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/payload_006.baf~ ON_MISMATCH SET i2ti_complete=0 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/payload_007.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/payload_007.baf~ ON_MISMATCH SET i2ti_complete=0 END
+BUT_ONLY_IF_IT_CHANGES
+ACTION_IF i2ti_complete=1 BEGIN OUTER_SET i2ti_done=1 END
+ACTION_IF i2ti_done=0 BEGIN
+ COPY_EXISTING ~I2T20ORC.BCS~ ~override~
+  SET i2ti_variant_complete=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/payload_000.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/payload_000.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/payload_001.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/payload_001.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/payload_002.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/payload_002.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/payload_003.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/payload_003.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/payload_004.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/payload_004.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/payload_005.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/payload_005.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/payload_006.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/payload_006.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/payload_007.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/payload_007.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+ BUT_ONLY_IF_IT_CHANGES
+ ACTION_IF i2ti_variant_complete=1 BEGIN OUTER_SET i2ti_done=1 END
+END
+ACTION_IF i2ti_done=0 BEGIN
+ COPY_EXISTING ~I2T20ORC.BCS~ ~override~
+  SET i2ti_match=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/remove_000.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/remove_000.baf~ ON_MISMATCH SET i2ti_match=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/remove_001.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/remove_001.baf~ ON_MISMATCH SET i2ti_match=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/remove_002.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/remove_002.baf~ ON_MISMATCH SET i2ti_match=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/remove_003.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/remove_003.baf~ ON_MISMATCH SET i2ti_match=0 END
+ BUT_ONLY_IF_IT_CHANGES
+ ACTION_IF i2ti_match=1 BEGIN
+  COPY_EXISTING ~I2T20ORC.BCS~ ~override~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/remove_000.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/empty.baf~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/remove_001.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/empty.baf~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/remove_002.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/empty.baf~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/remove_003.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/empty.baf~
+  BUT_ONLY_IF_IT_CHANGES
+  EXTEND_TOP ~I2T20ORC.BCS~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/combat-injection/top.baf~
+  OUTER_SET i2ti_done=1
+ END
+END
+ACTION_IF i2ti_done=0 BEGIN
+ COPY_EXISTING ~I2T20ORC.BCS~ ~override~
+  SET i2ti_variant_complete=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/payload_000.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/payload_000.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/payload_001.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/payload_001.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/payload_002.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/payload_002.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/payload_003.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/payload_003.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/payload_004.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/payload_004.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/payload_005.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/payload_005.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/payload_006.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/payload_006.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/payload_007.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/payload_007.baf~ ON_MISMATCH SET i2ti_variant_complete=0 END
+ BUT_ONLY_IF_IT_CHANGES
+ ACTION_IF i2ti_variant_complete=1 BEGIN OUTER_SET i2ti_done=1 END
+END
+ACTION_IF i2ti_done=0 BEGIN
+ COPY_EXISTING ~I2T20ORC.BCS~ ~override~
+  SET i2ti_match=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/remove_000.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/remove_000.baf~ ON_MISMATCH SET i2ti_match=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/remove_001.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/remove_001.baf~ ON_MISMATCH SET i2ti_match=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/remove_002.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/remove_002.baf~ ON_MISMATCH SET i2ti_match=0 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/remove_003.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/remove_003.baf~ ON_MISMATCH SET i2ti_match=0 END
+ BUT_ONLY_IF_IT_CHANGES
+ ACTION_IF i2ti_match=1 BEGIN
+  COPY_EXISTING ~I2T20ORC.BCS~ ~override~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/remove_000.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/empty.baf~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/remove_001.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/empty.baf~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/remove_002.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/empty.baf~
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/remove_003.baf~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/empty.baf~
+  BUT_ONLY_IF_IT_CHANGES
+  EXTEND_TOP ~I2T20ORC.BCS~ ~Tactics4IWD2EE/components/preparation/injection/20ORCSH1/native-injection/top.baf~
+  OUTER_SET i2ti_done=1
+ END
+END
+ACTION_IF i2ti_done=0 BEGIN FAIL ~20ORCSH1: unrecognized automatic buff input; existing combat script was not replaced.~ END

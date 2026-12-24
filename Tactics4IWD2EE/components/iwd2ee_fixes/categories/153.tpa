@@ -1,0 +1,24 @@
+// Former optional component #114
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/feint_knockdown_swing.tpa~
+// Former optional component #115
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/mage_hidden_helmets.tpa~
+// Former optional component #119
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/attopp_animation.tpa~
+// Former optional component #123
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/levelup_animation_lock.tpa~
+// Former optional component #128
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/shield_visual_follow.tpa~
+// Former optional component #135
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/timestop_visuals.tpa~
+// Former optional component #137
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/teleport_field_visuals.tpa~
+// Former optional component #148
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/damage_reduction_feedback.tpa~
+
+// Shared formatting is available even without foundation #0.
+INCLUDE ~Tactics4IWD2EE/components/shared_runtime/combat_messages/install.tpa~
+INCLUDE ~Tactics4IWD2EE/spell_changes/subvocal_casting_log.tpa~
+
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+INCLUDE ~Tactics4IWD2EE/spell_changes/true_seeing.tpa~
+INCLUDE ~Tactics4IWD2EE/spell_changes/horrid_wilting.tpa~

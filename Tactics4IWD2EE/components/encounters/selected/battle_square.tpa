@@ -1,0 +1,17 @@
+// Improved Battle Square
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+
+OUTER_SET i2te_battle_square=1
+
+OUTER_SET i2te_any=1
+
+// Original encounter operation O056.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/battle_square_balance.tpa~
+
+OUTER_SET i2t_alias_limit=1
+OUTER_SPRINT i2t_alias_cre_pattern ~^\(00SCYC\|00SDCYC\|00SDFGNT\|00SFRGNT\|00SSCYC\|00SSFGNT\|00SSHCYC\|00SSHFGT\|21CYCLPS\|30FRGNT\|41SCYC\|41SDCYC\|41SDFGNT\|41SFRGNT\|41SSCYC\|41SSFGNT\|41SSHFGT\)\.CRE$~
+OUTER_SPRINT i2t_alias_are_pattern ~~
+OUTER_SPRINT i2t_alias_bcs_pattern ~^\(I2T41PAR\)\.BCS$~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/after_encounters.tpa~
+OUTER_SET i2t_alias_limit=0

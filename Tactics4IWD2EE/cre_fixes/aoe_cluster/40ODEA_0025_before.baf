@@ -1,0 +1,16 @@
+IF
+  See(FarthestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_ICE_STORM)
+  CheckStatLT(LastMarkedObject,20,RESISTCOLD)
+  LevelInClassGT(Myself,6,DRUID)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Ice_Storm","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Ice_Storm","LOCALS",12)
+    Spell(LastMarkedObject,WIZARD_ICE_STORM)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

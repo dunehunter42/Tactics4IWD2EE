@@ -1,0 +1,16 @@
+// Keep existing private combat policies when preparation is installed later.
+// Exact legacy snapshot migration only; changed or newly generated AI is retained.
+ACTION_IF (NOT FILE_EXISTS_IN_GAME ~I2TARGR.BCS~) OR
+          (FILE_EXISTS ~override/I2TARGR.BCS~ AND FILE_MD5 ~override/I2TARGR.BCS~ ~fa8a74f422dbdb5179258dde2c91421b~) BEGIN
+  COMPILE ~Tactics4IWD2EE/components/combat_ai/aurilite_ranger/I2TARGR.baf~
+END
+
+// Ordinary Aurilite Rangers use their own Special 2 script.
+COPY_EXISTING ~40RANGRF.CRE~ ~override~
+              ~40RANGRM.CRE~ ~override~
+ READ_ASCII 0x27c i2tar_old (8) NULL
+ PATCH_IF NOT ((~%i2tar_old%~ STRING_EQUAL_CASE ~I2T40RAN~) OR (~%i2tar_old%~ STRING_EQUAL_CASE ~I2TARGR~)) BEGIN
+  PATCH_FAIL ~Unexpected ordinary Aurilite Ranger Special 2 script.~
+ END
+ WRITE_ASCII 0x27c ~I2TARGR~ #8
+BUT_ONLY_IF_IT_CHANGES

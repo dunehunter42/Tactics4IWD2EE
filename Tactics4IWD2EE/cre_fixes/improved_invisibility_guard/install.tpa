@@ -1,0 +1,152 @@
+// Component #2: repeatable self-casts only, preserving grouped preparation.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T00DDR.BCS~ BEGIN
+COPY_EXISTING ~I2T00DDR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/00DDRW0_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/00DDRW0_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 00DDRW0 Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T40ILL.BCS~ BEGIN
+COPY_EXISTING ~I2T40ILL.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/40ILLIUM_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/40ILLIUM_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 40ILLIUM Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T40RAN.BCS~ BEGIN
+COPY_EXISTING ~I2T40RAN.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/40RANGRC_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/40RANGRC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 40RANGRC Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41SHE.BCS~ BEGIN
+COPY_EXISTING ~I2T41SHE.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/41SHERIN_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/41SHERIN_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 41SHERIN Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T53S01.BCS~ BEGIN
+COPY_EXISTING ~I2T53S01.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/53SORNC_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/53SORNC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 53SORNC Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T60GUA.BCS~ BEGIN
+COPY_EXISTING ~I2T60GUA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/60GUARDC_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/60GUARDC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 60GUARDC Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~61IZBEL2.BCS~ BEGIN
+COPY_EXISTING ~61IZBEL2.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/61IZBEL2_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/61IZBEL2_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 61IZBEL2 Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T61PRI.BCS~ BEGIN
+COPY_EXISTING ~I2T61PRI.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/61PRISI1_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/61PRISI1_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 61PRISI1 Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T62RED.BCS~ BEGIN
+COPY_EXISTING ~I2T62RED.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/62REDW3C_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/62REDW3C_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 62REDW3C Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63CED.BCS~ BEGIN
+COPY_EXISTING ~I2T63CED.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/63CEDRIC_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/63CEDRIC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 63CEDRIC Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63DRA.BCS~ BEGIN
+COPY_EXISTING ~I2T63DRA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/63DRACEC_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/63DRACEC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 63DRACEC Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~63ISAIC1.BCS~ BEGIN
+COPY_EXISTING ~63ISAIC1.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/63ISAIC1_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/63ISAIC1_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 63ISAIC1 Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63ISA.BCS~ BEGIN
+COPY_EXISTING ~I2T63ISA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/63ISAIRC_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/63ISAIRC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 63ISAIRC Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63THA.BCS~ BEGIN
+COPY_EXISTING ~I2T63THA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/63THAYMC_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/63THAYMC_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected 63THAYMC Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TARGR.BCS~ BEGIN
+COPY_EXISTING ~I2TARGR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/I2TARGR_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/I2TARGR_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected I2TARGR Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TPSERA.BCS~ BEGIN
+// Optional encounter-owned Narinian copy.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TPSERA.BCS~ BEGIN
+COPY_EXISTING ~I2TPSERA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/I2TPSERA_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/I2TPSERA_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected I2TPSERA Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TSGUAR.BCS~ BEGIN
+// E summon combat inherits the final Guardian body after B; do not patch
+// an intermediate clone with assumptions from a different preparation stage.
+ACTION_IF NOT (i2te_guardian) BEGIN
+COPY_EXISTING ~I2TSGUAR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/I2TSGUAR_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/I2TSGUAR_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected I2TSGUAR Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSDRD.BCS~ BEGIN
+COPY_EXISTING ~I2TUSDRD.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/USDRDAR_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/USDRDAR_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected USDRDAR Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSD01.BCS~ BEGIN
+COPY_EXISTING ~I2TUSD01.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/USDRDEL_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/USDRDEL_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected USDRDEL Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSHDR.BCS~ BEGIN
+COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/USHDRBLU_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/USHDRBLU_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected USHDRBLU Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSYUA.BCS~ BEGIN
+COPY_EXISTING ~I2TUSYUA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/USYUANRA_before.baf~ ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/USYUANRA_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected USYUANRA Improved Invisibility recast; review current source.~ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+// Full owned BAFs: preserve actions and unrelated conditions; validate selected rules.
+INCLUDE ~Tactics4IWD2EE/cre_fixes/owned_caster_rules/caster_rules.tph~
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T62MDA.BCS~ BEGIN
+ COPY_EXISTING ~I2T62MDA.BCS~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+   LPF I2T_OWNED_CAST_RULES INT_VAR invis=1 STR_VAR script=~I2T62MDA~ END
+  END
+ BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T62SAA.BCS~ BEGIN
+ COPY_EXISTING ~I2T62SAA.BCS~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+   LPF I2T_OWNED_CAST_RULES INT_VAR invis=1 STR_VAR script=~I2T62SAA~ END
+  END
+ BUT_ONLY_IF_IT_CHANGES
+END

@@ -1,0 +1,28 @@
+// Tactics #2: area triggers once, independent actor-owned cutscene runs the sequence.
+COMPILE ~Tactics4IWD2EE/cre_fixes/xvim_phase2/i2txvcut.baf~
+COPY_EXISTING ~AR6500.BCS~ ~override~
+ COUNT_REGEXP_INSTANCES ~I2TXV_Phase2~ i2tx_phase_count
+BUT_ONLY_IF_IT_CHANGES
+ACTION_IF i2tx_phase_count=0 BEGIN
+ EXTEND_TOP ~AR6500.BCS~ ~Tactics4IWD2EE/cre_fixes/xvim_phase2/area.baf~
+END ELSE ACTION_IF i2tx_phase_count=2 BEGIN
+ COPY_EXISTING ~AR6500.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/xvim_phase2/area_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/xvim_phase2/area.baf~ ON_MISMATCH SET i2tx_phase_optional=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/xvim_phase2/area_inline.baf~ ~Tactics4IWD2EE/cre_fixes/xvim_phase2/area.baf~ ON_MISMATCH SET i2tx_phase_optional=1 END
+  DECOMPILE_AND_PATCH BEGIN
+   COUNT_REGEXP_INSTANCES ~StartCutScene("I2TXVCUT")~ i2tx_phase_cut
+   PATCH_IF i2tx_phase_cut!=1 BEGIN PATCH_FAIL ~Xvim phase-two sequence differs: expected one I2TXVCUT entry.~ END
+  END
+ BUT_ONLY_IF_IT_CHANGES
+END ELSE BEGIN
+ FAIL ~Unexpected partial Xvim phase-two area sequence.~
+END
+
+// Upgrade the previous independent 50-percent entry without touching other blocks.
+COPY_EXISTING ~AR6500.BCS~ ~override~
+ DECOMPILE_AND_PATCH BEGIN
+  REPLACE_TEXTUALLY ~HPPercentLT("Iyachtu_Xvim",50)~ ~HPPercentLT("Iyachtu_Xvim",60)~
+  COUNT_REGEXP_INSTANCES ~HPPercentLT("Iyachtu_Xvim",60)~ i2tx_phase_hp60
+  PATCH_IF i2tx_phase_hp60!=1 BEGIN PATCH_FAIL ~Expected exactly one Xvim phase-two 60-percent trigger.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES

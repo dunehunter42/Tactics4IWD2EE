@@ -1,0 +1,372 @@
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/ensure.tpa~
+INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/bindings.tpa~
+DEFINE_ACTION_MACRO I2TPA_SET_ACTOR_SPECIAL1 BEGIN
+  COPY_EXISTING ~%i2tpa_area%.ARE~ ~override~
+    READ_LONG 0x64 i2tpa_actor_base
+    READ_SHORT 0x68 i2tpa_actor_count
+    SET i2tpa_matches = 0
+    FOR (i2tpa_i = 0; i2tpa_i < i2tpa_actor_count; ++i2tpa_i) BEGIN
+      SET i2tpa_off = i2tpa_actor_base + (i2tpa_i * 0x110)
+      READ_ASCII (i2tpa_off + 0x80) i2tpa_cre_ref (8) NULL
+      PATCH_IF (~%i2tpa_cre_ref%~ STRING_EQUAL_CASE ~%i2tpa_cre%~) BEGIN
+        READ_ASCII (i2tpa_off + 0x90) i2tpa_old_slot (8) NULL
+        PATCH_IF ((~%i2tpa_old_slot%~ STRING_EQUAL_CASE ~%i2tpa_expected%~) OR
+                  (~%i2tpa_old_slot%~ STRING_EQUAL_CASE ~%i2tpa_new%~)) BEGIN
+          WRITE_EVALUATED_ASCII (i2tpa_off + 0x90) ~%i2tpa_new%~ #8
+          SET i2tpa_matches += 1
+        END ELSE BEGIN
+          PATCH_FAIL ~Martial Special 1 differs from audited value.~
+        END
+      END
+    END
+    PATCH_IF (i2tpa_matches != 1) BEGIN
+      PATCH_FAIL ~Expected exactly one matching martial actor in area.~
+    END
+  BUT_ONLY_IF_IT_CHANGES
+END
+
+DEFINE_ACTION_MACRO I2TPA_SET_CRE_SPECIAL1 BEGIN
+  COPY_EXISTING ~%i2tpa_cre%.CRE~ ~override~
+    WRITE_EVALUATED_ASCII 0x1b4 ~%i2tpa_new%~ #8
+  BUT_ONLY_IF_IT_CHANGES
+END
+
+
+/* Component 2 only: shared healing scripts occupy audited empty Override slots.
+   Dedicated scripts receive their healing block directly. */
+DEFINE_ACTION_MACRO I2TPA_SET_HEAL_ACTORS BEGIN
+  COPY_EXISTING ~%i2tpa_area%.ARE~ ~override~
+    READ_LONG 0x64 i2tpa_actor_base
+    READ_SHORT 0x68 i2tpa_actor_count
+    SET i2tpa_matches = 0
+    FOR (i2tpa_i = 0; i2tpa_i < i2tpa_actor_count; ++i2tpa_i) BEGIN
+      SET i2tpa_off = i2tpa_actor_base + i2tpa_i * 0x110
+      READ_ASCII (i2tpa_off + 0x80) i2tpa_ref (8) NULL
+      PATCH_IF (~%i2tpa_ref%~ STRING_EQUAL_CASE ~%i2tpa_cre%~) BEGIN
+        READ_ASCII (i2tpa_off + 0x50) i2tpa_old (8) NULL
+        PATCH_IF ((~%i2tpa_old%~ STRING_EQUAL_CASE ~~) OR
+                  (~%i2tpa_old%~ STRING_EQUAL_CASE ~%i2tpa_heal_script%~)) BEGIN
+          WRITE_EVALUATED_ASCII (i2tpa_off + 0x50) ~%i2tpa_heal_script%~ #8
+          SET i2tpa_matches += 1
+        END ELSE BEGIN
+          PATCH_FAIL ~Healing Override slot is already occupied.~
+        END
+      END
+    END
+    PATCH_IF (i2tpa_matches < 1) BEGIN
+      PATCH_FAIL ~Expected at least one matching healing actor in area.~
+    END
+  BUT_ONLY_IF_IT_CHANGES
+END
+
+DEFINE_ACTION_MACRO I2TPA_SET_COMBAT BEGIN
+  COPY_EXISTING ~%i2tpa_cre%.CRE~ ~override~
+    READ_ASCII 0x28c i2tpa_old (8) NULL
+    PATCH_IF ((~%i2tpa_old%~ STRING_EQUAL_CASE ~~) OR
+              (~%i2tpa_old%~ STRING_EQUAL_CASE ~NONE~) OR
+              (~%i2tpa_old%~ STRING_EQUAL_CASE ~%i2tpa_old_combat%~) OR
+              (~%i2tpa_old%~ STRING_EQUAL_CASE ~%i2tpa_new_combat%~)) BEGIN
+      WRITE_EVALUATED_ASCII 0x28c ~%i2tpa_new_combat%~ #8
+    END ELSE BEGIN
+      PATCH_FAIL ~Dedicated CRE Combat slot differs from audited value.~
+    END
+  BUT_ONLY_IF_IT_CHANGES
+  COPY_EXISTING ~%i2tpa_area%.ARE~ ~override~
+    READ_LONG 0x64 i2tpa_actor_base
+    READ_SHORT 0x68 i2tpa_actor_count
+    SET i2tpa_matches = 0
+    FOR (i2tpa_i = 0; i2tpa_i < i2tpa_actor_count; ++i2tpa_i) BEGIN
+      SET i2tpa_off = i2tpa_actor_base + i2tpa_i * 0x110
+      READ_ASCII (i2tpa_off + 0x80) i2tpa_ref (8) NULL
+      PATCH_IF (~%i2tpa_ref%~ STRING_EQUAL_CASE ~%i2tpa_cre%~) BEGIN
+        READ_ASCII (i2tpa_off + 0x68) i2tpa_old (8) NULL
+        PATCH_IF ((~%i2tpa_old%~ STRING_EQUAL_CASE ~%i2tpa_old_combat%~) OR
+                  (~%i2tpa_old%~ STRING_EQUAL_CASE ~%i2tpa_new_combat%~)) BEGIN
+          WRITE_EVALUATED_ASCII (i2tpa_off + 0x68) ~%i2tpa_new_combat%~ #8
+          SET i2tpa_matches += 1
+        END ELSE BEGIN
+          PATCH_FAIL ~Dedicated actor Combat slot differs from audited value.~
+        END
+      END
+    END
+    PATCH_IF (i2tpa_matches < 1) BEGIN
+      PATCH_FAIL ~Expected a matching dedicated actor in area.~
+    END
+  BUT_ONLY_IF_IT_CHANGES
+END
+
+DEFINE_ACTION_MACRO I2TPA_CLEAR_OLD_HEAL_OVERRIDE BEGIN
+  COPY_EXISTING ~%i2tpa_cre%.CRE~ ~override~
+    READ_ASCII 0x274 i2tpa_old (8) NULL
+    PATCH_IF (~%i2tpa_old%~ STRING_EQUAL_CASE ~%i2tpa_old_heal%~) BEGIN
+      WRITE_ASCII 0x274 ~None~ #8
+    END
+  BUT_ONLY_IF_IT_CHANGES
+  COPY_EXISTING ~%i2tpa_area%.ARE~ ~override~
+    READ_LONG 0x64 i2tpa_actor_base
+    READ_SHORT 0x68 i2tpa_actor_count
+    FOR (i2tpa_i = 0; i2tpa_i < i2tpa_actor_count; ++i2tpa_i) BEGIN
+      SET i2tpa_off = i2tpa_actor_base + i2tpa_i * 0x110
+      READ_ASCII (i2tpa_off + 0x80) i2tpa_ref (8) NULL
+      PATCH_IF (~%i2tpa_ref%~ STRING_EQUAL_CASE ~%i2tpa_cre%~) BEGIN
+        READ_ASCII (i2tpa_off + 0x50) i2tpa_old (8) NULL
+        PATCH_IF (~%i2tpa_old%~ STRING_EQUAL_CASE ~%i2tpa_old_heal%~) BEGIN
+          WRITE_ASCII (i2tpa_off + 0x50) ~~ #8
+        END
+      END
+    END
+  BUT_ONLY_IF_IT_CHANGES
+END
+
+DEFINE_ACTION_MACRO I2TPA_GIVE_HEALING BEGIN
+  COPY_EXISTING ~%i2tpa_cre%.CRE~ ~override~
+    READ_BYTE 0x385 i2tpa_general
+    READ_BYTE 0x386 i2tpa_race
+    PATCH_IF (i2tpa_general = 4 OR i2tpa_race = 167) BEGIN
+      PATCH_FAIL ~Healing target is undead.~
+    END
+    READ_BYTE 0x8a i2tpa_level
+    PATCH_IF (i2tpa_level < i2tpa_min_level OR i2tpa_level > i2tpa_max_level) BEGIN
+      PATCH_FAIL ~Healing target is outside its audited level tier.~
+    END
+    READ_LONG 0x612 i2tpa_slots
+    READ_LONG 0x616 i2tpa_items
+    READ_LONG 0x61a i2tpa_count
+    READ_LONG 0x61e i2tpa_effects
+    PATCH_IF (i2tpa_effects != i2tpa_items + i2tpa_count * 0x14) BEGIN
+      PATCH_FAIL ~Healing target item/effect sections are not contiguous.~
+    END
+    SET i2tpa_existing = 0
+    SET i2tpa_empty = 0 - 1
+    FOR (i2tpa_slot = 25; i2tpa_slot <= 48; ++i2tpa_slot) BEGIN
+      READ_SHORT (i2tpa_slots + 2 * i2tpa_slot) i2tpa_index
+      PATCH_IF (i2tpa_index = 0xffff AND i2tpa_empty < 0) BEGIN
+        SET i2tpa_empty = i2tpa_slot
+      END
+      PATCH_IF (i2tpa_index != 0xffff AND i2tpa_index < i2tpa_count) BEGIN
+        READ_ASCII (i2tpa_items + i2tpa_index * 0x14) i2tpa_res (8) NULL
+        PATCH_IF (~%i2tpa_res%~ STRING_EQUAL_CASE ~%i2tpa_potion%~) BEGIN
+          READ_SHORT (i2tpa_items + i2tpa_index * 0x14 + 0x0a) i2tpa_quantity
+          PATCH_IF (i2tpa_quantity < 3) BEGIN
+            WRITE_SHORT (i2tpa_items + i2tpa_index * 0x14 + 0x0a) 3
+          END
+          SET i2tpa_existing = 1
+        END
+      END
+    END
+    PATCH_IF (i2tpa_existing = 0) BEGIN
+      PATCH_IF (i2tpa_empty < 0) BEGIN
+        PATCH_FAIL ~Healing target has no free inventory slot.~
+      END
+      INSERT_BYTES i2tpa_effects 0x14
+      WRITE_EVALUATED_ASCII i2tpa_effects ~%i2tpa_potion%~ #8
+      WRITE_SHORT (i2tpa_effects + 0x08) 0
+      WRITE_SHORT (i2tpa_effects + 0x0a) 3
+      WRITE_SHORT (i2tpa_effects + 0x0c) 0
+      WRITE_SHORT (i2tpa_effects + 0x0e) 0
+      WRITE_LONG (i2tpa_effects + 0x10) 0
+      WRITE_SHORT (i2tpa_slots + 2 * i2tpa_empty) i2tpa_count
+      WRITE_LONG 0x61a (i2tpa_count + 1)
+      WRITE_LONG 0x61e (i2tpa_effects + 0x14)
+    END
+    PATCH_IF (i2tpa_assign_cre_override = 1) BEGIN
+      READ_ASCII 0x274 i2tpa_old_override (8) NULL
+      PATCH_IF ((~%i2tpa_old_override%~ STRING_EQUAL_CASE ~~) OR
+                (~%i2tpa_old_override%~ STRING_EQUAL_CASE ~NONE~) OR
+                (~%i2tpa_old_override%~ STRING_EQUAL_CASE ~%i2tpa_heal_script%~)) BEGIN
+        WRITE_EVALUATED_ASCII 0x274 ~%i2tpa_heal_script%~ #8
+      END ELSE BEGIN
+        PATCH_FAIL ~Healing CRE Override slot is already occupied.~
+      END
+    END
+  BUT_ONLY_IF_IT_CHANGES
+END
+
+INCLUDE ~Tactics4IWD2EE/potion_spells.tpa~
+INCLUDE ~Tactics4IWD2EE/martial_fixed/neo_orog_general.tpa~
+INCLUDE ~Tactics4IWD2EE/martial_fixed/cedra_potions.tpa~
+INCLUDE ~Tactics4IWD2EE/martial_fixed/lothar_potions.tpa~
+
+/* Only actual callers: AR2100 Kristian (Paladin 8), AR4000 Illium (Ranger 12).
+   Extend their real combat/caster scripts; retain all native and #0 actions. */
+EXTEND_TOP ~I2T21KRI.BCS~ ~Tactics4IWD2EE/martial_fixed/I2PRPMED.baf~
+EXTEND_TOP ~I2T40ILL.BCS~ ~Tactics4IWD2EE/martial_fixed/I2PRPMED.baf~
+
+COPY ~Tactics4IWD2EE/potion_items/00POTN04.ITM~ ~override~
+COMPILE ~Tactics4IWD2EE/healing/I2PHHIGH.baf~
+INCLUDE ~Tactics4IWD2EE/components/potions/final_martial/install.tpa~
+INCLUDE ~Tactics4IWD2EE/healing/droas/install.tpa~
+/* Preserve Gaernat's existing Special 1 actions in a private script. */
+COPY_EXISTING ~00ADGPMC.BCS~ ~override/I2PGAERN.BCS~
+EXTEND_TOP ~I2PGAERN.BCS~ ~Tactics4IWD2EE/martial_fixed/I2PGAERN.baf~
+
+/* Only Torak's final encounter receives this dedicated low-tier script. */
+COMPILE ~Tactics4IWD2EE/martial_fixed/I2PTORAK.baf~
+
+OUTER_SPRINT i2tpa_cre ~21GAERNT~ OUTER_SPRINT i2tpa_new ~I2PGAERN~ LAUNCH_ACTION_MACRO I2TPA_SET_CRE_SPECIAL1
+OUTER_SPRINT i2tpa_area ~AR2100~ OUTER_SPRINT i2tpa_cre ~21GAERNT~ OUTER_SPRINT i2tpa_expected ~00ADGPMC~ OUTER_SPRINT i2tpa_new ~I2PGAERN~ LAUNCH_ACTION_MACRO I2TPA_SET_ACTOR_SPECIAL1
+
+/* AR2001 has two Torak actors. Only the final-battle actor uses 20TORAKC. */
+COPY_EXISTING ~AR2001.ARE~ ~override~
+  READ_LONG 0x64 i2tpa_actor_base
+  READ_SHORT 0x68 i2tpa_actor_count
+  SET i2tpa_matches = 0
+  FOR (i2tpa_i = 0; i2tpa_i < i2tpa_actor_count; ++i2tpa_i) BEGIN
+    SET i2tpa_off = i2tpa_actor_base + (i2tpa_i * 0x110)
+    READ_ASCII (i2tpa_off + 0x80) i2tpa_cre_ref (8) NULL
+    READ_ASCII (i2tpa_off + 0x68) i2tpa_combat_ref (8) NULL
+    PATCH_IF ((~%i2tpa_cre_ref%~ STRING_EQUAL_CASE ~20ORCCHF~) AND
+              (~%i2tpa_combat_ref%~ STRING_EQUAL_CASE ~20TORAKC~)) BEGIN
+      READ_ASCII (i2tpa_off + 0x90) i2tpa_old_slot (8) NULL
+      PATCH_IF ((~%i2tpa_old_slot%~ STRING_EQUAL_CASE ~~) OR
+                (~%i2tpa_old_slot%~ STRING_EQUAL_CASE ~I2PTORAK~)) BEGIN
+        WRITE_ASCII (i2tpa_off + 0x90) ~I2PTORAK~ #8
+        SET i2tpa_matches += 1
+      END ELSE BEGIN
+        PATCH_FAIL ~Torak final actor Special 1 differs from audited value.~
+      END
+    END
+  END
+  PATCH_IF (i2tpa_matches != 1) BEGIN
+    PATCH_FAIL ~Expected exactly one AR2001 final-battle Torak actor.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+/* BugGut and Harcourt keep their private Special 1 scripts; Pudu keeps
+   USPUDU Combat. Add healing there instead of assigning another BCS. */
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PBUGGU.BCS~ BEGIN
+END ELSE BEGIN
+  COPY_EXISTING ~USGUTN05.BCS~ ~override/I2PBUGGU.BCS~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PHARC.BCS~ BEGIN
+END ELSE BEGIN
+  COPY_EXISTING ~67AIDC.BCS~ ~override/I2PHARC.BCS~
+END
+EXTEND_TOP ~I2PBUGGU.BCS~ ~Tactics4IWD2EE/healing/I2PHMED.baf~
+EXTEND_TOP ~I2PHARC.BCS~ ~Tactics4IWD2EE/healing/I2PHHIGH.baf~
+EXTEND_TOP ~I2TUSPUD.BCS~ ~Tactics4IWD2EE/healing/I2PHHIGH.baf~
+
+OUTER_SPRINT i2tpa_cre ~31BUGGUT~ OUTER_SPRINT i2tpa_new ~I2PBUGGU~ LAUNCH_ACTION_MACRO I2TPA_SET_CRE_SPECIAL1
+OUTER_SPRINT i2tpa_area ~AR3101~ OUTER_SPRINT i2tpa_cre ~31BUGGUT~ OUTER_SPRINT i2tpa_expected ~USGUTN05~ OUTER_SPRINT i2tpa_new ~I2PBUGGU~ LAUNCH_ACTION_MACRO I2TPA_SET_ACTOR_SPECIAL1
+OUTER_SPRINT i2tpa_cre ~67HARC~ OUTER_SPRINT i2tpa_new ~I2PHARC~ LAUNCH_ACTION_MACRO I2TPA_SET_CRE_SPECIAL1
+OUTER_SPRINT i2tpa_area ~AR6701~ OUTER_SPRINT i2tpa_cre ~67HARC~ OUTER_SPRINT i2tpa_expected ~67AIDC~ OUTER_SPRINT i2tpa_new ~I2PHARC~ LAUNCH_ACTION_MACRO I2TPA_SET_ACTOR_SPECIAL1
+
+/* Renamed dedicated Combat scripts are assigned to CRE templates and actors. */
+
+/* Eleven living noncaster bosses, each with a three-use stack.
+   62TSOL and 62TSOLD are intentionally excluded: no healing item or script. */
+OUTER_SPRINT i2tpa_potion ~00POTN04~
+OUTER_SPRINT i2tpa_heal_script ~I2PGAERN~
+OUTER_SET i2tpa_assign_cre_override = 0
+OUTER_SET i2tpa_min_level = 0
+OUTER_SET i2tpa_max_level = 6
+OUTER_SPRINT i2tpa_cre ~20ORCCHF~ LAUNCH_ACTION_MACRO I2TPA_GIVE_HEALING
+OUTER_SPRINT i2tpa_cre ~21GAERNT~ LAUNCH_ACTION_MACRO I2TPA_GIVE_HEALING
+
+OUTER_SPRINT i2tpa_potion ~00POTN05~
+OUTER_SPRINT i2tpa_heal_script ~I2PHMED~
+OUTER_SET i2tpa_assign_cre_override = 1
+OUTER_SET i2tpa_min_level = 7
+OUTER_SET i2tpa_max_level = 12
+OUTER_SPRINT i2tpa_cre ~31BUGGUT~ OUTER_SET i2tpa_assign_cre_override = 0 LAUNCH_ACTION_MACRO I2TPA_GIVE_HEALING
+OUTER_SET i2tpa_assign_cre_override = 0
+OUTER_SPRINT i2tpa_cre ~53DROAS~ OUTER_SPRINT i2tpa_heal_script ~I2T53D01~ LAUNCH_ACTION_MACRO I2TPA_GIVE_HEALING
+
+OUTER_SPRINT i2tpa_potion ~00POTN07~
+OUTER_SPRINT i2tpa_heal_script ~I2PHHIGH~
+OUTER_SET i2tpa_assign_cre_override = 1
+OUTER_SET i2tpa_min_level = 13
+OUTER_SET i2tpa_max_level = 255
+ACTION_FOR_EACH i2tpa_cre IN ~67PUSJU~ ~66MORVYN~ ~66ELTOB~ BEGIN
+  LAUNCH_ACTION_MACRO I2TPA_GIVE_HEALING
+END
+OUTER_SET i2tpa_assign_cre_override = 0
+OUTER_SPRINT i2tpa_cre ~67HARC~ OUTER_SPRINT i2tpa_heal_script ~I2PHARC~ LAUNCH_ACTION_MACRO I2TPA_GIVE_HEALING
+OUTER_SPRINT i2tpa_cre ~66PUDU~ OUTER_SPRINT i2tpa_heal_script ~I2TUSPUD~ LAUNCH_ACTION_MACRO I2TPA_GIVE_HEALING
+OUTER_SPRINT i2tpa_cre ~63PHAEN~ OUTER_SPRINT i2tpa_heal_script ~I2PPHAEN~ LAUNCH_ACTION_MACRO I2TPA_GIVE_HEALING
+OUTER_SPRINT i2tpa_cre ~63TILZEN~ OUTER_SPRINT i2tpa_heal_script ~I2PTILZE~ LAUNCH_ACTION_MACRO I2TPA_GIVE_HEALING
+
+/* Only Pustule, Morvyn and Eltob need private Override healing scripts. */
+OUTER_SPRINT i2tpa_heal_script ~I2PHHIGH~
+OUTER_SPRINT i2tpa_area ~AR6701~ OUTER_SPRINT i2tpa_cre ~67PUSJU~ LAUNCH_ACTION_MACRO I2TPA_SET_HEAL_ACTORS
+OUTER_SPRINT i2tpa_area ~AR6601~ OUTER_SPRINT i2tpa_cre ~66MORVYN~ LAUNCH_ACTION_MACRO I2TPA_SET_HEAL_ACTORS
+OUTER_SPRINT i2tpa_area ~AR6601~ OUTER_SPRINT i2tpa_cre ~66ELTOB~ LAUNCH_ACTION_MACRO I2TPA_SET_HEAL_ACTORS
+/* Remove only obsolete private heal assignments from older builds. */
+OUTER_SPRINT i2tpa_cre ~31BUGGUT~ OUTER_SPRINT i2tpa_area ~AR3101~ OUTER_SPRINT i2tpa_old_heal ~I2PHMED~ LAUNCH_ACTION_MACRO I2TPA_CLEAR_OLD_HEAL_OVERRIDE
+OUTER_SPRINT i2tpa_old_heal ~I2PHHIGH~
+OUTER_SPRINT i2tpa_cre ~67HARC~ OUTER_SPRINT i2tpa_area ~AR6701~ LAUNCH_ACTION_MACRO I2TPA_CLEAR_OLD_HEAL_OVERRIDE
+OUTER_SPRINT i2tpa_cre ~66PUDU~ OUTER_SPRINT i2tpa_area ~AR6603~ LAUNCH_ACTION_MACRO I2TPA_CLEAR_OLD_HEAL_OVERRIDE
+OUTER_SPRINT i2tpa_cre ~63PHAEN~ OUTER_SPRINT i2tpa_area ~AR6305~ LAUNCH_ACTION_MACRO I2TPA_CLEAR_OLD_HEAL_OVERRIDE
+
+/* One-shot martial buffs and script assignments (formerly component #2). */
+/* Only these two tier BCS are assigned directly to CRE/ARE script slots.
+   I2PPHAE, I2PRHIGH and I2PWMED are EXTEND_TOP source blocks only. */
+COMPILE ~Tactics4IWD2EE/martial_fixed/I2PMHIGH.baf~
+COMPILE ~Tactics4IWD2EE/martial_fixed/I2PWHIGH.baf~
+
+/* Phaen's dedicated script has healing; add its one-shot buff once here. */
+EXTEND_TOP ~I2PPHAEN.BCS~ ~Tactics4IWD2EE/martial_fixed/I2PPHAE.baf~
+EXTEND_TOP ~I2T62KRO.BCS~ ~Tactics4IWD2EE/martial_fixed/I2PWHIGH.baf~
+EXTEND_TOP ~I2T62GOR.BCS~ ~Tactics4IWD2EE/martial_fixed/I2PWHIGH.baf~
+EXTEND_TOP ~I2TUSPUD.BCS~ ~Tactics4IWD2EE/martial_fixed/I2PWHIGH.baf~
+
+/* Occupied Special 1 slots get private copies; the original scripts remain intact. */
+COPY_EXISTING ~00ASTIVN.BCS~ ~override/I2PKAERV.BCS~
+             ~00ASTIVN.BCS~ ~override/I2PJAIGE.BCS~
+             ~00ASTIVN.BCS~ ~override/I2PKHREE.BCS~
+             ~00ASTIVN.BCS~ ~override/I2PKAIRN.BCS~
+             ~00ASTIVN.BCS~ ~override/I2PDGAER.BCS~
+             ~00ASTIVN.BCS~ ~override/I2PDGUTH.BCS~
+EXTEND_TOP ~I2PKAERV.BCS~ ~Tactics4IWD2EE/martial_fixed/I2PWHIGH.baf~
+// Ranger/Paladin keep their level tier, but never use Burning Syrup.
+EXTEND_TOP ~I2PJAIGE.BCS~ ~Tactics4IWD2EE/martial_fixed/I2PWHINS.baf~
+EXTEND_TOP ~I2PKHREE.BCS~ ~Tactics4IWD2EE/martial_fixed/I2PMHIGH.baf~
+EXTEND_TOP ~I2PKAIRN.BCS~ ~Tactics4IWD2EE/martial_fixed/I2PWHIGH.baf~
+INCLUDE ~Tactics4IWD2EE/martial_fixed/holy_avenger_no_clarity.tpa~
+
+EXTEND_TOP ~I2PDGAER.BCS~ ~Tactics4IWD2EE/martial_fixed/I2PRHIGH.baf~
+EXTEND_TOP ~I2PDGUTH.BCS~ ~Tactics4IWD2EE/martial_fixed/I2PDGUTH.baf~
+EXTEND_TOP ~I2PBUGGU.BCS~ ~Tactics4IWD2EE/martial_fixed/I2PWMED.baf~
+EXTEND_TOP ~I2PHARC.BCS~ ~Tactics4IWD2EE/martial_fixed/I2PWHIGH.baf~
+
+/* CRE-side Special 1 assignments also cover instances spawned without ARE scripts. */
+OUTER_SPRINT i2tpa_cre ~60KAERVA~ OUTER_SPRINT i2tpa_new ~I2PKAERV~ LAUNCH_ACTION_MACRO I2TPA_SET_CRE_SPECIAL1
+OUTER_SPRINT i2tpa_cre ~60JAIGER~ OUTER_SPRINT i2tpa_new ~I2PJAIGE~ LAUNCH_ACTION_MACRO I2TPA_SET_CRE_SPECIAL1
+OUTER_SPRINT i2tpa_cre ~60KHREE~ OUTER_SPRINT i2tpa_new ~I2PKHREE~ LAUNCH_ACTION_MACRO I2TPA_SET_CRE_SPECIAL1
+OUTER_SPRINT i2tpa_cre ~60KAIRN~ OUTER_SPRINT i2tpa_new ~I2PKAIRN~ LAUNCH_ACTION_MACRO I2TPA_SET_CRE_SPECIAL1
+OUTER_SPRINT i2tpa_cre ~67PUSJU~ OUTER_SPRINT i2tpa_new ~I2PWHIGH~ LAUNCH_ACTION_MACRO I2TPA_SET_CRE_SPECIAL1
+OUTER_SPRINT i2tpa_cre ~66MORVYN~ OUTER_SPRINT i2tpa_new ~I2PMHIGH~ LAUNCH_ACTION_MACRO I2TPA_SET_CRE_SPECIAL1
+OUTER_SPRINT i2tpa_cre ~66ELTOB~ OUTER_SPRINT i2tpa_new ~I2PMHIGH~ LAUNCH_ACTION_MACRO I2TPA_SET_CRE_SPECIAL1
+OUTER_SPRINT i2tpa_cre ~66DGAERN~ OUTER_SPRINT i2tpa_new ~I2PDGAER~ LAUNCH_ACTION_MACRO I2TPA_SET_CRE_SPECIAL1
+OUTER_SPRINT i2tpa_cre ~66DGUTH~ OUTER_SPRINT i2tpa_new ~I2PDGUTH~ LAUNCH_ACTION_MACRO I2TPA_SET_CRE_SPECIAL1
+
+OUTER_SPRINT i2tpa_area ~AR6701~ OUTER_SPRINT i2tpa_cre ~67PUSJU~ OUTER_SPRINT i2tpa_expected ~~ OUTER_SPRINT i2tpa_new ~I2PWHIGH~ LAUNCH_ACTION_MACRO I2TPA_SET_ACTOR_SPECIAL1
+OUTER_SPRINT i2tpa_area ~AR6601~ OUTER_SPRINT i2tpa_cre ~66MORVYN~ OUTER_SPRINT i2tpa_expected ~~ OUTER_SPRINT i2tpa_new ~I2PMHIGH~ LAUNCH_ACTION_MACRO I2TPA_SET_ACTOR_SPECIAL1
+OUTER_SPRINT i2tpa_area ~AR6601~ OUTER_SPRINT i2tpa_cre ~66ELTOB~ OUTER_SPRINT i2tpa_expected ~~ OUTER_SPRINT i2tpa_new ~I2PMHIGH~ LAUNCH_ACTION_MACRO I2TPA_SET_ACTOR_SPECIAL1
+OUTER_SPRINT i2tpa_area ~AR6503~ OUTER_SPRINT i2tpa_cre ~66DGAERN~ OUTER_SPRINT i2tpa_expected ~00ASTIVN~ OUTER_SPRINT i2tpa_new ~I2PDGAER~ LAUNCH_ACTION_MACRO I2TPA_SET_ACTOR_SPECIAL1
+OUTER_SPRINT i2tpa_area ~AR6503~ OUTER_SPRINT i2tpa_cre ~66DGUTH~ OUTER_SPRINT i2tpa_expected ~00ASTIVN~ OUTER_SPRINT i2tpa_new ~I2PDGUTH~ LAUNCH_ACTION_MACRO I2TPA_SET_ACTOR_SPECIAL1
+
+// Ashra is Monk 8 / Rogue 11: Martial high, without Burning Syrup.
+EXTEND_TOP ~I2T60VIF.BCS~ ~Tactics4IWD2EE/martial_fixed/I2PASHRA.baf~
+
+INCLUDE ~Tactics4IWD2EE/martial_fixed/wanmok_potions.tpa~
+INCLUDE ~Tactics4IWD2EE/martial_fixed/ar6703_malign.tpa~
+
+// AR5300 private combat already exists when encounters precede potions.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PDROAS.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/healing/droas/functions.tpa~
+ LAF I2T_DROAS_HEALING STR_VAR script=~I2PDROAS~ mode=~private~ END
+END
+
+// Martial plans register with coordinator #30 without requiring caster buffs.
+ACTION_IF (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 32 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 32) BEGIN
+ INCLUDE ~Tactics4IWD2EE/caster_additions/combat_buff/install.tpa~
+END ELSE BEGIN
+ INCLUDE ~Tactics4IWD2EE/components/potions/coordinator_registration.tpa~
+END
+
+
+INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/bindings.tpa~
+
+INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/references.tpa~

@@ -1,0 +1,20 @@
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  !Alignment(LastMarkedObject,MASK_EVIL)
+  HaveSpell(CLERIC_UNHOLY_WORD)
+  LevelInClassGT(Myself,12,CLERIC)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Blasphemy","GLOBAL")
+  !CheckSpellState(LastMarkedObject,DEAFENED)
+  IEex_LuaTrigger("return I2T_CanAffectLastMarkedTarget({spell='SPPR722',opcode=45})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Blasphemy","GLOBAL",35)
+    Spell(Myself,CLERIC_UNHOLY_WORD)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

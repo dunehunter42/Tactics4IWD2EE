@@ -1,0 +1,109 @@
+// AR6201 only: clone final #2 CREs, keeping shared templates and Saablic unchanged.
+COPY_EXISTING ~62WANMOK.CRE~ ~override/I2S62WAN.CRE~
+  READ_ASCII 0 i2tsah_signature (8)
+  PATCH_IF NOT (~%i2tsah_signature%~ STRING_EQUAL_CASE ~CRE V2.2~) BEGIN
+    PATCH_FAIL ~Unexpected AR6201 creature format: 62WANMOK.~
+  END
+  WRITE_BYTE 0x384 255
+
+COPY_EXISTING ~62OROGR2.CRE~ ~override/I2S62ORO.CRE~
+  READ_ASCII 0 i2tsah_signature (8)
+  PATCH_IF NOT (~%i2tsah_signature%~ STRING_EQUAL_CASE ~CRE V2.2~) BEGIN
+    PATCH_FAIL ~Unexpected AR6201 creature format: 62OROGR2.~
+  END
+  WRITE_BYTE 0x384 255
+
+COPY_EXISTING ~67DEKNT.CRE~ ~override/I2S67DEK.CRE~
+  READ_ASCII 0 i2tsah_signature (8)
+  PATCH_IF NOT (~%i2tsah_signature%~ STRING_EQUAL_CASE ~CRE V2.2~) BEGIN
+    PATCH_FAIL ~Unexpected AR6201 creature format: 67DEKNT.~
+  END
+  WRITE_BYTE 0x384 255
+
+COPY_EXISTING ~62REDWIN.CRE~ ~override/I2S62RED.CRE~
+  READ_ASCII 0 i2tsah_signature (8)
+  PATCH_IF NOT (~%i2tsah_signature%~ STRING_EQUAL_CASE ~CRE V2.2~) BEGIN
+    PATCH_FAIL ~Unexpected AR6201 creature format: 62REDWIN.~
+  END
+  WRITE_BYTE 0x384 255
+
+COPY_EXISTING ~62NEOORN.CRE~ ~override/I2S62NEO.CRE~
+  READ_ASCII 0 i2tsah_signature (8)
+  PATCH_IF NOT (~%i2tsah_signature%~ STRING_EQUAL_CASE ~CRE V2.2~) BEGIN
+    PATCH_FAIL ~Unexpected AR6201 creature format: 62NEOORN.~
+  END
+  WRITE_BYTE 0x384 255
+
+COPY_EXISTING ~63GRDAR.CRE~ ~override/I2S63GRD.CRE~
+  READ_ASCII 0 i2tsah_signature (8)
+  PATCH_IF NOT (~%i2tsah_signature%~ STRING_EQUAL_CASE ~CRE V2.2~) BEGIN
+    PATCH_FAIL ~Unexpected AR6201 creature format: 63GRDAR.~
+  END
+  WRITE_BYTE 0x384 255
+
+COPY_EXISTING ~AR6201.ARE~ ~override~
+  READ_LONG 0x64 i2tsah_actors
+  READ_SHORT 0x68 i2tsah_count
+  SET i2tsah_changed = 0
+  FOR (i2tsah_i = 0; i2tsah_i < i2tsah_count; ++i2tsah_i) BEGIN
+    SET i2tsah_actor = i2tsah_actors + i2tsah_i * 0x110
+    READ_ASCII (i2tsah_actor + 0x80) i2tsah_cre (8) NULL
+    PATCH_IF ~%i2tsah_cre%~ STRING_EQUAL_CASE ~62WANMOK~ BEGIN
+      READ_ASCII (i2tsah_actor + 0x78) i2tsah_team (8) NULL
+      READ_LONG (i2tsah_actor + 0x88) i2tsah_embedded
+      PATCH_IF NOT (~%i2tsah_team%~ STRING_EQUAL_CASE ~00T02ET~) OR i2tsah_embedded != 0 BEGIN
+        PATCH_FAIL ~Unexpected AR6201 actor binding: 62WANMOK.~
+      END
+      WRITE_ASCII (i2tsah_actor + 0x80) ~I2S62WAN~ #8
+      SET i2tsah_changed += 1
+    END
+    PATCH_IF ~%i2tsah_cre%~ STRING_EQUAL_CASE ~62OROGR2~ BEGIN
+      READ_ASCII (i2tsah_actor + 0x78) i2tsah_team (8) NULL
+      READ_LONG (i2tsah_actor + 0x88) i2tsah_embedded
+      PATCH_IF NOT (~%i2tsah_team%~ STRING_EQUAL_CASE ~00T02ET~) OR i2tsah_embedded != 0 BEGIN
+        PATCH_FAIL ~Unexpected AR6201 actor binding: 62OROGR2.~
+      END
+      WRITE_ASCII (i2tsah_actor + 0x80) ~I2S62ORO~ #8
+      SET i2tsah_changed += 1
+    END
+    PATCH_IF ~%i2tsah_cre%~ STRING_EQUAL_CASE ~67DEKNT~ BEGIN
+      READ_ASCII (i2tsah_actor + 0x78) i2tsah_team (8) NULL
+      READ_LONG (i2tsah_actor + 0x88) i2tsah_embedded
+      PATCH_IF NOT (~%i2tsah_team%~ STRING_EQUAL_CASE ~00T02ET~) OR i2tsah_embedded != 0 BEGIN
+        PATCH_FAIL ~Unexpected AR6201 actor binding: 67DEKNT.~
+      END
+      WRITE_ASCII (i2tsah_actor + 0x80) ~I2S67DEK~ #8
+      SET i2tsah_changed += 1
+    END
+    PATCH_IF ~%i2tsah_cre%~ STRING_EQUAL_CASE ~62REDWIN~ BEGIN
+      READ_ASCII (i2tsah_actor + 0x78) i2tsah_team (8) NULL
+      READ_LONG (i2tsah_actor + 0x88) i2tsah_embedded
+      PATCH_IF NOT (~%i2tsah_team%~ STRING_EQUAL_CASE ~00T02ET~) OR i2tsah_embedded != 0 BEGIN
+        PATCH_FAIL ~Unexpected AR6201 actor binding: 62REDWIN.~
+      END
+      WRITE_ASCII (i2tsah_actor + 0x80) ~I2S62RED~ #8
+      SET i2tsah_changed += 1
+    END
+    PATCH_IF ~%i2tsah_cre%~ STRING_EQUAL_CASE ~62NEOORN~ BEGIN
+      READ_ASCII (i2tsah_actor + 0x78) i2tsah_team (8) NULL
+      READ_LONG (i2tsah_actor + 0x88) i2tsah_embedded
+      PATCH_IF NOT (~%i2tsah_team%~ STRING_EQUAL_CASE ~00T02ET~) OR i2tsah_embedded != 0 BEGIN
+        PATCH_FAIL ~Unexpected AR6201 actor binding: 62NEOORN.~
+      END
+      WRITE_ASCII (i2tsah_actor + 0x80) ~I2S62NEO~ #8
+      SET i2tsah_changed += 1
+    END
+    PATCH_IF ~%i2tsah_cre%~ STRING_EQUAL_CASE ~63GRDAR~ BEGIN
+      READ_ASCII (i2tsah_actor + 0x78) i2tsah_team (8) NULL
+      READ_LONG (i2tsah_actor + 0x88) i2tsah_embedded
+      PATCH_IF NOT (~%i2tsah_team%~ STRING_EQUAL_CASE ~00T02ET~) OR i2tsah_embedded != 0 BEGIN
+        PATCH_FAIL ~Unexpected AR6201 actor binding: 63GRDAR.~
+      END
+      WRITE_ASCII (i2tsah_actor + 0x80) ~I2S63GRD~ #8
+      SET i2tsah_changed += 1
+    END
+  END
+  PATCH_IF i2tsah_changed != 11 BEGIN
+    PATCH_FAIL ~Expected eleven initially neutral AR6201 combat actors.~
+  END
+BUT_ONLY_IF_IT_CHANGES

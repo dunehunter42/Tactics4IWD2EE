@@ -1,0 +1,25 @@
+// Dragon racial saves use total hit dice, not their mixed class save tables.
+ACTION_FOR_EACH i2pds_cre IN ~60GUARDI~ BEGIN
+  COPY_EXISTING ~%i2pds_cre%.CRE~ ~override~
+    READ_BYTE 0x8a i2pds_hd
+    SET i2pds_base = i2pds_hd / 2 + 2
+    READ_LONG 0x1c0 i2pds_feats1
+    READ_LONG 0x1c4 i2pds_feats2
+    PATCH_IF ~%i2pds_cre%~ STRING_EQUAL_CASE ~60GUARDI~ BEGIN
+      i2pds_feats1 |= 0x04000000 // Great Fortitude
+      i2pds_feats2 |= 0x0000000c // Iron Will and Lightning Reflexes
+      WRITE_LONG 0x1c0 i2pds_feats1
+      WRITE_LONG 0x1c4 i2pds_feats2
+    END
+    SET i2pds_fort = i2pds_base
+    SET i2pds_reflex = i2pds_base
+    SET i2pds_will = i2pds_base
+    // NPC save fields must include existing feat bonuses explicitly.
+    PATCH_IF (i2pds_feats1 BAND 0x04000000) != 0 BEGIN i2pds_fort += 3 END
+    PATCH_IF (i2pds_feats2 BAND 0x00000008) != 0 BEGIN i2pds_reflex += 3 END
+    PATCH_IF (i2pds_feats2 BAND 0x00000004) != 0 BEGIN i2pds_will += 3 END
+    WRITE_BYTE 0x52 i2pds_fort
+    WRITE_BYTE 0x53 i2pds_reflex
+    WRITE_BYTE 0x54 i2pds_will
+  BUT_ONLY_IF_IT_CHANGES
+END

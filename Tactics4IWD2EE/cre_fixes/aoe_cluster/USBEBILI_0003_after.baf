@@ -1,0 +1,18 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  Or(2)
+  !CheckStat(Myself,0,AURACLEANSING)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  GlobalGT("US_Bebilith_Web_Count","LOCALS",0)
+  !GlobalTimerNotExpired("US_Bebilith_Web","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(2,150,{pconly=true,strict=true,spell='USMS031',target={{'not',{'spellState',29}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Bebilith_Web","LOCALS",24)
+    IncrementGlobal("US_Bebilith_Web_Count","LOCALS",-1)
+    ForceSpellRES("USMS031",LastMarkedObject)  // ~Web~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

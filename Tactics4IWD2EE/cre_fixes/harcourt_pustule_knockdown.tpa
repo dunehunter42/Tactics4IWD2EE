@@ -1,0 +1,86 @@
+// AR6701 Harcourt/Pustule use dedicated five-block combat scripts.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+LAM IWD2_INDEX_LISTS
+COMPILE ~Tactics4IWD2EE/cre_fixes/harcourt_pustule/I2THARCC.baf~
+COMPILE ~Tactics4IWD2EE/cre_fixes/harcourt_pustule/I2TPUSJC.baf~
+ACTION_FOR_EACH i2thp_cre IN ~67HARC~ ~67PUSJU~ BEGIN
+  ACTION_IF ~%i2thp_cre%~ STRING_EQUAL_CASE ~67HARC~ BEGIN OUTER_SPRINT i2thp_script ~I2THARCC~ END
+  ELSE BEGIN OUTER_SPRINT i2thp_script ~I2TPUSJC~ END
+  COPY_EXISTING ~%i2thp_cre%.CRE~ ~override~
+    READ_ASCII 0x284 i2thp_old (8) NULL
+    PATCH_IF NOT (~%i2thp_old%~ STRING_EQUAL_CASE ~None~ OR ~%i2thp_old%~ STRING_EQUAL_CASE ~~ OR ~%i2thp_old%~ STRING_EQUAL_CASE ~00AATGN~ OR ~%i2thp_old%~ STRING_EQUAL_CASE ~%i2thp_script%~) BEGIN
+      PATCH_FAIL ~Unexpected Harcourt/Pustule combat script slot.~
+    END
+    WRITE_EVALUATED_ASCII 0x284 ~%i2thp_script%~ #8
+    READ_BYTE (0x1a8+84) i2thp_rank
+    PATCH_IF i2thp_rank>2 BEGIN PATCH_FAIL ~Unexpected Knockdown rank.~ END
+    LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=2 STR_VAR name=~ME_KNOCKDOWN~ END
+    WRITE_LONG 0x1c4 (THIS BOR 0x00002000) // Maximized Attacks.
+    LPF IWD2_CRE_ABILITY INT_VAR num=0 STR_VAR resource=~SPIN197~ END
+    LPF IWD2_CRE_ABILITY INT_VAR num=1 STR_VAR resource=~SPIN197~ END
+  BUT_ONLY_IF_IT_CHANGES
+END
+
+COPY_EXISTING ~AR6701.ARE~ ~override~
+  READ_LONG 0x64 i2thp_actors
+  READ_SHORT 0x68 i2thp_actor_count
+  SET i2thp_matches=0
+  FOR (i2thp_i=0; i2thp_i<i2thp_actor_count; ++i2thp_i) BEGIN
+    SET i2thp_a=i2thp_actors+i2thp_i*0x110
+    READ_ASCII (i2thp_a+0x80) i2thp_res (8) NULL
+    PATCH_IF ~%i2thp_res%~ STRING_EQUAL_CASE ~67HARC~ OR ~%i2thp_res%~ STRING_EQUAL_CASE ~67PUSJU~ BEGIN
+      READ_ASCII (i2thp_a+0x68) i2thp_old (8) NULL
+      PATCH_IF ~%i2thp_res%~ STRING_EQUAL_CASE ~67HARC~ BEGIN SPRINT i2thp_script ~I2THARCC~ END
+      ELSE BEGIN SPRINT i2thp_script ~I2TPUSJC~ END
+      PATCH_IF NOT (~%i2thp_old%~ STRING_EQUAL_CASE ~00AATGN~ OR ~%i2thp_old%~ STRING_EQUAL_CASE ~%i2thp_script%~) BEGIN
+        PATCH_FAIL ~Unexpected AR6701 combat binding.~
+      END
+      WRITE_EVALUATED_ASCII (i2thp_a+0x68) ~%i2thp_script%~ #8
+      SET i2thp_matches+=1
+    END
+  END
+  PATCH_IF i2thp_matches!=2 BEGIN PATCH_FAIL ~Expected exactly Harcourt and Pustule in AR6701.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+// USEQTYPE carries a second copy of the original ITM flags. Clear Droppable
+// there too, otherwise IWD2EE can restore it when equipping the private item.
+DEFINE_PATCH_FUNCTION I2THP_NO_DROP BEGIN
+  WRITE_LONG 0x18 (THIS BAND 0xfffffffb)
+  READ_LONG 0x6a i2thp_fxoff
+  READ_SHORT 0x6e i2thp_fxfirst
+  READ_SHORT 0x70 i2thp_fxcount
+  FOR (i2thp_i=0; i2thp_i<i2thp_fxcount; ++i2thp_i) BEGIN
+    SET i2thp_fx=i2thp_fxoff+(i2thp_fxfirst+i2thp_i)*0x30
+    READ_SHORT i2thp_fx i2thp_op
+    READ_LONG (i2thp_fx+8) i2thp_p2
+    READ_ASCII (i2thp_fx+0x14) i2thp_res (8) NULL
+    PATCH_IF i2thp_op=288 AND i2thp_p2=241 AND ~%i2thp_res%~ STRING_EQUAL_CASE ~USEQTYPE~ BEGIN
+      WRITE_LONG (i2thp_fx+0x24) (THIS BAND 0xfffbffff)
+    END
+  END
+END
+
+// Harcourt's extra offhand is a private, intrinsically non-droppable copy.
+// Keep the original main-hand resource droppable for the normal loot table.
+COPY_EXISTING ~00DAGG90.ITM~ ~override/I2THDAG2.ITM~
+  LPF I2THP_NO_DROP END
+BUT_ONLY_IF_IT_CHANGES
+
+// Harcourt dual wield enhancement.
+COPY_EXISTING ~67HARC.CRE~ ~override~
+  WRITE_BYTE 0x269 26 // Dexterity.
+  WRITE_LONG 0x1c0 (THIS BOR 0x00010042) // Ambidexterity, Blind-Fight, Dodge.
+  WRITE_LONG 0x1c8 (THIS BOR 0x000000c0) // Two-Weapon Fighting, Weapon Finesse.
+  LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=1 STR_VAR name=~ME_IMPROVED_TWO_WEAPON_FIGHTING~ END
+  LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=2 STR_VAR name=~ME_TWO_WEAPON_DEFENSE~ END
+  READ_LONG 0x612 i2thd_slots
+  READ_SHORT (i2thd_slots+20) i2thd_offhand
+  PATCH_IF i2thd_offhand!=0xffff BEGIN PATCH_FAIL ~Harcourt offhand unexpectedly occupied.~ END
+  LPF IWD2_ADD_CRE_ITEM INT_VAR equip=0 STR_VAR item=~I2THDAG2~ slot=~shield1~ flags=~identified undroppable unstealable~ END
+BUT_ONLY_IF_IT_CHANGES
+
+// Pustule: replace the added shield/Shield Focus package with +2 Dexterity.
+// Reinstallation starts from the upstream CRE, restoring its original shield/feat.
+COPY_EXISTING ~67PUSJU.CRE~ ~override~
+  WRITE_BYTE 0x269 (THIS+2)
+BUT_ONLY_IF_IT_CHANGES

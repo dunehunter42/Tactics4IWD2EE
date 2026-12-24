@@ -1,0 +1,13 @@
+IF
+  Global("CurrentForm","LOCALS",1)
+  Global("ChangeForm","LOCALS",0)
+  Or(2)
+    !See([ENEMY],0)
+    HPPercentLT(Myself,75)
+THEN
+  RESPONSE #100
+    Spell(Myself,CLERIC_SANCTUARY)
+    SpellHitEffectSprite(Myself,Myself,ALTERATION,0)
+    Polymorph(Snake)
+    SetGlobal("CurrentForm","LOCALS",2)
+END

@@ -1,0 +1,668 @@
+BACKUP ~Tactics4IWD2EE/backup~
+AUTHOR ~Local compatibility layer for IWD2EE + Tactics4IWD2~
+VERSION ~v0.60-fix-categories~
+
+// Combat rules and feats
+BEGIN ~Combat rules and feat fixes~
+DESIGNATED 150
+GROUP ~IWD2EE fixes and improvements~
+LABEL i2t_patch_category_150
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/categories/150.tpa~
+
+BEGIN ~Spell and effect fixes~
+DESIGNATED 151
+GROUP ~IWD2EE fixes and improvements~
+LABEL i2t_patch_category_151
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/categories/151.tpa~
+
+BEGIN ~Engine and AI fixes~
+DESIGNATED 152
+GROUP ~IWD2EE fixes and improvements~
+LABEL i2t_patch_category_152
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/categories/152.tpa~
+
+BEGIN ~Animations, appearance and combat messages~
+DESIGNATED 153
+GROUP ~IWD2EE fixes and improvements~
+LABEL i2t_patch_category_153
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/categories/153.tpa~
+
+BEGIN ~Item and convenience tweaks~
+DESIGNATED 154
+GROUP ~IWD2EE fixes and improvements~
+LABEL i2t_patch_category_154
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/categories/154.tpa~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 100
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 105
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 106
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 116
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 140
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 141
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 101
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 103
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 104
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 109
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 110
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 111
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 113
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 118
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 121
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 125
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 126
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 129
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 130
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 131
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 133
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 136
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 138
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 143
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 146
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 147
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 149
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 122
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 134
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 139
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 144
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 114
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 115
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 119
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 123
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 128
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 135
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 137
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 148
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 117
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 120
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 124
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 127
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 142
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~Initialize Tactics components (required)~
+DESIGNATED 0
+GROUP ~Tactical Challenges~
+LABEL i2t_component_0
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/foundation.tpa~
+
+BEGIN ~Tougher generic enemies~
+DESIGNATED 1
+GROUP ~Tactical Challenges~
+LABEL i2t_component_1
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/stats_feats.tpa~
+
+BEGIN ~Enhanced creature abilities~
+DESIGNATED 2
+GROUP ~Tactical Challenges~
+LABEL i2t_component_2
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/race_class.tpa~
+
+BEGIN ~Better equipment for martial enemies~
+DESIGNATED 3
+GROUP ~Tactical Challenges~
+LABEL i2t_component_3
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/chapter_equipment.tpa~
+
+BEGIN ~Improved Xuki~
+DESIGNATED 4
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_xuki
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/xuki.tpa~
+
+BEGIN ~Improved Sherincal~
+DESIGNATED 5
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_sherincal
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/sherincal.tpa~
+
+BEGIN ~Improved Limha~
+DESIGNATED 6
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_limha
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/limha.tpa~
+
+BEGIN ~Improved Harshom encounter~
+DESIGNATED 7
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_harshom
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/harshom.tpa~
+
+BEGIN ~Improved Malavon~
+DESIGNATED 8
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_malavon
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/malavon.tpa~
+
+BEGIN ~Improved Elder Brain encounter~
+DESIGNATED 9
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_elder_brain
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/elder_brain.tpa~
+
+BEGIN ~Improved Mirabel~
+DESIGNATED 10
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_mirabel
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/mirabel.tpa~
+
+BEGIN ~Improved Cedra and her companions~
+DESIGNATED 11
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_cedra
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/cedra.tpa~
+
+BEGIN ~Improved Holy Avenger encounter~
+DESIGNATED 12
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_holy_avenger
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/holy_avenger.tpa~
+
+BEGIN ~Improved Chahopek the Guardian~
+DESIGNATED 13
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_guardian
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/guardian.tpa~
+
+BEGIN ~Improved M'darfein~
+DESIGNATED 15
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_mdarfein
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/mdarfein.tpa~
+
+BEGIN ~Improved Saablic Tan~
+DESIGNATED 16
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_saablic
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/saablic.tpa~
+
+BEGIN ~Improved Yxbudur and Pfinik~
+DESIGNATED 18
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_yxbudur
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/yxbudur.tpa~
+
+BEGIN ~Improved Ruinlord Argos Val~
+DESIGNATED 29
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_argos_val
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/argos_val.tpa~
+
+BEGIN ~Improved Mayzom Col~
+DESIGNATED 20
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_mayzom
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/mayzom.tpa~
+
+BEGIN ~Improved Tyrannar Brutai Mar and the undead champions~
+DESIGNATED 21
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_brutai
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/brutai.tpa~
+
+BEGIN ~Improved Pudu and Vyxein~
+DESIGNATED 22
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_pudu
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/pudu.tpa~
+
+BEGIN ~Improved Nalakora and the Thayvian Archmages~
+DESIGNATED 24
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_nalakora
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/nalakora.tpa~
+
+BEGIN ~Improved Iyachtu Xvim encounter~
+DESIGNATED 19
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_xvim
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/xvim.tpa~
+
+BEGIN ~Improved final battle~
+DESIGNATED 25
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_final_battle
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/final_battle.tpa~
+
+BEGIN ~Improved Battle Square~
+DESIGNATED 26
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_battle_square
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/battle_square.tpa~
+
+BEGIN ~Improved minor encounters~
+DESIGNATED 17
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_minor
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/minor.tpa~
+
+BEGIN ~Initialize AI enhancements component (required)~
+DESIGNATED 30
+GROUP ~AI enhancements~
+LABEL i2t_coordinator_foundation
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+INCLUDE ~Tactics4IWD2EE/components/coordinator/install.tpa~
+
+BEGIN ~Improved combat and spellcasting scripts~
+DESIGNATED 31
+GROUP ~AI enhancements~
+LABEL i2t_component_5
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 30 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 30) ~Install Initialize AI enhancements component (#30) first.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/combat_ai.tpa~
+
+BEGIN ~Pre-buffing and combat buffing for enemy casters~
+DESIGNATED 32
+GROUP ~AI enhancements~
+LABEL i2t_component_6
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics spell-resource foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 30 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 30) ~Install Initialize AI enhancements component (#30) first.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/preparation/install.tpa~
+
+BEGIN ~Pre-buffing and healing with potions for martial enemies~
+DESIGNATED 33
+GROUP ~AI enhancements~
+LABEL i2t_component_7
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics spell-resource foundation (#0) first.~
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 30 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 30) ~Install Initialize AI enhancements component (#30) first.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/potions/install.tpa~
+
+BEGIN ~Standardise casting times for Dispel Magic and Remove Magic~
+DESIGNATED 34
+GROUP ~Spell and ability revisions~
+LABEL i2t_spell_dispel_casting_time
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+INCLUDE ~Tactics4IWD2EE/spell_changes/casting_time.tpa~
+
+BEGIN ~Revise True Polymorph's casting time and save DC~
+DESIGNATED 35
+GROUP ~Spell and ability revisions~
+LABEL i2t_spell_true_polymorph
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+INCLUDE ~Tactics4IWD2EE/spell_changes/true_polymorph.tpa~
+
+BEGIN ~Cap Lower Resistance's SR reduction~
+DESIGNATED 36
+GROUP ~Spell and ability revisions~
+LABEL i2t_spell_lower_resistance
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+INCLUDE ~Tactics4IWD2EE/spell_changes/lower_resistance.tpa~
+
+BEGIN ~True Seeing ignores concealment~
+DESIGNATED 37
+GROUP ~Spell and ability revisions~
+LABEL i2t_spell_true_seeing_concealment
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+INCLUDE ~Tactics4IWD2EE/spell_changes/true_seeing/concealment.tpa~
+
+BEGIN ~Retired: merged into Spell and effect fixes~
+DESIGNATED 38
+DEPRECATED ~Included in Spell and effect fixes (#151).~
+
+BEGIN ~Enhance certain enemy only epic spells~
+DESIGNATED 39
+GROUP ~Spell and ability revisions~
+LABEL i2t_spell_xvimian_storm
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+INCLUDE ~Tactics4IWD2EE/spell_changes/xvimian_storm.tpa~
+INCLUDE ~Tactics4IWD2EE/spell_changes/animus_blizzard.tpa~
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T_AOECluster.lua~ BEGIN
+ COPY ~Tactics4IWD2EE/cre_fixes/aoe_cluster/geometry-high.lua~ ~override/I2T_AOEGeometry.lua~
+END
+
+BEGIN ~Retired: merged into Enhance certain enemy only epic spells~
+DESIGNATED 40
+LABEL i2t_spell_animus_blizzard
+DEPRECATED ~These changes are now included in component #39. This ID remains reserved for uninstall compatibility.~
+
+BEGIN ~Retired: merged into Spell and effect fixes~
+DESIGNATED 41
+LABEL i2t_spell_dispellable_defenses
+DEPRECATED ~These fixes are included in Spell and effect fixes (#151). This ID remains reserved for uninstall compatibility.~
+
+BEGIN ~Suspend Teleport Field during Time Stop~
+DESIGNATED 42
+GROUP ~Spell and ability revisions~
+LABEL i2t_spell_teleport_field_timestop
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+INCLUDE ~Tactics4IWD2EE/spell_changes/teleport_field_timestop.tpa~
+
+BEGIN ~Retired: merged into visual and combat message fixes~
+DESIGNATED 43
+DEPRECATED ~Included in Animations, appearance and combat messages (#153).~
+
+BEGIN ~Retired: merged into visual and combat message fixes~
+DESIGNATED 44
+DEPRECATED ~Included in Animations, appearance and combat messages (#153).~
+
+BEGIN ~Correct spell names in combat messages~
+DESIGNATED 45
+GROUP ~Spell and ability revisions~
+LABEL i2t_spell_spell_names
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+INCLUDE ~Tactics4IWD2EE/spell_changes/spell_names.tpa~
+
+BEGIN ~Add ability to cancel metamagic~
+DESIGNATED 46
+GROUP ~Spell and ability revisions~
+LABEL i2t_spell_cancel_metamagic
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+INCLUDE ~Tactics4IWD2EE/spell_changes/cancel_metamagic.tpa~
+
+BEGIN ~Retired: merged into IWD2EE fix categories~
+DESIGNATED 47
+DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~
+
+BEGIN ~BG2 style Celestial Fury~
+DESIGNATED 48
+GROUP ~Item tweaks~
+LABEL i2t_component_9
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics spell-resource foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+INCLUDE ~Tactics4IWD2EE/item_changes/celestial_fury.tpa~
+
+
+BEGIN ~Apply difficulty damage modifiers to allied summons~
+DESIGNATED 49
+GROUP ~Game tweaks~
+LABEL i2t_component_10
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics spell-resource foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~IEex_MiscFixes_Patch.lua~ ~IEex is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+INCLUDE ~Tactics4IWD2EE/summon_difficulty/install.tpa~
+
+
+BEGIN ~Tactical Challenges category marker~
+DESIGNATED 1000
+LABEL i2t_group_marker_1000
+DEPRECATED ~Internal menu category marker~
+GROUP ~Tactical Challenges~
+
+BEGIN ~AI enhancements category marker~
+DESIGNATED 1001
+LABEL i2t_group_marker_1001
+DEPRECATED ~Internal menu category marker~
+GROUP ~AI enhancements~
+
+BEGIN ~Spell and ability revisions category marker~
+DESIGNATED 1002
+LABEL i2t_group_marker_1002
+DEPRECATED ~Internal menu category marker~
+GROUP ~Spell and ability revisions~
+
+BEGIN ~Item tweaks category marker~
+DESIGNATED 1004
+LABEL i2t_group_marker_1004
+DEPRECATED ~Internal menu category marker~
+GROUP ~Item tweaks~
+
+BEGIN ~Game tweaks category marker~
+DESIGNATED 1003
+LABEL i2t_group_marker_1003
+DEPRECATED ~Internal menu category marker~
+GROUP ~Game tweaks~

@@ -1,0 +1,82 @@
+// Patch #47: independent quickbar persistence, no equipment appearance changes.
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/simulacrum_quickbar.lua~ ~override/I2P_SimQuick.lua~
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+ PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2PSimQuickPending~)<0 BEGIN
+
+  SET i2pq_a=INDEX_BUFFER(CASE_SENSITIVE ~function MESIMULA(effectData, creatureData)~)
+  SET i2pq_b=INDEX_BUFFER(CASE_SENSITIVE ~function MESIMUL2(effectData, creatureData)~)
+  PATCH_IF i2pq_a<0 OR i2pq_b<=i2pq_a BEGIN PATCH_FAIL ~Simulacrum quickbar boundaries changed.~ END
+  READ_ASCII i2pq_a i2pq_body (i2pq_b - i2pq_a)
+  INNER_PATCH_SAVE i2pq_new ~%i2pq_body%~ BEGIN
+   SET i2pq_end=BUFFER_LENGTH
+   READ_BYTE (i2pq_end - 1) i2pq_byte
+   WHILE i2pq_byte=10 OR i2pq_byte=13 BEGIN
+    SET i2pq_end = i2pq_end - 1
+    READ_BYTE (i2pq_end - 1) i2pq_byte
+   END
+   SET i2pq_end = i2pq_end - 3
+   READ_ASCII i2pq_end i2pq_tail (3)
+   PATCH_IF NOT ~%i2pq_tail%~ STRING_EQUAL ~end~ BEGIN PATCH_FAIL ~Simulacrum final end mismatch.~ END
+   SET i2pq_addlen=STRING_LENGTH ~	IEex_SetActorLocal(targetID,"I2PSimQuickPending",1)
+~
+   INSERT_BYTES i2pq_end i2pq_addlen
+   WRITE_ASCII i2pq_end ~	IEex_SetActorLocal(targetID,"I2PSimQuickPending",1)
+~
+  END
+  DELETE_BYTES i2pq_a (i2pq_b - i2pq_a)
+  SET i2pq_len=STRING_LENGTH ~%i2pq_new%~
+  INSERT_BYTES i2pq_a i2pq_len
+  WRITE_ASCIIE i2pq_a ~%i2pq_new%~
+
+  SET i2pq_a=INDEX_BUFFER(CASE_SENSITIVE ~function MESIMUL2(effectData, creatureData)~)
+  SET i2pq_b=INDEX_BUFFER(CASE_SENSITIVE ~ex_clone_summoner_to_identity = {}~)
+  PATCH_IF i2pq_a<0 OR i2pq_b<=i2pq_a BEGIN PATCH_FAIL ~Simulacrum quickbar boundaries changed.~ END
+  READ_ASCII i2pq_a i2pq_body (i2pq_b - i2pq_a)
+  INNER_PATCH_SAVE i2pq_new ~%i2pq_body%~ BEGIN
+   SET i2pq_end=BUFFER_LENGTH
+   READ_BYTE (i2pq_end - 1) i2pq_byte
+   WHILE i2pq_byte=10 OR i2pq_byte=13 BEGIN
+    SET i2pq_end = i2pq_end - 1
+    READ_BYTE (i2pq_end - 1) i2pq_byte
+   END
+   SET i2pq_end = i2pq_end - 3
+   READ_ASCII i2pq_end i2pq_tail (3)
+   PATCH_IF NOT ~%i2pq_tail%~ STRING_EQUAL ~end~ BEGIN PATCH_FAIL ~Simulacrum final end mismatch.~ END
+   SET i2pq_addlen=STRING_LENGTH ~	if IEex_GetActorLocal(targetID,"I2PSimQuickPending")==1 then
+		IEex_SetActorLocal(targetID,"I2PSimQuickPending",0)
+		I2PSimQuickCapture(targetID,summonerID)
+	end
+~
+   INSERT_BYTES i2pq_end i2pq_addlen
+   WRITE_ASCII i2pq_end ~	if IEex_GetActorLocal(targetID,"I2PSimQuickPending")==1 then
+		IEex_SetActorLocal(targetID,"I2PSimQuickPending",0)
+		I2PSimQuickCapture(targetID,summonerID)
+	end
+~
+  END
+  DELETE_BYTES i2pq_a (i2pq_b - i2pq_a)
+  SET i2pq_len=STRING_LENGTH ~%i2pq_new%~
+  INSERT_BYTES i2pq_a i2pq_len
+  WRITE_ASCIIE i2pq_a ~%i2pq_new%~
+ END
+BUT_ONLY_IF_IT_CHANGES
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2P_SimQuick.lua")~ UNLESS ~I2P_SimQuick.lua~
+
+// Generic summon initialization must not overwrite a persisted clone layout.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+ PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2PSimQuickOwnsLayout(sourceID)~)<0 BEGIN
+  SET i2pq_a=INDEX_BUFFER(CASE_SENSITIVE ~ex_generic_default_actionbar = {~)
+  SET i2pq_b=INDEX_BUFFER(CASE_SENSITIVE ~function MEEAFIEN(effectData, creatureData)~)
+  PATCH_IF i2pq_a<0 OR i2pq_b<=i2pq_a BEGIN PATCH_FAIL ~Active MESUCREA boundaries changed.~ END
+  READ_ASCII i2pq_a i2pq_body (i2pq_b - i2pq_a)
+  INNER_PATCH_SAVE i2pq_new ~%i2pq_body%~ BEGIN
+   COUNT_REGEXP_INSTANCES ~if bit.band(savingthrow, 0x20000) == 0 then~ i2pq_count
+   PATCH_IF i2pq_count!=1 BEGIN PATCH_FAIL ~Generic summon layout guard mismatch.~ END
+   REPLACE_TEXTUALLY CASE_SENSITIVE ~if bit.band(savingthrow, 0x20000) == 0 then~ ~if bit.band(savingthrow, 0x20000) == 0 and not I2PSimQuickOwnsLayout(sourceID) then~
+  END
+  DELETE_BYTES i2pq_a (i2pq_b - i2pq_a)
+  SET i2pq_len=STRING_LENGTH ~%i2pq_new%~
+  INSERT_BYTES i2pq_a i2pq_len
+  WRITE_ASCIIE i2pq_a ~%i2pq_new%~
+ END
+BUT_ONLY_IF_IT_CHANGES

@@ -1,0 +1,35 @@
+IF
+  Global("I2TXV_Phase2","MYAREA",0)
+  Exists("Iyachtu_Xvim")  // Iyachtu_Xvim
+  !StateCheck("Iyachtu_Xvim",STATE_DEAD)  // Iyachtu_Xvim
+  !CreatureHidden("Iyachtu_Xvim")  // Iyachtu_Xvim
+  Allegiance("Iyachtu_Xvim",ENEMY)  // Iyachtu_Xvim
+  HPPercentLT("Iyachtu_Xvim",50)  // Iyachtu_Xvim
+  !InCutsceneMode()
+THEN
+  RESPONSE #100
+    SetGlobal("I2TXV_Phase2","MYAREA",1)
+    ClearActions("Iyachtu_Xvim")
+    StartCutSceneMode()
+    ClearAllActions()
+    MultiPlayerSync()
+    SpellHitEffectSprite("Iyachtu_Xvim","Iyachtu_Xvim",DIMENSION_DOOR_ORIGIN,0)
+    JumpToPointInstant("Iyachtu_Xvim",[632.546])
+    Wait(1)
+    SpellHitEffectSprite("Iyachtu_Xvim","Iyachtu_Xvim",DIMENSION_DOOR_DESTINATION,0)
+    SpellCastEffect("Iyachtu_Xvim","CAS_PP2M","HIT_07","EFF_P78",GLOW_CONJURE,1,ATTACK)
+    Wait(1)
+    CreateCreature("USSKXVM","USSKXVIM",[472.654],14)  // ~Slayer Knight of Xvim~
+    SpellHitEffectPoint("Iyachtu_Xvim",[472.654],MONSTER_SUMMONING_I,0)
+    SpellHitEffectPoint("Iyachtu_Xvim",[792.654],MONSTER_SUMMONING_CIRCLE,0)
+    CreateCreature("USSKXVM","USSKXVIM",[792.654],2)  // ~Slayer Knight of Xvim~
+    SpellHitEffectPoint("Iyachtu_Xvim",[792.654],MONSTER_SUMMONING_I,0)
+    SpellHitEffectPoint("Iyachtu_Xvim",[408.858],MONSTER_SUMMONING_CIRCLE,0)
+    CreateCreature("USSKXVM","USSKXVIM",[408.858],10)  // ~Slayer Knight of Xvim~
+    SpellHitEffectPoint("Iyachtu_Xvim",[408.858],MONSTER_SUMMONING_I,0)
+    SpellHitEffectPoint("Iyachtu_Xvim",[872.858],MONSTER_SUMMONING_CIRCLE,0)
+    CreateCreature("USSKXVM","USSKXVIM",[872.858],6)  // ~Slayer Knight of Xvim~
+    SpellHitEffectPoint("Iyachtu_Xvim",[872.858],MONSTER_SUMMONING_I,0)
+    Wait(1)
+    EndCutSceneMode()
+END

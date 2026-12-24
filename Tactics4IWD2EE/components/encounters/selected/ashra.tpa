@@ -1,0 +1,17 @@
+// Improved Ashra and the Viper's Fangs
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+
+OUTER_SET i2te_ashra=1
+
+OUTER_SET i2te_any=1
+
+// Original encounter operation O078.
+
+COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2T60VIF.baf~
+
+OUTER_SET i2t_alias_limit=1
+OUTER_SPRINT i2t_alias_cre_pattern ~~
+OUTER_SPRINT i2t_alias_are_pattern ~~
+OUTER_SPRINT i2t_alias_bcs_pattern ~^\(I2T60VIF\)\.BCS$~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/after_encounters.tpa~
+OUTER_SET i2t_alias_limit=0

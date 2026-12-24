@@ -1,0 +1,12 @@
+ACTION_IF i2te_harshom BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/hosttower_split/script_clone.tpa~
+END
+ACTION_IF i2te_guardian BEGIN
+ INCLUDE ~Tactics4IWD2EE/components/encounters/shared/summoned_casters/i2tsguar_refresh.tpa~
+END
+ACTION_IF i2te_xvim BEGIN
+ INCLUDE ~Tactics4IWD2EE/components/encounters/shared/summoned_casters/i2tskxvm_final_refresh.tpa~
+END
+INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/bindings.tpa~
+INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/references.tpa~
+INCLUDE ~Tactics4IWD2EE/components/shared_runtime/preserve_loader_order.tpa~

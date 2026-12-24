@@ -1,0 +1,20 @@
+IF
+  Global("61CurrentDay","GLOBAL",0)
+  GlobalLT("IzbelahCastSpell","MYAREA",11)
+  LevelInClassGT(Myself,7,SORCERER)
+  !Global("US_Sorcerer_Level_4","LOCALS",0)
+  !GlobalTimerNotExpired("US_Improved_Invisibility","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Sorcerer_Level_4","LOCALS",-1)
+    IncrementGlobal("IzbelahCastSpell","MYAREA",1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Improved_Invisibility","LOCALS",210)
+    SpellNoDec(Myself,WIZARD_IMPROVED_INVISIBILITY)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

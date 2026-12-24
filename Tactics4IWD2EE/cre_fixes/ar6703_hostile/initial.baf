@@ -1,0 +1,20 @@
+// AR6703 companions are hostile from area initialization, before intro reveal.
+// Nalakora keeps her original allegiance and dialogue flow.
+IF
+    Global("I2T6703_Enemy","MYAREA",0)
+THEN
+    RESPONSE #100
+        SetGlobal("I2T6703_Enemy","MYAREA",1)
+        ChangeEnemyAlly("TrsoslMalign",ENEMY)
+        ChangeEnemyAlly("HalfOrc1",ENEMY)
+        ChangeEnemyAlly("HalfOrc2",ENEMY)
+        ChangeEnemyAlly("RedWizard1",ENEMY)
+        ChangeEnemyAlly("RedWizard2",ENEMY)
+        ChangeEnemyAlly("HalfDragon1",ENEMY)
+        ChangeEnemyAlly("HalfDragon2",ENEMY)
+        ChangeEnemyAlly("NeoOrogShaman",ENEMY)
+        ChangeEnemyAlly("SlayerKnightofXvi1",ENEMY)
+        ChangeEnemyAlly("SlayerKnightofXvi2",ENEMY)
+        ChangeEnemyAlly("RedHalfDragon",ENEMY)
+        Continue()
+END

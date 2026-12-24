@@ -1,0 +1,45 @@
+COMPILE ~Tactics4IWD2EE/martial_fixed/I2PTMLH.baf~
+// Tactics #1: common Warrior High preparation is already coordinator-registered.
+// Keep 00AATBN combat and 00ASTIVN default scripts untouched.
+COPY_EXISTING ~67TRMAL.CRE~ ~override~
+ READ_ASCII 0x1b4 i2t67p_old (8) NULL
+ PATCH_IF NOT (~%i2t67p_old%~ STRING_EQUAL_CASE ~None~ OR ~%i2t67p_old%~ STRING_EQUAL_CASE ~~ OR ~%i2t67p_old%~ STRING_EQUAL_CASE ~I2PWHIGH~) BEGIN
+  PATCH_FAIL ~Malign preparation slot unexpectedly occupied.~
+ END
+ WRITE_ASCII 0x1b4 ~I2PWHIGH~ #8
+ READ_ASCII 0x274 i2t67p_old_override (8) NULL
+ PATCH_IF NOT (~%i2t67p_old_override%~ STRING_EQUAL_CASE ~None~ OR ~%i2t67p_old_override%~ STRING_EQUAL_CASE ~~ OR ~%i2t67p_old_override%~ STRING_EQUAL_CASE ~I2PHHIGH~ OR ~%i2t67p_old_override%~ STRING_EQUAL_CASE ~I2PTMLH~) BEGIN
+  PATCH_FAIL ~Malign Override unexpectedly occupied.~
+ END
+ WRITE_ASCII 0x274 ~I2PTMLH~ #8
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR6703.ARE~ ~override~
+ READ_LONG 0x64 i2t67p_actors
+ READ_SHORT 0x68 i2t67p_count
+ SET i2t67p_found=0
+ FOR (i2t67p_i=0;i2t67p_i<i2t67p_count;++i2t67p_i) BEGIN
+  SET i2t67p_a=i2t67p_actors+272*i2t67p_i
+  READ_ASCII (i2t67p_a+0x80) i2t67p_cre (8) NULL
+  PATCH_IF ~%i2t67p_cre%~ STRING_EQUAL_CASE ~67TRMAL~ BEGIN
+   READ_ASCII (i2t67p_a+0x58) i2t67p_s1 (8) NULL
+   READ_ASCII (i2t67p_a+0x50) i2t67p_override (8) NULL
+   PATCH_IF NOT (~%i2t67p_s1%~ STRING_EQUAL_CASE ~~ OR ~%i2t67p_s1%~ STRING_EQUAL_CASE ~None~ OR ~%i2t67p_s1%~ STRING_EQUAL_CASE ~I2PWHIGH~) BEGIN
+    PATCH_FAIL ~AR6703 Malign preparation slot unexpectedly occupied.~
+   END
+   PATCH_IF NOT (~%i2t67p_override%~ STRING_EQUAL_CASE ~~ OR ~%i2t67p_override%~ STRING_EQUAL_CASE ~None~ OR ~%i2t67p_override%~ STRING_EQUAL_CASE ~I2PHHIGH~ OR ~%i2t67p_override%~ STRING_EQUAL_CASE ~I2PTMLH~) BEGIN
+    PATCH_FAIL ~AR6703 Malign Override unexpectedly occupied.~
+   END
+   WRITE_ASCII (i2t67p_a+0x58) ~I2PWHIGH~ #8
+   WRITE_ASCII (i2t67p_a+0x50) ~I2PTMLH~ #8
+   SET i2t67p_found+=1
+  END
+ END
+ PATCH_IF i2t67p_found!=1 BEGIN PATCH_FAIL ~Expected one AR6703 Malign actor.~ END
+BUT_ONLY_IF_IT_CHANGES
+OUTER_SPRINT i2tpa_cre ~67TRMAL~
+OUTER_SPRINT i2tpa_potion ~00POTN07~
+OUTER_SPRINT i2tpa_heal_script ~I2PTMLH~
+OUTER_SET i2tpa_assign_cre_override=1
+OUTER_SET i2tpa_min_level=13
+OUTER_SET i2tpa_max_level=255
+LAM I2TPA_GIVE_HEALING

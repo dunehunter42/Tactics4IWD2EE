@@ -1,0 +1,13 @@
+// Tactics #2 trial: force wall/cage between the monk and the visible target.
+IF
+  LevelInClassGT(Myself,9,MONK)
+  See(FarthestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("US_Abundant_Step","LOCALS")
+  IEex_LuaTrigger("return I2T_MonkNeedsAbundantStep()")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Abundant_Step","LOCALS",21)
+    EquipMostDamagingMelee()
+    SpellNoDec(LastMarkedObject,INNATE_MONK_ABUNDANT_STEP)
+    AttackOneRound(LastMarkedObject)
+END

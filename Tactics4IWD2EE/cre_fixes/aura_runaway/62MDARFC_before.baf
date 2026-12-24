@@ -1,0 +1,21 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  Or(13)
+    HitBy([ANYONE],CRUSHING)
+    HitBy([ANYONE],ACID)
+    HitBy([ANYONE],COLD)
+    HitBy([ANYONE],ELECTRICITY)
+    HitBy([ANYONE],FIRE)
+    HitBy([ANYONE],PIERCING)
+    HitBy([ANYONE],POISON)
+    HitBy([ANYONE],MAGIC)
+    HitBy([ANYONE],MISSILE)
+    HitBy([ANYONE],SLASHING)
+    HitBy([ANYONE],MAGICFIRE)
+    HitBy([ANYONE],MAGICCOLD)
+    HitBy([ANYONE],STUNNING)
+  GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    RunAwayFromNoLeaveArea(LastMarkedObject,15)
+END

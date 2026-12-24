@@ -1,0 +1,10 @@
+IF
+  !TimerActive(51)
+  IsHeartOfFuryModeOn()
+  IEex_LuaTrigger("return IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603'})")
+THEN
+  RESPONSE #100
+    ReallyForceSpell(LastMarkedObject,WIZARD_CHAIN_LIGHTNING)
+    Wait(1)
+    StartTimer(51,5)
+END

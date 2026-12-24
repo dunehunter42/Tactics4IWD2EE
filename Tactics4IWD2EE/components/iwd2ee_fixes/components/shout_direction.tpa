@@ -1,0 +1,24 @@
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/I2P_Shout_State.lua~ ~override/I2P_Shout_State.lua~
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/I2P_Shout_Patch.lua~ ~override/I2P_Shout_Patch.lua~
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~dofile("override/I2P_Shout_State.lua")~) < 0 BEGIN
+    SET i2pshout_end = BUFFER_LENGTH
+    INSERT_BYTES i2pshout_end (STRING_LENGTH ~
+dofile("override/I2P_Shout_State.lua")
+~)
+    WRITE_ASCII i2pshout_end ~
+dofile("override/I2P_Shout_State.lua")
+~
+  END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~IEex_MiscFixes_Patch.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~dofile("override/I2P_Shout_Patch.lua")~) < 0 BEGIN
+    SET i2pshout_end = BUFFER_LENGTH
+    INSERT_BYTES i2pshout_end (STRING_LENGTH ~
+dofile("override/I2P_Shout_Patch.lua")
+~)
+    WRITE_ASCII i2pshout_end ~
+dofile("override/I2P_Shout_Patch.lua")
+~
+  END
+BUT_ONLY_IF_IT_CHANGES

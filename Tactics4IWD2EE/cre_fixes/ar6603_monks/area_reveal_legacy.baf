@@ -1,0 +1,18 @@
+IF
+ Global("I2X6603Fight","MYAREA",0)
+ Or(3)
+  Global("TEAM_2","MYAREA",1)
+  Allegiance("Pudu",ENEMY)
+  Allegiance("Vyxein",ENEMY)
+THEN
+ RESPONSE #100
+  SetGlobal("I2X6603Fight","MYAREA",1)
+  SetGlobal("TEAM_2","MYAREA",1)
+  ActionOverride("I2T6603Monk1",HideCreature(Myself,FALSE))
+  ActionOverride("I2T6603Monk1",Enemy())
+  ActionOverride("I2T6603Monk2",HideCreature(Myself,FALSE))
+  ActionOverride("I2T6603Monk2",Enemy())
+  ActionOverride("I2T6603Monk3",HideCreature(Myself,FALSE))
+  ActionOverride("I2T6603Monk3",Enemy())
+  Continue()
+END

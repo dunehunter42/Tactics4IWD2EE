@@ -1,0 +1,46 @@
+// Extend IWD2EE's existing monk helmet-overlay suppression to standard mages.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~IEex_WriteLString.*animationData.*0xFB6~) < 0 BEGIN
+    PATCH_FAIL ~Expected IWD2EE monk helmet-overlay logic was not found.~
+  END
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~-- Standard male/female mage animations use the same helmet overlay as monks.~) < 0 BEGIN
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~if animationID == 0x6500 or animationID == 0x6510 then~) < 0 BEGIN
+      PATCH_FAIL ~Expected IWD2EE monk animation condition was not found.~
+    END
+    REPLACE_TEXTUALLY CASE_SENSITIVE
+      ~if animationID == 0x6500 or animationID == 0x6510 then~
+      ~-- Standard male/female mage animations use the same helmet overlay as monks.
+	if animationID == 0x6500 or animationID == 0x6510
+		or animationID == 0x6200 or animationID == 0x6201 or animationID == 0x6202
+		or animationID == 0x6204 or animationID == 0x6205
+		or animationID == 0x6210 or animationID == 0x6211 or animationID == 0x6212
+		or animationID == 0x6214 or animationID == 0x6215 then~
+  END
+  BUT_ONLY_IF_IT_CHANGES
+
+// Cover weapon-animation refreshes before the next derived-stat update.
+COPY_EXISTING ~IEex_Render_Patch.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2EEP_MAGE_HELM_RENDER~) < 0 BEGIN
+    SPRINT mage_helm_render_code ~
+-- I2EEP_MAGE_HELM_RENDER: suppress the helmet immediately before world drawing.
+-- This native hook runs without Lua callbacks or cross-thread actor enumeration.
+-- Standard mage IDs only; clear the active helmet pointer, preserving its backup.
+if not IEex_Vanilla then
+    if IEex_ReadDword(0x6CD400) == 0x5330EC83
+        and IEex_ReadDword(0x6CD404) == 0x38245C8B then
+        IEex_DisableCodeProtection()
+        IEex_HookRestore(0x6CD400, 0, 8, {[[
+            9C 50 0F B7 41 04 25 EF FF 00 00 3D 00 62 00 00 74 1E 3D 01 62 00 00 74 17 3D 02 62 00 00 74 10 3D 04 62 00 00 74 09 3D 05 62 00 00 74 02 EB 0A C7 81 B6 0F 00 00 00 00 00 00 58 9D
+        ]]})
+        IEex_EnableCodeProtection()
+    else
+        print("IWD2EE Patch: mage helmet render hook skipped; unexpected native entry.")
+    end
+end
+~
+    SET mage_helm_render_pos = BUFFER_LENGTH
+    SET mage_helm_render_len = STRING_LENGTH ~%mage_helm_render_code%~
+    INSERT_BYTES mage_helm_render_pos mage_helm_render_len
+    WRITE_ASCIIE mage_helm_render_pos ~%mage_helm_render_code%~
+  END
+  BUT_ONLY_IF_IT_CHANGES

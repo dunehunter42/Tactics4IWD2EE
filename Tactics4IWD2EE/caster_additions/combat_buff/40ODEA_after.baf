@@ -1,0 +1,120 @@
+
+
+
+
+IF
+  !GlobalTimerNotExpired("I2TPA_NaturePre","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_NaturePre","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_STRENGTH)
+    ReallyForceSpell(Myself,WIZARD_CATS_GRACE)
+    ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
+END
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,14,DRUID)
+  !GlobalTimerNotExpired("I2TPA_NatureCombat","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_NatureCombat","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_STORM_SHELL)
+END
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,12,DRUID)
+  LevelInClassLT(Myself,15,DRUID)
+  !GlobalTimerNotExpired("I2TPA_NatureCombat","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_NatureCombat","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_STORM_SHELL)
+END
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,2,DRUID)
+  LevelInClassLT(Myself,7,DRUID)
+  !GlobalTimerNotExpired("I2TPA_NatureCombat","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_NatureCombat","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_BARKSKIN)
+END
+
+
+IF
+  NumberOfTimesTalkedTo(0)
+  See([PC],0)
+THEN
+  RESPONSE #100
+    SetDialogueRange(300)
+    Dialogue(LastMarkedObject)
+END
+
+
+IF
+  Allegiance(Myself,ENEMY)
+  Global("ElfForm","LOCALS",0)
+THEN
+  RESPONSE #100
+    SpellHitEffectSprite(Myself,Myself,ALTERATION,0)
+    Polymorph(CLERIC_FEMALE_ELF)
+    SetGlobal("ElfForm","LOCALS",1)
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T40ODE')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,12,DRUID)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_BARKSKIN)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,WIZARD_TROLLISH_FORTITUDE)
+    ReallyForceSpell(Myself,WIZARD_ELEMENTAL_BARRIER)
+    ReallyForceSpell(Myself,CLERIC_AURA_OF_VITALITY)
+    ReallyForceSpell(Myself,WIZARD_STONESKIN)
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T40ODE')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,10,DRUID)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_BARKSKIN)
+    ReallyForceSpell(Myself,CLERIC_STORM_SHELL)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,WIZARD_TROLLISH_FORTITUDE)
+    ReallyForceSpell(Myself,WIZARD_STONESKIN)
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T40ODE')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,6,DRUID)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_BARKSKIN)
+    ReallyForceSpell(Myself,CLERIC_STORM_SHELL)
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,WIZARD_STONESKIN)
+END

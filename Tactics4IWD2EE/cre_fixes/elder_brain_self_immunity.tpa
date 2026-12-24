@@ -1,0 +1,23 @@
+// The original hidden item immunities refer to SPIN220/SPIN219 only.
+// Keep them and add actor-local immunity to the boss's private spell resources.
+COPY_EXISTING ~53ELDERB.CRE~ ~override~
+  READ_LONG 0x61e i2pebi_fx
+  READ_LONG 0x622 i2pebi_count
+  PATCH_FOR_EACH i2pebi_res IN ~I2PEBDOM~ ~SPIN219D~ ~I2PMSUGG~ ~SPIN221~ BEGIN
+    SET i2pebi_found=0
+    FOR (i2pebi_i=0; i2pebi_i<i2pebi_count; ++i2pebi_i) BEGIN
+      SET i2pebi_e=i2pebi_fx+i2pebi_i*0x108
+      READ_LONG (i2pebi_e+8) i2pebi_op
+      READ_ASCII (i2pebi_e+0x28) i2pebi_existing (8) NULL
+      PATCH_IF i2pebi_op=206 AND ~%i2pebi_existing%~ STRING_EQUAL_CASE ~%i2pebi_res%~ BEGIN
+        SET i2pebi_found=1
+      END
+    END
+    PATCH_IF i2pebi_found=0 BEGIN
+      LPF IWD2_ADD_CRE_EFFECT INT_VAR opcode=206 target=2 timing=9 parameter2=0
+        STR_VAR resource=EVAL ~%i2pebi_res%~ effsource=~I2PEBIMM~ END
+      READ_LONG 0x61e i2pebi_fx
+      READ_LONG 0x622 i2pebi_count
+    END
+  END
+BUT_ONLY_IF_IT_CHANGES

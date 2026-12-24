@@ -1,0 +1,30 @@
+IF
+  True()
+THEN
+  RESPONSE #100
+    CutSceneId("Iyachtu_Xvim")  // 
+    SpellHitEffectSprite("Iyachtu_Xvim","Iyachtu_Xvim",DIMENSION_DOOR_ORIGIN,0)
+    JumpToPointInstant("Iyachtu_Xvim",[632.546])
+    Face(S)
+    SetHPPercent(Myself,60,MAX_HP)
+    Wait(1)
+    ReallyForceSpellRES("USES015",Myself)  // ~Souleating Weapon~
+    ReallyForceSpellRES("I2TDVSHD",Myself)  // ~Divine Shield~
+    Wait(1)
+    SpellCastEffect("Iyachtu_Xvim","CAS_PP2M","HIT_07","EFF_P78",GLOW_CONJURE,5,ATTACK)
+    Wait(1)
+    CreateCreature("USSKXVM","USSKXVIM",[472.654],14)  // ~Slayer Knight of Xvim~
+    SpellHitEffectPoint("Iyachtu_Xvim",[472.654],MONSTER_SUMMONING_I,0)
+    SpellHitEffectPoint("Iyachtu_Xvim",[792.654],MONSTER_SUMMONING_CIRCLE,0)
+    CreateCreature("USSKXVM","USSKXVIM",[792.654],2)  // ~Slayer Knight of Xvim~
+    SpellHitEffectPoint("Iyachtu_Xvim",[792.654],MONSTER_SUMMONING_I,0)
+    SpellHitEffectPoint("Iyachtu_Xvim",[408.858],MONSTER_SUMMONING_CIRCLE,0)
+    CreateCreature("USSKXVM","USSKXVIM",[408.858],10)  // ~Slayer Knight of Xvim~
+    SpellHitEffectPoint("Iyachtu_Xvim",[408.858],MONSTER_SUMMONING_I,0)
+    SpellHitEffectPoint("Iyachtu_Xvim",[872.858],MONSTER_SUMMONING_CIRCLE,0)
+    CreateCreature("USSKXVM","USSKXVIM",[872.858],6)  // ~Slayer Knight of Xvim~
+    SpellHitEffectPoint("Iyachtu_Xvim",[872.858],MONSTER_SUMMONING_I,0)
+    Wait(1)
+    EndCutSceneMode()
+END
+

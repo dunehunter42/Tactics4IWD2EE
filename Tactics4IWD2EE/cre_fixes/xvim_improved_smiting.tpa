@@ -1,0 +1,7 @@
+// #2: Improved Smiting is native EXTRA_SMITING (feat 22), rank at CRE+0x1ef.
+COPY_EXISTING ~65IYTXM.CRE~ ~override~
+ READ_LONG 0x1c0 i2txs_feats
+ WRITE_LONG 0x1c0 (i2txs_feats BOR 0x00400000)
+ READ_BYTE 0x1ef i2txs_rank
+ PATCH_IF i2txs_rank<1 BEGIN WRITE_BYTE 0x1ef 1 END
+BUT_ONLY_IF_IT_CHANGES

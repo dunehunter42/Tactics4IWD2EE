@@ -1,0 +1,61 @@
+// Malign Override: coordinated preparation first, then native High healing.
+IF
+  !Global("I2TPA_MartialBuff","LOCALS",1)
+  !CreatureHidden(Myself)
+  !InCutsceneMode()
+  IEex_LuaTrigger("return not I2TCB_Owns('I2PWHIGH')")
+  !CheckStatGT(Myself,24,RESISTMAGIC)
+  See(NearestEnemyOf(Myself),0)
+  !Global("I2TPA_MartialBuff","LOCALS",1)
+THEN
+  RESPONSE #100
+    SetGlobal("I2TPA_MartialBuff","LOCALS",1)
+    DisplayString(Myself,16233)  // ~Gulp!~ [GULP]
+    ReallyForceSpellRES("I2P076FX",Myself)  // ~Burning Syrup~
+    ReallyForceSpellRES("I2P033FX",Myself)  // ~Potion of Heroism~
+    ReallyForceSpellRES("I2P081FX",Myself)  // ~Oil of Speed~
+    ReallyForceSpellRES("I2P003FX",Myself)  // ~Beetle Grease~
+    ReallyForceSpellRES("I2P002FX",Myself)  // ~Brine Solution~
+    ReallyForceSpellRES("I2P019FX",Myself)  // ~Fish Lubricant~
+    ReallyForceSpellRES("I2P070FX",Myself)  // ~Treant Sap~
+    ReallyForceSpellRES("I2P025FX",Myself)  // ~Blood Nectar~
+    ReallyForceSpellRES("I2P021FX",Myself)  // ~Musk Wine~
+    ReallyForceSpellRES("I2P084FX",Myself)  // ~Potion of Clarity~
+END
+
+
+IF
+  !Global("I2TPA_MartialBuff","LOCALS",1)
+  !CreatureHidden(Myself)
+  !InCutsceneMode()
+  IEex_LuaTrigger("return not I2TCB_Owns('I2PWHIGH')")
+  CheckStatGT(Myself,24,RESISTMAGIC)
+  See(NearestEnemyOf(Myself),0)
+  !Global("I2TPA_MartialBuff","LOCALS",1)
+THEN
+  RESPONSE #100
+    SetGlobal("I2TPA_MartialBuff","LOCALS",1)
+    DisplayString(Myself,16233)  // ~Gulp!~ [GULP]
+    ReallyForceSpellRES("I2P033FX",Myself)  // ~Potion of Heroism~
+    ReallyForceSpellRES("I2P081FX",Myself)  // ~Oil of Speed~
+    ReallyForceSpellRES("I2P003FX",Myself)  // ~Beetle Grease~
+    ReallyForceSpellRES("I2P002FX",Myself)  // ~Brine Solution~
+    ReallyForceSpellRES("I2P019FX",Myself)  // ~Fish Lubricant~
+    ReallyForceSpellRES("I2P070FX",Myself)  // ~Treant Sap~
+    ReallyForceSpellRES("I2P025FX",Myself)  // ~Blood Nectar~
+    ReallyForceSpellRES("I2P021FX",Myself)  // ~Musk Wine~
+    ReallyForceSpellRES("I2P084FX",Myself)  // ~Potion of Clarity~
+END
+
+IF
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !StateCheck(Myself,STATE_INVISIBLE)
+  HasItem("00POTN07",Myself)  // Spirit Essence
+  HPPercentLT(Myself,75)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    UseItem("00POTN07",Myself)  // Spirit Essence
+END

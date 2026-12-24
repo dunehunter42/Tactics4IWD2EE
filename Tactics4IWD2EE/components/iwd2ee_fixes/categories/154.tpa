@@ -1,0 +1,10 @@
+// Former optional component #117
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/ctrl_click_drop.tpa~
+// Former optional component #120
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/veira_poison_immunity.tpa~
+// Former optional component #124
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/player_scripts.tpa~
+// Former optional component #127
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/dragon_eye_alchemy.tpa~
+// Former optional component #142
+INCLUDE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/oils_potion_case.tpa~

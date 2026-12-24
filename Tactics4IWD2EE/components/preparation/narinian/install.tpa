@@ -1,0 +1,9 @@
+// Fill only the six preparation slots; preserve the combat body and its ordering.
+COPY_EXISTING ~I2TPSERA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/narinian/000_buff_marker.baf~ ~Tactics4IWD2EE/components/preparation/narinian/000_buff_payload.baf~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/narinian/001_buff_marker.baf~ ~Tactics4IWD2EE/components/preparation/narinian/001_buff_payload.baf~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/narinian/002_buff_marker.baf~ ~Tactics4IWD2EE/components/preparation/narinian/002_buff_payload.baf~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/narinian/003_buff_marker.baf~ ~Tactics4IWD2EE/components/preparation/narinian/003_buff_payload.baf~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/narinian/004_buff_marker.baf~ ~Tactics4IWD2EE/components/preparation/narinian/004_buff_payload.baf~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/narinian/005_buff_marker.baf~ ~Tactics4IWD2EE/components/preparation/narinian/005_buff_payload.baf~
+BUT_ONLY_IF_IT_CHANGES

@@ -1,0 +1,7 @@
+IF
+  IEex_LuaTrigger("return I2T_EquippedWeaponFromSpell('SPWI704')")
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    AttackOneRound(LastMarkedObject)
+END

@@ -1,0 +1,16 @@
+IF
+  ActionListEmpty()
+  !GlobalTimerNotExpired("US_White_Dragon_Breath","LOCALS")
+  See(NearestEnemyOf(Myself),0)
+  LevelGT(Myself,15)
+  IEex_LuaTrigger("return IEex_MatchAOE(3,200,{pconly=true,strict=true,spell='I2PWDBR',opcode=12,target={{'stat',15,80,'lt'}},center={{'range',15,'LESS_THAN'}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_White_Dragon_Breath","LOCALS",30)
+    FaceObject(LastMarkedObject)
+    ForceSpellRES("I2PWDBR",LastMarkedObject)  // ~White Dragon Breath~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

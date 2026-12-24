@@ -1,0 +1,17 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckSpellState(Myself,DESTRUCTION)
+  GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    AttackReevaluate(LastMarkedObject,15)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !CheckSpellState(Myself,DESTRUCTION)
+  GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    RunAwayFromNoLeaveArea(LastMarkedObject,15)
+END

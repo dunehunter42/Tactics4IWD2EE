@@ -1,0 +1,62 @@
+
+IF
+  Global("INITIALIZED_41SHERIN","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetSavedLocationPoint(2590,800,S)
+    SetGlobal("INITIALIZED_41SHERIN","LOCALS",1)
+    Continue()
+END
+
+IF
+  NumTimesTalkedToGT(0)
+  LevelInClassGT(Myself,16,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    ReallyForceSpell(Myself,WIZARD_GHOST_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_SPIRIT_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_STONESKIN)
+    ReallyForceSpell(Myself,WIZARD_EXECUTIONERS_EYES)
+END
+
+IF
+  NumTimesTalkedToGT(0)
+  LevelInClassGT(Myself,6,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    ReallyForceSpell(Myself,WIZARD_GHOST_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_SPIRIT_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_STONESKIN)
+END
+
+IF
+  NumTimesTalkedToGT(0)
+  LevelInClassGT(Myself,4,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    ReallyForceSpell(Myself,WIZARD_GHOST_ARMOR)
+END
+
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("I2TPA_Seen","LOCALS")
+THEN RESPONSE #100
+  SetGlobalTimer("I2TPA_Seen","LOCALS",2400)
+  // v0.4 duplicate removed: WIZARD_SHIELD
+  ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+  ReallyForceSpell(Myself,WIZARD_IMPROVED_INVISIBILITY)
+  ReallyForceSpell(Myself,WIZARD_HASTE)
+  ReallyForceSpell(Myself,WIZARD_STONESKIN)
+  ReallyForceSpell(Myself,WIZARD_MINOR_GLOBE_OF_INVULNERABILITY)
+END

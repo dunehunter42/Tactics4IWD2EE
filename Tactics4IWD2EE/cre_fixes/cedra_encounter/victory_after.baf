@@ -1,0 +1,16 @@
+IF
+  Dead("Cedra")
+  Global("6001_Dead_BattleGroup0","MYAREA",1)
+  Global("6001_Fight","GLOBAL",1)
+  Global("6001_Dead_BattleGroup","MYAREA",1)
+  Global("6001_Dead_BattleGroup1","MYAREA",1)
+  Global("6001_Dead_BattleGroup2","MYAREA",1)
+  Global("6001_Dead_BattleGroup3","MYAREA",1)
+  Global("6001_Dead_BattleGroup4","MYAREA",1)
+  Global("6001_Dead_BattleGroup5","MYAREA",1)
+THEN
+  RESPONSE #100
+    DisplayMessage(34978)  // ~You have defeated Cedra's forces and saved Kuldahar... for now. ~
+    SetGlobal("6001_Fight","GLOBAL",2)
+    Continue()
+END

@@ -1,0 +1,16 @@
+IF
+  IEex_LuaTrigger("return I2EEP_HaveSpellRES('USWI352')")
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(2,150,{pconly=true,strict=true,spell='USWI352',target={{'any',{'spellState',201},{'stat',88,0,'gt'},{'spellState',115},{'state',1073741824},{'state',32768},{'stat',14,49,'gt'}},{'not',{'state',32}},{'not',{'state',8}},{'not',{'state',4}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",30)
+    SpellRES("USWI352",LastMarkedObject)  // ~Remove Magic~
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

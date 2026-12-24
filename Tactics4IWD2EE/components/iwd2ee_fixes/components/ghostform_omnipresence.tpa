@@ -1,0 +1,378 @@
+// Omnipresence already lets attack actions reach distant targets. Identify it
+// by its timed effects from USWI860; portrait icon 153 is not a spell state.
+// Ghostform must not move the attacker towards the target, including GroupAttack.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~function MEGHOSTW(effectData, creatureData, isSpecialCall)~) < 0 OR
+           INDEX_BUFFER(CASE_SENSITIVE ~if actionID == 105 or actionID == 134 then~) < 0 BEGIN
+    PATCH_FAIL ~Ghostform movement hook was not found in this IWD2EE Lua version.~
+  END
+
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~if hasOmnipresence then return end~) < 0 BEGIN
+  REPLACE_TEXTUALLY CASE_SENSITIVE ~if actionID == 105 or actionID == 134 then~ ~-- Omnipresence handles attack range; do not move a Ghostform attacker.
+	if actionID == 3 or actionID == 94 or actionID == 98 or actionID == 105 or actionID == 134 then
+		local hasOmnipresence = false
+		IEex_IterateActorEffects(sourceID, function(eData)
+			if IEex_ReadLString(eData + 0x94, 8) == "USWI860" then
+				local opcode = IEex_ReadDword(eData + 0x10)
+				if (opcode == 500 and IEex_ReadLString(eData + 0x30, 8) == "MECIRCLE")
+					or (opcode == 142 and IEex_ReadDword(eData + 0x20) == 153) then
+					hasOmnipresence = true
+				end
+			end
+		end)
+		if hasOmnipresence then return end
+	end
+	if actionID == 105 or actionID == 134 then~
+
+  END
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~if hasOmnipresence then return end~) < 0 BEGIN
+    PATCH_FAIL ~Ghostform/Omnipresence patch did not match this IWD2EE Lua version.~
+  END
+
+// The original MEGHOSTW cutscene guard excludes party members.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~-- I2EEP: suspend Ghostform movement for all actors during cutscenes.~) < 0 BEGIN
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~if IEex_InCutsceneMode() and not IEex_IsPartyMember(sourceID) then return end~) < 0 BEGIN
+      PATCH_FAIL ~Expected Ghostform cutscene guard was not found.~
+    END
+    REPLACE_TEXTUALLY CASE_SENSITIVE
+      ~if IEex_InCutsceneMode() and not IEex_IsPartyMember(sourceID) then return end~
+      ~-- I2EEP: suspend Ghostform movement for all actors during cutscenes.
+    if IEex_InCutsceneMode() then return end~
+  END
+  BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~local i2eepGhostSpellAction~) < 0 BEGIN
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~-- I2EEP: suspend Ghostform movement for all actors during cutscenes.
+    if IEex_InCutsceneMode() then return end~) < 0 BEGIN
+      PATCH_FAIL ~Expected Ghostform cutscene guard was not found.~
+    END
+    REPLACE_TEXTUALLY CASE_SENSITIVE ~-- I2EEP: suspend Ghostform movement for all actors during cutscenes.
+    if IEex_InCutsceneMode() then return end~ ~-- I2EEP: suspend Ghostform movement for all actors during cutscenes.
+    if IEex_InCutsceneMode() then return end
+~
+  END
+  BUT_ONLY_IF_IT_CHANGES
+
+// Upgrade already-patched runtimes by removing the unconditional casting return.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  REPLACE_TEXTUALLY EXACT_MATCH ~    -- I2EEP: leave spell approach and range to the normal casting action.
+    local i2eepGhostSpellAction = IEex_ReadWord(creatureData + 0x476, 0x0)
+    if i2eepGhostSpellAction == 31 or i2eepGhostSpellAction == 95
+        or i2eepGhostSpellAction == 113 or i2eepGhostSpellAction == 114
+        or i2eepGhostSpellAction == 181 or i2eepGhostSpellAction == 191
+        or i2eepGhostSpellAction == 192 then
+        ex_ghostwalk_dest["" .. sourceID] = nil
+        return
+    end~ ~~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~-- I2EEP: stop casting approach only after reaching spell range.~) < 0 BEGIN
+    REPLACE_TEXTUALLY EXACT_MATCH ~if actionRange == 0 or actionRange == 1 then~ ~            -- I2EEP: stop casting approach only after reaching spell range.
+            local i2eepCastRange = actionRange
+            if i2eepCastRange <= 1 then i2eepCastRange = 1 end
+            local i2eepCastDistance = ((destinationX - targetX) / 16) ^ 2
+                + ((destinationY - targetY) / 12) ^ 2
+            local i2eepCastLOS = false
+            if IEex_IsSprite(targetID, true) then
+                i2eepCastLOS = IEex_CheckActorLOSObject(sourceID, targetID)
+            else
+                i2eepCastLOS = IEex_CheckActorLOS(sourceID, destinationX, destinationY)
+            end
+            if IEex_GetActorSpellState(sourceID, 189)
+                and i2eepCastLOS and i2eepCastDistance <= i2eepCastRange ^ 2 then
+                ex_ghostwalk_dest["" .. sourceID] = nil
+                resWrapper:free()
+                return
+            end
+
+            if actionRange == 0 or actionRange == 1 then~
+  END
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~-- I2EEP: stop casting approach only after reaching spell range.~) < 0 BEGIN
+    PATCH_FAIL ~Expected Ghostform casting range block was not found.~
+  END
+  BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~-- I2EEP: nearest-side attack destination.~) < 0 BEGIN
+    REPLACE_TEXTUALLY EXACT_MATCH ~local offsetString = offsetX .. "." .. offsetY~ ~-- I2EEP: nearest-side attack destination.
+        if action == 3 or action == 94 or action == 98 or action == 105 or action == 134 then
+            local old = ex_current_ghostwalk_target_offset["" .. sourceID]
+            if old then
+                local slots = ex_ghostwalk_offsets_taken["" .. old[1]]
+                if slots then slots[old[2] .. "." .. old[3]] = nil end
+                ex_current_ghostwalk_target_offset["" .. sourceID] = nil
+            end
+            local slots = ex_ghostwalk_offsets_taken["" .. targetID] or {}
+            ex_ghostwalk_offsets_taken["" .. targetID] = slots
+            local best, bestScore = nil, math.huge
+            for _, candidate in ipairs(ex_ghostwalk_offsets) do
+                local key = candidate[1] .. "." .. candidate[2]
+                if slots[key] == nil then
+                    local x = destinationX + math.floor(candidate[1] * distanceMultiplier)
+                    local y = destinationY + math.floor(candidate[2] * distanceMultiplier)
+                    local score = (x - targetX) ^ 2 + (y - targetY) ^ 2
+                    -- Prefer the inner ring; use the outer ring only when full.
+                    if math.abs(candidate[1]) == 30 or math.abs(candidate[2]) == 30 then
+                        score = score + 1000000000
+                    end
+                    if score < bestScore then best, bestScore = candidate, score end
+                end
+            end
+            if best then
+                offsetX, offsetY = best[1], best[2]
+                local key = offsetX .. "." .. offsetY
+                slots[key] = sourceID
+                ex_current_ghostwalk_target_offset["" .. sourceID] = {targetID, offsetX, offsetY}
+            end
+        end
+        local offsetString = offsetX .. "." .. offsetY~
+    REPLACE_TEXTUALLY EXACT_MATCH ~local distX = destinationX - targetX~ ~-- I2EEP: preserve an attack position already within weapon reach.
+    if (action == 3 or action == 94 or action == 98 or action == 105 or action == 134)
+        and IEex_IsSprite(targetID, true) and withinRange
+        and IEex_CheckActorLOSObject(sourceID, targetID) then
+        destinationX, destinationY = targetX, targetY
+        ex_ghostwalk_dest["" .. sourceID] = nil
+    end
+    local distX = destinationX - targetX~
+  END
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~-- I2EEP: nearest-side attack destination.~) < 0 BEGIN
+    PATCH_FAIL ~Ghostform attack offset selection was not found.~
+  END
+  BUT_ONLY_IF_IT_CHANGES
+
+// Upgrade a runtime already carrying the unscoped casting return.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  REPLACE_TEXTUALLY EXACT_MATCH
+    ~if i2eepCastLOS and i2eepCastDistance <= i2eepCastRange ^ 2 then~
+    ~if IEex_GetActorSpellState(sourceID, 189)
+                and i2eepCastLOS and i2eepCastDistance <= i2eepCastRange ^ 2 then~
+  BUT_ONLY_IF_IT_CHANGES
+
+// Touch spells must keep approaching until touch range, not stop at range 3.
+// Also upgrade runtimes containing the previous casting-stop patch.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  REPLACE_TEXTUALLY EXACT_MATCH
+    ~if i2eepCastRange <= 1 then i2eepCastRange = 3 end~
+    ~if i2eepCastRange <= 1 then i2eepCastRange = 1 end~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~if i2eepCastRange <= 1 then i2eepCastRange = 1 end~) < 0 BEGIN
+    PATCH_FAIL ~Ghostform touch casting range fix did not match this runtime.~
+  END
+  BUT_ONLY_IF_IT_CHANGES
+
+// Touch approach must be governed by the engine's actual casting phase.
+// A guessed range stopped too early (3), then too late (1) and caused overlap.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~-- I2EEP: freeze extra Ghostform movement once native casting has started.~) < 0 BEGIN
+    REPLACE_TEXTUALLY EXACT_MATCH
+      ~	-- Omnipresence handles attack range; do not move a Ghostform attacker.~
+      ~    -- I2EEP: freeze extra Ghostform movement once native casting has started.
+    local i2eepGhostSequence = IEex_ReadByte(creatureData + 0x50F4, 0)
+    local i2eepGhostCasting = IEex_ReadSignedWord(creatureData + 0x54E8, 0) >= 0
+        and (i2eepGhostSequence == 2 or i2eepGhostSequence == 3)
+    if IEex_GetActorSpellState(sourceID, 189)
+        and (IEex_IsActionIDSpellCast(actionID) or actionID == 0)
+        and i2eepGhostCasting then
+        ex_ghostwalk_dest["" .. sourceID] = nil
+        return
+    end
+	-- Omnipresence handles attack range; do not move a Ghostform attacker.~
+  END
+  REPLACE_TEXTUALLY EXACT_MATCH
+    ~if IEex_GetActorSpellState(sourceID, 189)
+                and i2eepCastLOS and i2eepCastDistance <= i2eepCastRange ^ 2 then~
+    ~if IEex_GetActorSpellState(sourceID, 189)
+                and (targetID == sourceID or (actionRange > 1
+                    and i2eepCastLOS and i2eepCastDistance <= i2eepCastRange ^ 2)) then~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~-- I2EEP: freeze extra Ghostform movement once native casting has started.~) < 0 OR
+           INDEX_BUFFER(CASE_SENSITIVE ~and (targetID == sourceID or (actionRange > 1~) < 0 BEGIN
+    PATCH_FAIL ~Ghostform native casting-phase movement fix did not match this runtime.~
+  END
+  BUT_ONLY_IF_IT_CHANGES
+
+// Correct the API name in runtimes already carrying the casting-phase patch.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  REPLACE_TEXTUALLY EXACT_MATCH
+    ~IEex_IsActionIDSpell(actionID)~
+    ~IEex_IsActionIDSpellCast(actionID)~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~and (IEex_IsActionIDSpellCast(actionID) or actionID == 0)~) < 0 BEGIN
+    PATCH_FAIL ~Ghostform casting-phase API fix did not match this runtime.~
+  END
+  BUT_ONLY_IF_IT_CHANGES
+
+// Upgrade the Ghostform attack approach without touching the casting branches.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  SET i2pg_start = INDEX_BUFFER(CASE_SENSITIVE ~function MEGHOSTW(~)
+  SET i2pg_end = INDEX_BUFFER(CASE_SENSITIVE ~function IEex_RemoveEffectsByResource(~)
+  PATCH_IF i2pg_start < 0 OR i2pg_end <= i2pg_start BEGIN
+    PATCH_FAIL ~Ghostform attack approach: function boundaries were not found.~
+  END
+  SET i2pg_length = i2pg_end - i2pg_start
+  READ_ASCII i2pg_start i2pg_body (i2pg_length)
+  INNER_PATCH_SAVE i2pg_body ~%i2pg_body%~ BEGIN
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~local i2eepNativeAttackApproach = false~) < 0 BEGIN
+    REPLACE_TEXTUALLY EXACT_MATCH ~-- I2EEP: preserve an attack position already within weapon reach.
+    if (action == 3 or action == 94 or action == 98 or action == 105 or action == 134)
+        and IEex_IsSprite(targetID, true) and withinRange
+        and IEex_CheckActorLOSObject(sourceID, targetID) then
+        destinationX, destinationY = targetX, targetY
+        ex_ghostwalk_dest["" .. sourceID] = nil
+    end~ ~-- I2EEP: hand the final attack approach to the native action.
+    -- withinRange is only an approach estimate, not proof that an attack can land.
+    local i2eepNativeAttackApproach = false
+    if (action == 3 or action == 94 or action == 98 or action == 105 or action == 134)
+        and IEex_IsSprite(targetID, true) and withinRange
+        and IEex_CheckActorLOSObject(sourceID, targetID) then
+        destinationX, destinationY = targetX, targetY
+        ex_ghostwalk_dest["" .. sourceID] = nil
+        i2eepNativeAttackApproach = IEex_GetActorSpellState(sourceID, 189)
+    end~
+    REPLACE_TEXTUALLY EXACT_MATCH ~if (action == 3 or action == 98 or action == 105 or action == 134) then~ ~if (action == 3 or action == 94 or action == 98 or action == 105 or action == 134) then~
+    REPLACE_TEXTUALLY EXACT_MATCH "	if ((actionID ~= 31 and actionID ~= 95) or not withinRange) and not disableTeleport and not doNotChangeDirection then" "    -- Do not JumpActorToPoint even to the current position: it resets native approach.
+    if i2eepNativeAttackApproach then return end
+	if ((actionID ~= 31 and actionID ~= 95) or not withinRange) and not disableTeleport and not doNotChangeDirection then"
+    END
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~local i2eepNativeAttackApproach = false~) < 0 OR
+             INDEX_BUFFER(CASE_SENSITIVE ~if i2eepNativeAttackApproach then return end~) < 0 BEGIN
+      PATCH_FAIL ~Ghostform native attack approach patch did not match this runtime.~
+    END
+  END
+  DELETE_BYTES i2pg_start i2pg_length
+  INSERT_BYTES i2pg_start (STRING_LENGTH ~%i2pg_body%~)
+  WRITE_ASCIIE i2pg_start ~%i2pg_body%~
+BUT_ONLY_IF_IT_CHANGES
+
+// Correct square-corner diagonal approach points; preserve the native final approach.
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/ghostform_attack_offset.lua~ ~override/I2EEP_GhostAttack.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2EEP_GhostAttack.lua")~
+  UNLESS ~dofile("override/I2EEP_GhostAttack.lua")~
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  SET i2pg_start = INDEX_BUFFER(CASE_SENSITIVE ~function MEGHOSTW(~)
+  SET i2pg_end = INDEX_BUFFER(CASE_SENSITIVE ~function IEex_RemoveEffectsByResource(~)
+  SET i2pg_length = i2pg_end - i2pg_start
+  PATCH_IF i2pg_start < 0 OR i2pg_length <= 0 BEGIN PATCH_FAIL ~Ghostform function boundaries not found.~ END
+  READ_ASCII i2pg_start i2pg_body (i2pg_length)
+  INNER_PATCH_SAVE i2pg_body ~%i2pg_body%~ BEGIN
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~best = I2EEP_GhostAttackOffset(~) < 0 BEGIN
+      REPLACE_TEXTUALLY EXACT_MATCH ~            for _, candidate in ipairs(ex_ghostwalk_offsets) do~ ~            if IEex_GetActorSpellState(sourceID, 189) then
+                best = I2EEP_GhostAttackOffset(destinationX,destinationY,targetX,targetY,distanceMultiplier,slots)
+            else
+            for _, candidate in ipairs(ex_ghostwalk_offsets) do~
+      REPLACE_TEXTUALLY EXACT_MATCH ~            if best then~ ~            end
+            if best then~
+      REPLACE_TEXTUALLY EXACT_MATCH ~if math.abs(offsetX) == 30 or math.abs(offsetY) == 30 then~ ~if (math.abs(offsetX) == 30 or math.abs(offsetY) == 30)
+                    and not (IEex_GetActorSpellState(sourceID, 189)
+                        and (action == 3 or action == 94 or action == 98 or action == 105 or action == 134)) then~
+    END
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~best = I2EEP_GhostAttackOffset(~) < 0 BEGIN PATCH_FAIL ~Ghostform diagonal patch did not match.~ END
+  END
+  DELETE_BYTES i2pg_start i2pg_length
+  INSERT_BYTES i2pg_start (STRING_LENGTH ~%i2pg_body%~)
+  WRITE_ASCIIE i2pg_start ~%i2pg_body%~
+BUT_ONLY_IF_IT_CHANGES
+
+// Let the native action finish touch approach instead of drifting to target center.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~local i2eepNativeTouchApproach = isTouchSpell and withinRange~) < 0 BEGIN
+    REPLACE_TEXTUALLY EXACT_MATCH ~if i2eepNativeAttackApproach then return end~ ~    -- I2EEP: hand touch spell approach to the native action near the target.
+    -- Do not freeze the action: the engine still decides when casting can start.
+    local i2eepNativeTouchApproach = isTouchSpell and withinRange
+        and IEex_GetActorSpellState(sourceID, 189)
+        and (action == 31 or action == 113 or action == 191)
+        and IEex_IsSprite(targetID, true) and not (targetID == sourceID)
+        and IEex_CheckActorLOSObject(sourceID, targetID)
+    if i2eepNativeTouchApproach then
+        ex_ghostwalk_dest["" .. sourceID] = nil
+    end
+    -- Do not JumpActorToPoint even to the current position: it resets native approach.
+    if i2eepNativeAttackApproach or i2eepNativeTouchApproach then return end~
+  END
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~if i2eepNativeAttackApproach or i2eepNativeTouchApproach then return end~) < 0 BEGIN
+    PATCH_FAIL ~Ghostform native touch handoff did not match this runtime.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+// Reserve an inner approach margin: radius 2 rather than the old radius 3 estimate.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~-- I2EEP: inner touch handoff margin.~) < 0 BEGIN
+    REPLACE_TEXTUALLY EXACT_MATCH ~local i2eepNativeTouchApproach = isTouchSpell and withinRange~ ~-- I2EEP: inner touch handoff margin.
+    local i2eepNativeTouchApproach = isTouchSpell and withinRange
+        and (((destinationX - targetX) / 16) ^ 2
+            + ((destinationY - targetY) / 12) ^ 2 <= 4)~
+  END
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~-- I2EEP: inner touch handoff margin.~) < 0 BEGIN
+    PATCH_FAIL ~Ghostform inner touch margin did not match.~
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+// Native-grid touch casting: avoid continuous-distance guesses and attack-slot offsets.
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/ghostform_cast_grid.lua~ ~override/I2P_GhostCastGrid.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2P_GhostCastGrid.lua")~
+  UNLESS ~dofile("override/I2P_GhostCastGrid.lua")~
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  SET i2pg_start = INDEX_BUFFER(CASE_SENSITIVE ~function MEGHOSTW(~)
+  SET i2pg_end = INDEX_BUFFER(CASE_SENSITIVE ~function IEex_RemoveEffectsByResource(~)
+  PATCH_IF i2pg_start < 0 OR i2pg_end <= i2pg_start BEGIN
+    PATCH_FAIL ~Ghostform cast grid: function boundaries not found.~
+  END
+  SET i2pg_length = i2pg_end - i2pg_start
+  READ_ASCII i2pg_start i2pg_body (i2pg_length)
+  INNER_PATCH_SAVE i2pg_body ~%i2pg_body%~ BEGIN
+    REPLACE_TEXTUALLY EXACT_MATCH ~~~~~local isTouchSpell = false~~~~~ ~~~~~local isTouchSpell = false
+    local i2pgTouchRange = nil~~~~~
+    REPLACE_TEXTUALLY EXACT_MATCH ~~~~~actionRange = IEex_ReadWord(spellData + 0x90, 0x0)~~~~~ ~~~~~actionRange = IEex_ReadWord(spellData + 0x90, 0x0)
+                -- I2EEP: use native integer-cell touch range before any offsets.
+                if IEex_GetActorSpellState(sourceID, 189)
+                    and (action == 31 or action == 113 or action == 191)
+                    and IEex_IsSprite(targetID, true) and targetID ~= sourceID then
+                    i2pgTouchRange = I2PGhostTouchRange(spellData)
+                    if i2pgTouchRange ~= nil
+                        and I2PGhostTouchInRange(targetX, targetY, actionX, actionY, i2pgTouchRange)
+                        and IEex_CheckActorLOSObject(sourceID, targetID) then
+                        ex_ghostwalk_dest["" .. sourceID] = nil
+                        resWrapper:free()
+                        return
+                    end
+                end~~~~~
+    REPLACE_TEXTUALLY EXACT_MATCH ~~~~~if IEex_IsSprite(targetID, true) and targetID ~= sourceID and actionRange < 10 then~~~~~ ~~~~~if IEex_IsSprite(targetID, true) and targetID ~= sourceID and actionRange < 10
+        and i2pgTouchRange == nil then~~~~~
+    REPLACE_TEXTUALLY EXACT_MATCH ~~~~~local i2eepNativeTouchApproach = isTouchSpell and withinRange~~~~~ ~~~~~local i2eepNativeTouchApproach = i2pgTouchRange == nil and isTouchSpell and withinRange~~~~~
+    REPLACE_TEXTUALLY EXACT_MATCH ~~~~~	if finalX < 0 then~~~~~ ~~~~~    if i2pgTouchRange ~= nil and not IEex_IsGamePaused()
+        and IEex_CheckActorLOSObject(sourceID, targetID) then
+        finalX, finalY = I2PGhostTouchClamp(targetX, targetY, finalX, finalY,
+            actionX, actionY, i2pgTouchRange)
+    end
+	if finalX < 0 then~~~~~
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~local i2pgTouchRange = nil~) < 0 OR
+             INDEX_BUFFER(CASE_SENSITIVE ~finalX, finalY = I2PGhostTouchClamp(~) < 0 BEGIN
+      PATCH_FAIL ~Ghostform cast grid: expected movement blocks not found.~
+    END
+  END
+  DELETE_BYTES i2pg_start i2pg_length
+  INSERT_BYTES i2pg_start (STRING_LENGTH ~%i2pg_body%~)
+  WRITE_ASCIIE i2pg_start ~%i2pg_body%~
+BUT_ONLY_IF_IT_CHANGES
+
+// MEGHOSTW serves Ghostform and flying actors alike. An idle actor has no move
+// action; a cached point must not pull it back after native/scripted relocation.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~-- I2EEP: discard stale movement across rest, idle and cutscene relocation.~) < 0 BEGIN
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~~~~~if IEex_InCutsceneMode() then return end~~~~~) < 0 BEGIN
+      PATCH_FAIL ~Ghostform idle cache: expected cutscene/action guard not found.~
+    END
+    REPLACE_TEXTUALLY EXACT_MATCH ~~~~~if IEex_InCutsceneMode() then return end~~~~~ ~~~~~-- I2EEP: discard stale movement across rest, idle and cutscene relocation.
+    local i2pgIdleAction = IEex_ReadWord(creatureData + 0x476, 0x0)
+    if IEex_InCutsceneMode() or i2pgIdleAction == 0 then
+        local key = "" .. sourceID
+        ex_ghostwalk_dest[key] = nil
+        ex_ghostwalk_direction[sourceID] = nil
+        ex_previous_ghostwalk_tick[sourceID] = nil
+        local old = ex_current_ghostwalk_target_offset[key]
+        if old then
+            local slots = ex_ghostwalk_offsets_taken["" .. old[1]]
+            if slots then slots[old[2] .. "." .. old[3]] = nil end
+            ex_current_ghostwalk_target_offset[key] = nil
+        end
+        return
+    end~~~~~
+  END
+BUT_ONLY_IF_IT_CHANGES

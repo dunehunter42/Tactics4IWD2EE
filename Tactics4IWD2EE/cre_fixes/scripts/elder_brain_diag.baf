@@ -1,0 +1,331 @@
+// Diagnostic conditions always return false; no response actions execute.
+
+IF
+  IEex_LuaTrigger("return I2PEBDiag('bcs-top')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  IEex_LuaTrigger("return I2PEBDiag('enemy')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  ActionListEmpty()
+  IEex_LuaTrigger("return I2PEBDiag('queue-empty')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  Or(2)
+    !Exists(NearestEnemyOf(Myself))
+    Range(NearestEnemyOf(Myself),5,GREATER_THAN)
+  IEex_LuaTrigger("return I2PEBDiag('no-normal-in5')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player1,0)
+  IEex_LuaTrigger("return I2PEBDiag('p1-visible')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player1,0)
+  !Range(LastMarkedObject,5,GREATER_THAN)
+  IEex_LuaTrigger("return I2PEBDiag('p1-in5')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player1,0)
+  !Range(LastMarkedObject,5,GREATER_THAN)
+  Or(10)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+    StateCheck(LastMarkedObject,STATE_CHARMED)
+    CheckSpellState(LastMarkedObject,CHARMED)
+    CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+    CheckSpellState(LastMarkedObject,DOMINATED)
+    CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBDiag('p1-controlled-in5')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player2,0)
+  IEex_LuaTrigger("return I2PEBDiag('p2-visible')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player2,0)
+  !Range(LastMarkedObject,5,GREATER_THAN)
+  IEex_LuaTrigger("return I2PEBDiag('p2-in5')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player2,0)
+  !Range(LastMarkedObject,5,GREATER_THAN)
+  Or(10)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+    StateCheck(LastMarkedObject,STATE_CHARMED)
+    CheckSpellState(LastMarkedObject,CHARMED)
+    CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+    CheckSpellState(LastMarkedObject,DOMINATED)
+    CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBDiag('p2-controlled-in5')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player3,0)
+  IEex_LuaTrigger("return I2PEBDiag('p3-visible')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player3,0)
+  !Range(LastMarkedObject,5,GREATER_THAN)
+  IEex_LuaTrigger("return I2PEBDiag('p3-in5')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player3,0)
+  !Range(LastMarkedObject,5,GREATER_THAN)
+  Or(10)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+    StateCheck(LastMarkedObject,STATE_CHARMED)
+    CheckSpellState(LastMarkedObject,CHARMED)
+    CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+    CheckSpellState(LastMarkedObject,DOMINATED)
+    CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBDiag('p3-controlled-in5')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player4,0)
+  IEex_LuaTrigger("return I2PEBDiag('p4-visible')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player4,0)
+  !Range(LastMarkedObject,5,GREATER_THAN)
+  IEex_LuaTrigger("return I2PEBDiag('p4-in5')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player4,0)
+  !Range(LastMarkedObject,5,GREATER_THAN)
+  Or(10)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+    StateCheck(LastMarkedObject,STATE_CHARMED)
+    CheckSpellState(LastMarkedObject,CHARMED)
+    CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+    CheckSpellState(LastMarkedObject,DOMINATED)
+    CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBDiag('p4-controlled-in5')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player5,0)
+  IEex_LuaTrigger("return I2PEBDiag('p5-visible')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player5,0)
+  !Range(LastMarkedObject,5,GREATER_THAN)
+  IEex_LuaTrigger("return I2PEBDiag('p5-in5')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player5,0)
+  !Range(LastMarkedObject,5,GREATER_THAN)
+  Or(10)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+    StateCheck(LastMarkedObject,STATE_CHARMED)
+    CheckSpellState(LastMarkedObject,CHARMED)
+    CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+    CheckSpellState(LastMarkedObject,DOMINATED)
+    CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBDiag('p5-controlled-in5')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player6,0)
+  IEex_LuaTrigger("return I2PEBDiag('p6-visible')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player6,0)
+  !Range(LastMarkedObject,5,GREATER_THAN)
+  IEex_LuaTrigger("return I2PEBDiag('p6-in5')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player6,0)
+  !Range(LastMarkedObject,5,GREATER_THAN)
+  Or(10)
+    CheckSpellState(LastMarkedObject,ME_GRAPPLE)
+    StateCheck(LastMarkedObject,STATE_STUNNED)
+    StateCheck(LastMarkedObject,STATE_HELPLESS)
+    StateCheck(LastMarkedObject,STATE_SLEEPING)
+    CheckStatGT(LastMarkedObject,0,HELD)
+    StateCheck(LastMarkedObject,STATE_CHARMED)
+    CheckSpellState(LastMarkedObject,CHARMED)
+    CheckSpellState(LastMarkedObject,DIRE_CHARMED)
+    CheckSpellState(LastMarkedObject,DOMINATED)
+    CheckSpellState(LastMarkedObject,MENTAL_DOMINATION)
+  IEex_LuaTrigger("return I2PEBDiag('p6-controlled-in5')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+
+// Same Player5 target: compare direct object resolution with LastMarkedObject.
+
+IF
+  See(Player5,0)
+  Exists(LastMarkedObject)
+  IEex_LuaTrigger("return I2PEBDiag('p5-mark-exists')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player5,0)
+  !Exists(LastMarkedObject)
+  IEex_LuaTrigger("return I2PEBDiag('p5-mark-missing')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player5,0)
+  See(LastMarkedObject,0)
+  IEex_LuaTrigger("return I2PEBDiag('p5-mark-seen')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player5,0)
+  !See(LastMarkedObject,0)
+  IEex_LuaTrigger("return I2PEBDiag('p5-mark-not-seen')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player5,0)
+  Range(Player5,5,GREATER_THAN)
+  IEex_LuaTrigger("return I2PEBDiag('p5-direct-gt5')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player5,0)
+  !Range(Player5,5,GREATER_THAN)
+  IEex_LuaTrigger("return I2PEBDiag('p5-direct-notgt5')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player5,0)
+  Range(LastMarkedObject,5,GREATER_THAN)
+  IEex_LuaTrigger("return I2PEBDiag('p5-mark-gt5')")
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  See(Player5,0)
+  !Range(LastMarkedObject,5,GREATER_THAN)
+  IEex_LuaTrigger("return I2PEBDiag('p5-mark-notgt5')")
+THEN
+  RESPONSE #100
+    NoAction()
+END

@@ -1,0 +1,69 @@
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T50B02')")
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_IRON_BODY)
+  LevelInClassGT(Myself,16,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpellRES("SPWI419",Myself)  // ~Emotion: Rage~
+    ReallyForceSpellRES("SPPR511",Myself)  // ~Righteous Wrath of the Faithful~
+    ReallyForceSpell(Myself,WIZARD_IRON_BODY)
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T50B02')")
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_AURA_OF_VITALITY)
+  LevelInClassGT(Myself,16,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpellRES("SPWI419",Myself)  // ~Emotion: Rage~
+    ReallyForceSpellRES("SPPR511",Myself)  // ~Righteous Wrath of the Faithful~
+    ReallyForceSpell(Myself,CLERIC_AURA_OF_VITALITY)
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T50B02')")
+  See(NearestEnemyOf(Myself),0)
+  !HaveSpell(WIZARD_IRON_BODY)
+  !HaveSpell(CLERIC_AURA_OF_VITALITY)
+  LevelInClassGT(Myself,16,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpellRES("SPWI419",Myself)  // ~Emotion: Rage~
+    ReallyForceSpellRES("SPPR511",Myself)  // ~Righteous Wrath of the Faithful~
+    ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T50B02')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,8,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_ARMOR_OF_FAITH)
+    ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpellRES("SPWI419",Myself)  // ~Emotion: Rage~
+    ReallyForceSpellRES("SPPR511",Myself)  // ~Righteous Wrath of the Faithful~
+END

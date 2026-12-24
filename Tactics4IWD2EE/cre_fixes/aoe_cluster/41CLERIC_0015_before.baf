@@ -1,0 +1,21 @@
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  IEex_LuaTrigger("return IEex_MatchAOE(2,200,{['pconly'] = true, ['stat'] = {{15,15,2}}, ['opcode'] = 12, ['spell'] = 'USIW404'})")
+  LevelInClassGT(Myself,6,CLERIC)
+  !GlobalTimerNotExpired("US_Auril_Domain_4","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  Or(2)
+    !GlobalTimerNotExpired("US_Ice_Storm_Sync","GLOBAL")
+    IsHeartOfFuryModeOn()
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Auril_Domain_4","LOCALS",2400)
+    SetGlobalTimer("US_Ice_Storm_Sync","GLOBAL",14)
+    SpellNoDecRES("USIW404",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

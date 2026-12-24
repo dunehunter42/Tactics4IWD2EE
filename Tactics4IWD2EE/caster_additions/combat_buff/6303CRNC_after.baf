@@ -1,0 +1,41 @@
+IF
+  Allegiance(Myself,ENEMY)
+  Global("SH_No_Demons","GLOBAL",1)
+  Or(21)
+    CurrentAreaIs(Myself,6301)
+    CurrentAreaIs(Myself,6302)
+    CurrentAreaIs(Myself,6303)
+    CurrentAreaIs(Myself,6304)
+    CurrentAreaIs(Myself,6305)
+    CurrentAreaIs(Myself,6400)
+    CurrentAreaIs(Myself,6401)
+    CurrentAreaIs(Myself,6402)
+    CurrentAreaIs(Myself,6403)
+    CurrentAreaIs(Myself,6500)
+    CurrentAreaIs(Myself,6501)
+    CurrentAreaIs(Myself,6502)
+    CurrentAreaIs(Myself,6503)
+    CurrentAreaIs(Myself,6600)
+    CurrentAreaIs(Myself,6601)
+    CurrentAreaIs(Myself,6602)
+    CurrentAreaIs(Myself,6603)
+    CurrentAreaIs(Myself,6700)
+    CurrentAreaIs(Myself,6701)
+    CurrentAreaIs(Myself,6702)
+    CurrentAreaIs(Myself,6703)
+THEN
+  RESPONSE #100
+    SpellHitEffectSprite(Myself,Myself,CONE_OF_COLD,0)
+    DestroySelf()
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T6303C')")
+  See(NearestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_FIRESHIELD_RED)
+END

@@ -1,0 +1,16 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_ABI_DALZIMS_HORRID_WILTING)
+  LevelInClassGT(Myself,19,MAGE)
+  Or(2)
+  !CheckStat(Myself,0,AURACLEANSING)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(4,300,{pconly=true,strict=true,spell='SPWI805',target={{'not',{'general',4}},{'stat',73,30,'lt'}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    Spell(LastMarkedObject,WIZARD_ABI_DALZIMS_HORRID_WILTING)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

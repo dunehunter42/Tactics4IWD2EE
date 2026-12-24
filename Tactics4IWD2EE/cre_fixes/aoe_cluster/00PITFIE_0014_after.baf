@@ -1,0 +1,17 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelGT(Myself,49)
+  !GlobalTimerNotExpired("US_Epic_Animus_Blizzard","LOCALS")
+  Or(2)
+  !CheckStat(Myself,0,AURACLEANSING)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(3,256,{pconly=true,strict=true,spell='USES013',target={{'not',{'state',1073741824}},{'stat',15,80,'lt'},{'not',{'general',4}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Epic_Animus_Blizzard","LOCALS",2400)
+    SpellNoDecRES("USES013",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

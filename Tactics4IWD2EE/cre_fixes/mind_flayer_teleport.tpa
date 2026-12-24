@@ -1,0 +1,28 @@
+// Keep Oinchack'olp on an independent copy of the unmodified combat script.
+COPY_EXISTING ~I2T00MFL.BCS~ ~override/I2POINMF.BCS~
+COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2T00MFL.baf~
+        ~Tactics4IWD2EE/cre_fixes/scripts/I2T53MFT.baf~
+        ~Tactics4IWD2EE/cre_fixes/scripts/i2pmfwt.baf~
+        ~Tactics4IWD2EE/cre_fixes/scripts/i2pmfjmp.baf~
+        ~Tactics4IWD2EE/cre_fixes/scripts/i2pmfcmb.baf~
+        ~Tactics4IWD2EE/cre_fixes/scripts/i2pmfnop.baf~
+// Repair saves that already reference the old nine-character resource, truncated by the engine.
+COPY_EXISTING ~I2PMFWT.BCS~ ~override/I2PMFWAI.BCS~
+COPY_EXISTING ~AR5300.ARE~ ~override~
+  READ_LONG 0x64 i2pmf_actors
+  READ_SHORT 0x68 i2pmf_count
+  SET i2pmf_matches=0
+  FOR (i2pmf_i=0; i2pmf_i<i2pmf_count; ++i2pmf_i) BEGIN
+    SET i2pmf_actor=i2pmf_actors+i2pmf_i*0x110
+    READ_ASCII (i2pmf_actor+0x80) i2pmf_cre (8) NULL
+    PATCH_IF ~%i2pmf_cre%~ STRING_EQUAL_CASE ~53OINCHA~ BEGIN
+      READ_ASCII (i2pmf_actor+0x68) i2pmf_combat (8) NULL
+      PATCH_IF NOT (~%i2pmf_combat%~ STRING_EQUAL_CASE ~I2T00MFL~ OR ~%i2pmf_combat%~ STRING_EQUAL_CASE ~I2POINMF~) BEGIN
+        PATCH_FAIL ~Oinchack'olp Combat slot conflict.~
+      END
+      WRITE_ASCII (i2pmf_actor+0x68) ~I2POINMF~ #8
+      SET i2pmf_matches+=1
+    END
+  END
+  PATCH_IF i2pmf_matches != 1 BEGIN PATCH_FAIL ~Expected one AR5300 Oinchack'olp actor.~ END
+BUT_ONLY_IF_IT_CHANGES

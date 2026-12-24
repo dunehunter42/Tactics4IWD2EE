@@ -1,0 +1,32 @@
+// Seven seconds of control and penalties, matching Entangle and Plant Growth.
+COPY_EXISTING ~USES023D.SPL~ ~override~
+  READ_LONG 0x6a i2pvg_fx
+  SET i2pvg_found = 0
+  FOR (i2pvg_e=i2pvg_fx; i2pvg_e+0x30<=SOURCE_SIZE; i2pvg_e+=0x30) BEGIN
+    READ_SHORT i2pvg_e i2pvg_op
+    READ_BYTE (i2pvg_e+0x0c) i2pvg_timing
+    READ_LONG (i2pvg_e+0x0e) i2pvg_duration
+    READ_ASCII (i2pvg_e+0x14) i2pvg_res (8) NULL
+    PATCH_IF i2pvg_timing=0 AND (i2pvg_duration=6 OR i2pvg_duration=7) AND
+      (i2pvg_op=126 OR i2pvg_op=60 OR i2pvg_op=0 OR i2pvg_op=54 OR i2pvg_op=142 OR
+       (i2pvg_op=500 AND ~%i2pvg_res%~ STRING_EQUAL_CASE ~EXVISEFF~)) BEGIN
+      WRITE_LONG (i2pvg_e+0x0e) 7
+      // Immobilization and its portrait icon are unconditional for one round.
+      // Other penalties and damage retain their native saving throws.
+      PATCH_IF i2pvg_op=126 OR i2pvg_op=142 BEGIN
+        WRITE_LONG (i2pvg_e+0x24) 0
+        WRITE_LONG (i2pvg_e+0x28) 0
+      END
+      // Keep the vine visual in sync with the guaranteed immobilization.
+      PATCH_IF i2pvg_op=500 AND ~%i2pvg_res%~ STRING_EQUAL_CASE ~EXVISEFF~ BEGIN
+        READ_LONG (i2pvg_e+0x24) i2pvg_visual_flags
+        WRITE_LONG (i2pvg_e+0x24) (i2pvg_visual_flags BAND 0xffffffe3)
+        WRITE_LONG (i2pvg_e+0x28) 0
+      END
+      i2pvg_found += 1
+    END
+  END
+  PATCH_IF i2pvg_found != 6 BEGIN
+    PATCH_FAIL ~Verdigris: unexpected entanglement effect layout.~
+  END
+BUT_ONLY_IF_IT_CHANGES

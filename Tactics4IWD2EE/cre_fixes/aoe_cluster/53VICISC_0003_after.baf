@@ -1,0 +1,11 @@
+IF
+  !IsHeartOfFuryModeOn()
+  Global("StartCombat","LOCALS",1)
+  GlobalTimerExpired("Vic_Fog","MYAREA")
+  See(NearestEnemyOf(Myself),0)
+  IEex_LuaTrigger("return IEex_MatchAOE(2,150,{pconly=true,strict=true,spell='SPWI605'})")
+THEN
+  RESPONSE #100
+    ReallyForceSpell(LastMarkedObject,WIZARD_ACID_FOG)
+    SetGlobalTimer("Vic_Fog","MYAREA",35)
+END

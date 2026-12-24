@@ -1,0 +1,71 @@
+IF
+  HaveSpell(WIZARD_FLAME_ARROW)
+  See(NearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_FLAME_ARROW,0)
+THEN
+  RESPONSE #100
+    Spell(LastMarkedObject,WIZARD_FLAME_ARROW)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  HaveSpell(WIZARD_FLAME_ARROW)
+  See(SecondNearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_FLAME_ARROW,0)
+THEN
+  RESPONSE #100
+    Spell(LastMarkedObject,WIZARD_FLAME_ARROW)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  HaveSpell(WIZARD_FLAME_ARROW)
+  See(ThirdNearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_FLAME_ARROW,0)
+THEN
+  RESPONSE #100
+    Spell(LastMarkedObject,WIZARD_FLAME_ARROW)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  HaveSpell(WIZARD_FLAME_ARROW)
+  See(FourthNearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_FLAME_ARROW,0)
+THEN
+  RESPONSE #100
+    Spell(LastMarkedObject,WIZARD_FLAME_ARROW)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  HaveSpell(WIZARD_FLAME_ARROW)
+  See(FifthNearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_FLAME_ARROW,0)
+THEN
+  RESPONSE #100
+    Spell(LastMarkedObject,WIZARD_FLAME_ARROW)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  HaveSpell(WIZARD_FLAME_ARROW)
+  See(SixthNearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_FLAME_ARROW,0)
+THEN
+  RESPONSE #100
+    Spell(LastMarkedObject,WIZARD_FLAME_ARROW)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

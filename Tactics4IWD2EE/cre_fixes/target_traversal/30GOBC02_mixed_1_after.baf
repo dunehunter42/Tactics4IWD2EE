@@ -1,0 +1,71 @@
+IF
+  HaveSpell(WIZARD_MAGIC_MISSILE)
+  See(NearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_MAGIC_MISSILE,0)
+THEN
+  RESPONSE #100
+    Spell(LastMarkedObject,WIZARD_MAGIC_MISSILE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  HaveSpell(WIZARD_MAGIC_MISSILE)
+  See(SecondNearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_MAGIC_MISSILE,0)
+THEN
+  RESPONSE #100
+    Spell(LastMarkedObject,WIZARD_MAGIC_MISSILE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  HaveSpell(WIZARD_MAGIC_MISSILE)
+  See(ThirdNearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_MAGIC_MISSILE,0)
+THEN
+  RESPONSE #100
+    Spell(LastMarkedObject,WIZARD_MAGIC_MISSILE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  HaveSpell(WIZARD_MAGIC_MISSILE)
+  See(FourthNearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_MAGIC_MISSILE,0)
+THEN
+  RESPONSE #100
+    Spell(LastMarkedObject,WIZARD_MAGIC_MISSILE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  HaveSpell(WIZARD_MAGIC_MISSILE)
+  See(FifthNearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_MAGIC_MISSILE,0)
+THEN
+  RESPONSE #100
+    Spell(LastMarkedObject,WIZARD_MAGIC_MISSILE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  HaveSpell(WIZARD_MAGIC_MISSILE)
+  See(SixthNearestEnemyOf(Myself),0)
+  IsSpellTargetValid(LastMarkedObject,WIZARD_MAGIC_MISSILE,0)
+THEN
+  RESPONSE #100
+    Spell(LastMarkedObject,WIZARD_MAGIC_MISSILE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

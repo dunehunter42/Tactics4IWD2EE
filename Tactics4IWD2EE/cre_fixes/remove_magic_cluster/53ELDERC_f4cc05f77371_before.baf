@@ -1,0 +1,22 @@
+IF
+  !IsHeartOfFuryModeOn()
+  See(SixthNearestEnemyOf(Myself),0)
+  Or(7)
+    CheckSpellState(LastMarkedObject,PROTECTION_FROM_EVIL)
+    CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+    CheckSpellState(LastMarkedObject,EXALTATION)
+    CheckSpellState(LastMarkedObject,CHAOTIC_COMMANDS)
+    CheckSpellState(LastMarkedObject,MIND_BLANK)
+    CheckSpellState(LastMarkedObject,I2EEP_ANY_PROTECTION)
+    CheckStatGT(LastMarkedObject,0,STONESKINS)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Remove_Magic","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Remove_Magic","LOCALS",30)
+    ReallyForceSpellRES("I2PW352",LastMarkedObject)  // ~Remove Magic~
+    Wait(1)
+END

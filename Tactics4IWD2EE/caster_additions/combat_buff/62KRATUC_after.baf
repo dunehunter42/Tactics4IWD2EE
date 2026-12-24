@@ -1,0 +1,98 @@
+
+
+
+
+IF
+  !GlobalTimerNotExpired("I2TPA_PreBuff","LOCALS")
+  Or(2)
+    !IEex_LuaTrigger("return I2TAG_InScope()")
+    Global("I2TAG_Init","MYAREA",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL)
+    ReallyForceSpell(Myself,CLERIC_BLESS)
+    ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
+    ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
+    ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
+    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
+END
+
+
+IF
+  !CheckDoorFlags("AR6200_West_Gate",DOOROPEN)  // AR6200_West_Gate
+  Allegiance(Myself,ENEMY)
+THEN
+  RESPONSE #100
+    OpenDoor("AR6200_West_Gate")
+    Continue()
+END
+
+
+IF
+  !TimerActive(21)
+  HPPercentLT(Myself,20)
+THEN
+  RESPONSE #100
+    FloatMessage(Myself,25728)  // ~"HELP, SAABLIC TAN!  KRATUUK FEARS THE ABYSS!"~
+    StartRandomTimer(21,2,4)
+    Continue()
+END
+
+
+IF
+  Global("TEAM_1","MYAREA",0)
+  Allegiance(Myself,ENEMY)
+THEN
+  RESPONSE #100
+    SetGlobal("TEAM_1","MYAREA",1)
+    Continue()
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T62KRA')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,28,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL_10_RADIUS)
+    ReallyForceSpell(Myself,CLERIC_CLOAK_OF_FEAR)
+    ReallyForceSpell(Myself,CLERIC_MAGIC_RESISTANCE)
+    ReallyForceSpell(Myself,CLERIC_CIRCLE_OF_BLADES)
+    ReallyForceSpell(Myself,WIZARD_ELEMENTAL_BARRIER)
+    ReallyForceSpellRES("USES003",Myself)  // ~Epic Warding~
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpellRES("USPR853",Myself)  // ~Unholy Aura~
+    ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T62KRA')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_EVIL_10_RADIUS)
+    ReallyForceSpell(Myself,CLERIC_CLOAK_OF_FEAR)
+
+    ReallyForceSpell(Myself,CLERIC_MAGIC_RESISTANCE)
+    ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+    ReallyForceSpell(Myself,CLERIC_CIRCLE_OF_BLADES)
+    ReallyForceSpell(Myself,WIZARD_ELEMENTAL_BARRIER)
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpellRES("USPR853",Myself)  // ~Unholy Aura~
+END

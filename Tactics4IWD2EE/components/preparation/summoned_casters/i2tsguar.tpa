@@ -1,0 +1,13 @@
+// Restore only the exact source profile at its original slot; keep combat changes.
+COPY_EXISTING ~I2TSGUAR.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_00_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_00_full.baf~ ON_MISMATCH SET i2ts_optional_variant=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_01_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_01_full.baf~ ON_MISMATCH SET i2ts_optional_variant=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_02_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_02_full.baf~ ON_MISMATCH SET i2ts_optional_variant=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_03_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_03_full.baf~ ON_MISMATCH SET i2ts_optional_variant=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_04_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_04_full.baf~ ON_MISMATCH SET i2ts_optional_variant=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_05_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_05_full.baf~ ON_MISMATCH SET i2ts_optional_variant=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_06_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_06_full.baf~ ON_MISMATCH SET i2ts_optional_variant=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_07_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_07_full.baf~ ON_MISMATCH SET i2ts_optional_variant=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_06_local_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_06_local_full.baf~ ON_MISMATCH SET i2ts_optional_variant=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_07_local_base.baf~ ~Tactics4IWD2EE/components/preparation/summoned_casters/I2TSGUAR_07_local_full.baf~ ON_MISMATCH SET i2ts_optional_variant=1 END
+BUT_ONLY_IF_IT_CHANGES

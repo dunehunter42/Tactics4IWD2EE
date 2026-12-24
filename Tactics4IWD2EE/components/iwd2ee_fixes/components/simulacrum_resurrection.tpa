@@ -1,0 +1,19 @@
+// #49: exclude only Contingent Resurrection from the Simulacrum effect copy.
+// Preserve #46 armor/helmet filtering and #47 quickbar capture unchanged.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+ SET i2pcr_start=INDEX_BUFFER(CASE_SENSITIVE ~function MESIMULA(effectData, creatureData)~)
+ SET i2pcr_stop=INDEX_BUFFER(CASE_SENSITIVE ~function MESIMUL2(effectData, creatureData)~)
+ PATCH_IF i2pcr_start<0 OR i2pcr_stop<=i2pcr_start BEGIN PATCH_FAIL ~MESIMULA boundary mismatch.~ END
+ READ_ASCII i2pcr_start i2pcr_original (i2pcr_stop - i2pcr_start)
+ INNER_PATCH_SAVE i2pcr_patched ~%i2pcr_original%~ BEGIN
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~~~~~and IEex_ReadLString(eData + 0x94, 8):upper() ~= "USPR955"~~~~~)<0 BEGIN
+   COUNT_REGEXP_INSTANCES ~if thetiming == 9~ i2pcr_count
+   PATCH_IF i2pcr_count!=1 BEGIN PATCH_FAIL ~MESIMULA permanent effect loop mismatch.~ END
+   REPLACE_TEXTUALLY CASE_SENSITIVE ~if thetiming == 9~ ~~~~~if thetiming == 9 and IEex_ReadLString(eData + 0x94, 8):upper() ~= "USPR955"~~~~~
+  END
+ END
+ DELETE_BYTES i2pcr_start (i2pcr_stop - i2pcr_start)
+ SET i2pcr_len=STRING_LENGTH ~%i2pcr_patched%~
+ INSERT_BYTES i2pcr_start i2pcr_len
+ WRITE_ASCIIE i2pcr_start ~%i2pcr_patched%~ (i2pcr_len)
+BUT_ONLY_IF_IT_CHANGES

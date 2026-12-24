@@ -1,0 +1,12 @@
+IF
+  !TimerActive(17)
+  HaveSpell(WIZARD_SUNFIRE)
+  Range(ThirdNearestEnemyOf(Myself),30,LESS_THAN)
+THEN
+  RESPONSE #100
+    StartTimer(17,21)
+    Spell(ThirdNearestEnemyOf(Myself),WIZARD_SUNFIRE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

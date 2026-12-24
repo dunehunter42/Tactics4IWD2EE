@@ -1,0 +1,12 @@
+IF
+  HaveSpell(CLERIC_HOLY_SMITE)
+  AttackedBy(NearestEnemyOf(Myself),DEFAULT)
+  IsSpellTargetValid(LastMarkedObject,CLERIC_HOLY_SMITE,0)
+  Alignment(LastMarkedObject,MASK_EVIL)
+THEN
+  RESPONSE #100
+    Spell(LastMarkedObject,CLERIC_HOLY_SMITE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

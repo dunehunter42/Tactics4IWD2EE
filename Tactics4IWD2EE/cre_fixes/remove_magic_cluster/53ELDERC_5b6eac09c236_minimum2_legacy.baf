@@ -1,0 +1,14 @@
+IF
+  IsHeartOfFuryModeOn()
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Remove_Magic","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(2,150,{pconly=true,strict=true,spell='I2PW352',target={{'any',{'spellState',201},{'stat',88,0,'gt'},{'spellState',1},{'spellState',115},{'spellState',104},{'spellState',41},{'spellState',129}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Remove_Magic","LOCALS",9)
+    ReallyForceSpellRES("I2PW352",LastMarkedObject)  // ~Remove Magic~
+    Wait(1)
+END

@@ -1,0 +1,19 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,3,DRUID)
+  !Global("US_Shaman_Level_2","LOCALS",0)
+  !GlobalTimerNotExpired("US_Silence","LOCALS")
+  Or(2)
+  !CheckStat(Myself,0,AURACLEANSING)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(2,150,{pconly=true,strict=true,spell='SPPR211',target={{'not',{'state',4096}},{'any',{'class',11,0,'gt'},{'class',10,0,'gt'},{'class',3,0,'gt'},{'class',4,0,'gt'},{'class',2,0,'gt'}}}})")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Shaman_Level_2","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Silence","LOCALS",60)
+    SpellNoDec(LastMarkedObject,CLERIC_SILENCE_15_RADIUS)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

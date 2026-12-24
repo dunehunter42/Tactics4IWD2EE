@@ -1,0 +1,131 @@
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+// B: selected category only.
+INCLUDE ~Tactics4IWD2EE/components/combat_ai/hosttower_timer_input.tpa~
+
+// O006: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/components/combat_ai/aurilite_ranger/ensure_combat.tpa~
+
+// O035: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/pounce_casting.tpa~
+
+// O080: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/illusion_guards.tpa~
+
+// O081: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/skull_trap_slash.tpa~
+
+// O096: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/sunfire_allies.tpa~
+
+// O097: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/power_word_kill.tpa~
+
+// O098: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/finger_of_death.tpa~
+
+// O099: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/power_word_stun.tpa~
+
+// O100: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/target_traversal.tpa~
+
+// O103: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/animus_traversal.tpa~
+
+// O104: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/sunfire_traversal.tpa~
+
+// O110: cre_fixes/equipped_spell_weapon/install.tpa
+INCLUDE ~Tactics4IWD2EE/components/combat_ai/equipped_spell_weapon/install.tpa~
+
+// O115: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/chain_lightning_traversal.tpa~
+
+// O139: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/improved_invisibility_guard/install.tpa~
+
+// O140: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/maxattack_casting.tpa~
+
+// O159: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/earthquake_sr/install.tpa~
+
+// O160: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/summon_weapon_guard/install.tpa~
+
+// O170: cre_fixes/halfdragon_breath/install.tpa
+INCLUDE ~Tactics4IWD2EE/components/combat_ai/halfdragon_breath_use.tpa~
+
+// O177: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/aura_runaway/install.tpa~
+
+// O178: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/aura_cast_cadence/install.tpa~
+
+// O179: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/install.tpa~
+
+// O180: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_range/install.tpa~
+
+// O181: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_abundant_step/install.tpa~
+
+// O182: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/slow_cast_policy.tpa~
+
+// O183: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/blasphemy_traversal/install.tpa~
+
+// O184: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/summoned_targeting/install.tpa~
+
+// O193: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/retreat_range/install.tpa~
+
+// O194: components/creatures/install.tpa
+COMPILE ~Tactics4IWD2EE/cre_fixes/redwizard_cast_order/I2T62RED.baf~
+
+// O198: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/aoe_cluster/install.tpa~
+
+// O199: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/install.tpa~
+
+// O200: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/aoe_completion/install.tpa~
+
+// O206: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/casting_order/priority.tpa~
+
+// O207: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/mage_attack_only/install.tpa~
+
+// O208: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/remove_magic_target/install.tpa~
+
+// O209: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/mage_team_until_see/install.tpa~
+
+// O210: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/hosttower_remove_cluster/install.tpa~
+
+// O212: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/casting_order/51harsh0_final.tpa~
+
+// O213: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/install.tpa~
+
+// O214: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/chain_lightning_cluster/install.tpa~
+
+// O215: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/suffocate_level/install.tpa~
+
+// O216: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/casting_order/low_weighted.tpa~
+
+// O218: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/cre_fixes/mage_slot_review/install.tpa~
+
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/after_combat_ai.tpa~

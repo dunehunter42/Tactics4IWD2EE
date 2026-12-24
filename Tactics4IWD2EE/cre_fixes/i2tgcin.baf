@@ -1,0 +1,13 @@
+IF
+  True()
+THEN
+  RESPONSE #100
+    CutSceneId("Guard_Commander")  // 
+    ChangeAIScript("",SPECIAL_3)
+    SetDialogueRange(300)
+    Wait(1)
+    MultiPlayerSync()
+    ClearAllActions()
+    Dialogue(Player1)
+END
+

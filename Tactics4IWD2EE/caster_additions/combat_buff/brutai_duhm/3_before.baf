@@ -1,0 +1,22 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_CLOAK_OF_FEAR)
+
+    ReallyForceSpell(Myself,CLERIC_MAGIC_RESISTANCE)
+    ReallyForceSpell(Myself,CLERIC_HOLY_POWER)
+    ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+
+    ReallyForceSpell(Myself,INNATE_MAXIMIZE_ATTACKS)
+    ReallyForceSpellRES("USPR853",Myself)  // ~Unholy Aura~
+    ReallyForceSpell(Myself,CLERIC_PRAYER)
+    ReallyForceSpell(Myself,CLERIC_RECITATION)
+    ReallyForceSpell(Myself,CLERIC_DEFENSIVE_HARMONY)
+
+    ReallyForceSpell(Myself,CLERIC_FREE_ACTION)
+    ReallyForceSpell(Myself,WIZARD_AEGIS)
+END

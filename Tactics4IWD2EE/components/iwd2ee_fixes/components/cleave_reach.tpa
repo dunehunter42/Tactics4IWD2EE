@@ -1,0 +1,180 @@
+// Experimental Cleave reach extension for IWD2EE.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~function IEex_ExtraAttacks(creatureData)~) < 0 OR
+           INDEX_BUFFER(CASE_SENSITIVE ~local numAttacks = spriteHands~) < 0 BEGIN
+    PATCH_FAIL ~Expected IWD2EE attack callbacks were not found.~
+  END
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~function EX_PATCH_RecordCleaveDamage(~) < 0 BEGIN
+    REPLACE_TEXTUALLY CASE_SENSITIVE ~function IEex_ExtraAttacks(creatureData)~ ~-- Experimental reach extension for the engine's Cleave target search.
+ex_patch_cleave_pending = ex_patch_cleave_pending or {}
+ex_patch_cleave_used_tick = ex_patch_cleave_used_tick or {}
+ex_patch_cleave_kill_tick = ex_patch_cleave_kill_tick or {}
+ex_patch_cleave_seen = ex_patch_cleave_seen or {}
+
+function EX_PATCH_CleaveWeaponRange(actorID, weaponRES, header)
+    local wrapper = IEex_DemandRes(weaponRES, "ITM")
+    if not wrapper:isValid() then wrapper:free() return nil end
+    local item = wrapper:getData()
+    local count = IEex_ReadWord(item + 0x68, 0)
+    local result = nil
+    if header < count then
+        local ability = item + IEex_ReadDword(item + 0x64) + header * 0x38
+        if IEex_ReadByte(ability, 0) == 1 then
+            result = 20 * IEex_ReadWord(ability + 0xE, 0) + 40
+        end
+    end
+    wrapper:free()
+    return result
+end
+
+-- Check at damage time, while the prospective native Cleave target is still alive.
+-- This deliberately errs toward the native attack: a nearby enemy reserves the
+-- single Cleave use even if it dies or moves before the fallback is processed.
+function EX_PATCH_HasNativeCleaveTarget(actorID, victimID)
+    local source = IEex_GetActorShare(actorID)
+    if source <= 0 or IEex_ReadDword(source + 0x12) <= 0 then return false end
+    local sx, sy = IEex_GetActorLocation(actorID)
+    for _, targetID in ipairs(IEex_GetIDArea(actorID, 0x31)) do
+        if not (targetID == actorID) and not (targetID == victimID)
+           and IEex_CompareActorAllegiances(actorID, targetID) == -1 then
+            local target = IEex_GetActorShare(targetID)
+            if target > 0 and IEex_ReadSignedWord(target + 0x5C0, 0) > 0
+               and not IEex_GetActorState(targetID, 0xFC0)
+               and (not IEex_GetActorState(targetID, 0x10) or IEex_GetActorStat(actorID, 81) > 0)
+               and IEex_CheckActorLOSObject(actorID, targetID) then
+                local tx, ty = IEex_GetActorLocation(targetID)
+                if IEex_GetDistance(sx, sy, tx, ty) <= 60 then return true end
+            end
+        end
+    end
+    return false
+end
+
+function EX_PATCH_RecordCleaveDamage(sourceShare, weaponRES)
+    local actorID = IEex_GetActorIDShare(sourceShare)
+    if IEex_ReadByte(sourceShare + 0x782, 0) < 1 then return end
+    local victimID = IEex_ReadDword(sourceShare + 0x4BE)
+    local victim = IEex_GetActorShare(victimID)
+    if victim <= 0 or IEex_ReadSignedWord(victim + 0x5C0, 0) <= 0 then return end
+    local header = IEex_ReadByte(sourceShare + 0x4BA6, 0)
+    local range = EX_PATCH_CleaveWeaponRange(actorID, weaponRES, header)
+    if range == nil or range <= 60 then return end
+    if not ex_patch_cleave_seen[actorID] then
+        ex_patch_cleave_seen[actorID] = true
+        IEex_DisplayString("Cleave reach: weapon damage hook active; range " .. range)
+    end
+    local entries = ex_patch_cleave_pending[actorID] or {}
+    local nativeTarget = EX_PATCH_HasNativeCleaveTarget(actorID, victimID)
+    entries[#entries + 1] = {victimID, IEex_GetGameTick(), weaponRES, header, range, nativeTarget}
+    ex_patch_cleave_pending[actorID] = entries
+end
+
+function EX_PATCH_ProcessCleave(sourceShare)
+    local actorID = IEex_GetActorIDShare(sourceShare)
+    local entries = ex_patch_cleave_pending[actorID]
+    if entries == nil then return end
+    ex_patch_cleave_pending[actorID] = {}
+    local tick = IEex_GetGameTick()
+    local remaining = {}
+    local killTicks = ex_patch_cleave_kill_tick[actorID] or {}
+    ex_patch_cleave_kill_tick[actorID] = killTicks
+    for victimID, deathTick in pairs(killTicks) do
+        if tick - deathTick > 20 then killTicks[victimID] = nil end
+    end
+    for _, entry in ipairs(entries) do
+        local victim = IEex_GetActorShare(entry[1])
+        if tick - entry[2] <= 20 then
+            local dead = victim <= 0 or IEex_ReadSignedWord(victim + 0x5C0, 0) <= 0 or IEex_GetActorState(entry[1], 0xFC0)
+            if not dead then
+                remaining[#remaining + 1] = entry
+            elseif not IEex_GetActorState(actorID, 0xFC0)
+                   and (killTicks[entry[1]] == nil or tick - killTicks[entry[1]] > 20) then
+                killTicks[entry[1]] = tick
+                IEex_DisplayString("Cleave reach: kill detected")
+                local rank = IEex_ReadByte(sourceShare + 0x782, 0)
+                local lastUse = ex_patch_cleave_used_tick[actorID]
+                if lastUse and tick < lastUse then
+                    ex_patch_cleave_used_tick[actorID] = nil
+                    lastUse = nil
+                end
+                if rank == 1 and entry[6] and (lastUse == nil or tick - lastUse >= 90) then
+                    IEex_DisplayString("Cleave reach: native target reserved first Cleave")
+                    ex_patch_cleave_used_tick[actorID] = entry[2]
+                    lastUse = entry[2]
+                end
+                if rank >= 2 or lastUse == nil or tick - lastUse >= 90 then
+                    local slot = IEex_ReadByte(sourceShare + 0x4BA4, 0)
+                    local item = IEex_ReadDword(sourceShare + 0x4AD8 + slot * 4)
+                    if item > 0 and IEex_ReadLString(item + 0xC, 8) == entry[3]
+                       and IEex_ReadByte(sourceShare + 0x4BA6, 0) == entry[4] then
+                        local sx, sy = IEex_GetActorLocation(actorID)
+                        local nearest, nearestDist, hasClose = nil, 0x7FFFFFFF, false
+                        local ids = {}
+                        if IEex_ReadDword(sourceShare + 0x12) > 0 then
+                            ids = IEex_GetIDArea(actorID, 0x31)
+                        end
+                        for _, targetID in ipairs(ids) do
+                            if not (targetID == actorID) and not (targetID == entry[1]) and IEex_CompareActorAllegiances(actorID, targetID) == -1 then
+                                local target = IEex_GetActorShare(targetID)
+                                if target > 0 and IEex_ReadSignedWord(target + 0x5C0, 0) > 0
+                                   and not IEex_GetActorState(targetID, 0xFC0)
+                                   and (not IEex_GetActorState(targetID, 0x10) or IEex_GetActorStat(actorID, 81) > 0)
+                                   and IEex_CheckActorLOSObject(actorID, targetID) then
+                                    local tx, ty = IEex_GetActorLocation(targetID)
+                                    local dist = IEex_GetDistance(sx, sy, tx, ty)
+                                    if dist <= 60 then hasClose = true end
+                                    if dist > 60 and dist <= entry[5] and dist < nearestDist then
+                                        nearest, nearestDist = targetID, dist
+                                    end
+                                end
+                            end
+                        end
+                        if hasClose then
+                            IEex_DisplayString("Cleave reach: native-range target available")
+                            if rank == 1 then ex_patch_cleave_used_tick[actorID] = entry[2] end
+                        elseif not (nearest == nil) then
+                            IEex_DisplayString("Cleave reach: extra attack at distance " .. nearestDist)
+                            if rank == 1 then ex_patch_cleave_used_tick[actorID] = tick end
+                            IEex_ApplyEffectToActor(nearest, {
+                                ["opcode"] = 500, ["target"] = 2, ["timing"] = 0,
+                                ["resource"] = "MEWHIRLA", ["parent_resource"] = "IWPCLEAV",
+                                ["savingthrow"] = 0x1010000, ["source_id"] = actorID
+                            })
+                            if rank >= 2 then
+                                remaining[#remaining + 1] = {nearest, tick, entry[3], entry[4], entry[5], false}
+                            end
+                        else
+                            IEex_DisplayString("Cleave reach: kill detected, no target in weapon range " .. entry[5])
+                        end
+                    else
+                        IEex_DisplayString("Cleave reach: weapon or ability changed before fallback")
+                    end
+                else
+                    IEex_DisplayString("Cleave reach: first-rank use already spent " .. (tick - lastUse) .. " ticks ago")
+                end
+            elseif dead and killTicks[entry[1]] then
+                IEex_DisplayString("Cleave reach: duplicate kill record ignored")
+            end
+        end
+    end
+    ex_patch_cleave_pending[actorID] = remaining
+end
+
+function IEex_ExtraAttacks(creatureData)
+    EX_PATCH_ProcessCleave(creatureData)~
+    SET cleave_pos = INDEX_BUFFER(CASE_SENSITIVE ~local numAttacks = spriteHands~)
+    INSERT_BYTES cleave_pos 59
+    WRITE_ASCII cleave_pos ~if parent_resource == "IWPCLEAV" then spriteHands = 1 end
+	~
+  END
+  BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~IEex_Opcode_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~IEex_WriteDword(CGameEffect .* parameter3)~) < 0 BEGIN
+    PATCH_FAIL ~Expected IWD2EE weapon damage callback was not found.~
+  END
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~EX_PATCH_RecordCleaveDamage(sourceShare, weaponRes)~) < 0 BEGIN
+    REPLACE_TEXTUALLY CASE_SENSITIVE ~IEex_WriteDword(CGameEffect .* parameter3)~ ~IEex_WriteDword(CGameEffect + 0x5C, parameter3)
+    EX_PATCH_RecordCleaveDamage(sourceShare, weaponRes)~
+  END
+  BUT_ONLY_IF_IT_CHANGES

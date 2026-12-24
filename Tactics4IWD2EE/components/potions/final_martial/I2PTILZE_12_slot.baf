@@ -1,0 +1,6 @@
+IF
+  Global("I2T_I2PTILZE_Slot","LOCALS",12)
+THEN
+  RESPONSE #100
+    NoAction()
+END

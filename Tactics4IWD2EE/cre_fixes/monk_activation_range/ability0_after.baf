@@ -1,0 +1,17 @@
+IF
+  GlobalGT("US_Stunning_Blow_Count","LOCALS",0)
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,5,LESS_THAN)
+  !StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+  !StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+  !StateCheck(LastSeenBy(Myself),STATE_SLEEPING)
+  !StateCheck(LastSeenBy(Myself),STATE_FEEBLEMINDED)
+  !CheckSpellState(LastSeenBy(Myself),SPELL_SHIELD)
+  !GlobalTimerNotExpired("US_Stunning_Blow","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Stunning_Blow","LOCALS",9)
+    IncrementGlobal("US_Stunning_Blow_Count","LOCALS",-1)
+    SpellNoDec(Myself,INNATE_STUNNING_BLOW)
+    Continue()
+END

@@ -1,0 +1,28 @@
+// Remain idle until the existing TEAM_4 activation makes this actor hostile.
+IF
+    !Allegiance(Myself,ENEMY)
+THEN
+    RESPONSE #100
+        NoAction()
+END
+
+
+IF
+  !GlobalTimerNotExpired("Mind_Fog_Timer","LOCALS")
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("Mind_Fog_Timer","LOCALS",60)
+    ReallyForceSpell(Myself,INNATE_MIND_FOG)
+    Wait(1)
+END
+
+IF
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END
+

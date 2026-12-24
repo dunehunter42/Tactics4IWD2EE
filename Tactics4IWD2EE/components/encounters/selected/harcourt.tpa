@@ -1,0 +1,21 @@
+// Improved Harcourt and Pustule
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+
+OUTER_SET i2te_harcourt=1
+
+OUTER_SET i2te_any=1
+
+// Original encounter operation O065.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/harcourt_pustule_knockdown.tpa~
+
+// Original encounter operation O066.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/ar6701_feyr.tpa~
+
+OUTER_SET i2t_alias_limit=1
+OUTER_SPRINT i2t_alias_cre_pattern ~^\(67HARC\|67PUSJU\)\.CRE$~
+OUTER_SPRINT i2t_alias_are_pattern ~^\(AR6701\)\.ARE$~
+OUTER_SPRINT i2t_alias_bcs_pattern ~^\(I2THARCC\|I2TPUSJC\)\.BCS$~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/after_encounters.tpa~
+OUTER_SET i2t_alias_limit=0

@@ -1,0 +1,273 @@
+// #2: remove audited generic attack bindings only. Do not touch pursuit or movement.
+COPY_EXISTING ~00JABIR.CRE~ ~override~
+ READ_ASCII 644 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 644 ~NONE~ #8
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~00NUR.CRE~ ~override~
+ READ_ASCII 644 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 644 ~NONE~ #8
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~41RNECRO.CRE~ ~override~
+ READ_ASCII 644 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 644 ~NONE~ #8
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~62HAYUA2.CRE~ ~override~
+ READ_ASCII 644 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 644 ~NONE~ #8
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR1200.ARE~ ~override~
+ PATCH_IF (LONG_AT 0x64)!=300 BEGIN PATCH_FAIL ~Mage attack actor table changed; re-audit.~ END
+ READ_ASCII 26140 i2tma_dv (32) NULL
+ READ_ASCII 26268 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~08_Phaen~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~12PHAEN~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 26244 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 26244 ~NONE~ #8
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR3000.ARE~ ~override~
+ PATCH_IF (LONG_AT 0x64)!=300 BEGIN PATCH_FAIL ~Mage attack actor table changed; re-audit.~ END
+ READ_ASCII 18252 i2tma_dv (32) NULL
+ READ_ASCII 18380 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~16_OrcWD_01~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~30ORCWD~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 18524 i2tma_dv (32) NULL
+ READ_ASCII 18652 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~16_OrcWD_02~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~30ORCWD~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 18356 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGMN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 18356 ~NONE~ #8
+ READ_ASCII 18628 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGMN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 18628 ~NONE~ #8
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR3001.ARE~ ~override~
+ PATCH_IF (LONG_AT 0x64)!=300 BEGIN PATCH_FAIL ~Mage attack actor table changed; re-audit.~ END
+ READ_ASCII 3564 i2tma_dv (32) NULL
+ READ_ASCII 3692 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~02_GobSor_02~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~30GOBSOR~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 13628 i2tma_dv (32) NULL
+ READ_ASCII 13756 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~04_GobSor_01~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~30GOBSOR~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 13900 i2tma_dv (32) NULL
+ READ_ASCII 14028 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~04_GobSor_02~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~30GOBSOR~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 30220 i2tma_dv (32) NULL
+ READ_ASCII 30348 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~03_Orc_Witch_Doctor_1~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~30ORCWD~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 30492 i2tma_dv (32) NULL
+ READ_ASCII 30620 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~03_Orc_Witch_Doctor_2~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~30ORCWD~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 3652 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGSN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 3652 ~NONE~ #8
+ READ_ASCII 13716 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGSN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 13716 ~NONE~ #8
+ READ_ASCII 13988 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGSN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 13988 ~NONE~ #8
+ READ_ASCII 30308 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 30308 ~NONE~ #8
+ READ_ASCII 30580 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 30580 ~NONE~ #8
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR3002.ARE~ ~override~
+ PATCH_IF (LONG_AT 0x64)!=300 BEGIN PATCH_FAIL ~Mage attack actor table changed; re-audit.~ END
+ READ_ASCII 5468 i2tma_dv (32) NULL
+ READ_ASCII 5596 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~04_OrcWD~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~30ORCWD~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 16892 i2tma_dv (32) NULL
+ READ_ASCII 17020 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~08_OrcWD_01~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~30ORCWD~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 17164 i2tma_dv (32) NULL
+ READ_ASCII 17292 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~08_OrcWD_02~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~30ORCWD~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 20156 i2tma_dv (32) NULL
+ READ_ASCII 20284 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~05_GobSor_01~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~30GOBSOR~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 21788 i2tma_dv (32) NULL
+ READ_ASCII 21916 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~01_OrcWD_01~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~30ORCWD~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 5572 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGMN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 5572 ~NONE~ #8
+ READ_ASCII 16996 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGMN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 16996 ~NONE~ #8
+ READ_ASCII 17268 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGMN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 17268 ~NONE~ #8
+ READ_ASCII 20244 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGXN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 20244 ~NONE~ #8
+ READ_ASCII 21876 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGMN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 21876 ~NONE~ #8
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR3100.ARE~ ~override~
+ PATCH_IF (LONG_AT 0x64)!=300 BEGIN PATCH_FAIL ~Mage attack actor table changed; re-audit.~ END
+ READ_ASCII 11180 i2tma_dv (32) NULL
+ READ_ASCII 11308 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~07_GobSor_01~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~31GOBSOR~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 11452 i2tma_dv (32) NULL
+ READ_ASCII 11580 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~07_GobSor_02~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~31GOBSOR~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 14988 i2tma_dv (32) NULL
+ READ_ASCII 15116 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~09_OrcWD_01~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~31ORCWD~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 15804 i2tma_dv (32) NULL
+ READ_ASCII 15932 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~09_OrcWD_02~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~31ORCWD~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 11284 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 11284 ~NONE~ #8
+ READ_ASCII 11556 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 11556 ~NONE~ #8
+ READ_ASCII 15092 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 15092 ~NONE~ #8
+ READ_ASCII 15908 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 15908 ~NONE~ #8
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR3101.ARE~ ~override~
+ PATCH_IF (LONG_AT 0x64)!=300 BEGIN PATCH_FAIL ~Mage attack actor table changed; re-audit.~ END
+ READ_ASCII 5740 i2tma_dv (32) NULL
+ READ_ASCII 5868 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~04_OrcWD~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~31ORCWD2~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 7100 i2tma_dv (32) NULL
+ READ_ASCII 7228 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~05_OrcWD~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~31ORCWD2~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 7644 i2tma_dv (32) NULL
+ READ_ASCII 7772 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~02_GobSor~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~31GOBSO2~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 8188 i2tma_dv (32) NULL
+ READ_ASCII 8316 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~02_OrcWD~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~31ORCWD2~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 8460 i2tma_dv (32) NULL
+ READ_ASCII 8588 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~03_OrcWD~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~31ORCWD2~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 8732 i2tma_dv (32) NULL
+ READ_ASCII 8860 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~04_GobSor~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~31GOBSO2~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 9004 i2tma_dv (32) NULL
+ READ_ASCII 9132 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~05_GobSor~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~31GOBSO2~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 5844 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 5844 ~NONE~ #8
+ READ_ASCII 7204 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 7204 ~NONE~ #8
+ READ_ASCII 7748 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 7748 ~NONE~ #8
+ READ_ASCII 8292 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 8292 ~NONE~ #8
+ READ_ASCII 8564 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 8564 ~NONE~ #8
+ READ_ASCII 8836 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 8836 ~NONE~ #8
+ READ_ASCII 9108 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 9108 ~NONE~ #8
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR4102.ARE~ ~override~
+ PATCH_IF (LONG_AT 0x64)!=300 BEGIN PATCH_FAIL ~Mage attack actor table changed; re-audit.~ END
+ READ_ASCII 844 i2tma_dv (32) NULL
+ READ_ASCII 972 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~02_Mystic_03~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~41MYSTIC~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 932 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATBN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 932 ~NONE~ #8
+BUT_ONLY_IF_IT_CHANGES
+// E replaces these four generic attack slots with the dedicated Hosttower
+// combat scripts. This native cleanup must not erase those combat bindings.
+ACTION_IF NOT (i2te_harshom) BEGIN
+COPY_EXISTING ~AR5102.ARE~ ~override~
+ PATCH_IF (LONG_AT 0x64)!=300 BEGIN PATCH_FAIL ~Mage attack actor table changed; re-audit.~ END
+ READ_ASCII 572 i2tma_dv (32) NULL
+ READ_ASCII 700 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~01_51HSTMU_02~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~51HSTMU~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 844 i2tma_dv (32) NULL
+ READ_ASCII 972 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~01_51HSTMU_03~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~51HSTMU~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 3292 i2tma_dv (32) NULL
+ READ_ASCII 3420 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~01_51HSTMU_12~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~51HSTMU~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 4380 i2tma_dv (32) NULL
+ READ_ASCII 4508 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~01_51HSTMU_16~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~51HSTMU~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 676 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 676 ~NONE~ #8
+ READ_ASCII 948 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 948 ~NONE~ #8
+ READ_ASCII 3396 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 3396 ~NONE~ #8
+ READ_ASCII 4484 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 4484 ~NONE~ #8
+BUT_ONLY_IF_IT_CHANGES
+END
+COPY_EXISTING ~AR5303.ARE~ ~override~
+ PATCH_IF (LONG_AT 0x64)!=300 BEGIN PATCH_FAIL ~Mage attack actor table changed; re-audit.~ END
+ READ_ASCII 4652 i2tma_dv (32) NULL
+ READ_ASCII 4780 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~Harpy8~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~USHRPINF~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 4924 i2tma_dv (32) NULL
+ READ_ASCII 5052 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~Harpy9~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~USHRPINF~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 5196 i2tma_dv (32) NULL
+ READ_ASCII 5324 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~Harpy10~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~USHRPINF~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 4756 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 4756 ~NONE~ #8
+ READ_ASCII 5028 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 5028 ~NONE~ #8
+ READ_ASCII 5300 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 5300 ~NONE~ #8
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~AR6200.ARE~ ~override~
+ PATCH_IF (LONG_AT 0x64)!=300 BEGIN PATCH_FAIL ~Mage attack actor table changed; re-audit.~ END
+ READ_ASCII 14716 i2tma_dv (32) NULL
+ READ_ASCII 14844 i2tma_cre (8) NULL
+ PATCH_IF NOT ((~%i2tma_dv%~ STRING_EQUAL_CASE ~Yuan-Ti alfbreed2~) AND (~%i2tma_cre%~ STRING_EQUAL_CASE ~62HAYUA2~)) BEGIN PATCH_FAIL ~Mage attack actor changed; preserve plot.~ END
+ READ_ASCII 14820 i2tma_old (8) NULL
+ PATCH_IF NOT ((~%i2tma_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tma_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN PATCH_FAIL ~Unexpected script binding; re-audit before removing.~ END
+ WRITE_ASCII 14820 ~NONE~ #8
+BUT_ONLY_IF_IT_CHANGES
+
+// Malavon: preserve dialogue/cutscenes in other slots; change this generic slot only.
+COPY_EXISTING ~AR5300.ARE~ ~override~
+ READ_LONG 0x64 i2tmal_actors
+ READ_SHORT 0x68 i2tmal_count
+ SET i2tmal_found=0
+ FOR (i2tmal_i=0;i2tmal_i<i2tmal_count;++i2tmal_i) BEGIN
+  SET i2tmal_a=i2tmal_actors+i2tmal_i*0x110
+  READ_ASCII i2tmal_a i2tmal_dv (32) NULL
+  PATCH_IF ~%i2tmal_dv%~ STRING_EQUAL_CASE ~Malavon_Despana~ BEGIN
+   SET i2tmal_found=i2tmal_found+1
+   READ_ASCII (i2tmal_a+88) i2tmal_old (8) NULL
+   PATCH_IF NOT ((~%i2tmal_old%~ STRING_EQUAL_CASE ~00AATGN~) OR (~%i2tmal_old%~ STRING_EQUAL_CASE ~NONE~)) BEGIN
+    PATCH_FAIL ~Unexpected Malavon generic binding; preserve custom script.~
+   END
+   WRITE_ASCII (i2tmal_a+88) ~NONE~ #8
+  END
+ END
+ PATCH_IF i2tmal_found!=1 BEGIN PATCH_FAIL ~Expected one Malavon actor.~ END
+BUT_ONLY_IF_IT_CHANGES

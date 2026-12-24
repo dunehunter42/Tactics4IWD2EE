@@ -1,0 +1,12 @@
+IF
+  Clicked([PC])
+  OpenState(Myself,FALSE)
+  Global("WorkRoomActive","MYAREA",0)
+  Or(2)
+    !CheckSkillGT(LastTrigger,15,Alchemy)
+    !PartyHasItem("61GenDN")  // ~D'hey-jazerrion's Notes~
+THEN
+  RESPONSE #100
+    SetGlobal("BrewTime","MYAREA",0)
+    Continue()
+END

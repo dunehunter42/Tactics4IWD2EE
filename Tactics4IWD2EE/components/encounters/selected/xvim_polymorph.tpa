@@ -1,0 +1,21 @@
+// Permanent spell-specific protection; do not grant broad polymorph immunity.
+ACTION_FOR_EACH i2tpoly_cre IN ~65IYTXM~ BEGIN
+  COPY_EXISTING ~%i2tpoly_cre%.CRE~ ~override~
+    READ_LONG 0x61e i2tpoly_fx
+    READ_LONG 0x622 i2tpoly_count
+    SET i2tpoly_found=0
+    FOR (i2tpoly_i=0; i2tpoly_i<i2tpoly_count; ++i2tpoly_i) BEGIN
+      SET i2tpoly_e=i2tpoly_fx+i2tpoly_i*0x108
+      READ_LONG (i2tpoly_e+8) i2tpoly_op
+      READ_ASCII (i2tpoly_e+0x28) i2tpoly_res (8) NULL
+      PATCH_IF i2tpoly_op=206 AND ~%i2tpoly_res%~ STRING_EQUAL_CASE ~USWI865~ BEGIN
+        SET i2tpoly_found=1
+      END
+    END
+    PATCH_IF i2tpoly_found=0 BEGIN
+      LPF IWD2_ADD_CRE_EFFECT INT_VAR opcode=206 target=2 timing=9 parameter2=0
+        STR_VAR resource=~USWI865~ effsource=~I2TPOLIM~ END
+    END
+  BUT_ONLY_IF_IT_CHANGES
+END
+

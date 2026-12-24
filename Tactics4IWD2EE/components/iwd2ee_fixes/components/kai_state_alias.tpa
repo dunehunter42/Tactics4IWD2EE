@@ -1,0 +1,15 @@
+// Both the original IWD2 IDS and IWD2EE's replacement name states 64 and 161 KAI.
+// IWD2EE's Maximized Attacks damage handling reads state 64. Retain KAI for 64
+// and give the distinct state 161 an unambiguous, neutral symbol.
+// This changes compiler/decompiler names only, never stored BCS state values.
+COPY_EXISTING ~SPLSTATE.IDS~ ~override~
+  REPLACE_TEXTUALLY CASE_SENSITIVE ~161[ %TAB%]+KAI~ ~161 I2EEP_STATE_161~
+BUT_ONLY_IF_IT_CHANGES
+APPEND ~SPLSTATE.IDS~ ~161 I2EEP_STATE_161~ UNLESS ~I2EEP_STATE_161~
+CLEAR_IDS_MAP
+ACTION_IF IDS_OF_SYMBOL (~SPLSTATE~ ~KAI~) != 64 BEGIN
+  FAIL ~KAI must resolve to state 64 (IWD2EE Maximized Attacks).~
+END
+ACTION_IF IDS_OF_SYMBOL (~SPLSTATE~ ~I2EEP_STATE_161~) != 161 BEGIN
+  FAIL ~I2EEP_STATE_161 must resolve to the distinct original state 161.~
+END

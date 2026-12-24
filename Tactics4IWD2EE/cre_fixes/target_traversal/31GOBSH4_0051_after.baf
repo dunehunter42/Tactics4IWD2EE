@@ -1,0 +1,137 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,4,LESS_THAN)
+  !General(LastMarkedObject,UNDEAD)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  LevelInClassGT(Myself,5,DRUID)
+  !Global("US_Shaman_Level_3","LOCALS",0)
+  !GlobalTimerNotExpired("US_Mold_Touch","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Shaman_Level_3","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Mold_Touch","LOCALS",18)
+    SpellNoDec(LastMarkedObject,CLERIC_MOLD_TOUCH)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,4,LESS_THAN)
+  !General(LastMarkedObject,UNDEAD)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  LevelInClassGT(Myself,5,DRUID)
+  !Global("US_Shaman_Level_3","LOCALS",0)
+  !GlobalTimerNotExpired("US_Mold_Touch","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Shaman_Level_3","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Mold_Touch","LOCALS",18)
+    SpellNoDec(LastMarkedObject,CLERIC_MOLD_TOUCH)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,4,LESS_THAN)
+  !General(LastMarkedObject,UNDEAD)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  LevelInClassGT(Myself,5,DRUID)
+  !Global("US_Shaman_Level_3","LOCALS",0)
+  !GlobalTimerNotExpired("US_Mold_Touch","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Shaman_Level_3","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Mold_Touch","LOCALS",18)
+    SpellNoDec(LastMarkedObject,CLERIC_MOLD_TOUCH)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,4,LESS_THAN)
+  !General(LastMarkedObject,UNDEAD)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  LevelInClassGT(Myself,5,DRUID)
+  !Global("US_Shaman_Level_3","LOCALS",0)
+  !GlobalTimerNotExpired("US_Mold_Touch","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Shaman_Level_3","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Mold_Touch","LOCALS",18)
+    SpellNoDec(LastMarkedObject,CLERIC_MOLD_TOUCH)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,4,LESS_THAN)
+  !General(LastMarkedObject,UNDEAD)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  LevelInClassGT(Myself,5,DRUID)
+  !Global("US_Shaman_Level_3","LOCALS",0)
+  !GlobalTimerNotExpired("US_Mold_Touch","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Shaman_Level_3","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Mold_Touch","LOCALS",18)
+    SpellNoDec(LastMarkedObject,CLERIC_MOLD_TOUCH)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,4,LESS_THAN)
+  !General(LastMarkedObject,UNDEAD)
+  LevelInClassLT(LastMarkedObject,1,PALADIN)
+  LevelInClassLT(LastMarkedObject,5,MONK)
+  LevelInClassGT(Myself,5,DRUID)
+  !Global("US_Shaman_Level_3","LOCALS",0)
+  !GlobalTimerNotExpired("US_Mold_Touch","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("US_Shaman_Level_3","LOCALS",-1)
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Mold_Touch","LOCALS",18)
+    SpellNoDec(LastMarkedObject,CLERIC_MOLD_TOUCH)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

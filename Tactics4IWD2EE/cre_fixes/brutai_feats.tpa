@@ -1,0 +1,45 @@
+// #2: native ranks/flags and the original rank-scaled passive callback.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+LAM IWD2_INDEX_LISTS
+COPY_EXISTING ~65BRUTAI.CRE~ ~override~
+ WRITE_BYTE (0x1a8+81) 1 // Improved Two Weapon Fighting.
+ WRITE_BYTE (0x1a8+95) 2 // Two Weapon Defense.
+ WRITE_LONG 0x1c8 (THIS BOR 0x80020000)
+ PATCH_FOR_EACH i2tbf_name IN ~ME_IMPROVED_TWO_WEAPON_FIGHTING~ ~ME_TWO_WEAPON_DEFENSE~ BEGIN
+  PATCH_IF (~%i2tbf_name%~ STRING_EQUAL ~ME_TWO_WEAPON_DEFENSE~) BEGIN SET i2tbf_rank=2 END
+  ELSE BEGIN SET i2tbf_rank=1 END
+  READ_LONG 0x61e i2tbf_fx
+  READ_LONG 0x622 i2tbf_count
+  SET i2tbf_markers=0
+  FOR (i2tbf_i=0;i2tbf_i<i2tbf_count;++i2tbf_i) BEGIN
+   SET i2tbf_pos=i2tbf_fx+i2tbf_i*264
+   READ_LONG (i2tbf_pos+8) i2tbf_opcode
+   PATCH_IF i2tbf_opcode=187 BEGIN
+    READ_ASCII (i2tbf_pos+0xa0) i2tbf_variable (32) NULL
+    PATCH_IF (~%i2tbf_variable%~ STRING_EQUAL_CASE ~%i2tbf_name%~) BEGIN
+     WRITE_LONG (i2tbf_pos+0x14) i2tbf_rank
+     SET i2tbf_markers+=1
+    END
+   END
+  END
+  PATCH_IF i2tbf_markers=0 BEGIN
+   LPF IWD2_ADD_CRE_EFFECT INT_VAR opcode=187 target=0 timing=1 parameter1=i2tbf_rank STR_VAR effvar=EVAL ~%i2tbf_name%~ END
+  END
+ END
+ // Native FE_95_1 uses METWDEF2 with parameter1=1 and timing9.
+ // METWDEF2 multiplies parameter1 by the current feat rank; no FE_95_2 exists.
+ READ_LONG 0x61e i2tbf_fx
+ READ_LONG 0x622 i2tbf_count
+ SET i2tbf_passive=0
+ FOR (i2tbf_i=0;i2tbf_i<i2tbf_count;++i2tbf_i) BEGIN
+  SET i2tbf_pos=i2tbf_fx+i2tbf_i*264
+  READ_LONG (i2tbf_pos+8) i2tbf_opcode
+  READ_ASCII (i2tbf_pos+0x28) i2tbf_resource (8) NULL
+  PATCH_IF i2tbf_opcode=500 AND (~%i2tbf_resource%~ STRING_EQUAL_CASE ~METWDEF2~) BEGIN SET i2tbf_passive+=1 END
+ END
+ PATCH_IF i2tbf_passive=0 BEGIN
+  LPF IWD2_ADD_CRE_EFFECT INT_VAR opcode=500 target=1 timing=9 parameter1=1 STR_VAR resource=~METWDEF2~ effsource=~FE_95_1~ END
+ END
+ PATCH_FOR_EACH i2tbf_offset IN 0x1e8 0x1e9 0x1ea 0x1eb BEGIN WRITE_BYTE i2tbf_offset 2 END
+ WRITE_LONG 0x1c4 (THIS BOR 0xf0000000)
+BUT_ONLY_IF_IT_CHANGES

@@ -1,0 +1,9 @@
+IF
+  Or(2)
+    AttackedBy([ENEMY.0.0.0.254],DEFAULT)
+    !Global("TEAM_1","MYAREA",0)
+  !Specifics(Myself,253)
+THEN
+  RESPONSE #100
+    ChangeSpecifics(Myself,253)
+END

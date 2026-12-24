@@ -1,0 +1,131 @@
+IF
+    Allegiance(Myself,ENEMY)
+    Global("ME_KNOCKDOWN","LOCALS",2)
+    See(NearestEnemyOf(Myself),0)
+    InWeaponRange(LastMarkedObject)
+    !Range(LastMarkedObject,3,GREATER_THAN)
+    !StateCheck(LastMarkedObject,STATE_HELPLESS)
+    !StateCheck(LastMarkedObject,STATE_STUNNED)
+    !StateCheck(LastMarkedObject,STATE_SLEEPING)
+    !StateCheck(LastMarkedObject,STATE_FEEBLEMINDED)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Knockdown","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Knockdown","LOCALS",12)
+        EquipMostDamagingMelee()
+        SpellNoDecRES("USKNKDI",LastMarkedObject)
+END
+
+IF
+    Allegiance(Myself,ENEMY)
+    Global("ME_KNOCKDOWN","LOCALS",2)
+    See(SecondNearestEnemyOf(Myself),0)
+    InWeaponRange(LastMarkedObject)
+    !Range(LastMarkedObject,3,GREATER_THAN)
+    !StateCheck(LastMarkedObject,STATE_HELPLESS)
+    !StateCheck(LastMarkedObject,STATE_STUNNED)
+    !StateCheck(LastMarkedObject,STATE_SLEEPING)
+    !StateCheck(LastMarkedObject,STATE_FEEBLEMINDED)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Knockdown","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Knockdown","LOCALS",12)
+        EquipMostDamagingMelee()
+        SpellNoDecRES("USKNKDI",LastMarkedObject)
+END
+
+IF
+    Allegiance(Myself,ENEMY)
+    Global("ME_KNOCKDOWN","LOCALS",2)
+    See(ThirdNearestEnemyOf(Myself),0)
+    InWeaponRange(LastMarkedObject)
+    !Range(LastMarkedObject,3,GREATER_THAN)
+    !StateCheck(LastMarkedObject,STATE_HELPLESS)
+    !StateCheck(LastMarkedObject,STATE_STUNNED)
+    !StateCheck(LastMarkedObject,STATE_SLEEPING)
+    !StateCheck(LastMarkedObject,STATE_FEEBLEMINDED)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Knockdown","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Knockdown","LOCALS",12)
+        EquipMostDamagingMelee()
+        SpellNoDecRES("USKNKDI",LastMarkedObject)
+END
+
+IF
+    Allegiance(Myself,ENEMY)
+    Global("ME_KNOCKDOWN","LOCALS",2)
+    See(FourthNearestEnemyOf(Myself),0)
+    InWeaponRange(LastMarkedObject)
+    !Range(LastMarkedObject,3,GREATER_THAN)
+    !StateCheck(LastMarkedObject,STATE_HELPLESS)
+    !StateCheck(LastMarkedObject,STATE_STUNNED)
+    !StateCheck(LastMarkedObject,STATE_SLEEPING)
+    !StateCheck(LastMarkedObject,STATE_FEEBLEMINDED)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Knockdown","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Knockdown","LOCALS",12)
+        EquipMostDamagingMelee()
+        SpellNoDecRES("USKNKDI",LastMarkedObject)
+END
+
+IF
+    Allegiance(Myself,ENEMY)
+    Global("ME_KNOCKDOWN","LOCALS",2)
+    See(FifthNearestEnemyOf(Myself),0)
+    InWeaponRange(LastMarkedObject)
+    !Range(LastMarkedObject,3,GREATER_THAN)
+    !StateCheck(LastMarkedObject,STATE_HELPLESS)
+    !StateCheck(LastMarkedObject,STATE_STUNNED)
+    !StateCheck(LastMarkedObject,STATE_SLEEPING)
+    !StateCheck(LastMarkedObject,STATE_FEEBLEMINDED)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Knockdown","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Knockdown","LOCALS",12)
+        EquipMostDamagingMelee()
+        SpellNoDecRES("USKNKDI",LastMarkedObject)
+END
+
+IF
+    Allegiance(Myself,ENEMY)
+    Global("ME_KNOCKDOWN","LOCALS",2)
+    See(SixthNearestEnemyOf(Myself),0)
+    InWeaponRange(LastMarkedObject)
+    !Range(LastMarkedObject,3,GREATER_THAN)
+    !StateCheck(LastMarkedObject,STATE_HELPLESS)
+    !StateCheck(LastMarkedObject,STATE_STUNNED)
+    !StateCheck(LastMarkedObject,STATE_SLEEPING)
+    !StateCheck(LastMarkedObject,STATE_FEEBLEMINDED)
+    Or(2)
+        !CheckStat(Myself,0,AURACLEANSING)
+        !GlobalTimerNotExpired("US_Cast","LOCALS")
+    !GlobalTimerNotExpired("US_Knockdown","LOCALS")
+THEN
+    RESPONSE #100
+        SetGlobalTimer("US_Cast","LOCALS",6)
+        SetGlobalTimer("US_Knockdown","LOCALS",12)
+        EquipMostDamagingMelee()
+        SpellNoDecRES("USKNKDI",LastMarkedObject)
+END

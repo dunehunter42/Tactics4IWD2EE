@@ -1,0 +1,18 @@
+// Improved Malavon
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+
+OUTER_SET i2te_malavon=1
+
+OUTER_SET i2te_any=1
+
+// Original encounter operation O067.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/malavon_spells.tpa~
+
+
+OUTER_SET i2t_alias_limit=1
+OUTER_SPRINT i2t_alias_cre_pattern ~^\(53MALAVO\)\.CRE$~
+OUTER_SPRINT i2t_alias_are_pattern ~^\(AR5300\)\.ARE$~
+OUTER_SPRINT i2t_alias_bcs_pattern ~~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/after_encounters.tpa~
+OUTER_SET i2t_alias_limit=0

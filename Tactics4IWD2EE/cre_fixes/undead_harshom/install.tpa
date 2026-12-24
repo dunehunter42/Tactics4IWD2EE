@@ -1,0 +1,17 @@
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+LAM IWD2_INDEX_LISTS
+COPY_EXISTING ~66DHARSH.CRE~ ~override~
+ LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=1 STR_VAR name=~ME_SAFE_SPELL~ END
+ LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=1 STR_VAR name=~ME_QUICKEN_SPELL~ END
+ LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=1 STR_VAR name=~ME_ADVANCED_SPELL_CAPACITY~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2TUSDHA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/undead_harshom/mirror_image_before.baf~ ~Tactics4IWD2EE/cre_fixes/undead_harshom/mirror_image_after.baf~ ON_MISMATCH SET i2t_usdharsh_already_updated = 1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/undead_harshom/mirror_image_after.baf~ ~Tactics4IWD2EE/cre_fixes/undead_harshom/mirror_image_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected USDHARSH mirror_image block.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2TUSDHA.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/undead_harshom/earthquake_before.baf~ ~Tactics4IWD2EE/cre_fixes/undead_harshom/earthquake_after.baf~ ON_MISMATCH SET i2t_usdharsh_already_updated = 1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/undead_harshom/earthquake_after.baf~ ~Tactics4IWD2EE/cre_fixes/undead_harshom/earthquake_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected USDHARSH earthquake block.~ END
+BUT_ONLY_IF_IT_CHANGES

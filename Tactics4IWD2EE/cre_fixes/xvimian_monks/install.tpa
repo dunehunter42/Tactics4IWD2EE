@@ -1,0 +1,26 @@
+// C: native class data, then optional encounter copies. Combat uses I2XMCOM.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+// Absolute base values: repeated installs cannot stack HP or attributes.
+COPY_EXISTING ~66MNK4.CRE~ ~override~
+ WRITE_SHORT 0x24 120
+ WRITE_SHORT 0x26 120
+ WRITE_BYTE 0x268 17
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~66MNK2.CRE~ ~override~
+ WRITE_SHORT 0x24 100
+ WRITE_SHORT 0x26 100
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~65MNK.CRE~ ~override~ ~66MNK.CRE~ ~override~
+ WRITE_BYTE 0x268 14
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~65MNK1.CRE~ ~override~ ~66MNK1.CRE~ ~override~ ~66MNK2.CRE~ ~override~
+ WRITE_BYTE 0x268 16
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~65MNK1.CRE~ ~override~
+ WRITE_BYTE 0x269 18 // DEX
+ WRITE_BYTE 0x26a 14 // CON
+BUT_ONLY_IF_IT_CHANGES
+
+
+INCLUDE ~Tactics4IWD2EE/components/race_class/xvimian_monks/shared_features.tpa~

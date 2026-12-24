@@ -1,0 +1,5 @@
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+// D: selected category only.
+
+// O082: components/creatures/install.tpa
+INCLUDE ~Tactics4IWD2EE/components/chapter_equipment/install.tpa~

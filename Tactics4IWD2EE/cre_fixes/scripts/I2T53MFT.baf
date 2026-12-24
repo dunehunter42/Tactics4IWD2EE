@@ -1,0 +1,17 @@
+IF
+    GlobalGT("I2P_MFPost","LOCALS",0)
+THEN
+    RESPONSE #100
+        ChangeCurrentScript("I2PMFNOP")
+        ChangeAIScript("I2PMFWT",OVERRIDE)
+END
+
+IF
+    Global("I2P_MFPost","LOCALS",0)
+    !Global("TEAM_2","MYAREA",0)
+THEN
+    RESPONSE #100
+        SetGlobal("I2P_MFPending","LOCALS",1)
+        ChangeCurrentScript("I2PMFNOP")
+        ChangeAIScript("I2PMFJMP",OVERRIDE)
+END

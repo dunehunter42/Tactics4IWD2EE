@@ -1,0 +1,131 @@
+// Readable LastMarkedObject target-filter shorthand; preserve loader bytes.
+COPY ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/target_check.lua~ ~override/I2T_TargetCheck.lua~
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+ PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~dofile("override/I2T_TargetCheck.lua")~)<0 BEGIN
+  SET i2t_target_end=BUFFER_LENGTH
+  INSERT_BYTES i2t_target_end 40
+  WRITE_ASCII i2t_target_end ~
+dofile("override/I2T_TargetCheck.lua")
+~
+ END
+BUT_ONLY_IF_IT_CHANGES
+// Blasphemy whole-spell immunity and deafness; preserve all casting actions.
+COPY_EXISTING ~I2T41LYS.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/41LYSARA_000_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/41LYSARA_000_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/41LYSARA_000_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/41LYSARA_000_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Blasphemy immunity input: 41LYSARA_000_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/41LYSARA_001_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/41LYSARA_001_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/41LYSARA_001_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/41LYSARA_001_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Blasphemy immunity input: 41LYSARA_001_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/41LYSARA_002_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/41LYSARA_002_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/41LYSARA_002_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/41LYSARA_002_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Blasphemy immunity input: 41LYSARA_002_before.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T63MAD.BCS~ ~override~
+ SET i2tw_legacy_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/63MADAEC_003_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/63MADAEC_003_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+  PATCH_IF i2tw_legacy_done=0 BEGIN
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/63MADAEC_003_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/63MADAEC_003_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: expected audited target block differs (214); review current BCS.~ END
+  END
+ SET i2tw_legacy_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/63MADAEC_004_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/63MADAEC_004_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+  PATCH_IF i2tw_legacy_done=0 BEGIN
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/63MADAEC_004_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/63MADAEC_004_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: expected audited target block differs (215); review current BCS.~ END
+  END
+ SET i2tw_legacy_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/63MADAEC_005_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/63MADAEC_005_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+  PATCH_IF i2tw_legacy_done=0 BEGIN
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/63MADAEC_005_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/63MADAEC_005_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: expected audited target block differs (216); review current BCS.~ END
+  END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T65BRU.BCS~ ~override~ SET i2t_native_bla=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/blasphemy_immunity/I2T65BRU_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/blasphemy_immunity/I2T65BRU_after.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/blasphemy_immunity/I2T65BRU_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/blasphemy_immunity/I2T65BRU_after.baf~ ON_MISMATCH SET i2t_native_bla=0 END
+ END
+ PATCH_IF i2t_native_bla=0 BEGIN
+
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65BRUTAC_006_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65BRUTAC_006_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65BRUTAC_006_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65BRUTAC_006_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Blasphemy immunity input: 65BRUTAC_006_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65BRUTAC_007_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65BRUTAC_007_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65BRUTAC_007_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65BRUTAC_007_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Blasphemy immunity input: 65BRUTAC_007_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65BRUTAC_008_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65BRUTAC_008_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65BRUTAC_008_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65BRUTAC_008_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Blasphemy immunity input: 65BRUTAC_008_before.~ END
+ END
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T65IYA.BCS~ ~override~ SET i2t_native_nobla=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/blasphemy_absent/I2T65IYA_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/blasphemy_absent/I2T65IYA_before.baf~ ON_MISMATCH SET i2t_native_nobla=0 END
+ // The initialization block alone is not an absence proof: E shares it.
+ // Exclude native absence only when there are no numeric or resource casts.
+ COUNT_REGEXP_INSTANCES ~^1722 0 0 0 0~ i2t_bla_numeric_casts
+ COUNT_REGEXP_INSTANCES ~"SPPR722" "" AC~ i2t_bla_resource_casts
+ PATCH_IF i2t_bla_numeric_casts+i2t_bla_resource_casts>0 BEGIN SET i2t_native_nobla=0 END
+ PATCH_IF i2t_native_nobla=0 BEGIN
+
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65IYACHC_009_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65IYACHC_009_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65IYACHC_009_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65IYACHC_009_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Blasphemy immunity input: 65IYACHC_009_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65IYACHC_010_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65IYACHC_010_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65IYACHC_010_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65IYACHC_010_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Blasphemy immunity input: 65IYACHC_010_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65IYACHC_011_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65IYACHC_011_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65IYACHC_011_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65IYACHC_011_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Blasphemy immunity input: 65IYACHC_011_before.~ END
+ END
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T65MAY.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65MAYZOC_012_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65MAYZOC_012_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65MAYZOC_012_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65MAYZOC_012_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Blasphemy immunity input: 65MAYZOC_012_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65MAYZOC_013_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65MAYZOC_013_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65MAYZOC_013_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65MAYZOC_013_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Blasphemy immunity input: 65MAYZOC_013_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65MAYZOC_014_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65MAYZOC_014_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65MAYZOC_014_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/65MAYZOC_014_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown Blasphemy immunity input: 65MAYZOC_014_before.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2TUSPIT.BCS~ ~override~
+ SET i2tw_variant=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/217_USPITFIE_before.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/217_USPITFIE_after.baf~ ON_MISMATCH SET i2tw_variant=0 END
+  PATCH_IF i2tw_variant=0 BEGIN
+   SET i2tw_verified=1
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/217_USPITFIE_after.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/217_USPITFIE_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+   PATCH_IF i2tw_verified=0 BEGIN
+    SET i2tw_legacy_done=1
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/USPITFIE_015_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/USPITFIE_015_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+    PATCH_IF i2tw_legacy_done=0 BEGIN
+     REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/USPITFIE_015_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/USPITFIE_015_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: audited casting variant differs (217); refusing to overwrite current BCS.~ END
+    END
+   END
+  END
+ SET i2tw_variant=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/218_USPITFIE_before.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/218_USPITFIE_after.baf~ ON_MISMATCH SET i2tw_variant=0 END
+  PATCH_IF i2tw_variant=0 BEGIN
+   SET i2tw_verified=1
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/218_USPITFIE_after.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/218_USPITFIE_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+   PATCH_IF i2tw_verified=0 BEGIN
+    SET i2tw_legacy_done=1
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/USPITFIE_016_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/USPITFIE_016_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+    PATCH_IF i2tw_legacy_done=0 BEGIN
+     REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/USPITFIE_016_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/USPITFIE_016_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: audited casting variant differs (218); refusing to overwrite current BCS.~ END
+    END
+   END
+  END
+ SET i2tw_variant=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/219_USPITFIE_before.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/219_USPITFIE_after.baf~ ON_MISMATCH SET i2tw_variant=0 END
+  PATCH_IF i2tw_variant=0 BEGIN
+   SET i2tw_verified=1
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/219_USPITFIE_after.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/219_USPITFIE_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+   PATCH_IF i2tw_verified=0 BEGIN
+    SET i2tw_legacy_done=1
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/USPITFIE_017_after.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/USPITFIE_017_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+    PATCH_IF i2tw_legacy_done=0 BEGIN
+     REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/USPITFIE_017_before.baf~ ~Tactics4IWD2EE/cre_fixes/blasphemy_immunity/USPITFIE_017_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: audited casting variant differs (219); refusing to overwrite current BCS.~ END
+    END
+   END
+  END
+BUT_ONLY_IF_IT_CHANGES

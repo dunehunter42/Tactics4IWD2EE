@@ -1,0 +1,35 @@
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2TUSBER')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,20,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    ReallyForceSpell(Myself,WIZARD_CATS_GRACE)
+    ReallyForceSpell(Myself,WIZARD_SPIRIT_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_HASTE)
+    ReallyForceSpell(Myself,WIZARD_FIRESHIELD_RED)
+    ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
+    ReallyForceSpell(Myself,WIZARD_AEGIS)
+    ReallyForceSpellRES("USWI752",Myself)  // ~Mantle~
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2TUSBER')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,8,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    ReallyForceSpell(Myself,WIZARD_CATS_GRACE)
+    ReallyForceSpell(Myself,WIZARD_GHOST_ARMOR)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_STONESKIN)
+    ReallyForceSpell(Myself,WIZARD_HASTE)
+END

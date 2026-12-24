@@ -1,0 +1,17 @@
+IF
+  Allegiance(Myself,ENEMY)
+  LevelGT(Myself,27)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Lightning_Bolt","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(3,250,{pconly=true,strict=true,spell='SPWI603',target={{'stat',16,40,'lt'}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Lightning_Bolt","LOCALS",36)
+    SpellNoDec(LastMarkedObject,WIZARD_CHAIN_LIGHTNING)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

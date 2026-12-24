@@ -1,0 +1,10 @@
+
+IF
+  Global("Everyone_Enemy","LOCALS",1)
+  !Global("Ritual_RitualState","GLOBAL",1)
+  Global("TEAM_17","MYAREA",0)
+THEN
+  RESPONSE #100
+    SetGlobal("Everyone_Enemy","LOCALS",2)
+    SetGlobal("TEAM_17","MYAREA",1)
+END

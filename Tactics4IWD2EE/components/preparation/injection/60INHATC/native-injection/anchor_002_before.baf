@@ -1,0 +1,9 @@
+
+IF
+  Global("Cast_Beltyns","LOCALS",0)
+  Global("OBJ_SP_60INHATC_3","LOCALS",-1)
+THEN
+  RESPONSE #100
+    SetGlobal("Cast_Beltyns","LOCALS",1)
+    Continue()
+END

@@ -1,0 +1,47 @@
+// Tactics #2: Earthquake self-centred compatibility vs SR ground targeting.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T51H01.BCS~ BEGIN
+ COPY_EXISTING ~I2T51H01.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/earthquake_sr/51HARSH0_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/earthquake_sr/51HARSH0_0_after.baf~ ON_MISMATCH SET i2t_eq_already_updated = 1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/earthquake_sr/51HARSH0_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/earthquake_sr/51HARSH0_0_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected Earthquake block: 51HARSH0_0_before.baf.~ END
+ BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T53IMP.BCS~ BEGIN
+ COPY_EXISTING ~I2T53IMP.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/earthquake_sr/53IMPHRC_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/earthquake_sr/53IMPHRC_0_after.baf~ ON_MISMATCH SET i2t_eq_already_updated = 1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/earthquake_sr/53IMPHRC_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/earthquake_sr/53IMPHRC_0_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected Earthquake block: 53IMPHRC_0_before.baf.~ END
+ BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T61LIZ.BCS~ BEGIN
+ COPY_EXISTING ~I2T61LIZ.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/earthquake_sr/61LIZSHA_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/earthquake_sr/61LIZSHA_0_after.baf~ ON_MISMATCH SET i2t_eq_already_updated = 1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/earthquake_sr/61LIZSHA_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/earthquake_sr/61LIZSHA_0_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected Earthquake block: 61LIZSHA_0_before.baf.~ END
+ BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSAPO.BCS~ BEGIN
+ COPY_EXISTING ~I2TUSAPO.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/earthquake_sr/USAPOCBG_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/earthquake_sr/USAPOCBG_0_after.baf~ ON_MISMATCH SET i2t_eq_already_updated = 1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/earthquake_sr/USAPOCBG_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/earthquake_sr/USAPOCBG_0_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected Earthquake block: USAPOCBG_0_before.baf.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/earthquake_sr/USAPOCBG_1_before.baf~ ~Tactics4IWD2EE/cre_fixes/earthquake_sr/USAPOCBG_1_after.baf~ ON_MISMATCH SET i2t_eq_already_updated = 1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/earthquake_sr/USAPOCBG_1_after.baf~ ~Tactics4IWD2EE/cre_fixes/earthquake_sr/USAPOCBG_1_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected Earthquake block: USAPOCBG_1_before.baf.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/earthquake_sr/USAPOCBG_2_before.baf~ ~Tactics4IWD2EE/cre_fixes/earthquake_sr/USAPOCBG_2_after.baf~ ON_MISMATCH SET i2t_eq_already_updated = 1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/earthquake_sr/USAPOCBG_2_after.baf~ ~Tactics4IWD2EE/cre_fixes/earthquake_sr/USAPOCBG_2_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected Earthquake block: USAPOCBG_2_before.baf.~ END
+ BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSDHA.BCS~ BEGIN
+ COPY_EXISTING ~I2TUSDHA.BCS~ ~override~
+ SET i2t_native_dispatch=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/earthquake_sr/USDHARSH_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/earthquake_sr/USDHARSH_0_before.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/earthquake_sr/USDHARSH_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/earthquake_sr/USDHARSH_0_after.baf~ ON_MISMATCH SET i2t_native_dispatch=0 END
+ END
+ PATCH_IF i2t_native_dispatch=1 BEGIN
+
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/earthquake_sr/USDHARSH_0_before.baf~ ~Tactics4IWD2EE/cre_fixes/earthquake_sr/USDHARSH_0_after.baf~ ON_MISMATCH SET i2t_eq_already_updated = 1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/earthquake_sr/USDHARSH_0_after.baf~ ~Tactics4IWD2EE/cre_fixes/earthquake_sr/USDHARSH_0_after.baf~ ON_MISMATCH PATCH_FAIL ~Unexpected Earthquake block: USDHARSH_0_before.baf.~ END
+ 
+ END ELSE BEGIN
+REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/earthquake/I2TUSDHA_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/earthquake/I2TUSDHA_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/earthquake/I2TUSDHA_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/earthquake/I2TUSDHA_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown native/enhanced compatibility profile.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END

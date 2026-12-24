@@ -1,0 +1,25 @@
+// Keep every original effect except the death opcode's dispatch.
+COPY_EXISTING ~SPPR722.SPL~ ~override~
+  READ_LONG 0x6a i2pbd_fx
+  SET i2pbd_found=0
+  FOR (i2pbd_i=i2pbd_fx; i2pbd_i+48<=SOURCE_SIZE; i2pbd_i+=48) BEGIN
+    READ_SHORT i2pbd_i i2pbd_op
+    PATCH_IF i2pbd_op=420 BEGIN
+      READ_LONG (i2pbd_i+4) i2pbd_p1
+      READ_LONG (i2pbd_i+8) i2pbd_p2
+      READ_LONG (i2pbd_i+0x1c) i2pbd_max
+      READ_LONG (i2pbd_i+0x20) i2pbd_min
+      PATCH_IF i2pbd_p1!=0 OR i2pbd_p2!=4 OR i2pbd_max!=3 OR i2pbd_min!=0 BEGIN
+        PATCH_FAIL ~Unsupported Blasphemy death effect; original spell has not been changed.~
+      END
+      WRITE_SHORT i2pbd_i 500
+      WRITE_ASCII (i2pbd_i+0x14) ~I2PBDETH~ #8
+      SET i2pbd_found+=1
+    END
+  END
+  PATCH_IF i2pbd_found!=1 BEGIN PATCH_FAIL ~Expected exactly one Blasphemy death effect.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY ~Tactics4IWD2EE/components/iwd2ee_fixes/lua/blasphemy_death_gate.lua~ ~override/I2P_BlasphemyDeathGate.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2P_BlasphemyDeathGate.lua")~
+  UNLESS ~I2P_BlasphemyDeathGate.lua~

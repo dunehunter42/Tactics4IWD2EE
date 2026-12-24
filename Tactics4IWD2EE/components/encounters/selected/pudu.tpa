@@ -1,0 +1,54 @@
+// Improved Pudu and Vyxein
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+
+OUTER_SET i2te_pudu=1
+
+OUTER_SET i2te_any=1
+
+// Original encounter operation O116.
+
+COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2TUSPUD.baf~
+
+// Original encounter operation O117.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/pudu_lowest_ac/install.tpa~
+
+// Original encounter operation O118.
+
+COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2TUSVYX.baf~
+
+// Original encounter operation O148.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/pudu_vyxein.tpa~
+
+// Original encounter operation O149.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/pudu_durability.tpa~
+
+// Original encounter operation O150.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/pudu_armor.tpa~
+
+// Original encounter operation O151.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/pudu_hostility.tpa~
+
+// Original encounter operation O166.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/ar6603_monks/install.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6603/monk_data.tpa~
+
+// Original encounter operation O167.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/ar6603_intro/install.tpa~
+
+// Original encounter operation O172.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/ar6603_monks/peaceful_departure.tpa~
+
+OUTER_SET i2t_alias_limit=1
+OUTER_SPRINT i2t_alias_cre_pattern ~^\(66PUDU\|66VYXEIN\|I2X66M1\|I2X66M2\|I2X66M3\|I2X66M4\)\.CRE$~
+OUTER_SPRINT i2t_alias_are_pattern ~^\(AR6603\)\.ARE$~
+OUTER_SPRINT i2t_alias_bcs_pattern ~^\(AR6603\|I2TPUIN\|I2TUSPUD\|I2TUSVYX\|I2XMCOM\|I2XMWAIT\)\.BCS$~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/after_encounters.tpa~
+OUTER_SET i2t_alias_limit=0

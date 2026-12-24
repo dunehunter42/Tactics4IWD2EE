@@ -1,0 +1,17 @@
+IF
+  Range(ThirdNearestEnemyOf(Myself),5,LESS_THAN)
+  !Range(FourthNearest([ENEMY]),5,LESS_THAN)
+  HaveSpell(WIZARD_SUNFIRE)
+  Or(3)
+    See(NearestEnemyOf(Myself),0)
+    See(SecondNearestEnemyOf(Myself),0)
+    See(ThirdNearestEnemyOf(Myself),0)
+  IsSpellTargetValid(Myself,WIZARD_SUNFIRE,0)
+  IEex_LuaTrigger("return I2T_AlliesInRangeAtMost(6,2)")
+THEN
+  RESPONSE #100
+    Spell(Myself,WIZARD_SUNFIRE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

@@ -1,0 +1,17 @@
+// Improved Mirabel
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+
+OUTER_SET i2te_mirabel=1
+
+OUTER_SET i2te_any=1
+
+// Original encounter operation O074.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/mirabel.tpa~
+
+OUTER_SET i2t_alias_limit=1
+OUTER_SPRINT i2t_alias_cre_pattern ~^\(53MIRABE\)\.CRE$~
+OUTER_SPRINT i2t_alias_are_pattern ~~
+OUTER_SPRINT i2t_alias_bcs_pattern ~^\(I2T53MIR\)\.BCS$~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/after_encounters.tpa~
+OUTER_SET i2t_alias_limit=0

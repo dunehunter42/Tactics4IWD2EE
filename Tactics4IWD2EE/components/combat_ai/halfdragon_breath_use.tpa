@@ -1,0 +1,4 @@
+// Keep native weapon breath when the race/class conversion is not selected.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2THDBR.2DA~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/components/combat_ai/halfdragon_breath_policy.tpa~
+END

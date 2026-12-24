@@ -1,0 +1,97 @@
+// Tactics #2: instant monk ability activations do not use the spell aura timer.
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK1.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK1.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK10.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK10.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK11.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK11.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK12.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK12.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK13.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK13.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK14.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK14.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK15.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK15.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK16.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK16.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK17.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK17.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK18.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK18.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK19.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK19.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK2.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK2.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK20.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK20.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK21.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK21.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK22.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK22.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK23.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK23.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK24.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK24.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK25.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK25.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK26.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK26.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK27.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK27.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK28.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK28.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK29.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK29.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK3.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK3.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK30.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK30.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK4.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK4.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK5.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK5.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK6.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK6.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK7.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK7.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK8.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK8.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~00MONK9.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/00MONK9.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~63PHAENC.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/63PHAENC.tpa~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PPHAEN.BCS~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/cre_fixes/monk_activation_cadence/I2PPHAEN.tpa~
+END

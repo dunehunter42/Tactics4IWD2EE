@@ -1,0 +1,8 @@
+COPY_EXISTING ~63TILZEN.CRE~ ~override~
+  READ_LONG 0x1c4 i2tpa_tilzen_feats2
+  PATCH_IF ((i2tpa_tilzen_feats2 BAND 0x00000001) = 0) BEGIN
+    i2tpa_tilzen_feats2 |= 0x00000001
+    WRITE_LONG 0x1c4 i2tpa_tilzen_feats2
+  END
+BUT_ONLY_IF_IT_CHANGES
+

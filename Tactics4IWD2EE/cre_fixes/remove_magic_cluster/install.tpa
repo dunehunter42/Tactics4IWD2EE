@@ -1,0 +1,894 @@
+// #3 final clustered Remove Magic selection after existing script policies.
+// Exact native actions, timers, class guards and False() states are preserved.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T51HAR.BCS~ BEGIN
+ COPY_EXISTING ~I2T51HAR.BCS~ ~override~
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/51HARMG0_5a1d81f15bc3_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/51HARMG0_5a1d81f15bc3_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/51HARMG0_5a1d81f15bc3_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/51HARMG0_5a1d81f15bc3_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/51HARMG0_5a1d81f15bc3_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/51HARMG0_5a1d81f15bc3_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~51HARMG0: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T53ELD.BCS~ BEGIN
+ COPY_EXISTING ~I2T53ELD.BCS~ ~override~
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_392288dff0bc_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_392288dff0bc_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_392288dff0bc_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_392288dff0bc_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_73c504bdd191_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_392288dff0bc_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_43383a70f785_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_392288dff0bc_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_bab5657135a8_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_392288dff0bc_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_e445fcbb2cbd_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_392288dff0bc_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_9ee4235119a2_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_392288dff0bc_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_f4cc05f77371_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_392288dff0bc_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_73c504bdd191_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_43383a70f785_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_bab5657135a8_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_e445fcbb2cbd_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_9ee4235119a2_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_f4cc05f77371_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_5b6eac09c236_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_5b6eac09c236_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_5b6eac09c236_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_5b6eac09c236_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_66e349137f53_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_5b6eac09c236_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_6795cfb1dc0d_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_5b6eac09c236_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_9cb881861578_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_5b6eac09c236_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_a1f27fabff20_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_5b6eac09c236_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_87f492e150d6_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_5b6eac09c236_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_265189dcbbfb_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_5b6eac09c236_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_66e349137f53_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_6795cfb1dc0d_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_9cb881861578_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_a1f27fabff20_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_87f492e150d6_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53ELDERC_265189dcbbfb_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~53ELDERC: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T53MIR.BCS~ BEGIN
+ COPY_EXISTING ~I2T53MIR.BCS~ ~override~
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_8e93f52d74dd_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_8e93f52d74dd_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_8e93f52d74dd_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_8e93f52d74dd_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_9e83ea8dd159_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_8e93f52d74dd_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_a11ada745402_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_8e93f52d74dd_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_6b17eb8a5c26_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_8e93f52d74dd_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_7a587303b60a_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_8e93f52d74dd_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_9ddb411e9dca_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_8e93f52d74dd_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_3eab90c4a50f_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_8e93f52d74dd_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_9e83ea8dd159_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_a11ada745402_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_6b17eb8a5c26_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_7a587303b60a_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_9ddb411e9dca_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/53MIRABC_3eab90c4a50f_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~53MIRABC: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T60GUA.BCS~ BEGIN
+ COPY_EXISTING ~I2T60GUA.BCS~ ~override~ SET i2t_native_rm=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_cluster/I2T60GUA_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_cluster/I2T60GUA_after.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_cluster/I2T60GUA_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_cluster/I2T60GUA_after.baf~ ON_MISMATCH SET i2t_native_rm=0 END
+ END
+ PATCH_IF i2t_native_rm=0 BEGIN
+
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/60GUARDC_873a0c8fedf9_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/60GUARDC_873a0c8fedf9_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/60GUARDC_873a0c8fedf9_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/60GUARDC_873a0c8fedf9_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/60GUARDC_bf8507ce4f92_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/60GUARDC_873a0c8fedf9_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/60GUARDC_2f3e14c9ee11_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/60GUARDC_873a0c8fedf9_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/60GUARDC_d7c08ea0dec6_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/60GUARDC_873a0c8fedf9_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/60GUARDC_bf8507ce4f92_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/60GUARDC_2f3e14c9ee11_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/60GUARDC_d7c08ea0dec6_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~60GUARDC: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T61RAK.BCS~ BEGIN
+ COPY_EXISTING ~I2T61RAK.BCS~ ~override~
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/61RAKSHA_38a09315caf1_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/61RAKSHA_38a09315caf1_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/61RAKSHA_38a09315caf1_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/61RAKSHA_38a09315caf1_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/61RAKSHA_5501ad0fff2e_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/61RAKSHA_38a09315caf1_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/61RAKSHA_5501ad0fff2e_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~61RAKSHA: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T62MDA.BCS~ BEGIN
+ COPY_EXISTING ~I2T62MDA.BCS~ ~override~ SET i2t_native_rm=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_cluster/I2T62MDA_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_cluster/I2T62MDA_after.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_cluster/I2T62MDA_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_cluster/I2T62MDA_after.baf~ ON_MISMATCH SET i2t_native_rm=0 END
+ END
+ PATCH_IF i2t_native_rm=0 BEGIN
+
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_4706c58f6266_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_4706c58f6266_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_4706c58f6266_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_4706c58f6266_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_bd40d355377a_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_4706c58f6266_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_14ae1784ac05_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_4706c58f6266_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_08a633e9f192_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_4706c58f6266_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_cbd6f5420b40_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_4706c58f6266_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_090f62728710_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_4706c58f6266_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_d619f44c270b_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_4706c58f6266_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_bd40d355377a_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_14ae1784ac05_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_08a633e9f192_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_cbd6f5420b40_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_090f62728710_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62MDARFC_d619f44c270b_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~62MDARFC: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T62RED.BCS~ BEGIN
+ COPY_EXISTING ~I2T62RED.BCS~ ~override~
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62REDW3C_cdc4e5ceb2a7_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62REDW3C_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62REDW3C_cdc4e5ceb2a7_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62REDW3C_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62REDW3C_4991a15da9ea_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62REDW3C_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62REDW3C_4991a15da9ea_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~62REDW3C: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T62SAA.BCS~ BEGIN
+ COPY_EXISTING ~I2T62SAA.BCS~ ~override~ SET i2t_native_rm=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_cluster/I2T62SAA_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_cluster/I2T62SAA_after.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_cluster/I2T62SAA_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_cluster/I2T62SAA_after.baf~ ON_MISMATCH SET i2t_native_rm=0 END
+ END
+ PATCH_IF i2t_native_rm=0 BEGIN
+
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62SAAB2C_9fffc5f1f056_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62SAAB2C_9fffc5f1f056_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62SAAB2C_9fffc5f1f056_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62SAAB2C_9fffc5f1f056_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62SAAB2C_af89c30854ba_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62SAAB2C_9fffc5f1f056_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/62SAAB2C_af89c30854ba_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~62SAAB2C: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T6303P.BCS~ BEGIN
+ COPY_EXISTING ~I2T6303P.BCS~ ~override~
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_4706c58f6266_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_4706c58f6266_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_4706c58f6266_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_4706c58f6266_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_bd40d355377a_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_4706c58f6266_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_14ae1784ac05_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_4706c58f6266_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_08a633e9f192_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_4706c58f6266_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_cbd6f5420b40_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_4706c58f6266_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_090f62728710_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_4706c58f6266_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_d619f44c270b_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_4706c58f6266_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_bd40d355377a_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_14ae1784ac05_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_08a633e9f192_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_cbd6f5420b40_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_090f62728710_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/6303PFC_d619f44c270b_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~6303PFC: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63BUV.BCS~ BEGIN
+ COPY_EXISTING ~I2T63BUV.BCS~ ~override~
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63BUVAIC_cdc4e5ceb2a7_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63BUVAIC_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63BUVAIC_cdc4e5ceb2a7_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63BUVAIC_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63BUVAIC_4991a15da9ea_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63BUVAIC_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63BUVAIC_4991a15da9ea_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~63BUVAIC: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63CED.BCS~ BEGIN
+ COPY_EXISTING ~I2T63CED.BCS~ ~override~
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63CEDRIC_cdc4e5ceb2a7_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63CEDRIC_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63CEDRIC_cdc4e5ceb2a7_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63CEDRIC_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63CEDRIC_4991a15da9ea_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63CEDRIC_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63CEDRIC_4991a15da9ea_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~63CEDRIC: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~63ISAIC1.BCS~ BEGIN
+ COPY_EXISTING ~63ISAIC1.BCS~ ~override~
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ISAIC1_cdc4e5ceb2a7_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ISAIC1_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ISAIC1_cdc4e5ceb2a7_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ISAIC1_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ISAIC1_4991a15da9ea_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ISAIC1_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ISAIC1_4991a15da9ea_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~63ISAIC1: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63ISA.BCS~ BEGIN
+ COPY_EXISTING ~I2T63ISA.BCS~ ~override~
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ISAIRC_cdc4e5ceb2a7_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ISAIRC_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ISAIRC_cdc4e5ceb2a7_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ISAIRC_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ISAIRC_4991a15da9ea_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ISAIRC_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ISAIRC_4991a15da9ea_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~63ISAIRC: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63THA.BCS~ BEGIN
+ COPY_EXISTING ~I2T63THA.BCS~ ~override~
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63THAYMC_cdc4e5ceb2a7_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63THAYMC_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63THAYMC_cdc4e5ceb2a7_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63THAYMC_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63THAYMC_4991a15da9ea_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63THAYMC_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63THAYMC_4991a15da9ea_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~63THAYMC: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63VES.BCS~ BEGIN
+ COPY_EXISTING ~I2T63VES.BCS~ ~override~
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63VESEC_cdc4e5ceb2a7_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63VESEC_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63VESEC_cdc4e5ceb2a7_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63VESEC_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63VESEC_4991a15da9ea_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63VESEC_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63VESEC_4991a15da9ea_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~63VESEC: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T63ZIL.BCS~ BEGIN
+ COPY_EXISTING ~I2T63ZIL.BCS~ ~override~
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ZILVAC_743654174140_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ZILVAC_743654174140_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ZILVAC_743654174140_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ZILVAC_743654174140_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ZILVAC_c56547996a94_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ZILVAC_743654174140_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/63ZILVAC_c56547996a94_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~63ZILVAC: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T65IYA.BCS~ BEGIN
+ COPY_EXISTING ~I2T65IYA.BCS~ ~override~
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_5a2f492b30e6_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_5a2f492b30e6_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_5a2f492b30e6_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_5a2f492b30e6_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_85edd6bcb6fc_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_5a2f492b30e6_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_fa121e3e12f3_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_5a2f492b30e6_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_a718544200e7_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_5a2f492b30e6_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_88a827dbde7a_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_5a2f492b30e6_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_84231f3de255_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_5a2f492b30e6_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_d8359928bcc7_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_5a2f492b30e6_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_85edd6bcb6fc_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_fa121e3e12f3_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_a718544200e7_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_88a827dbde7a_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_84231f3de255_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_d8359928bcc7_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_c31dac7a1b16_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_c31dac7a1b16_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_c31dac7a1b16_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_c31dac7a1b16_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_fc5ef2c02232_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_c31dac7a1b16_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_90e0345ab6a9_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_c31dac7a1b16_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_2d5c2b3393d4_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_c31dac7a1b16_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_cb2dddf7c898_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_c31dac7a1b16_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_9f0a5fc15073_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_c31dac7a1b16_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_97adf8c1f4a7_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_c31dac7a1b16_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_fc5ef2c02232_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_90e0345ab6a9_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_2d5c2b3393d4_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_cb2dddf7c898_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_9f0a5fc15073_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/65IYACHC_97adf8c1f4a7_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~65IYACHC: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T67RWZ.BCS~ BEGIN
+ COPY_EXISTING ~I2T67RWZ.BCS~ ~override~
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/67RWZRDC_cdc4e5ceb2a7_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/67RWZRDC_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/67RWZRDC_cdc4e5ceb2a7_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/67RWZRDC_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/67RWZRDC_4991a15da9ea_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/67RWZRDC_cdc4e5ceb2a7_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/67RWZRDC_4991a15da9ea_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~67RWZRDC: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TDSAAB.BCS~ BEGIN
+ COPY_EXISTING ~I2TDSAAB.BCS~ ~override~ SET i2t_native_rm=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_cluster/I2TDSAAB_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_cluster/I2TDSAAB_after.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_cluster/I2TDSAAB_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/remove_cluster/I2TDSAAB_after.baf~ ON_MISMATCH SET i2t_native_rm=0 END
+ END
+ PATCH_IF i2t_native_rm=0 BEGIN
+
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TDSAAB_9fffc5f1f056_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TDSAAB_9fffc5f1f056_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TDSAAB_9fffc5f1f056_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TDSAAB_9fffc5f1f056_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TDSAAB_af89c30854ba_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TDSAAB_9fffc5f1f056_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TDSAAB_af89c30854ba_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~I2TDSAAB: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TSGUAR.BCS~ BEGIN
+// E summon combat inherits the final Guardian body after B; do not patch
+// an intermediate clone with assumptions from a different preparation stage.
+ACTION_IF NOT (i2te_guardian) BEGIN
+ COPY_EXISTING ~I2TSGUAR.BCS~ ~override~
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TSGUAR_873a0c8fedf9_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TSGUAR_873a0c8fedf9_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TSGUAR_873a0c8fedf9_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TSGUAR_873a0c8fedf9_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TSGUAR_bf8507ce4f92_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TSGUAR_873a0c8fedf9_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TSGUAR_2f3e14c9ee11_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TSGUAR_873a0c8fedf9_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TSGUAR_d7c08ea0dec6_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TSGUAR_873a0c8fedf9_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TSGUAR_bf8507ce4f92_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TSGUAR_2f3e14c9ee11_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TSGUAR_d7c08ea0dec6_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~I2TSGUAR: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TXUKIC.BCS~ BEGIN
+ COPY_EXISTING ~I2TXUKIC.BCS~ ~override~
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TXUKIC_9fffc5f1f056_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TXUKIC_9fffc5f1f056_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TXUKIC_9fffc5f1f056_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TXUKIC_9fffc5f1f056_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TXUKIC_655b685d64c1_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TXUKIC_9fffc5f1f056_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/I2TXUKIC_655b685d64c1_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~I2TXUKIC: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSBER.BCS~ BEGIN
+ COPY_EXISTING ~I2TUSBER.BCS~ ~override~
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USBERED_622c6de406fe_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USBERED_622c6de406fe_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USBERED_622c6de406fe_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USBERED_622c6de406fe_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USBERED_720446c3c611_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USBERED_622c6de406fe_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USBERED_d1a80fee8251_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USBERED_622c6de406fe_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USBERED_c7dead1e0504_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USBERED_622c6de406fe_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USBERED_720446c3c611_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USBERED_d1a80fee8251_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USBERED_c7dead1e0504_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~USBERED: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSPIT.BCS~ BEGIN
+ COPY_EXISTING ~I2TUSPIT.BCS~ ~override~
+ SET i2trm_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USPITFIE_c71dc9846110_after.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USPITFIE_c71dc9846110_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USPITFIE_c71dc9846110_minimum2_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USPITFIE_c71dc9846110_after.baf~ ON_MISMATCH SET i2trm_done=0 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USPITFIE_f49a79c92fee_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USPITFIE_c71dc9846110_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USPITFIE_ca0a9917c5ff_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USPITFIE_c71dc9846110_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=0 BEGIN
+  SET i2trm_applied=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USPITFIE_217ceb001c44_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USPITFIE_c71dc9846110_after.baf~ ON_MISMATCH SET i2trm_applied=0 END
+  PATCH_IF i2trm_applied=1 BEGIN SET i2trm_done=1 END
+ END
+ PATCH_IF i2trm_done=1 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USPITFIE_f49a79c92fee_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USPITFIE_ca0a9917c5ff_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/USPITFIE_217ceb001c44_before.baf~ ~Tactics4IWD2EE/cre_fixes/remove_magic_cluster/empty.baf~ ON_MISMATCH SET i2trm_absent=1 END
+ END
+ COUNT_REGEXP_INSTANCES ~"USWI352"~ i2trm_cast_a
+ COUNT_REGEXP_INSTANCES ~"I2PW352"~ i2trm_cast_b
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='USWI352'~ i2trm_match_a
+ COUNT_REGEXP_INSTANCES ~IEex_MatchAOE(1,150,{pconly=true,strict=true,spell='I2PW352'~ i2trm_match_b
+ PATCH_IF (i2trm_cast_a+i2trm_cast_b)!=(i2trm_match_a+i2trm_match_b) BEGIN
+  PATCH_FAIL ~USPITFIE: Remove Magic contains an unknown legacy block; refusing incomplete AOE migration.~
+ END
+BUT_ONLY_IF_IT_CHANGES
+END

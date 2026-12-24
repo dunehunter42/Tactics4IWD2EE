@@ -1,0 +1,17 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(WIZARD_DISINTEGRATE)
+  LevelInClassGT(Myself,14,MAGE)
+  !GlobalTimerNotExpired("US_Disintegrate","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Disintegrate","LOCALS",18)
+    Spell(LastMarkedObject,WIZARD_DISINTEGRATE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

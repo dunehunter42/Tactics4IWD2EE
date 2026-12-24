@@ -1,0 +1,21 @@
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T51ZAM')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    SetGlobalTimer("US_Laduguer_Domain_3","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_CLOAK_OF_FEAR)
+    ReallyForceSpell(Myself,CLERIC_MAGIC_RESISTANCE)
+    ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
+    ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+    ReallyForceSpell(Myself,WIZARD_ELEMENTAL_BARRIER)
+    ReallyForceSpell(Myself,CLERIC_IMPERVIOUS_SANCTITY_OF_MIND)
+    SetGlobalTimer("US_Laduguer_Domain_1","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_SPIRITUAL_HAMMER)
+    SetGlobalTimer("US_Laduguer_Domain_2","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_STRENGTH)
+    ReallyForceSpellRES("USDUEREN",Myself)  // ~Enlarge Self~
+END

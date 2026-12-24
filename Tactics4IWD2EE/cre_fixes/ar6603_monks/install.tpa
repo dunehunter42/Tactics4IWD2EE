@@ -1,0 +1,160 @@
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+// Tactics #2: four hidden AR6603-only copies of the final enhanced 66MNK4.
+COMPILE ~Tactics4IWD2EE/cre_fixes/ar6603_monks/i2xmwait.baf~ ~Tactics4IWD2EE/cre_fixes/ar6603_monks/i2xmcom.baf~
+COPY_EXISTING ~66MNK4.CRE~ ~override/I2X66M1.CRE~
+ WRITE_ASCII 0x394 ~I2T6603Monk1~ #32
+ WRITE_BYTE 0x29c 0
+ WRITE_BYTE 0x384 128
+ WRITE_LONG 0x28 25872
+ WRITE_BYTE 0x386 1
+ WRITE_BYTE 0x389 2
+ PATCH_FOR_EACH i2xm_slot IN 0x1ac 0x1b4 0x274 0x27c 0x284 0x28c 0x294 BEGIN
+  WRITE_ASCII i2xm_slot ~NONE~ #8
+ END
+
+ WRITE_ASCII 0x284 ~I2XMCOM~ #8
+ // Initial ordinary invisibility; no recurring script or improved invisibility.
+ LPF IWD2_ADD_CRE_EFFECT INT_VAR opcode=20 target=1 timing=1 parameter1=0 parameter2=0 STR_VAR effsource=~I2XMINIT~ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~66MNK4.CRE~ ~override/I2X66M2.CRE~
+ WRITE_ASCII 0x394 ~I2T6603Monk2~ #32
+ WRITE_BYTE 0x29c 0
+ WRITE_BYTE 0x384 128
+ WRITE_LONG 0x28 25872
+ WRITE_BYTE 0x386 1
+ WRITE_BYTE 0x389 2
+ PATCH_FOR_EACH i2xm_slot IN 0x1ac 0x1b4 0x274 0x27c 0x284 0x28c 0x294 BEGIN
+  WRITE_ASCII i2xm_slot ~NONE~ #8
+ END
+
+ WRITE_ASCII 0x284 ~I2XMCOM~ #8
+ // Initial ordinary invisibility; no recurring script or improved invisibility.
+ LPF IWD2_ADD_CRE_EFFECT INT_VAR opcode=20 target=1 timing=1 parameter1=0 parameter2=0 STR_VAR effsource=~I2XMINIT~ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~66MNK4.CRE~ ~override/I2X66M3.CRE~
+ WRITE_ASCII 0x394 ~I2T6603Monk3~ #32
+ WRITE_BYTE 0x29c 0
+ WRITE_BYTE 0x384 128
+ WRITE_LONG 0x28 25856
+ WRITE_BYTE 0x386 1
+ WRITE_BYTE 0x389 1
+ PATCH_FOR_EACH i2xm_slot IN 0x1ac 0x1b4 0x274 0x27c 0x284 0x28c 0x294 BEGIN
+  WRITE_ASCII i2xm_slot ~NONE~ #8
+ END
+
+ WRITE_ASCII 0x284 ~I2XMCOM~ #8
+ // Initial ordinary invisibility; no recurring script or improved invisibility.
+ LPF IWD2_ADD_CRE_EFFECT INT_VAR opcode=20 target=1 timing=1 parameter1=0 parameter2=0 STR_VAR effsource=~I2XMINIT~ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~66MNK4.CRE~ ~override/I2X66M4.CRE~
+ WRITE_ASCII 0x394 ~I2T6603Monk4~ #32
+ WRITE_BYTE 0x29c 0
+ WRITE_BYTE 0x384 128
+ WRITE_LONG 0x28 24834
+ WRITE_BYTE 0x386 4
+ WRITE_BYTE 0x389 1
+ PATCH_FOR_EACH i2xm_slot IN 0x1ac 0x1b4 0x274 0x27c 0x284 0x28c 0x294 BEGIN
+  WRITE_ASCII i2xm_slot ~NONE~ #8
+ END
+
+ WRITE_ASCII 0x284 ~I2XMCOM~ #8
+ // Initial ordinary invisibility; no recurring script or improved invisibility.
+ LPF IWD2_ADD_CRE_EFFECT INT_VAR opcode=20 target=1 timing=1 parameter1=0 parameter2=0 STR_VAR effsource=~I2XMINIT~ END
+BUT_ONLY_IF_IT_CHANGES
+COPY ~Tactics4IWD2EE/cre_fixes/ar6603_monks/actor_template.bin~ ~override/I2XMACTR.tmp~
+ READ_ASCII 0 i2xm_actor (0x110)
+BUT_ONLY
+ACTION_FOR_EACH i2xm_idx IN 1 2 3 4 BEGIN
+ OUTER_SPRINT i2xm_name ~I2T6603Monk%i2xm_idx%~
+ OUTER_SPRINT i2xm_cre ~I2X66M%i2xm_idx%~
+ OUTER_SET i2xm_x=250
+ OUTER_SET i2xm_y=580
+ OUTER_SET i2xm_face=14
+ ACTION_IF i2xm_idx=2 BEGIN OUTER_SET i2xm_x=395 OUTER_SET i2xm_y=570 OUTER_SET i2xm_face=2 END
+ ACTION_IF i2xm_idx=3 BEGIN OUTER_SET i2xm_x=375 OUTER_SET i2xm_y=705 OUTER_SET i2xm_face=6 END
+ ACTION_IF i2xm_idx=4 BEGIN OUTER_SET i2xm_x=280 OUTER_SET i2xm_y=680 OUTER_SET i2xm_face=10 END
+ OUTER_SET i2xm_animation=0x6510
+ ACTION_IF i2xm_idx=2 BEGIN OUTER_SET i2xm_animation=0x6510 END
+ ACTION_IF i2xm_idx=3 BEGIN OUTER_SET i2xm_animation=0x6500 END
+ ACTION_IF i2xm_idx=4 BEGIN OUTER_SET i2xm_animation=0x6102 END
+ COPY_EXISTING ~AR6603.ARE~ ~override~
+  READ_LONG 0x64 i2xm_off
+  READ_SHORT 0x68 i2xm_num
+  SET i2xm_found=0
+  FOR (i2xm_i=0;i2xm_i<i2xm_num;++i2xm_i) BEGIN
+   SET i2xm_a=i2xm_off+i2xm_i*0x110
+   READ_ASCII i2xm_a i2xm_existing (32) NULL
+   PATCH_IF ~%i2xm_existing%~ STRING_EQUAL_CASE ~%i2xm_name%~ BEGIN SET i2xm_found+=1 SET i2xm_target=i2xm_a END
+  END
+  PATCH_IF i2xm_found=0 BEGIN
+   SET i2xm_target=i2xm_off+i2xm_num*0x110
+   INSERT_BYTES i2xm_target 0x110
+   PATCH_FOR_EACH i2xm_header IN 0x6c 0x70 0x78 0x80 0x88 0x8c 0x94 0x98 0xb0 0xb8 0xc0 0xc8 0xcc 0xd0 0xd4 0xdc BEGIN
+    READ_LONG i2xm_header i2xm_ptr
+    PATCH_IF i2xm_ptr>=i2xm_target BEGIN WRITE_LONG i2xm_header (i2xm_ptr+0x110) END
+   END
+   FOR (i2xm_i=0;i2xm_i<i2xm_num;++i2xm_i) BEGIN
+    SET i2xm_a=i2xm_off+i2xm_i*0x110
+    READ_LONG (i2xm_a+0x88) i2xm_embedded
+    PATCH_IF i2xm_embedded>=i2xm_target BEGIN WRITE_LONG (i2xm_a+0x88) (i2xm_embedded+0x110) END
+   END
+   WRITE_ASCIIE i2xm_target ~%i2xm_actor%~
+   WRITE_SHORT 0x68 (i2xm_num+1)
+  END ELSE PATCH_IF i2xm_found!=1 BEGIN PATCH_FAIL ~Duplicate AR6603 Xvimian Monk actor.~ END
+  WRITE_ASCIIE i2xm_target ~%i2xm_name%~ #32
+  WRITE_ASCIIE (i2xm_target+0x80) ~%i2xm_cre%~ #8
+  WRITE_LONG (i2xm_target+0x88) 0
+  WRITE_LONG (i2xm_target+0x8c) 0
+  WRITE_SHORT (i2xm_target+0x20) i2xm_x
+  WRITE_SHORT (i2xm_target+0x22) i2xm_y
+  WRITE_SHORT (i2xm_target+0x24) i2xm_x
+  WRITE_SHORT (i2xm_target+0x26) i2xm_y
+  WRITE_LONG (i2xm_target+0x30) i2xm_animation
+  WRITE_SHORT (i2xm_target+0x34) i2xm_face
+  WRITE_LONG (i2xm_target+0x44) 0
+  WRITE_ASCII (i2xm_target+0x48) ~~ #8
+  PATCH_FOR_EACH i2xm_slot IN 0x50 0x58 0x60 0x68 0x70 0x78 0x90 BEGIN
+   WRITE_ASCII (i2xm_target+i2xm_slot) ~NONE~ #8
+  END
+
+
+
+  WRITE_ASCII (i2xm_target+0x68) ~I2XMCOM~ #8
+
+  WRITE_ASCII (i2xm_target+0x78) ~00T02ET~ #8
+ BUT_ONLY_IF_IT_CHANGES
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~I2XMACTR.tmp~ BEGIN DELETE ~override/I2XMACTR.tmp~ END
+// Remove the old area command sequence or the current block before adding one copy.
+COPY_EXISTING ~AR6603.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/ar6603_monks/area_reveal_legacy.baf~ ~Tactics4IWD2EE/cre_fixes/ar6603_monks/empty.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/ar6603_monks/area_reveal_three.baf~ ~Tactics4IWD2EE/cre_fixes/ar6603_monks/empty.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/ar6603_monks/area_reveal_four_invis.baf~ ~Tactics4IWD2EE/cre_fixes/ar6603_monks/empty.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/ar6603_monks/area_reveal_four_nohide.baf~ ~Tactics4IWD2EE/cre_fixes/ar6603_monks/empty.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/ar6603_monks/area_reveal_four_directhide.baf~ ~Tactics4IWD2EE/cre_fixes/ar6603_monks/empty.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/ar6603_monks/area_reveal_four_ownhide.baf~ ~Tactics4IWD2EE/cre_fixes/ar6603_monks/empty.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/ar6603_monks/area_reveal.baf~ ~Tactics4IWD2EE/cre_fixes/ar6603_monks/empty.baf~ ON_MISMATCH END
+BUT_ONLY_IF_IT_CHANGES
+EXTEND_TOP ~AR6603.BCS~ ~Tactics4IWD2EE/cre_fixes/ar6603_monks/area_reveal.baf~
+
+// Remove visibility actions left by earlier monk trials; preserve other area actions.
+COPY_EXISTING ~AR6603.BCS~ ~override~
+ DECOMPILE_AND_PATCH BEGIN
+  REPLACE_TEXTUALLY ~ActionOverride("I2T6603Monk1",HideCreature(Myself,TRUE))~ ~~
+  REPLACE_TEXTUALLY ~ActionOverride("I2T6603Monk1",HideCreature(Myself,FALSE))~ ~~
+  REPLACE_TEXTUALLY ~ActionOverride("I2T6603Monk1",ForceHide(Myself))~ ~~
+  REPLACE_TEXTUALLY ~ForceHide("I2T6603Monk1")~ ~~
+  REPLACE_TEXTUALLY ~ActionOverride("I2T6603Monk2",HideCreature(Myself,TRUE))~ ~~
+  REPLACE_TEXTUALLY ~ActionOverride("I2T6603Monk2",HideCreature(Myself,FALSE))~ ~~
+  REPLACE_TEXTUALLY ~ActionOverride("I2T6603Monk2",ForceHide(Myself))~ ~~
+  REPLACE_TEXTUALLY ~ForceHide("I2T6603Monk2")~ ~~
+  REPLACE_TEXTUALLY ~ActionOverride("I2T6603Monk3",HideCreature(Myself,TRUE))~ ~~
+  REPLACE_TEXTUALLY ~ActionOverride("I2T6603Monk3",HideCreature(Myself,FALSE))~ ~~
+  REPLACE_TEXTUALLY ~ActionOverride("I2T6603Monk3",ForceHide(Myself))~ ~~
+  REPLACE_TEXTUALLY ~ForceHide("I2T6603Monk3")~ ~~
+  REPLACE_TEXTUALLY ~ActionOverride("I2T6603Monk4",HideCreature(Myself,TRUE))~ ~~
+  REPLACE_TEXTUALLY ~ActionOverride("I2T6603Monk4",HideCreature(Myself,FALSE))~ ~~
+  REPLACE_TEXTUALLY ~ActionOverride("I2T6603Monk4",ForceHide(Myself))~ ~~
+  REPLACE_TEXTUALLY ~ForceHide("I2T6603Monk4")~ ~~
+ END
+BUT_ONLY_IF_IT_CHANGES

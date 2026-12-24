@@ -1,0 +1,15 @@
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+ PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~function I2PGhostFleeClamp(~) < 0 BEGIN
+  REPLACE_TEXTUALLY CASE_SENSITIVE ~~~~~if[ %TAB%%LNL%%MNL%%WNL%]+not[ %TAB%%LNL%%MNL%%WNL%]+disableTeleport[ %TAB%%LNL%%MNL%%WNL%]+then[ %TAB%%LNL%%MNL%%WNL%]+IEex_WriteByte(IEex_ReadDword(creatureData[ %TAB%%LNL%%MNL%%WNL%]+\+[ %TAB%%LNL%%MNL%%WNL%]+0x50F0)[ %TAB%%LNL%%MNL%%WNL%]+\+[ %TAB%%LNL%%MNL%%WNL%]+0x7,[ %TAB%%LNL%%MNL%%WNL%]+0)~~~~~ ~~~~~	if not disableTeleport then
+        -- I2EEP: automatic Ghostform retreat must stay on passable terrain.
+        if moveType == 1 and IEex_GetActorSpellState(sourceID,189) then
+            finalX,finalY=I2PGhostFleeClamp(creatureData,targetX,targetY,finalX,finalY)
+            if finalX == targetX and finalY == targetY then return end
+        end
+		IEex_WriteByte(IEex_ReadDword(creatureData + 0x50F0) + 0x7, 0)~~~~~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~automatic Ghostform retreat must stay on passable terrain~) < 0 BEGIN
+   PATCH_FAIL ~Ghostform retreat movement block was not found.~
+  END
+  APPEND_FILE ~Tactics4IWD2EE/components/iwd2ee_fixes/components/ghostform_flee_terrain.lua~
+ END
+BUT_ONLY_IF_IT_CHANGES

@@ -1,0 +1,18 @@
+IF
+  Global("I2T_PuduIntro","MYAREA",0)
+  Exists(Player1)
+  CurrentAreaIs(Player1,6603)
+  Exists("Pudu")  // Pudu
+  Exists("Vyxein")  // Vyxein
+  !Dead("Pudu")  // 
+  !Dead("Vyxein")  // 
+  !Allegiance("Pudu",ENEMY)  // Pudu
+  !Allegiance("Vyxein",ENEMY)  // Vyxein
+THEN
+  RESPONSE #100
+    SetGlobal("I2T_PuduIntro","MYAREA",1)
+    StartCutSceneMode()
+    ClearAllActions()
+    MultiPlayerSync()
+    StartCutScene("I2TPUIN")
+END

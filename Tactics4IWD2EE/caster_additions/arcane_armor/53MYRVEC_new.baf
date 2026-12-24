@@ -1,0 +1,69 @@
+IF
+  !TimerActive(21)
+  !Allegiance(Myself,ENEMY)
+THEN
+  RESPONSE #80
+    FloatMessage(Myself,2757)  // ~"Aye.  I told ye their prices would go down.  Always do."~
+    StartRandomTimer(21,10,20)
+    Continue()
+  RESPONSE #80
+    FloatMessage(Myself,2760)  // ~"Bah!  His morals ain't worth what a pig could spit!  BAHAHA!"~
+    StartRandomTimer(21,10,20)
+    Continue()
+  RESPONSE #80
+    FloatMessage(Myself,8539)  // ~"I got me a fine price for that lot, I can tell ye."~
+    StartRandomTimer(21,10,20)
+    Continue()
+  RESPONSE #80
+    FloatMessage(Myself,18310)  // ~"Wode, how much ye slaves cost?  I heard ye was cheated."~
+    StartRandomTimer(21,10,20)
+    Continue()
+  RESPONSE #80
+    FloatMessage(Myself,18311)  // ~"Rothe leather... aboleth guts... 'tis the same bloody thing.  Who cares?!"~
+    StartRandomTimer(21,10,20)
+    Continue()
+  RESPONSE #100
+    StartRandomTimer(21,10,20)
+    Continue()
+END
+
+
+IF
+  CreatureHidden(Myself)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,16,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_FIRESHIELD_BLUE)
+    ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_NORMAL_MISSILES)
+    ReallyForceSpell(Myself,WIZARD_MASS_INVISIBILITY)
+    ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
+    ReallyForceSpell(Myself,WIZARD_AEGIS)
+    ReallyForceSpell(Myself,WIZARD_SPIRIT_ARMOR)
+END
+
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,14,MAGE)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_FIRESHIELD_BLUE)
+    ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_NORMAL_MISSILES)
+    ReallyForceSpell(Myself,WIZARD_MASS_INVISIBILITY)
+    ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
+    ReallyForceSpell(Myself,WIZARD_SPIRIT_ARMOR)
+END

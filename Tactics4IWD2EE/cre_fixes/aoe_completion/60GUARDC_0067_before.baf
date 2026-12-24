@@ -1,0 +1,16 @@
+IF
+  ActionListEmpty()
+  !GlobalTimerNotExpired("US_Acid_Breath","LOCALS")
+  See(FifthNearestEnemyOf(Myself),0)
+  Range(LastMarkedObject,30,LESS_THAN)
+  CheckStatLT(LastMarkedObject,140,RESISTACID)
+  LevelGT(Myself,29)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Acid_Breath","LOCALS",42)
+    ForceSpell(LastMarkedObject,INNATE_GUARDIAN_ACID_BREATH)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

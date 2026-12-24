@@ -1,0 +1,75 @@
+// Cosmetic copy for Ruinlord4 only. Keep the shared Ruinlord CRE untouched.
+COPY_EXISTING ~65RUCOL3.CRE~ ~override~
+ READ_LONG 0x28 i2tr4_donor_animation
+ PATCH_IF i2tr4_donor_animation!=0x6012 BEGIN PATCH_FAIL ~AR6503: expected the existing female dwarf Ruinlord appearance.~ END
+ READ_BYTE 0x2c i2tr4_c0
+ READ_BYTE 0x2d i2tr4_c1
+ READ_BYTE 0x2e i2tr4_c2
+ READ_BYTE 0x2f i2tr4_c3
+ READ_BYTE 0x30 i2tr4_c4
+ READ_BYTE 0x31 i2tr4_c5
+ READ_BYTE 0x32 i2tr4_c6
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~65RUCOL2.CRE~ ~override/I2TRULR4.CRE~
+ WRITE_LONG 0x28 0x6002 // CLERIC_MALE_DWARF: opposite of the donor's female dwarf animation.
+ WRITE_BYTE 0x389 1 // MALE. Preserve the original race, stats, equipment, spells and effects.
+ WRITE_BYTE 0x2c i2tr4_c0
+ WRITE_BYTE 0x2d i2tr4_c1
+ WRITE_BYTE 0x2e i2tr4_c2
+ WRITE_BYTE 0x2f i2tr4_c3
+ WRITE_BYTE 0x30 i2tr4_c4
+ WRITE_BYTE 0x31 i2tr4_c5
+ WRITE_BYTE 0x32 i2tr4_c6
+
+// Tactics #2: a fourth Ruinlord, with the same native team and caster scripts.
+COPY_EXISTING ~AR6503.ARE~ ~override~
+ READ_LONG 0x64 i2t_r4_off
+ READ_SHORT 0x68 i2t_r4_num
+ SET i2t_r4_found = 0
+ SET i2t_r4_template = 0
+ FOR (i2t_r4_i=0;i2t_r4_i<i2t_r4_num;++i2t_r4_i) BEGIN
+  SET i2t_r4_a = i2t_r4_off+i2t_r4_i*0x110
+  READ_ASCII i2t_r4_a i2t_r4_name (32) NULL
+  PATCH_IF ~%i2t_r4_name%~ STRING_EQUAL_CASE ~Ruinlord4~ BEGIN SET i2t_r4_found += 1 END
+  PATCH_IF ~%i2t_r4_name%~ STRING_EQUAL_CASE ~Ruinlord3~ BEGIN SET i2t_r4_template = i2t_r4_a END
+ END
+ PATCH_IF i2t_r4_found=0 BEGIN
+  PATCH_IF i2t_r4_template=0 BEGIN PATCH_FAIL ~AR6503: Ruinlord3 template missing.~ END
+  READ_ASCII i2t_r4_template i2t_r4_actor (0x110)
+  READ_LONG (i2t_r4_template+0x8c) i2t_r4_embedded_size
+  PATCH_IF i2t_r4_embedded_size!=0 BEGIN PATCH_FAIL ~AR6503: unexpected embedded Ruinlord template.~ END
+  SET i2t_r4_a = i2t_r4_off+i2t_r4_num*0x110
+  INSERT_BYTES i2t_r4_a 0x110
+  PATCH_FOR_EACH i2t_r4_header IN 0x6c 0x70 0x78 0x80 0x88 0x8c 0x94 0x98 0xb0 0xb8 0xc0 0xc8 0xcc 0xd0 0xd4 0xdc BEGIN
+   READ_LONG i2t_r4_header i2t_r4_ptr
+   PATCH_IF i2t_r4_ptr>=i2t_r4_a BEGIN WRITE_LONG i2t_r4_header (i2t_r4_ptr+0x110) END
+  END
+  FOR (i2t_r4_i=0;i2t_r4_i<i2t_r4_num;++i2t_r4_i) BEGIN
+   SET i2t_r4_old_actor = i2t_r4_off+i2t_r4_i*0x110
+   READ_LONG (i2t_r4_old_actor+0x88) i2t_r4_embedded
+   PATCH_IF i2t_r4_embedded>=i2t_r4_a BEGIN WRITE_LONG (i2t_r4_old_actor+0x88) (i2t_r4_embedded+0x110) END
+  END
+  WRITE_ASCIIE i2t_r4_a ~%i2t_r4_actor%~
+  WRITE_ASCII i2t_r4_a ~Ruinlord4~ #32
+  WRITE_SHORT (i2t_r4_a+0x20) 425
+  WRITE_SHORT (i2t_r4_a+0x22) 590
+  WRITE_SHORT (i2t_r4_a+0x24) 425
+  WRITE_SHORT (i2t_r4_a+0x26) 590
+  WRITE_SHORT 0x68 (i2t_r4_num+1)
+ END ELSE PATCH_IF i2t_r4_found!=1 BEGIN PATCH_FAIL ~AR6503: duplicate Ruinlord4 actors.~ END
+ // Update the existing actor too; reinstalling must not retain the old position.
+ READ_LONG 0x64 i2t_r4_off
+ READ_SHORT 0x68 i2t_r4_num
+ FOR (i2t_r4_i=0;i2t_r4_i<i2t_r4_num;++i2t_r4_i) BEGIN
+  SET i2t_r4_a=i2t_r4_off+i2t_r4_i*0x110
+  READ_ASCII i2t_r4_a i2t_r4_name (32) NULL
+  PATCH_IF ~%i2t_r4_name%~ STRING_EQUAL_CASE ~Ruinlord4~ BEGIN
+   WRITE_ASCII (i2t_r4_a+0x80) ~I2TRULR4~ #8
+   WRITE_SHORT (i2t_r4_a+0x20) 425
+   WRITE_SHORT (i2t_r4_a+0x22) 590
+   WRITE_SHORT (i2t_r4_a+0x24) 425
+   WRITE_SHORT (i2t_r4_a+0x26) 590
+   WRITE_SHORT (i2t_r4_a+0x34) 12 // E: face inward toward the party arrival point.
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES

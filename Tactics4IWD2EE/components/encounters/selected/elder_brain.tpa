@@ -1,0 +1,17 @@
+// Improved Elder Brain encounter
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+
+OUTER_SET i2te_elder_brain=1
+
+OUTER_SET i2te_any=1
+
+// Original encounter operation O069.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/elder_brain.tpa~
+
+OUTER_SET i2t_alias_limit=1
+OUTER_SPRINT i2t_alias_cre_pattern ~^\(53ELDERB\)\.CRE$~
+OUTER_SPRINT i2t_alias_are_pattern ~^\(AR5300\|AR5302\)\.ARE$~
+OUTER_SPRINT i2t_alias_bcs_pattern ~^\(I2PEBGOL\|I2PEGHID\|I2PMFCMB\|I2PMFJMP\|I2PMFNOP\|I2PMFWAI\|I2PMFWT\|I2POINMF\|I2T00MFL\|I2T53ELD\|I2T53MFT\)\.BCS$~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/after_encounters.tpa~
+OUTER_SET i2t_alias_limit=0

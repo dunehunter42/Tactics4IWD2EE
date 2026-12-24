@@ -1,0 +1,33 @@
+// Both Gate variants use the user's complete summon AI, including its own
+// native summon visibility/allegiance initialization. Do not prepend it twice.
+COPY ~Tactics4IWD2EE/cre_fixes/scripts/I2TUSSMA.bcs~ ~override/I2TUSSMA.BCS~
+
+ACTION_FOR_EACH i2psm_cre IN ~USSMARIL~ ~USSMARGR~ BEGIN
+  ACTION_IF ~%i2psm_cre%~ STRING_EQUAL_CASE ~USSMARIL~ BEGIN
+    OUTER_SPRINT i2psm_weapon ~I2PMRWN~
+    OUTER_SPRINT i2psm_ring ~I2PMRDR~
+    OUTER_SET i2psm_apr=5
+  END ELSE BEGIN
+    OUTER_SPRINT i2psm_weapon ~USCWHFMG~
+    OUTER_SPRINT i2psm_ring ~I2PGMDR~
+    OUTER_SET i2psm_apr=4
+  END
+  COPY_EXISTING ~%i2psm_cre%.CRE~ ~override~
+    READ_LONG 0x1c0 i2psm_f1
+    READ_LONG 0x1c4 i2psm_f2
+    READ_LONG 0x1c8 i2psm_f3
+    WRITE_LONG 0x1c0 (i2psm_f1 BOR 2)
+    WRITE_LONG 0x1c4 (i2psm_f2 BOR 0x800)
+    WRITE_LONG 0x1c8 (i2psm_f3 BOR 0x40)
+    WRITE_BYTE 0x1e2 5
+    WRITE_BYTE 0x51 i2psm_apr
+    WRITE_ASCII 0x284 ~I2TUSSMA~ #8
+    LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=2 STR_VAR name=~ME_IMPROVED_TWO_WEAPON_FIGHTING~ END
+    READ_LONG 0x612 i2psm_slots
+    READ_SHORT (i2psm_slots+20) i2psm_offhand
+    PATCH_IF i2psm_offhand != 0xffff BEGIN PATCH_FAIL ~Gate Marilith offhand unexpectedly occupied.~ END
+    LPF IWD2_ADD_CRE_ITEM INT_VAR equip=0 STR_VAR item=EVAL ~%i2psm_weapon%~ slot=~weapon1~ mode=~replace~ END
+    LPF IWD2_ADD_CRE_ITEM INT_VAR equip=0 STR_VAR item=EVAL ~%i2psm_weapon%~ slot=~shield1~ mode=~replace~ END
+    LPF IWD2_ADD_CRE_ITEM INT_VAR equip=0 STR_VAR item=EVAL ~%i2psm_ring%~ slot=~rring~ mode=~replace~ END
+  BUT_ONLY_IF_IT_CHANGES
+END

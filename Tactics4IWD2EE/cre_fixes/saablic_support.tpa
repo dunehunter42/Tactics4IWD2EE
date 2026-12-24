@@ -1,0 +1,10 @@
+// Tactics #2: Saablic Tan's battle incarnation; native feat bit and save bonus.
+COPY_EXISTING ~62SAABL2.CRE~ ~override~
+ READ_LONG 0x1c0 i2tss_feats
+ PATCH_IF (i2tss_feats BAND 0x04000000)=0 BEGIN
+  READ_SBYTE 0x52 i2tss_fort
+  WRITE_BYTE 0x52 (i2tss_fort+3)
+  WRITE_LONG 0x1c0 (i2tss_feats BOR 0x04000000)
+ END
+ WRITE_BYTE 0x26a 12
+BUT_ONLY_IF_IT_CHANGES

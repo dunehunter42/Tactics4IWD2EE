@@ -1,0 +1,35 @@
+// Named specialist Wizards already in Tactics' CRE/script scope only.
+// IWD2EE combines schools into four Spell Focus feats (60-63).
+ACTION_FOR_EACH i2psf_cre IN
+  ~51HARSHO~ ~53IMPHRA~ ~53MAJRAS~ ~53MIRABE~
+  ~61RAKSHA~ ~62SAABL2~ ~63VESE~ ~67NALAK~
+BEGIN
+  COPY_EXISTING ~%i2psf_cre%.CRE~ ~override~
+    READ_BYTE 0x95 i2psf_wizard
+    READ_LONG 0x270 i2psf_kit
+    SET i2psf_count=0
+    PATCH_FOR_EACH i2psf_bit IN 0x40 0x80 0x100 0x200 0x400 0x800 0x1000 0x2000 BEGIN
+      PATCH_IF (i2psf_kit BAND i2psf_bit)!=0 BEGIN SET i2psf_count+=1 END
+    END
+    PATCH_IF i2psf_wizard=0 OR i2psf_count!=1 BEGIN
+      PATCH_FAIL ~Named specialist scope changed: %i2psf_cre%.~
+    END
+    PATCH_IF (i2psf_kit BAND 0x600)!=0 BEGIN
+      SET i2psf_rank_offset=0x1e8 // Enchantment / Illusion.
+      SET i2psf_mask=0x10000000
+    END ELSE PATCH_IF (i2psf_kit BAND 0x880)!=0 BEGIN
+      SET i2psf_rank_offset=0x1e9 // Evocation / Conjuration.
+      SET i2psf_mask=0x20000000
+    END ELSE PATCH_IF (i2psf_kit BAND 0x1100)!=0 BEGIN
+      SET i2psf_rank_offset=0x1ea // Necromancy / Divination.
+      SET i2psf_mask=0x40000000
+    END ELSE BEGIN
+      SET i2psf_rank_offset=0x1eb // Transmutation / Abjuration.
+      SET i2psf_mask=0x80000000
+    END
+    READ_BYTE i2psf_rank_offset i2psf_rank
+    PATCH_IF i2psf_rank<2 BEGIN WRITE_BYTE i2psf_rank_offset 2 END
+    READ_LONG 0x1c4 i2psf_flags
+    WRITE_LONG 0x1c4 (i2psf_flags BOR i2psf_mask)
+  BUT_ONLY_IF_IT_CHANGES
+END

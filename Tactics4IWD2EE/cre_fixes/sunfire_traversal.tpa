@@ -1,0 +1,94 @@
+// Sunfire target traversal and ally limit, after complete user script imports.
+COPY_EXISTING ~I2T00CRN.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/00CRNE_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/00CRNE_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T00DDR.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/00DDRW0_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/00DDRW0_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T00SCR.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/00SCRN_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/00SCRN_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T50LIM.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/50LIMHA1_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/50LIMHA1_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53DRW.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/53DRWITC_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/53DRWITC_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53MAL.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/53MALAVC_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/53MALAVC_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53SOR.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/53SORAPC_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/53SORAPC_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T53S01.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/53SORNC_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/53SORNC_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T60ATA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/60ATALA_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/60ATALA_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T60CED.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/60CEDRAC_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/60CEDRAC_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T60I01.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/60INHATC_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/60INHATC_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T62MDA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/62MDARFC_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/62MDARFC_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T62RED.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/62REDW3C_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/62REDW3C_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T62SAA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/62SAAB2C_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/62SAAB2C_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T6303C.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/6303CRNC_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/6303CRNC_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63BUV.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/63BUVAIC_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/63BUVAIC_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63CED.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/63CEDRIC_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/63CEDRIC_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~63MOUR2C.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/63MOUR2C_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/63MOUR2C_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~63MOUR3C.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/63MOUR3C_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/63MOUR3C_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63THA.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/63THAYMC_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/63THAYMC_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T63VES.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/63VESEC_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/63VESEC_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2TUSHRP.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/USHRPINF_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/USHRPINF_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2TUSRAB.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/USRABISH_00_before.baf~ ~Tactics4IWD2EE/cre_fixes/sunfire_traversal/USRABISH_00_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+
+

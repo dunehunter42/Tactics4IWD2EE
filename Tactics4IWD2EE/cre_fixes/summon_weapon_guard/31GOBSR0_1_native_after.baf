@@ -1,0 +1,30 @@
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,5,SORCERER)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+  !IEex_LuaTrigger("return I2T_EquippedWeaponFromSpell('SPWI322')")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
+    IncrementGlobal("US_Sorcerer_Level_2","LOCALS",-1)
+    IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+    ReallyForceSpell(Myself,WIZARD_MELFS_MINUTE_METEORS)
+END
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,5,SORCERER)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+  IEex_LuaTrigger("return I2T_EquippedWeaponFromSpell('SPWI322')")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
+    IncrementGlobal("US_Sorcerer_Level_2","LOCALS",-1)
+    ReallyForceSpell(Myself,WIZARD_SHIELD)
+    ReallyForceSpell(Myself,WIZARD_MIRROR_IMAGE)
+END

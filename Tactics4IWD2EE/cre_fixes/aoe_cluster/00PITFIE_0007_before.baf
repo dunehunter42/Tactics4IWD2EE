@@ -1,0 +1,21 @@
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  CheckStatLT(LastMarkedObject,40,RESISTCOLD)
+  !General(LastMarkedObject,UNDEAD)
+  !Race(LastMarkedObject,TANARI)
+  LevelLT(Myself,28)
+  !GlobalTimerNotExpired("US_Stygian","LOCALS")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Stygian_Sync","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Stygian","LOCALS",120)
+    SetGlobalTimer("US_Stygian_Sync","GLOBAL",9)
+    SpellNoDecRES("USIW751",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

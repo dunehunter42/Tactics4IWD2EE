@@ -1,0 +1,17 @@
+// Kristian (Paladin 8) and Illium (Ranger 12): normal Medium tier, no Burning Syrup.
+IF
+  !CreatureHidden(Myself)
+  Allegiance(Myself,ENEMY)
+  See(NearestEnemyOf(Myself),0)
+  !Global("I2TPA_MartialBuff","LOCALS",1)
+THEN
+  RESPONSE #100
+    SetGlobal("I2TPA_MartialBuff","LOCALS",1)
+    DisplayString(Myself,16233)  // Gulp!
+    ReallyForceSpellRES("I2P081FX",Myself)  // Oil of Speed
+    ReallyForceSpellRES("I2P003FX",Myself)  // +4 Reflex
+    ReallyForceSpellRES("I2P002FX",Myself)  // +4 Will
+    ReallyForceSpellRES("I2P019FX",Myself)  // Freedom of Movement
+    ReallyForceSpellRES("I2P070FX",Myself)  // Barkskin
+    ReallyForceSpellRES("I2P025FX",Myself)  // +2 to all six abilities
+END

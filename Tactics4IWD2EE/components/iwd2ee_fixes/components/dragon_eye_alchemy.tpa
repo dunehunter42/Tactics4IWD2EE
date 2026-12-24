@@ -1,0 +1,10 @@
+// Only replace the two audited blocks; preserve ingredients, skill threshold,
+// quest state transitions, locks and all other laboratory behavior.
+COPY_EXISTING ~61PWRLEV.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/iwd2ee_fixes/patches/alchemy/notes_before.baf~
+                    ~Tactics4IWD2EE/components/iwd2ee_fixes/patches/alchemy/notes_after.baf~
+    ON_MISMATCH PATCH_FAIL ~Unexpected Dragon's Eye alchemy notes check.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/iwd2ee_fixes/patches/alchemy/timer_before.baf~
+                    ~Tactics4IWD2EE/components/iwd2ee_fixes/patches/alchemy/timer_after.baf~
+    ON_MISMATCH PATCH_FAIL ~Unexpected Dragon's Eye laboratory timer.~ END
+BUT_ONLY_IF_IT_CHANGES

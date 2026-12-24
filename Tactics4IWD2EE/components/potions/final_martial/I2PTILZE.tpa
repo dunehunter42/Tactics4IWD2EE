@@ -1,0 +1,9 @@
+// Insert optional potion actions at their existing priorities; never compile combat AI.
+COPY_EXISTING ~I2PTILZE.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/potions/final_martial/I2PTILZE_12_slot.baf~ ~Tactics4IWD2EE/components/potions/final_martial/I2PTILZE_12_potions.baf~ ON_MISMATCH SET i2tfm_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/potions/final_martial/I2PTILZE_12_potions.baf~ ~Tactics4IWD2EE/components/potions/final_martial/I2PTILZE_12_potions.baf~ ON_MISMATCH PATCH_FAIL ~I2PTILZE: unknown potion slot 12.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/potions/final_martial/I2PTILZE_11_slot.baf~ ~Tactics4IWD2EE/components/potions/final_martial/I2PTILZE_11_potions.baf~ ON_MISMATCH SET i2tfm_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/potions/final_martial/I2PTILZE_11_potions.baf~ ~Tactics4IWD2EE/components/potions/final_martial/I2PTILZE_11_potions.baf~ ON_MISMATCH PATCH_FAIL ~I2PTILZE: unknown potion slot 11.~ END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/potions/final_martial/I2PTILZE_4_slot.baf~ ~Tactics4IWD2EE/components/potions/final_martial/I2PTILZE_4_potions.baf~ ON_MISMATCH SET i2tfm_already=1 END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/potions/final_martial/I2PTILZE_4_potions.baf~ ~Tactics4IWD2EE/components/potions/final_martial/I2PTILZE_4_potions.baf~ ON_MISMATCH PATCH_FAIL ~I2PTILZE: unknown potion slot 4.~ END
+BUT_ONLY_IF_IT_CHANGES

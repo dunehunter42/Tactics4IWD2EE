@@ -1,0 +1,15 @@
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~-- I2EEP: self-effects cannot cross planes away from their own caster.~) < 0 BEGIN
+    PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~IEex_AddScreenEffectsGlobal("MEETHERE", function(effectData, creatureData)~) < 0 BEGIN
+      PATCH_FAIL ~Expected MEETHERE registration was not found.~
+    END
+    REPLACE_TEXTUALLY CASE_SENSITIVE
+      ~IEex_AddScreenEffectsGlobal("MEETHERE", function(effectData, creatureData)~
+      ~IEex_AddScreenEffectsGlobal("MEETHERE", function(effectData, creatureData)
+	-- I2EEP: self-effects cannot cross planes away from their own caster.
+	if IEex_ReadDword(effectData + 0x10C) == IEex_GetActorIDShare(creatureData) then return false end~
+  END
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~-- I2EEP: self-effects cannot cross planes away from their own caster.~) < 0 BEGIN
+    PATCH_FAIL ~MEETHERE guard was not installed.~
+  END
+  BUT_ONLY_IF_IT_CHANGES

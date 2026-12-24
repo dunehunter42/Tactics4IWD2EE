@@ -1,0 +1,236 @@
+// #2: do not waste Maximized Attacks on normal casts exceeding 3 after permanent speed bonuses.
+// Use numeric 64: native Maximized Attacks writes state64; SPLSTATE.IDS has duplicate KAI aliases.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41SHE.BCS~ BEGIN
+COPY_EXISTING ~I2T41SHE.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_14_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_14_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_14_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_14_after.baf~ ON_MISMATCH REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_14_before_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_14_before_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_14_before_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_14_before_after.baf~ ON_MISMATCH PATCH_FAIL ~41SHERIN: Maximized Attacks casting branch differs.~ END
+ END END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41SHE.BCS~ BEGIN
+COPY_EXISTING ~I2T41SHE.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_17_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_17_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_17_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_17_after.baf~ ON_MISMATCH PATCH_FAIL ~41SHERIN: Maximized Attacks casting branch differs.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41SHE.BCS~ BEGIN
+COPY_EXISTING ~I2T41SHE.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_18_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_18_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_18_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_18_after.baf~ ON_MISMATCH REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_18_before_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_18_before_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_18_before_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_18_before_after.baf~ ON_MISMATCH PATCH_FAIL ~41SHERIN: Maximized Attacks casting branch differs.~ END
+ END END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41SHE.BCS~ BEGIN
+COPY_EXISTING ~I2T41SHE.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_19_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_19_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_19_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_19_after.baf~ ON_MISMATCH REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_19_before_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_19_before_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_19_before_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_19_before_after.baf~ ON_MISMATCH PATCH_FAIL ~41SHERIN: Maximized Attacks casting branch differs.~ END
+ END END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41SHE.BCS~ BEGIN
+COPY_EXISTING ~I2T41SHE.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_20_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_20_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_20_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_20_after.baf~ ON_MISMATCH REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_20_before_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_20_before_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_20_before_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_20_before_after.baf~ ON_MISMATCH PATCH_FAIL ~41SHERIN: Maximized Attacks casting branch differs.~ END
+ END END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41SHE.BCS~ BEGIN
+COPY_EXISTING ~I2T41SHE.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_21_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_21_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_21_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_21_after.baf~ ON_MISMATCH REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_21_before_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_21_before_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_21_before_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_21_before_after.baf~ ON_MISMATCH PATCH_FAIL ~41SHERIN: Maximized Attacks casting branch differs.~ END
+ END END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41SHE.BCS~ BEGIN
+COPY_EXISTING ~I2T41SHE.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_22_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_22_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_22_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_22_after.baf~ ON_MISMATCH REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_22_before_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_22_before_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_22_before_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_22_before_after.baf~ ON_MISMATCH PATCH_FAIL ~41SHERIN: Maximized Attacks casting branch differs.~ END
+ END END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41SHE.BCS~ BEGIN
+COPY_EXISTING ~I2T41SHE.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_23_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_23_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_23_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_23_after.baf~ ON_MISMATCH REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_23_before_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_23_before_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_23_before_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/41SHERIN_23_before_after.baf~ ON_MISMATCH PATCH_FAIL ~41SHERIN: Maximized Attacks casting branch differs.~ END
+ END END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41SHE.BCS~ BEGIN
+COPY_EXISTING ~I2T41SHE.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_24_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_24_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_24_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_24_after.baf~ ON_MISMATCH PATCH_FAIL ~41SHERIN: Maximized Attacks casting branch differs.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41SHE.BCS~ BEGIN
+COPY_EXISTING ~I2T41SHE.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_25_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_25_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_25_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_25_after.baf~ ON_MISMATCH PATCH_FAIL ~41SHERIN: Maximized Attacks casting branch differs.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2T41SHE.BCS~ BEGIN
+COPY_EXISTING ~I2T41SHE.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_26_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_26_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_26_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/41SHERIN_26_after.baf~ ON_MISMATCH PATCH_FAIL ~41SHERIN: Maximized Attacks casting branch differs.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSHDR.BCS~ BEGIN
+COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_10_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_10_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_10_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_10_after.baf~ ON_MISMATCH PATCH_FAIL ~USHDRBLU: Maximized Attacks casting branch differs.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSHDR.BCS~ BEGIN
+COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_11_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_11_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_11_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_11_after.baf~ ON_MISMATCH REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/USHDRBLU_11_before_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/USHDRBLU_11_before_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/USHDRBLU_11_before_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/USHDRBLU_11_before_after.baf~ ON_MISMATCH PATCH_FAIL ~USHDRBLU: Maximized Attacks casting branch differs.~ END
+ END END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSHDR.BCS~ BEGIN
+COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_12_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_12_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_12_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_12_after.baf~ ON_MISMATCH REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/USHDRBLU_12_before_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/USHDRBLU_12_before_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/USHDRBLU_12_before_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/USHDRBLU_12_before_after.baf~ ON_MISMATCH PATCH_FAIL ~USHDRBLU: Maximized Attacks casting branch differs.~ END
+ END END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSHDR.BCS~ BEGIN
+COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_13_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_13_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_13_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_13_after.baf~ ON_MISMATCH REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/USHDRBLU_13_before_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/USHDRBLU_13_before_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/USHDRBLU_13_before_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/USHDRBLU_13_before_after.baf~ ON_MISMATCH PATCH_FAIL ~USHDRBLU: Maximized Attacks casting branch differs.~ END
+ END END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSHDR.BCS~ BEGIN
+COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_14_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_14_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_14_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_14_after.baf~ ON_MISMATCH REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/USHDRBLU_14_before_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/USHDRBLU_14_before_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/USHDRBLU_14_before_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/USHDRBLU_14_before_after.baf~ ON_MISMATCH PATCH_FAIL ~USHDRBLU: Maximized Attacks casting branch differs.~ END
+ END END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSHDR.BCS~ BEGIN
+COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_15_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_15_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_15_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_15_after.baf~ ON_MISMATCH REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/USHDRBLU_15_before_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/USHDRBLU_15_before_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/USHDRBLU_15_before_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/maxattack/USHDRBLU_15_before_after.baf~ ON_MISMATCH PATCH_FAIL ~USHDRBLU: Maximized Attacks casting branch differs.~ END
+ END END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSHDR.BCS~ BEGIN
+COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_16_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_16_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_16_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_16_after.baf~ ON_MISMATCH PATCH_FAIL ~USHDRBLU: Maximized Attacks casting branch differs.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSHDR.BCS~ BEGIN
+COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_17_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_17_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_17_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_17_after.baf~ ON_MISMATCH PATCH_FAIL ~USHDRBLU: Maximized Attacks casting branch differs.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSHDR.BCS~ BEGIN
+COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_18_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_18_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_18_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_18_after.baf~ ON_MISMATCH PATCH_FAIL ~USHDRBLU: Maximized Attacks casting branch differs.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TUSHDR.BCS~ BEGIN
+COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+ SET i2tma_already=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_19_after.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_19_after.baf~ ON_MISMATCH SET i2tma_already=0 END
+ PATCH_IF i2tma_already=0 BEGIN
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_19_before.baf~ ~Tactics4IWD2EE/cre_fixes/maxattack_casting/USHDRBLU_19_after.baf~ ON_MISMATCH PATCH_FAIL ~USHDRBLU: Maximized Attacks casting branch differs.~ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+

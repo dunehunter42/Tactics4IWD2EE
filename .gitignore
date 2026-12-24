@@ -4,3 +4,8 @@ Tactics4IWD2EE/backup/
 Thumbs.db
 .DS_Store
 *.bak
+
+# Local development archives and build artifacts
+/docs/development/
+*.pyc
+__pycache__/

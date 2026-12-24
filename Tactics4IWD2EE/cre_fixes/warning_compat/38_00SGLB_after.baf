@@ -1,0 +1,19 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  Or(2)
+    !Allegiance(Myself,ENEMY)
+    LevelLT(Myself,20)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Confusion","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(4,300,{pconly=true,strict=true,spell='SPWI401',target={{'not',{'general',4}},{'not',{'spellState',104}},{'not',{'spellState',41}},{'not',{'spellState',129}},{'not',{'spellState',159}},{'not',{'spellState',160}},{'not',{'state',8}},{'not',{'state',32}},{'not',{'state',2147483648}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Confusion","LOCALS",48)
+    SpellNoDec(LastMarkedObject,WIZARD_CONFUSION)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

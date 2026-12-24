@@ -1,0 +1,14 @@
+IF
+  Or(3)
+    Global("TEAM_2","MYAREA",1)
+    Allegiance("Pudu",ENEMY)  // Pudu
+    Allegiance("Vyxein",ENEMY)  // Vyxein
+THEN
+  RESPONSE #100
+    SetGlobal("TEAM_2","MYAREA",1)
+    ChangeEnemyAlly("I2T6603Monk1",ENEMY)
+    ChangeEnemyAlly("I2T6603Monk2",ENEMY)
+    ChangeEnemyAlly("I2T6603Monk3",ENEMY)
+    ChangeEnemyAlly("I2T6603Monk4",ENEMY)
+    Continue()
+END

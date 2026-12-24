@@ -1,0 +1,205 @@
+// AR6001 only: dedicated resources; retain actor names and native death checks.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+LAM IWD2_INDEX_LISTS
+COMPILE ~Tactics4IWD2EE/cre_fixes/cedra_encounter/I2PCEDG.baf~
+COMPILE ~Tactics4IWD2EE/cre_fixes/cedra_encounter/I2PCEDS.baf~
+COMPILE ~Tactics4IWD2EE/cre_fixes/cedra_encounter/I2PCEDP.baf~
+COMPILE ~Tactics4IWD2EE/cre_fixes/cedra_encounter/I2PCEDHW.baf~
+
+// Native Marauder raised from Fighter 13 to 15; retain Improved Knockdown.
+COPY_EXISTING ~60NEOORN.CRE~ ~override/I2PCEDG.CRE~
+  LPF SET_CLASS_LEVELS_IWD2 INT_VAR newlevelfighter=15 STR_VAR updatehp=~max~ END
+  WRITE_BYTE 0x52 (THIS + 1)
+  WRITE_BYTE 0x53 (THIS + 1)
+  WRITE_BYTE 0x54 (THIS + 1)
+  LPF IWD2_ADD_CRE_ITEM INT_VAR equip=0 STR_VAR item=~USAHFI15~ slot=~belt~ mode=~replace~ END
+  LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=2 STR_VAR name=~ME_KNOCKDOWN~ END
+  WRITE_ASCII 0x284 ~I2PCEDG~ #8
+  WRITE_ASCII 0x274 ~None~ #8
+  WRITE_ASCII 0x27c ~None~ #8
+  WRITE_ASCII 0x28c ~None~ #8
+  WRITE_ASCII 0x294 ~None~ #8
+
+// Keep the original scout race, animation, feats, loot and HoF modifiers.
+COPY_EXISTING ~60NEOORB.CRE~ ~override/I2PCEDS.CRE~
+  LPF SET_CLASS_LEVELS_IWD2 INT_VAR newlevelrogue=15 STR_VAR updatehp=~max~ END
+  WRITE_BYTE 0x52 (THIS + 1)
+  WRITE_BYTE 0x53 (THIS + 1)
+  WRITE_BYTE 0x54 (THIS + 1)
+  WRITE_BYTE skillhide 18
+  WRITE_BYTE skillmovesilently 18
+  LPF IWD2_ADD_CRE_ITEM INT_VAR equip=0 STR_VAR item=~USAHTH15~ slot=~belt~ mode=~replace~ END
+  WRITE_ASCII 0x284 ~I2PCEDS~ #8
+  WRITE_ASCII 0x274 ~None~ #8
+  WRITE_ASCII 0x27c ~None~ #8
+  WRITE_ASCII 0x28c ~None~ #8
+  WRITE_ASCII 0x294 ~None~ #8
+
+// Native level-15 Priest of Bane, including all normal/domain spells and gear.
+COPY_EXISTING ~60NEOORP.CRE~ ~override/I2PCEDP.CRE~
+  WRITE_ASCII 0x284 ~I2PCEDP~ #8
+  WRITE_ASCII 0x274 ~None~ #8
+  WRITE_ASCII 0x27c ~None~ #8
+  WRITE_ASCII 0x28c ~None~ #8
+  WRITE_ASCII 0x294 ~None~ #8
+
+COPY_EXISTING ~AR6001.ARE~ ~override~
+  PATCH_IF NOT (~%SOURCE_RES%~ STRING_EQUAL_CASE ~AR6001~) BEGIN PATCH_FAIL ~Unexpected area.~ END
+  READ_LONG 0x64 i2pc_actor_base
+  READ_SHORT 0x68 i2pc_actor_count
+  SET i2pc_changed = 0
+  SET i2pc_harpies = 0
+  FOR (i2pc_i=0; i2pc_i<i2pc_actor_count; ++i2pc_i) BEGIN
+    SET i2pc_a = i2pc_actor_base + i2pc_i * 0x110
+    READ_ASCII i2pc_a i2pc_name (32) NULL
+    READ_ASCII (i2pc_a + 0x80) i2pc_cre (8) NULL
+    TEXT_SPRINT i2pc_new ~~
+    PATCH_IF ~%i2pc_name%~ STRING_EQUAL_CASE ~Black_Neo_Orog1~ BEGIN TEXT_SPRINT i2pc_new ~I2PCEDG~ SET i2pc_x=2400 SET i2pc_y=2550 END
+    PATCH_IF ~%i2pc_name%~ STRING_EQUAL_CASE ~Black_Neo_Orog2~ BEGIN TEXT_SPRINT i2pc_new ~I2PCEDP~ SET i2pc_x=2480 SET i2pc_y=2550 END
+    PATCH_IF ~%i2pc_name%~ STRING_EQUAL_CASE ~Black_Neo_Orog3~ BEGIN TEXT_SPRINT i2pc_new ~I2PCEDS~ SET i2pc_x=2560 SET i2pc_y=2550 END
+    PATCH_IF ~%i2pc_name%~ STRING_EQUAL_CASE ~Black_Neo_Orog4~ BEGIN TEXT_SPRINT i2pc_new ~I2PCEDS~ SET i2pc_x=2640 SET i2pc_y=2550 END
+    PATCH_IF ~%i2pc_name%~ STRING_EQUAL_CASE ~Black_Neo_Orog7~ BEGIN TEXT_SPRINT i2pc_new ~I2PCEDG~ SET i2pc_x=2400 SET i2pc_y=2300 END
+    PATCH_IF ~%i2pc_name%~ STRING_EQUAL_CASE ~Black_Neo_Orog8~ BEGIN TEXT_SPRINT i2pc_new ~I2PCEDP~ SET i2pc_x=2480 SET i2pc_y=2300 END
+    PATCH_IF ~%i2pc_name%~ STRING_EQUAL_CASE ~Black_Neo_Orog9~ BEGIN TEXT_SPRINT i2pc_new ~I2PCEDS~ SET i2pc_x=2560 SET i2pc_y=2300 END
+    PATCH_IF ~%i2pc_name%~ STRING_EQUAL_CASE ~Black_Neo_Orog10~ BEGIN TEXT_SPRINT i2pc_new ~I2PCEDS~ SET i2pc_x=2640 SET i2pc_y=2300 END
+    PATCH_IF NOT (~%i2pc_new%~ STRING_EQUAL ~~) BEGIN
+      PATCH_IF NOT (~%i2pc_cre%~ STRING_EQUAL_CASE ~60NEOORB~) BEGIN PATCH_FAIL ~Cedra guard CRE differs; review area before replacement.~ END
+      READ_ASCII (i2pc_a + 0x68) i2pc_combat (8) NULL
+      PATCH_IF NOT (~%i2pc_combat%~ STRING_EQUAL_CASE ~60ATKGMC~) BEGIN PATCH_FAIL ~Cedra guard combat differs.~ END
+      WRITE_ASCIIE (i2pc_a + 0x80) ~%i2pc_new%~ #8
+      WRITE_ASCIIE (i2pc_a + 0x68) ~%i2pc_new%~ #8
+      WRITE_SHORT (i2pc_a + 0x20) i2pc_x
+      WRITE_SHORT (i2pc_a + 0x22) i2pc_y
+      WRITE_SHORT (i2pc_a + 0x24) i2pc_x
+      WRITE_SHORT (i2pc_a + 0x26) i2pc_y
+      i2pc_changed += 1
+    END
+    PATCH_IF (~%i2pc_name%~ STRING_EQUAL_CASE ~Harpy1~ OR
+              ~%i2pc_name%~ STRING_EQUAL_CASE ~Harpy2~ OR
+              ~%i2pc_name%~ STRING_EQUAL_CASE ~Harpy3~ OR
+              ~%i2pc_name%~ STRING_EQUAL_CASE ~Harpy4~ OR
+              ~%i2pc_name%~ STRING_EQUAL_CASE ~Harpy5~) BEGIN
+      READ_ASCII (i2pc_a + 0x50) i2pc_override (8) NULL
+      PATCH_IF NOT (~%i2pc_cre%~ STRING_EQUAL_CASE ~60HARPY~ AND ~%i2pc_override%~ STRING_EQUAL_CASE ~6001UNH0~) BEGIN
+        PATCH_FAIL ~Cedra harpy reveal differs; review before replacement.~
+      END
+      WRITE_ASCII (i2pc_a + 0x50) ~I2PCEDHW~ #8
+      i2pc_harpies += 1
+    END
+  END
+  PATCH_IF i2pc_changed != 8 OR i2pc_harpies != 5 BEGIN PATCH_FAIL ~Cedra encounter actor count differs.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+EXTEND_TOP ~AR6001.BCS~ ~Tactics4IWD2EE/cre_fixes/cedra_encounter/I2PCEDAR.baf~
+
+COPY_EXISTING ~AR6001.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/cedra_encounter/escort_dead_before.baf~
+                    ~Tactics4IWD2EE/cre_fixes/cedra_encounter/escort_dead_after.baf~
+    ON_MISMATCH PATCH_FAIL ~Unexpected AR6001 escort_dead block.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~AR6001.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/cedra_encounter/escort_half_before.baf~
+                    ~Tactics4IWD2EE/cre_fixes/cedra_encounter/escort_half_after.baf~
+    ON_MISMATCH PATCH_FAIL ~Unexpected AR6001 escort_half block.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~AR6001.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/cedra_encounter/victory_before.baf~
+                    ~Tactics4IWD2EE/cre_fixes/cedra_encounter/victory_after.baf~
+    ON_MISMATCH PATCH_FAIL ~Unexpected AR6001 victory block.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T6001U.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/cedra_encounter/reveal_wait_before.baf~
+                    ~Tactics4IWD2EE/cre_fixes/cedra_encounter/reveal_wait_after.baf~
+    ON_MISMATCH PATCH_FAIL ~Unexpected 6001UNH1 initial wait block.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~I2PCEDN.BCS~ BEGIN
+  COPY_EXISTING ~60ATKGMC.BCS~ ~override/I2PCEDN.BCS~
+END
+EXTEND_BOTTOM ~I2PCEDN.BCS~ ~Tactics4IWD2EE/cre_fixes/cedra_encounter/general_approach.baf~
+COPY_EXISTING ~AR6001.ARE~ ~override~
+  READ_LONG 0x64 i2pcg_base
+  READ_SHORT 0x68 i2pcg_count
+  SET i2pcg_found = 0
+  FOR (i2pcg_i=0; i2pcg_i<i2pcg_count; ++i2pcg_i) BEGIN
+    SET i2pcg_a = i2pcg_base + i2pcg_i*0x110
+    READ_ASCII i2pcg_a i2pcg_name (32) NULL
+    PATCH_IF (~%i2pcg_name%~ STRING_EQUAL_CASE ~Neo_Orog_General1~ OR
+              ~%i2pcg_name%~ STRING_EQUAL_CASE ~Neo_Orog_General2~) BEGIN
+      READ_ASCII (i2pcg_a+0x80) i2pcg_cre (8) NULL
+      READ_ASCII (i2pcg_a+0x68) i2pcg_script (8) NULL
+      PATCH_IF NOT (~%i2pcg_cre%~ STRING_EQUAL_CASE ~60NEOORG~ AND
+                    (~%i2pcg_script%~ STRING_EQUAL_CASE ~60ATKGMC~ OR
+                     ~%i2pcg_script%~ STRING_EQUAL_CASE ~I2PCEDN~)) BEGIN
+        PATCH_FAIL ~Unexpected AR6001 General template or combat script.~
+      END
+      WRITE_ASCII (i2pcg_a+0x68) ~I2PCEDN~ #8
+      i2pcg_found += 1
+    END
+  END
+  PATCH_IF i2pcg_found != 2 BEGIN PATCH_FAIL ~Expected exactly two AR6001 Generals.~ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~60NEOORG.CRE~ ~override~
+  READ_LONG 0x1c0 i2pcgf_f1
+  READ_LONG 0x1c4 i2pcgf_f2
+  PATCH_IF (i2pcgf_f1 BAND 0x04000000) = 0 BEGIN
+    READ_BYTE 0x52 i2pcgf_save
+    WRITE_BYTE 0x52 (i2pcgf_save+3)
+  END
+  PATCH_IF (i2pcgf_f2 BAND 0x00000004) = 0 BEGIN
+    READ_BYTE 0x54 i2pcgf_save
+    WRITE_BYTE 0x54 (i2pcgf_save+3)
+  END
+  WRITE_LONG 0x1c0 (i2pcgf_f1 BOR 0x44000000) // Great Fortitude + Improved Critical
+  WRITE_LONG 0x1c4 (i2pcgf_f2 BOR 0x00002004) // Iron Will + Maximized Attacks
+  LPF IWD2_CRE_ABILITY INT_VAR num=0 STR_VAR resource=~SPIN197~ END
+  LPF IWD2_CRE_ABILITY INT_VAR num=1 STR_VAR resource=~SPIN197~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2PCEDN.BCS~ ~override~
+  // Patch #44 disambiguates KAI=64 but preserves stored BCS state 161.
+  // Accept only exact known legacy/native blocks, and always emit canonical KAI.
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/cedra_encounter/maximize_before.baf~
+                    ~Tactics4IWD2EE/cre_fixes/cedra_encounter/maximize_after.baf~
+    ON_MISMATCH
+      REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/cedra_encounter/maximize_before_161.baf~
+                        ~Tactics4IWD2EE/cre_fixes/cedra_encounter/maximize_after.baf~
+        ON_MISMATCH
+          REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/cedra_encounter/maximize_after_161.baf~
+                            ~Tactics4IWD2EE/cre_fixes/cedra_encounter/maximize_after.baf~
+            ON_MISMATCH SET i2pcg_already=1 END
+        END
+    END
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/cedra_encounter/maximize_after.baf~
+                    ~Tactics4IWD2EE/cre_fixes/cedra_encounter/maximize_after.baf~
+    ON_MISMATCH PATCH_FAIL ~Unexpected General Maximized Attacks block.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+EXTEND_TOP ~I2T60CED.BCS~ ~Tactics4IWD2EE/cre_fixes/cedra_encounter/cedra_travel.baf~
+
+COPY_EXISTING ~I2T6001U.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/cedra_encounter/wave1_reveal_before.baf~
+                    ~Tactics4IWD2EE/cre_fixes/cedra_encounter/wave1_reveal_after.baf~
+    ON_MISMATCH PATCH_FAIL ~Unexpected wave 1 reveal block.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T60001.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/cedra_encounter/wave2_reveal_before.baf~
+                    ~Tactics4IWD2EE/cre_fixes/cedra_encounter/wave2_reveal_after.baf~
+    ON_MISMATCH PATCH_FAIL ~Unexpected wave 2 reveal block.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T60002.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/cedra_encounter/wave3_reveal_before.baf~
+                    ~Tactics4IWD2EE/cre_fixes/cedra_encounter/wave3_reveal_after.baf~
+    ON_MISMATCH PATCH_FAIL ~Unexpected wave 3 reveal block.~ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~I2T60003.BCS~ ~override~
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/cedra_encounter/wave4_reveal_before.baf~
+                    ~Tactics4IWD2EE/cre_fixes/cedra_encounter/wave4_reveal_after.baf~
+    ON_MISMATCH PATCH_FAIL ~Unexpected wave 4 reveal block.~ END
+BUT_ONLY_IF_IT_CHANGES

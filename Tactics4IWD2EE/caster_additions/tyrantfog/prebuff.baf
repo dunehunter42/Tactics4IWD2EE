@@ -1,0 +1,11 @@
+IF
+    !GlobalTimerNotExpired("I2TPA_Tyrantfog","LOCALS")
+    Or(2)
+        !IEex_LuaTrigger("return I2TAG_InScope()")
+        Global("I2TAG_Init","MYAREA",2)
+THEN
+    RESPONSE #100
+        SetGlobalTimer("I2TPA_Tyrantfog","LOCALS",7200)
+        ReallyForceSpellRES("I2TTYRFG",Myself) // Tyrantfog: divine rank to AB, Generic AC and all saves; 24 hours, undispellable.
+        Continue()
+END

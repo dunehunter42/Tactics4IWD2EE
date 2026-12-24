@@ -1,0 +1,7 @@
+IF
+  Global("I2T_GuardianChase","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("I2T_GuardianChase","LOCALS",1)
+    Continue()
+END

@@ -1,0 +1,80 @@
+// Tactics #2: AR6503 encounter placements, after actor creation.
+COPY_EXISTING ~AR6503.ARE~ ~override~
+ READ_LONG 0x64 i2tp_base
+ READ_SHORT 0x68 i2tp_count
+ SET i2tp_found_0=0
+ SET i2tp_found_1=0
+ SET i2tp_found_2=0
+ SET i2tp_found_3=0
+ SET i2tp_found_4=0
+ SET i2tp_found_5=0
+ SET i2tp_found_6=0
+ FOR (i2tp_i=0;i2tp_i<i2tp_count;++i2tp_i) BEGIN
+  SET i2tp_a=i2tp_base+i2tp_i*0x110
+  READ_ASCII i2tp_a i2tp_name (32) NULL
+  READ_ASCII (i2tp_a+0x80) i2tp_cre (8) NULL
+  PATCH_IF ~%i2tp_name%~ STRING_EQUAL_CASE ~Ruinlord1~ BEGIN
+   PATCH_IF NOT (~%i2tp_cre%~ STRING_EQUAL_CASE ~65RUCOL4~) BEGIN PATCH_FAIL ~AR6503: unexpected CRE for Ruinlord1.~ END
+   SET i2tp_found_0 += 1
+   WRITE_SHORT (i2tp_a+0x20) 520
+   WRITE_SHORT (i2tp_a+0x22) 465
+   WRITE_SHORT (i2tp_a+0x24) 520
+   WRITE_SHORT (i2tp_a+0x26) 465
+  END
+  PATCH_IF ~%i2tp_name%~ STRING_EQUAL_CASE ~Undead_Harshom~ BEGIN
+   PATCH_IF NOT (~%i2tp_cre%~ STRING_EQUAL_CASE ~66DHARSH~) BEGIN PATCH_FAIL ~AR6503: unexpected CRE for Undead_Harshom.~ END
+   SET i2tp_found_1 += 1
+   WRITE_SHORT (i2tp_a+0x20) 485
+   WRITE_SHORT (i2tp_a+0x22) 425
+   WRITE_SHORT (i2tp_a+0x24) 485
+   WRITE_SHORT (i2tp_a+0x26) 425
+  END
+  PATCH_IF ~%i2tp_name%~ STRING_EQUAL_CASE ~Undead_Saablic_Tan~ BEGIN
+   PATCH_IF NOT (~%i2tp_cre%~ STRING_EQUAL_CASE ~66DSAABL~) BEGIN PATCH_FAIL ~AR6503: unexpected CRE for Undead_Saablic_Tan.~ END
+   SET i2tp_found_2 += 1
+   WRITE_SHORT (i2tp_a+0x20) 890
+   WRITE_SHORT (i2tp_a+0x22) 610
+   WRITE_SHORT (i2tp_a+0x24) 890
+   WRITE_SHORT (i2tp_a+0x26) 610
+  END
+  PATCH_IF ~%i2tp_name%~ STRING_EQUAL_CASE ~Undead_Guthma~ BEGIN
+   PATCH_IF NOT (~%i2tp_cre%~ STRING_EQUAL_CASE ~66DGUTH~) BEGIN PATCH_FAIL ~AR6503: unexpected CRE for Undead_Guthma.~ END
+   SET i2tp_found_3 += 1
+   WRITE_SHORT (i2tp_a+0x20) 485
+   WRITE_SHORT (i2tp_a+0x22) 585
+   WRITE_SHORT (i2tp_a+0x24) 485
+   WRITE_SHORT (i2tp_a+0x26) 585
+  END
+  PATCH_IF ~%i2tp_name%~ STRING_EQUAL_CASE ~Undead_Gaernat_Sharptooth~ BEGIN
+   PATCH_IF NOT (~%i2tp_cre%~ STRING_EQUAL_CASE ~66DGAERN~) BEGIN PATCH_FAIL ~AR6503: unexpected CRE for Undead_Gaernat_Sharptooth.~ END
+   SET i2tp_found_4 += 1
+   WRITE_SHORT (i2tp_a+0x20) 690
+   WRITE_SHORT (i2tp_a+0x22) 665
+   WRITE_SHORT (i2tp_a+0x24) 690
+   WRITE_SHORT (i2tp_a+0x26) 665
+  END
+  PATCH_IF ~%i2tp_name%~ STRING_EQUAL_CASE ~Ruinlord2~ BEGIN
+   PATCH_IF NOT (~%i2tp_cre%~ STRING_EQUAL_CASE ~65RUCOL3~) BEGIN PATCH_FAIL ~AR6503: unexpected CRE for Ruinlord2.~ END
+   SET i2tp_found_5 += 1
+   WRITE_SHORT (i2tp_a+0x20) 827
+   WRITE_SHORT (i2tp_a+0x22) 597
+   WRITE_SHORT (i2tp_a+0x24) 827
+   WRITE_SHORT (i2tp_a+0x26) 597
+  END
+  PATCH_IF ~%i2tp_name%~ STRING_EQUAL_CASE ~Undead_Sherincal~ BEGIN
+   PATCH_IF NOT (~%i2tp_cre%~ STRING_EQUAL_CASE ~66DSHERI~) BEGIN PATCH_FAIL ~AR6503: unexpected CRE for Undead_Sherincal.~ END
+   SET i2tp_found_6 += 1
+   WRITE_SHORT (i2tp_a+0x20) 705
+   WRITE_SHORT (i2tp_a+0x22) 555
+   WRITE_SHORT (i2tp_a+0x24) 705
+   WRITE_SHORT (i2tp_a+0x26) 555
+  END
+ END
+ PATCH_IF i2tp_found_0!=1 BEGIN PATCH_FAIL ~AR6503: expected exactly one Ruinlord1.~ END
+ PATCH_IF i2tp_found_1!=1 BEGIN PATCH_FAIL ~AR6503: expected exactly one Undead_Harshom.~ END
+ PATCH_IF i2tp_found_2!=1 BEGIN PATCH_FAIL ~AR6503: expected exactly one Undead_Saablic_Tan.~ END
+ PATCH_IF i2tp_found_3!=1 BEGIN PATCH_FAIL ~AR6503: expected exactly one Undead_Guthma.~ END
+ PATCH_IF i2tp_found_4!=1 BEGIN PATCH_FAIL ~AR6503: expected exactly one Undead_Gaernat_Sharptooth.~ END
+ PATCH_IF i2tp_found_5!=1 BEGIN PATCH_FAIL ~AR6503: expected exactly one Ruinlord2.~ END
+ PATCH_IF i2tp_found_6!=1 BEGIN PATCH_FAIL ~AR6503: expected exactly one Undead_Sherincal.~ END
+BUT_ONLY_IF_IT_CHANGES

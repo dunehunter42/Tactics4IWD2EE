@@ -1,0 +1,28 @@
+ACTION_IF FILE_EXISTS ~override/I2T_BuffLevel.lua~ BEGIN
+ COPY ~override/I2T_BuffLevel.lua~ ~override/I2T_BuffLevel.lua~
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~I2THG_ReceiptLog~)<0 BEGIN
+   // Normalize CRLF to LF; never delete the LF that terminates Lua comments.
+   INNER_PATCH_SAVE i2thg_cr ~x~ BEGIN WRITE_BYTE 0 13 END
+   REPLACE_TEXTUALLY EXACT_MATCH ~%i2thg_cr%~ ~~
+   REPLACE_TEXTUALLY EXACT_MATCH ~local logged={}~ ~local logged={}
+local growthLogged={}~
+   REPLACE_TEXTUALLY EXACT_MATCH ~ local rule=spells[res]~ ~ -- I2THG_ReceiptLog: bounded observation only; do not alter effects.
+ if res=="SPWI597" then
+  local source=IEex_ReadDword(e+0x10C)
+  local count=growthLogged[source] or 0
+  if count<40 then
+   growthLogged[source]=count+1
+   local f=io.open('I2T_AnimalGrowth.log','a')
+   if f then
+    f:write(string.format('%d source=%d target=%d opcode=%d timing=%d duration=%d caster=%d\n',
+     IEex_GetGameTick(),source,IEex_GetActorIDShare(creature),IEex_ReadDword(e+0xC),
+     IEex_ReadDword(e+0x20),IEex_ReadDword(e+0x24),IEex_ReadDword(e+0xC4)))
+    f:close()
+   end
+  end
+ end
+ local rule=spells[res]~
+  END
+ BUT_ONLY_IF_IT_CHANGES
+END
+

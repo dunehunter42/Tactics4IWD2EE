@@ -1,0 +1,50 @@
+IF
+  !HasItem("00MSTRSS",Myself)  // ~The Skirling Skull +2~
+  !HasItem("00HFMRSS",Myself)  // ~Skirling Svirfneblin Skull +4~
+  Global("US_Replace_Barud_00MSTRSS","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("US_Replace_Barud_00MSTRSS","GLOBAL",1)
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T51BAR')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,14,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_RESIST_FATIGUE)
+    ReallyForceSpell(Myself,CLERIC_CLOAK_OF_FEAR)
+    ReallyForceSpell(Myself,WIZARD_ELEMENTAL_BARRIER)
+    ReallyForceSpell(Myself,CLERIC_DIVINE_SHELL)
+    ReallyForceSpell(Myself,CLERIC_MAGIC_RESISTANCE)
+    ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
+    ReallyForceSpell(Myself,CLERIC_HOLY_POWER)
+    ReallyForceSpellRES("SPPR511",Myself)  // ~Righteous Wrath of the Faithful~
+    SetGlobalTimer("US_Duergar_Enlarge","LOCALS",2400)
+    ReallyForceSpellRES("USDUEREN",Myself)  // ~Enlarge Self~
+END
+
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2T51BAR')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,8,CLERIC)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpell(Myself,CLERIC_RESIST_FATIGUE)
+    ReallyForceSpell(Myself,CLERIC_CLOAK_OF_FEAR)
+    ReallyForceSpell(Myself,CLERIC_MINOR_ELEMENTAL_BARRIER)
+    ReallyForceSpell(Myself,CLERIC_PROTECTION_FROM_FIRE)
+    ReallyForceSpell(Myself,CLERIC_MAGIC_RESISTANCE)
+    ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
+    ReallyForceSpell(Myself,CLERIC_HOLY_POWER)
+    ReallyForceSpellRES("SPPR511",Myself)  // ~Righteous Wrath of the Faithful~
+    SetGlobalTimer("US_Duergar_Enlarge","LOCALS",2400)
+    ReallyForceSpellRES("USDUEREN",Myself)  // ~Enlarge Self~
+END

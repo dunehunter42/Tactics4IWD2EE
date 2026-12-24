@@ -1,0 +1,12 @@
+// Tactics #2: set opening fiends hostile before their wait/reveal; cover cutscene skip.
+COPY_EXISTING ~65CIYAC0.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/xvim_opening_hostile/65CIYAC0_after.baf~ ~Tactics4IWD2EE/cre_fixes/xvim_opening_hostile/65CIYAC0_before.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/xvim_opening_hostile/65CIYAC0_wait6_after.baf~ ~Tactics4IWD2EE/cre_fixes/xvim_opening_hostile/65CIYAC0_before.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/xvim_opening_hostile/65CIYAC0_legacy_hostile.baf~ ~Tactics4IWD2EE/cre_fixes/xvim_opening_hostile/65CIYAC0_before.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/xvim_opening_hostile/65CIYAC0_before.baf~ ~Tactics4IWD2EE/cre_fixes/xvim_opening_hostile/65CIYAC0_after.baf~
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~USSKP15B.BCS~ ~override~
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/xvim_opening_hostile/USSKP15B_after.baf~ ~Tactics4IWD2EE/cre_fixes/xvim_opening_hostile/USSKP15B_before.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/xvim_opening_hostile/USSKP15B_legacy_hostile.baf~ ~Tactics4IWD2EE/cre_fixes/xvim_opening_hostile/USSKP15B_before.baf~ ON_MISMATCH END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/xvim_opening_hostile/USSKP15B_before.baf~ ~Tactics4IWD2EE/cre_fixes/xvim_opening_hostile/USSKP15B_after.baf~
+BUT_ONLY_IF_IT_CHANGES

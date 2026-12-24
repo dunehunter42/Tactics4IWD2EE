@@ -1,0 +1,21 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelGT(Myself,20)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpellRES("USWI954",Myself)  // ~Living Lightning~
+END
+
+
+IF
+  False()
+  See(NearestEnemyOf(Myself),0)
+  LevelLT(Myself,21)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    ReallyForceSpellRES("SPPR523",Myself)  // ~Static Charge~
+END

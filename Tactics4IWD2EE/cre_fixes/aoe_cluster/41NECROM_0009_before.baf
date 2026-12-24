@@ -1,0 +1,21 @@
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  !General(LastMarkedObject,UNDEAD)
+  HaveSpell(WIZARD_SOUL_EATER)
+  LevelInClassGT(Myself,10,MAGE)
+  CheckPartyAverageLevel(10,GREATER_THAN)
+  Or(2)
+    !GlobalTimerNotExpired("US_Soul_Eater_Sync","GLOBAL")
+    IsHeartOfFuryModeOn()
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Soul_Eater_Sync","GLOBAL",12)
+    Spell(LastMarkedObject,WIZARD_SOUL_EATER)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

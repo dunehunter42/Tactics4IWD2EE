@@ -1,0 +1,48 @@
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+// Discipline (native feat 15): +1 Will is baked into base saves when newly learned.
+// +2 Concentration is read dynamically by native skill code; never add base skill ranks.
+// FE_15_1's three additional IWD2EE resistance effects must also exist on NPCs.
+ACTION_FOR_EACH i2pha_disc_cre IN ~66DSHERI~
+BEGIN
+  COPY_EXISTING ~%i2pha_disc_cre%.CRE~ ~override~
+    READ_LONG 0x1c0 i2pha_disc_flags
+    PATCH_IF (i2pha_disc_flags BAND 0x8000)=0 BEGIN
+      WRITE_LONG 0x1c0 (i2pha_disc_flags BOR 0x8000)
+      READ_SBYTE 0x54 i2pha_disc_will
+      WRITE_BYTE 0x54 (i2pha_disc_will+1)
+    END
+    PATCH_FOR_EACH i2pha_disc_res IN ~USGRAPP~ ~USFEINTA~ ~USKNKDO~ BEGIN
+      SET i2pha_disc_count=0
+      READ_LONG 0x61e i2pha_disc_fxoff
+      READ_LONG 0x622 i2pha_disc_fxcount
+      FOR (i2pha_disc_i=0; i2pha_disc_i<i2pha_disc_fxcount; ++i2pha_disc_i) BEGIN
+        SET i2pha_disc_fx=i2pha_disc_fxoff+i2pha_disc_i*0x108
+        READ_LONG (i2pha_disc_fx+0x08) i2pha_disc_op
+        READ_SLONG (i2pha_disc_fx+0x14) i2pha_disc_p1
+        READ_LONG (i2pha_disc_fx+0x18) i2pha_disc_p2
+        READ_LONG (i2pha_disc_fx+0x1c) i2pha_disc_timing
+        READ_LONG (i2pha_disc_fx+0x38) i2pha_disc_save
+        READ_ASCII (i2pha_disc_fx+0x28) i2pha_disc_resource (8) NULL
+        PATCH_IF (i2pha_disc_op=288 AND i2pha_disc_p1=(0 - 6) AND
+                  i2pha_disc_p2=236 AND i2pha_disc_timing=9 AND
+                  (i2pha_disc_save BAND 0x10000)!=0 AND
+                  ~%i2pha_disc_resource%~ STRING_EQUAL_CASE ~%i2pha_disc_res%~) BEGIN
+          i2pha_disc_count+=1
+        END
+      END
+      PATCH_IF i2pha_disc_count=0 BEGIN
+        LPF IWD2_ADD_CRE_EFFECT
+          INT_VAR opcode=288 target=1 timing=9 parameter1=(0 - 6) parameter2=236 savingthrow=0x10000
+          STR_VAR resource=EVAL ~%i2pha_disc_res%~ effsource=~FE_15_1~
+        END
+      END ELSE PATCH_IF i2pha_disc_count>1 BEGIN
+        PATCH_FAIL ~Duplicate Discipline resistance effects on %i2pha_disc_cre%: %i2pha_disc_res%.~
+      END
+    END
+  BUT_ONLY_IF_IT_CHANGES
+END
+
+
+COPY_EXISTING ~66DSHERI.CRE~ ~override~
+ WRITE_BYTE 0x268 8 // Restore original Wisdom; retain Discipline and chapter gear.
+BUT_ONLY_IF_IT_CHANGES

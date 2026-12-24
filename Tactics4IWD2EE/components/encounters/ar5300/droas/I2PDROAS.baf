@@ -1,0 +1,69 @@
+IF
+  TimerActive(50)
+  StateCheck(Myself,STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    RandomWalk()
+END
+
+
+IF
+  Global("SmokeBomb","LOCALS",0)
+  !StateCheck(Myself,STATE_INVISIBLE)
+  HPPercentLT(Myself,75)
+THEN
+  RESPONSE #100
+    SetGlobal("SmokeBomb","LOCALS",1)
+    SpellHitEffectSprite(Myself,Myself,SOLS_SEARING_ORB,10)
+    SpellHitEffectSprite(Myself,Myself,CONE_OF_COLD,10)
+    ReallyForceSpell(Myself,WIZARD_SKULL_TRAP)  // SPWI313.SPL (Skull Trap)
+    ForceHide(Myself)
+    StartRandomTimer(50,2,3)
+END
+
+
+IF
+  Global("SmokeBomb","LOCALS",1)
+  !StateCheck(Myself,STATE_INVISIBLE)
+  HPPercentLT(Myself,50)
+THEN
+  RESPONSE #100
+    SetGlobal("SmokeBomb","LOCALS",2)
+    SpellHitEffectSprite(Myself,Myself,COLD,0)
+    ReallyForceSpell(Myself,CLERIC_GLYPH_OF_WARDING)  // SPPR304.SPL (Glyph of Warding)
+    ForceHide(Myself)
+    StartRandomTimer(50,2,3)
+END
+
+
+IF
+  StateCheck(Myself,STATE_INVISIBLE)
+  ActionListEmpty()
+  See(WeakestOf(Myself),0)
+  !StateCheck(WeakestOf(Myself),STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+
+IF
+  StateCheck(Myself,STATE_INVISIBLE)
+  ActionListEmpty()
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    EquipMostDamagingMelee()
+    AttackOneRound(LastMarkedObject)
+END
+
+
+IF
+  !StateCheck(Myself,STATE_INVISIBLE)
+  See(NearestEnemyOf(Myself),0)
+THEN
+  RESPONSE #100
+    EquipWeapon()
+    AttackOneRound(LastMarkedObject)
+END

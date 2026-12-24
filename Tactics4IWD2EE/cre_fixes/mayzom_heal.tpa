@@ -1,0 +1,9 @@
+// Component #2: Mayzom Col gains one prepared Heal and one Unholy Word.
+INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+LAM IWD2_INDEX_LISTS
+COPY_EXISTING ~65RUCOL.CRE~ ~override~
+  LPF IWD2_CRE_SPELL INT_VAR num=1 STR_VAR class=~cleric~ resource=~SPPR607~ END
+  LPF IWD2_CRE_SPELL INT_VAR num=1 STR_VAR class=~cleric~ resource=~SPPR722~ END
+BUT_ONLY_IF_IT_CHANGES
+
+// Combat Heal lives in scripts/I2T65MAY.baf, compiled later by #2.

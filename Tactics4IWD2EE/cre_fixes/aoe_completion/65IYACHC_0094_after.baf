@@ -1,0 +1,16 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  !GlobalTimerNotExpired("US_Xvim_Domain_9","LOCALS")
+  Or(2)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !CheckStat(Myself,0,AURACLEANSING)
+  IEex_LuaTrigger("return IEex_MatchAOE(3,256,{pconly=true,strict=true,spell='USIP952',opcode=12,target={{'not',{'general',4}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Xvim_Domain_9","LOCALS",70)
+    SpellNoDecRES("USIP952",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

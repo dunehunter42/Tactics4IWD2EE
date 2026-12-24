@@ -1,0 +1,16 @@
+
+IF
+  IEex_LuaTrigger("return not I2TCB_Owns('I2TUSSKX')")
+  See(NearestEnemyOf(Myself),0)
+  LevelInClassGT(Myself,19,PALADIN)
+  !GlobalTimerNotExpired("US_Prepare","LOCALS")
+  LevelInClassGT(Myself,12,PALADIN)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Prepare","LOCALS",2400)
+    SetGlobal("US_Animate_Dead_Count","LOCALS",4)
+    SetGlobal("US_Smite_Count","LOCALS",3)
+    ReallyForceSpellRES("SPPR215",Myself)  // ~Draw Upon Holy Might~
+    ReallyForceSpellRES("USPR151",Myself)  // ~Divine Shield~
+    ReallyForceSpellRES("SPPR425",Myself)  // ~Holy Power~
+END

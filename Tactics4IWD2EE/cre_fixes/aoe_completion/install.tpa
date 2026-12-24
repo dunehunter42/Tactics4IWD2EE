@@ -1,0 +1,1720 @@
+// Final geometry-based AOE completion, after all complete script replacements.
+COPY_EXISTING ~I2T00DDR.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00DDRW0_0004_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00DDRW0_0004_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00DDRW0_0004_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00DDRW0_0004_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00DDRW0_0004_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00DDRW0_0004_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 00DDRW0_0004_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00DDRW0_0005_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00DDRW0_0005_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00DDRW0_0007_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00DDRW0_0007_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00DDRW0_0007_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00DDRW0_0007_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00DDRW0_0007_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00DDRW0_0007_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 00DDRW0_0007_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T00GFE.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0002_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0002_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0002_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0002_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0002_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0002_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 00GFEYR0_0002_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0003_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0003_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0004_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0004_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0005_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0005_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0006_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0006_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0007_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0007_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0008_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0008_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0009_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0009_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0010_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0010_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0011_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00GFEYR0_0011_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T00SGF.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0002_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0002_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0002_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0002_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0002_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0002_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 00SGFYR_0002_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0003_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0003_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0004_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0004_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0005_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0005_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0006_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0006_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0007_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0007_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0008_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0008_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0009_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0009_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0010_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0010_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0011_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/00SGFYR_0011_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T20M01.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/20MALAH_0004_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/20MALAH_0004_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/20MALAH_0004_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/20MALAH_0004_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/20MALAH_0004_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/20MALAH_0004_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 20MALAH_0004_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T20M02.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/20MALAP_0004_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/20MALAP_0004_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/20MALAP_0004_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/20MALAP_0004_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/20MALAP_0004_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/20MALAP_0004_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 20MALAP_0004_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T20ORC.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/20ORCSH1_0010_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/20ORCSH1_0010_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/20ORCSH1_0010_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/20ORCSH1_0010_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/20ORCSH1_0010_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/20ORCSH1_0010_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 20ORCSH1_0010_before.~ END
+ END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/20ORCSH1_0017_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/20ORCSH1_0017_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/20ORCSH1_0017_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/20ORCSH1_0017_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/20ORCSH1_0017_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/20ORCSH1_0017_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 20ORCSH1_0017_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T30ORC.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/30ORCS1_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/30ORCS1_0008_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/30ORCS1_0008_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/30ORCS1_0008_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/30ORCS1_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/30ORCS1_0008_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 30ORCS1_0008_before.~ END
+ END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/30ORCS1_0015_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/30ORCS1_0015_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/30ORCS1_0015_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/30ORCS1_0015_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/30ORCS1_0015_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/30ORCS1_0015_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 30ORCS1_0015_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T30TRU.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/30TRUGN0_0014_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/30TRUGN0_0014_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/30TRUGN0_0014_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/30TRUGN0_0014_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/30TRUGN0_0014_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/30TRUGN0_0014_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 30TRUGN0_0014_before.~ END
+ END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/30TRUGN0_0021_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/30TRUGN0_0021_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/30TRUGN0_0021_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/30TRUGN0_0021_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/30TRUGN0_0021_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/30TRUGN0_0021_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 30TRUGN0_0021_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T31GOB.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31GOBSH4_0024_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31GOBSH4_0024_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31GOBSH4_0024_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31GOBSH4_0024_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31GOBSH4_0024_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31GOBSH4_0024_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 31GOBSH4_0024_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T31ORC.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS00_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS00_0008_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS00_0008_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS00_0008_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS00_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS00_0008_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 31ORCS00_0008_before.~ END
+ END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS00_0015_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS00_0015_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS00_0015_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS00_0015_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS00_0015_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS00_0015_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 31ORCS00_0015_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T31O01.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS01_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS01_0008_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS01_0008_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS01_0008_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS01_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS01_0008_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 31ORCS01_0008_before.~ END
+ END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS01_0015_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS01_0015_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS01_0015_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS01_0015_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS01_0015_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS01_0015_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 31ORCS01_0015_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T31O03.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS03_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS03_0008_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS03_0008_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS03_0008_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS03_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS03_0008_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 31ORCS03_0008_before.~ END
+ END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS03_0015_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS03_0015_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS03_0015_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS03_0015_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS03_0015_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS03_0015_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 31ORCS03_0015_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T31O06.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS09_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS09_0008_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS09_0008_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS09_0008_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS09_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS09_0008_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 31ORCS09_0008_before.~ END
+ END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS09_0015_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS09_0015_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS09_0015_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS09_0015_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS09_0015_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS09_0015_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 31ORCS09_0015_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T31O07.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS10_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS10_0008_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS10_0008_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS10_0008_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS10_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS10_0008_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 31ORCS10_0008_before.~ END
+ END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS10_0015_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS10_0015_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS10_0015_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS10_0015_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS10_0015_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCS10_0015_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 31ORCS10_0015_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T31O08.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH0_0012_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH0_0012_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH0_0012_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH0_0012_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH0_0012_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH0_0012_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 31ORCSH0_0012_before.~ END
+ END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH0_0019_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH0_0019_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH0_0019_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH0_0019_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH0_0019_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH0_0019_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 31ORCSH0_0019_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T31O09.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH4_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH4_0008_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH4_0008_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH4_0008_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH4_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH4_0008_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 31ORCSH4_0008_before.~ END
+ END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH4_0015_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH4_0015_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH4_0015_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH4_0015_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH4_0015_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH4_0015_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 31ORCSH4_0015_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T31O0A.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH5_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH5_0008_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH5_0008_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH5_0008_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH5_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH5_0008_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 31ORCSH5_0008_before.~ END
+ END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH5_0015_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH5_0015_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH5_0015_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH5_0015_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH5_0015_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/31ORCSH5_0015_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 31ORCSH5_0015_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T41BOR.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41BORIA_0051_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41BORIA_0051_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41BORIA_0051_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41BORIA_0051_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41BORIA_0051_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41BORIA_0051_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 41BORIA_0051_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T41CAT.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41CATHIN_0027_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41CATHIN_0027_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41CATHIN_0027_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41CATHIN_0027_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41CATHIN_0027_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41CATHIN_0027_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 41CATHIN_0027_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T41CLE.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41CLERIC_0023_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41CLERIC_0023_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41CLERIC_0023_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41CLERIC_0023_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41CLERIC_0023_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41CLERIC_0023_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 41CLERIC_0023_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T41LYS.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41LYSARA_0024_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41LYSARA_0024_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41LYSARA_0024_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41LYSARA_0024_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41LYSARA_0024_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41LYSARA_0024_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 41LYSARA_0024_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41LYSARA_0025_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41LYSARA_0025_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41LYSARA_0026_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41LYSARA_0026_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T41MYS.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41MYSTIC_0006_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41MYSTIC_0006_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41MYSTIC_0006_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41MYSTIC_0006_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41MYSTIC_0006_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41MYSTIC_0006_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 41MYSTIC_0006_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T41NEC.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41NECROM_0017_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41NECROM_0017_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41NECROM_0017_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41NECROM_0017_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41NECROM_0017_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41NECROM_0017_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 41NECROM_0017_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T41PRI.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41PRIEST_0019_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41PRIEST_0019_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41PRIEST_0019_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41PRIEST_0019_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41PRIEST_0019_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41PRIEST_0019_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 41PRIEST_0019_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T41SHA.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41SHAMAN_0022_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41SHAMAN_0022_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41SHAMAN_0022_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41SHAMAN_0022_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41SHAMAN_0022_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41SHAMAN_0022_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 41SHAMAN_0022_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T41SHE.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41SHERIN_0016_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41SHERIN_0016_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41SHERIN_0016_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41SHERIN_0016_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41SHERIN_0016_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41SHERIN_0016_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 41SHERIN_0016_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~41ZACKBO.BCS~ ~override~
+ SET i2tw_legacy_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41ZACKBO_0012_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41ZACKBO_0012_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+  PATCH_IF i2tw_legacy_done=0 BEGIN
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41ZACKBO_0012_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41ZACKBO_0012_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: expected audited target block differs (161); review current BCS.~ END
+  END
+ SET i2tw_legacy_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41ZACKBO_0013_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41ZACKBO_0013_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+  PATCH_IF i2tw_legacy_done=0 BEGIN
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/41ZACKBO_0013_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/41ZACKBO_0013_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: expected audited target block differs (162); review current BCS.~ END
+  END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T50BAR.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50BARS00_0049_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50BARS00_0049_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50BARS00_0049_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50BARS00_0049_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50BARS00_0049_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50BARS00_0049_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 50BARS00_0049_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T50B01.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50BARS01_0048_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50BARS01_0048_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50BARS01_0048_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50BARS01_0048_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50BARS01_0048_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50BARS01_0048_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 50BARS01_0048_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T50B02.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50BARSG0_0049_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50BARSG0_0049_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50BARSG0_0049_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50BARSG0_0049_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50BARSG0_0049_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50BARSG0_0049_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 50BARSG0_0049_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T50DRA.BCS~ ~override~
+PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~"I2PWDBR"~)>=0 BEGIN
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50DRAWY0_0061_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50DRAWY0_0061_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50DRAWY0_0061_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50DRAWY0_0061_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50DRAWY0_0061_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50DRAWY0_0061_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 50DRAWY0_0061_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50DRAWY0_0062_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50DRAWY0_0062_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50DRAWY0_0063_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50DRAWY0_0063_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+END
+PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~"I2PWDBR"~)>=0 BEGIN
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50DRAWY0_0064_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50DRAWY0_0064_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50DRAWY0_0064_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50DRAWY0_0064_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50DRAWY0_0064_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50DRAWY0_0064_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 50DRAWY0_0064_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50DRAWY0_0065_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50DRAWY0_0065_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50DRAWY0_0066_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50DRAWY0_0066_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T50HAD.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50HADBR0_0048_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50HADBR0_0048_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50HADBR0_0048_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50HADBR0_0048_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50HADBR0_0048_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50HADBR0_0048_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 50HADBR0_0048_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T50LIM.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0006_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0006_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0006_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0006_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0006_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0006_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 50LIMHA1_0006_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0007_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0007_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0008_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0008_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0009_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0009_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0010_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0010_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0011_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0011_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0012_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0012_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0012_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0012_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0012_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0012_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 50LIMHA1_0012_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0013_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0013_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0014_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0014_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0015_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0015_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0016_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0016_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0017_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0017_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0024_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0024_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0024_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0024_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0024_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/50LIMHA1_0024_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 50LIMHA1_0024_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T51BAR.BCS~ ~override~
+ SET i2tw_variant=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/163_51BARUD0_before.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/163_51BARUD0_after.baf~ ON_MISMATCH SET i2tw_variant=0 END
+  PATCH_IF i2tw_variant=0 BEGIN
+   SET i2tw_verified=1
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/163_51BARUD0_after.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/163_51BARUD0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+   PATCH_IF i2tw_verified=0 BEGIN
+    SET i2tw_legacy_done=1
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0020_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0020_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+    PATCH_IF i2tw_legacy_done=0 BEGIN
+     REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0020_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0020_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: audited casting variant differs (163); refusing to overwrite current BCS.~ END
+    END
+   END
+  END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0021_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0021_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0022_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0022_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0023_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0023_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0024_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0024_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0025_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0025_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0043_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0043_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0043_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0043_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0043_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0043_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 51BARUD0_0043_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0044_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0044_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0045_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0045_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0046_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0046_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0047_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0047_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0048_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0048_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0049_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0049_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0049_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0049_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0049_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51BARUD0_0049_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 51BARUD0_0049_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T51DRA.BCS~ ~override~
+PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~"I2PWDBR"~)>=0 BEGIN
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DRAWY1_0041_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DRAWY1_0041_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DRAWY1_0041_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DRAWY1_0041_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DRAWY1_0041_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DRAWY1_0041_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 51DRAWY1_0041_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DRAWY1_0042_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DRAWY1_0042_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DRAWY1_0043_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DRAWY1_0043_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+END
+PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~"I2PWDBR"~)>=0 BEGIN
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DRAWY1_0044_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DRAWY1_0044_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DRAWY1_0044_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DRAWY1_0044_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DRAWY1_0044_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DRAWY1_0044_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 51DRAWY1_0044_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DRAWY1_0045_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DRAWY1_0045_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DRAWY1_0046_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DRAWY1_0046_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T51DUE.BCS~ ~override~
+ SET i2tw_variant=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/169_51DUECL0_before.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/169_51DUECL0_after.baf~ ON_MISMATCH SET i2tw_variant=0 END
+  PATCH_IF i2tw_variant=0 BEGIN
+   SET i2tw_verified=1
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/169_51DUECL0_after.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/169_51DUECL0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+   PATCH_IF i2tw_verified=0 BEGIN
+    SET i2tw_legacy_done=1
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0021_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0021_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+    PATCH_IF i2tw_legacy_done=0 BEGIN
+     REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0021_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0021_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: audited casting variant differs (169); refusing to overwrite current BCS.~ END
+    END
+   END
+  END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0022_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0022_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0023_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0023_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0024_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0024_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0025_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0025_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0026_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0026_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0040_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0040_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0040_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0040_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0040_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0040_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 51DUECL0_0040_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0041_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0041_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0042_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0042_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0043_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0043_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0044_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0044_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0045_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0045_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0046_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0046_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0046_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0046_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0046_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51DUECL0_0046_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 51DUECL0_0046_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T51ZAM.BCS~ ~override~
+ SET i2tw_variant=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/175_51ZAMA0_before.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/175_51ZAMA0_after.baf~ ON_MISMATCH SET i2tw_variant=0 END
+  PATCH_IF i2tw_variant=0 BEGIN
+   SET i2tw_verified=1
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/175_51ZAMA0_after.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/175_51ZAMA0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+   PATCH_IF i2tw_verified=0 BEGIN
+    SET i2tw_legacy_done=1
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0025_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0025_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+    PATCH_IF i2tw_legacy_done=0 BEGIN
+     REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0025_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0025_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: audited casting variant differs (175); refusing to overwrite current BCS.~ END
+    END
+   END
+  END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0026_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0026_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0027_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0027_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0028_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0028_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0029_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0029_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0030_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0030_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0037_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0037_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0037_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0037_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0037_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0037_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 51ZAMA0_0037_before.~ END
+ END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0045_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0045_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0045_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0045_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0045_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0045_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 51ZAMA0_0045_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0046_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0046_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0047_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0047_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0048_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0048_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0049_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0049_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0050_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/51ZAMA0_0050_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T52BAR.BCS~ ~override~
+ SET i2tw_variant=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/181_52BARUD0_before.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/181_52BARUD0_after.baf~ ON_MISMATCH SET i2tw_variant=0 END
+  PATCH_IF i2tw_variant=0 BEGIN
+   SET i2tw_verified=1
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/181_52BARUD0_after.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/181_52BARUD0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+   PATCH_IF i2tw_verified=0 BEGIN
+    SET i2tw_legacy_done=1
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0019_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0019_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+    PATCH_IF i2tw_legacy_done=0 BEGIN
+     REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0019_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0019_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: audited casting variant differs (181); refusing to overwrite current BCS.~ END
+    END
+   END
+  END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0020_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0020_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0021_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0021_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0022_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0022_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0023_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0023_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0024_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0024_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0042_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0042_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0042_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0042_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0042_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0042_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 52BARUD0_0042_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0043_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0043_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0044_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0044_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0045_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0045_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0046_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0046_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0047_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0047_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0048_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0048_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0048_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0048_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0048_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52BARUD0_0048_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 52BARUD0_0048_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T52DUE.BCS~ ~override~
+ SET i2tw_variant=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/187_52DUELC0_before.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/187_52DUELC0_after.baf~ ON_MISMATCH SET i2tw_variant=0 END
+  PATCH_IF i2tw_variant=0 BEGIN
+   SET i2tw_verified=1
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/187_52DUELC0_after.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/187_52DUELC0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+   PATCH_IF i2tw_verified=0 BEGIN
+    SET i2tw_legacy_done=1
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0020_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0020_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+    PATCH_IF i2tw_legacy_done=0 BEGIN
+     REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0020_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0020_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: audited casting variant differs (187); refusing to overwrite current BCS.~ END
+    END
+   END
+  END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0021_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0021_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0022_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0022_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0023_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0023_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0024_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0024_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0025_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0025_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0039_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0039_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0039_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0039_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0039_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0039_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 52DUELC0_0039_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0040_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0040_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0041_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0041_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0042_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0042_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0043_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0043_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0044_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0044_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0045_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0045_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0045_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0045_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0045_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC0_0045_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 52DUELC0_0045_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T52D01.BCS~ ~override~
+ SET i2tw_variant=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/193_52DUELC1_before.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/193_52DUELC1_after.baf~ ON_MISMATCH SET i2tw_variant=0 END
+  PATCH_IF i2tw_variant=0 BEGIN
+   SET i2tw_verified=1
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/193_52DUELC1_after.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/193_52DUELC1_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+   PATCH_IF i2tw_verified=0 BEGIN
+    SET i2tw_legacy_done=1
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0021_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0021_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+    PATCH_IF i2tw_legacy_done=0 BEGIN
+     REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0021_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0021_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: audited casting variant differs (193); refusing to overwrite current BCS.~ END
+    END
+   END
+  END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0022_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0022_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0023_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0023_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0024_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0024_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0025_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0025_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0026_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0026_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0040_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0040_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0040_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0040_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0040_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0040_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 52DUELC1_0040_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0041_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0041_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0042_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0042_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0043_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0043_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0044_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0044_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0045_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0045_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0046_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0046_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0046_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0046_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0046_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52DUELC1_0046_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 52DUELC1_0046_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T52ZAM.BCS~ ~override~
+ SET i2tw_variant=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/199_52ZAMA0_before.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/199_52ZAMA0_after.baf~ ON_MISMATCH SET i2tw_variant=0 END
+  PATCH_IF i2tw_variant=0 BEGIN
+   SET i2tw_verified=1
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/199_52ZAMA0_after.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/199_52ZAMA0_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+   PATCH_IF i2tw_verified=0 BEGIN
+    SET i2tw_legacy_done=1
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0023_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0023_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+    PATCH_IF i2tw_legacy_done=0 BEGIN
+     REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0023_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0023_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: audited casting variant differs (199); refusing to overwrite current BCS.~ END
+    END
+   END
+  END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0024_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0024_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0025_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0025_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0026_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0026_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0027_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0027_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0028_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0028_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0035_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0035_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0035_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0035_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0035_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0035_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 52ZAMA0_0035_before.~ END
+ END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0043_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0043_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0043_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0043_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0043_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0043_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 52ZAMA0_0043_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0044_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0044_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0045_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0045_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0046_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0046_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0047_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0047_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0048_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/52ZAMA0_0048_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T53DRW.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53DRWITC_0006_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53DRWITC_0006_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53DRWITC_0006_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53DRWITC_0006_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53DRWITC_0006_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53DRWITC_0006_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 53DRWITC_0006_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T53IMP.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53IMPHRC_0018_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53IMPHRC_0018_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53IMPHRC_0018_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53IMPHRC_0018_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53IMPHRC_0018_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53IMPHRC_0018_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 53IMPHRC_0018_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T53MAL.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MALAVC_0007_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MALAVC_0007_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MALAVC_0007_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MALAVC_0007_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MALAVC_0007_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MALAVC_0007_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 53MALAVC_0007_before.~ END
+ END
+ END
+ SET i2tw_variant=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/205_53MALAVC_before.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/205_53MALAVC_after.baf~ ON_MISMATCH SET i2tw_variant=0 END
+  PATCH_IF i2tw_variant=0 BEGIN
+   SET i2tw_verified=1
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/205_53MALAVC_after.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/205_53MALAVC_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+   PATCH_IF i2tw_verified=0 BEGIN
+    SET i2tw_legacy_done=1
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MALAVC_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MALAVC_0008_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+    PATCH_IF i2tw_legacy_done=0 BEGIN
+     REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MALAVC_0008_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MALAVC_0008_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: audited casting variant differs (205); refusing to overwrite current BCS.~ END
+    END
+   END
+  END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MALAVC_0009_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MALAVC_0009_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MALAVC_0010_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MALAVC_0010_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T53MIR.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MIRABC_0032_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MIRABC_0032_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MIRABC_0032_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MIRABC_0032_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MIRABC_0032_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MIRABC_0032_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 53MIRABC_0032_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MIRABC_0033_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MIRABC_0033_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MIRABC_0034_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MIRABC_0034_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T53MYR.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MYRVEC_0006_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MYRVEC_0006_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MYRVEC_0006_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MYRVEC_0006_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MYRVEC_0006_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MYRVEC_0006_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 53MYRVEC_0006_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MYRVEC_0007_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MYRVEC_0007_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MYRVEC_0008_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MYRVEC_0008_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MYRVEC_0009_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MYRVEC_0009_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MYRVEC_0010_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MYRVEC_0010_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MYRVEC_0011_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53MYRVEC_0011_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T53SOR.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53SORAPC_0006_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53SORAPC_0006_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53SORAPC_0006_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53SORAPC_0006_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53SORAPC_0006_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53SORAPC_0006_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 53SORAPC_0006_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T53S01.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53SORNC_0005_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53SORNC_0005_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53SORNC_0005_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53SORNC_0005_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53SORNC_0005_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53SORNC_0005_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 53SORNC_0005_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53SORNC_0006_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53SORNC_0006_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53SORNC_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53SORNC_0008_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53SORNC_0008_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53SORNC_0008_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/53SORNC_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/53SORNC_0008_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 53SORNC_0008_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T60ABP.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ABPRIC_0003_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ABPRIC_0003_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ABPRIC_0003_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ABPRIC_0003_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ABPRIC_0003_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ABPRIC_0003_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60ABPRIC_0003_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T60ATA.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0007_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0007_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0007_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0007_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0007_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0007_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60ATALA_0007_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0008_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0008_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0009_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0009_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0010_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0010_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0011_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0011_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0012_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0012_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0013_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0013_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0013_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0013_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0013_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0013_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60ATALA_0013_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0014_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0014_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0015_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0015_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0026_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0026_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0026_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0026_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0026_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60ATALA_0026_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60ATALA_0026_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T60CED.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60CEDRAC_0042_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60CEDRAC_0042_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60CEDRAC_0042_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60CEDRAC_0042_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60CEDRAC_0042_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60CEDRAC_0042_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60CEDRAC_0042_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60CEDRAC_0043_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60CEDRAC_0043_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T60GUA.BCS~ ~override~
+PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~"I2PGPLNT"~)>=0 BEGIN
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0037_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0037_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0037_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0037_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0037_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0037_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60GUARDC_0037_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0038_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0038_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0039_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0039_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0042_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0042_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0042_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0042_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0042_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0042_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60GUARDC_0042_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0043_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0043_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0044_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0044_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0045_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0045_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0045_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0045_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0045_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0045_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60GUARDC_0045_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0046_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0046_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0047_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0047_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0048_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0048_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0049_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0049_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0050_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0050_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0056_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0056_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0056_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0056_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0056_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0056_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60GUARDC_0056_before.~ END
+ END
+ END
+ SET i2t_legacy_acid=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/completion_native/guardian_legacy_acid_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/completion_native/guardian_legacy_acid_before.baf~ ON_MISMATCH SET i2t_legacy_acid=0 END
+ PATCH_IF i2t_legacy_acid=0 BEGIN
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0057_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0057_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0057_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0057_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0057_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0057_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60GUARDC_0057_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0058_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0058_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0059_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0059_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0060_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0060_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0061_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0061_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0062_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0062_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ END
+ SET i2t_legacy_acid=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/completion_native/guardian_legacy_acid_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/completion_native/guardian_legacy_acid_before.baf~ ON_MISMATCH SET i2t_legacy_acid=0 END
+ PATCH_IF i2t_legacy_acid=0 BEGIN
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0063_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0063_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0063_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0063_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0063_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0063_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60GUARDC_0063_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0064_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0064_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0065_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0065_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0066_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0066_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0067_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0067_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0068_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60GUARDC_0068_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T60HIE.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60HIEPHC_0017_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60HIEPHC_0017_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60HIEPHC_0017_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60HIEPHC_0017_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60HIEPHC_0017_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60HIEPHC_0017_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60HIEPHC_0017_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T60I02.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60INHEIN_0017_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60INHEIN_0017_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60INHEIN_0017_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60INHEIN_0017_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60INHEIN_0017_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60INHEIN_0017_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60INHEIN_0017_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T60NOR.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60NORP1C_0014_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60NORP1C_0014_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60NORP1C_0014_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60NORP1C_0014_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60NORP1C_0014_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60NORP1C_0014_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60NORP1C_0014_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T60N01.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60NORP2C_0014_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60NORP2C_0014_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60NORP2C_0014_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60NORP2C_0014_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60NORP2C_0014_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60NORP2C_0014_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60NORP2C_0014_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T60OJA.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60OJAIHC_0009_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60OJAIHC_0009_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60OJAIHC_0009_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60OJAIHC_0009_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60OJAIHC_0009_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60OJAIHC_0009_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60OJAIHC_0009_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T60PBS.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60PBSO2C_0024_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60PBSO2C_0024_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60PBSO2C_0024_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60PBSO2C_0024_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60PBSO2C_0024_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60PBSO2C_0024_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60PBSO2C_0024_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60PBSO2C_0025_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60PBSO2C_0025_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60PBSO2C_0026_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60PBSO2C_0026_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T60P01.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60PBSORC_0028_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60PBSORC_0028_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60PBSORC_0028_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60PBSORC_0028_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60PBSORC_0028_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60PBSORC_0028_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60PBSORC_0028_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60PBSORC_0029_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60PBSORC_0029_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60PBSORC_0030_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60PBSORC_0030_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T60YTP.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60YTPR2C_0004_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60YTPR2C_0004_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60YTPR2C_0004_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60YTPR2C_0004_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60YTPR2C_0004_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60YTPR2C_0004_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60YTPR2C_0004_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T60Y01.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60YTPRIC_0006_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60YTPRIC_0006_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60YTPRIC_0006_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60YTPRIC_0006_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60YTPRIC_0006_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60YTPRIC_0006_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60YTPRIC_0006_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T60YTS.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60YTSORC_0032_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60YTSORC_0032_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60YTSORC_0032_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60YTSORC_0032_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60YTSORC_0032_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60YTSORC_0032_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 60YTSORC_0032_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/60YTSORC_0033_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/60YTSORC_0033_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T61YAP.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/61YAPRIE_0003_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/61YAPRIE_0003_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/61YAPRIE_0003_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/61YAPRIE_0003_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/61YAPRIE_0003_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/61YAPRIE_0003_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 61YAPRIE_0003_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T61YHP.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/61YHPRIE_0006_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/61YHPRIE_0006_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/61YHPRIE_0006_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/61YHPRIE_0006_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/61YHPRIE_0006_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/61YHPRIE_0006_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 61YHPRIE_0006_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T61YHS.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/61YHSORC_0029_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/61YHSORC_0029_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/61YHSORC_0029_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/61YHSORC_0029_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/61YHSORC_0029_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/61YHSORC_0029_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 61YHSORC_0029_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/61YHSORC_0030_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/61YHSORC_0030_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T62KRA.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0006_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0006_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0006_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0006_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0006_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0006_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 62KRATUC_0006_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0007_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0007_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0008_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0008_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0009_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0009_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0009_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0009_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0009_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0009_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 62KRATUC_0009_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0010_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0010_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0011_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0011_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0012_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0012_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0013_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0013_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0014_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0014_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0015_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0015_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0016_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0016_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0016_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0016_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0016_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0016_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 62KRATUC_0016_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0017_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0017_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0018_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0018_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0019_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0019_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0020_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0020_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0021_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0021_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0022_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0022_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0022_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0022_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0022_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0022_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 62KRATUC_0022_before.~ END
+ END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0037_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0037_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0037_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0037_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0037_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62KRATUC_0037_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 62KRATUC_0037_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T62MDA.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62MDARFC_0018_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62MDARFC_0018_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62MDARFC_0018_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62MDARFC_0018_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62MDARFC_0018_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62MDARFC_0018_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 62MDARFC_0018_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62MDARFC_0019_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62MDARFC_0019_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62MDARFC_0020_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62MDARFC_0020_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62MDARFC_0021_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62MDARFC_0021_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62MDARFC_0022_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62MDARFC_0022_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62MDARFC_0023_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62MDARFC_0023_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2tw_variant=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/208_62MDARFC_before.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/208_62MDARFC_after.baf~ ON_MISMATCH SET i2tw_variant=0 END
+  PATCH_IF i2tw_variant=0 BEGIN
+   SET i2tw_verified=1
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/208_62MDARFC_after.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/208_62MDARFC_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+   PATCH_IF i2tw_verified=0 BEGIN
+    SET i2tw_legacy_done=1
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62MDARFC_0048_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62MDARFC_0048_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+    PATCH_IF i2tw_legacy_done=0 BEGIN
+     REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62MDARFC_0048_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62MDARFC_0048_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: audited casting variant differs (208); refusing to overwrite current BCS.~ END
+    END
+   END
+  END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T62NOR.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62NORSHC_0014_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62NORSHC_0014_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62NORSHC_0014_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62NORSHC_0014_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62NORSHC_0014_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62NORSHC_0014_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 62NORSHC_0014_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T62RED.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62REDW3C_0049_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62REDW3C_0049_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62REDW3C_0049_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62REDW3C_0049_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62REDW3C_0049_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62REDW3C_0049_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 62REDW3C_0049_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62REDW3C_0050_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62REDW3C_0050_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62REDW3C_0051_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62REDW3C_0051_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T62SAA.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0013_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0013_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0013_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0013_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0013_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0013_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 62SAAB2C_0013_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0014_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0014_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0015_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0015_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0053_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0053_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ SET i2t_native_completion=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/completion_native/62SAAB2C_0053_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/completion_native/62SAAB2C_0053_after.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/completion_native/62SAAB2C_0053_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/completion_native/62SAAB2C_0053_after.baf~ ON_MISMATCH SET i2t_native_completion=0 END
+ END
+ PATCH_IF i2t_native_completion=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0053_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0053_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0053_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0053_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 62SAAB2C_0053_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0054_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0054_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0055_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0055_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0056_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0056_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0057_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0057_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0058_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/62SAAB2C_0058_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T63CED.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63CEDRIC_0021_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63CEDRIC_0021_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63CEDRIC_0021_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63CEDRIC_0021_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63CEDRIC_0021_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63CEDRIC_0021_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 63CEDRIC_0021_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63CEDRIC_0022_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63CEDRIC_0022_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63CEDRIC_0023_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63CEDRIC_0023_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T63DRO.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63DROTHC_0003_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63DROTHC_0003_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63DROTHC_0003_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63DROTHC_0003_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63DROTHC_0003_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63DROTHC_0003_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 63DROTHC_0003_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63DROTHC_0004_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63DROTHC_0004_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63DROTHC_0005_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63DROTHC_0005_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T63GAR.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63GARUKC_0003_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63GARUKC_0003_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63GARUKC_0003_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63GARUKC_0003_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63GARUKC_0003_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63GARUKC_0003_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 63GARUKC_0003_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63GARUKC_0004_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63GARUKC_0004_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63GARUKC_0005_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63GARUKC_0005_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63GARUKC_0019_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63GARUKC_0019_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63GARUKC_0019_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63GARUKC_0019_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63GARUKC_0019_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63GARUKC_0019_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 63GARUKC_0019_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T63ISA.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63ISAIRC_0012_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63ISAIRC_0012_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63ISAIRC_0012_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63ISAIRC_0012_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63ISAIRC_0012_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63ISAIRC_0012_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 63ISAIRC_0012_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63ISAIRC_0013_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63ISAIRC_0013_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63ISAIRC_0014_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63ISAIRC_0014_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T63MAD.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0010_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0010_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0010_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0010_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0010_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0010_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 63MADAEC_0010_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0011_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0011_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0012_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0012_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0025_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0025_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0025_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0025_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0025_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0025_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 63MADAEC_0025_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0026_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0026_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0027_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0027_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0031_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0031_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0031_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0031_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0031_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63MADAEC_0031_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 63MADAEC_0031_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T63RUI.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63RUINLC_0018_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63RUINLC_0018_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63RUINLC_0018_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63RUINLC_0018_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63RUINLC_0018_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63RUINLC_0018_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 63RUINLC_0018_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63RUINLC_0019_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63RUINLC_0019_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63RUINLC_0020_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63RUINLC_0020_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63RUINLC_0023_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63RUINLC_0023_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63RUINLC_0023_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63RUINLC_0023_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63RUINLC_0023_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63RUINLC_0023_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 63RUINLC_0023_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T63THA.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63THAYMC_0021_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63THAYMC_0021_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63THAYMC_0021_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63THAYMC_0021_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63THAYMC_0021_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63THAYMC_0021_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 63THAYMC_0021_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63THAYMC_0022_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63THAYMC_0022_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63THAYMC_0023_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63THAYMC_0023_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T63VES.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63VESEC_0021_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63VESEC_0021_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63VESEC_0021_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63VESEC_0021_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63VESEC_0021_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63VESEC_0021_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 63VESEC_0021_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63VESEC_0022_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63VESEC_0022_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63VESEC_0023_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63VESEC_0023_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T63ZIL.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63ZILVAC_0012_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63ZILVAC_0012_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63ZILVAC_0012_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63ZILVAC_0012_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/63ZILVAC_0012_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/63ZILVAC_0012_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 63ZILVAC_0012_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T65BRU.BCS~ ~override~
+ SET i2tw_variant=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/209_65BRUTAC_before.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/209_65BRUTAC_after.baf~ ON_MISMATCH SET i2tw_variant=0 END
+  PATCH_IF i2tw_variant=0 BEGIN
+   SET i2tw_verified=1
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/209_65BRUTAC_after.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/209_65BRUTAC_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+   PATCH_IF i2tw_verified=0 BEGIN
+    SET i2tw_legacy_done=1
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0009_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0009_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+    PATCH_IF i2tw_legacy_done=0 BEGIN
+     REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0009_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0009_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: audited casting variant differs (209); refusing to overwrite current BCS.~ END
+    END
+   END
+  END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0010_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0010_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0011_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0011_after.baf~ ON_MISMATCH SET i2tw_deleted_or_absent=1 END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0024_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0024_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ SET i2t_native_completion=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/completion_native/65BRUTAC_0024_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/completion_native/65BRUTAC_0024_after.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/completion_native/65BRUTAC_0024_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/completion_native/65BRUTAC_0024_after.baf~ ON_MISMATCH SET i2t_native_completion=0 END
+ END
+ PATCH_IF i2t_native_completion=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0024_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0024_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0024_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0024_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 65BRUTAC_0024_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0025_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0025_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0026_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0026_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0029_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0029_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ SET i2t_native_completion=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/completion_native/65BRUTAC_0029_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/completion_native/65BRUTAC_0029_after.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/completion_native/65BRUTAC_0029_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/completion_native/65BRUTAC_0029_after.baf~ ON_MISMATCH SET i2t_native_completion=0 END
+ END
+ PATCH_IF i2t_native_completion=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0029_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0029_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0029_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65BRUTAC_0029_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 65BRUTAC_0029_before.~ END
+ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T65HMS.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65HMSTRC_0006_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65HMSTRC_0006_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65HMSTRC_0006_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65HMSTRC_0006_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65HMSTRC_0006_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65HMSTRC_0006_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 65HMSTRC_0006_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65HMSTRC_0007_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65HMSTRC_0007_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65HMSTRC_0008_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65HMSTRC_0008_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T65IYA.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0040_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0040_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0040_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0040_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0040_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0040_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 65IYACHC_0040_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0041_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0041_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0042_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0042_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0043_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0043_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0044_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0044_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0045_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0045_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0048_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0048_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0048_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0048_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0048_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0048_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 65IYACHC_0048_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0049_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0049_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0050_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0050_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0075_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0075_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0075_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0075_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0075_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0075_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 65IYACHC_0075_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0076_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0076_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0077_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0077_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0078_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0078_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0079_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0079_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0080_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0080_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0094_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0094_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0094_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0094_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0094_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0094_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 65IYACHC_0094_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0095_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0095_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0096_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65IYACHC_0096_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T65MAY.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65MAYZOC_0021_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65MAYZOC_0021_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65MAYZOC_0021_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65MAYZOC_0021_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65MAYZOC_0021_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65MAYZOC_0021_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 65MAYZOC_0021_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65MAYZOC_0022_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65MAYZOC_0022_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65MAYZOC_0023_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65MAYZOC_0023_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65MAYZOC_0026_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65MAYZOC_0026_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65MAYZOC_0026_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65MAYZOC_0026_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65MAYZOC_0026_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65MAYZOC_0026_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 65MAYZOC_0026_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T65RLO.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65RLORDC_0019_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65RLORDC_0019_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ SET i2t_native_completion=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/completion_native/65RLORDC_0019_before.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/completion_native/65RLORDC_0019_after.baf~ ON_MISMATCH
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/combat_ai/native_inputs/completion_native/65RLORDC_0019_after.baf~ ~Tactics4IWD2EE/components/combat_ai/native_inputs/completion_native/65RLORDC_0019_after.baf~ ON_MISMATCH SET i2t_native_completion=0 END
+ END
+ PATCH_IF i2t_native_completion=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65RLORDC_0019_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65RLORDC_0019_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65RLORDC_0019_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65RLORDC_0019_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 65RLORDC_0019_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65RLORDC_0020_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65RLORDC_0020_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65RLORDC_0021_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65RLORDC_0021_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65RLORDC_0024_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65RLORDC_0024_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65RLORDC_0024_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65RLORDC_0024_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/65RLORDC_0024_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/65RLORDC_0024_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 65RLORDC_0024_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2T67RWZ.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/67RWZRDC_0039_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/67RWZRDC_0039_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/67RWZRDC_0039_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/67RWZRDC_0039_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/67RWZRDC_0039_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/67RWZRDC_0039_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: 67RWZRDC_0039_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/67RWZRDC_0040_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/67RWZRDC_0040_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/67RWZRDC_0041_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/67RWZRDC_0041_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+// Optional encounter-owned resource; never create its encounter here.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PCEDP.BCS~ BEGIN
+COPY_EXISTING ~I2PCEDP.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2PCEDP_0014_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2PCEDP_0014_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2PCEDP_0014_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2PCEDP_0014_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2PCEDP_0014_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2PCEDP_0014_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: I2PCEDP_0014_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+// Optional encounter-owned resource; never create its encounter here.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TARGSC.BCS~ BEGIN
+COPY_EXISTING ~I2TARGSC.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TARGSC_0013_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TARGSC_0013_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TARGSC_0013_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TARGSC_0013_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TARGSC_0013_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TARGSC_0013_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: I2TARGSC_0013_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+COPY_EXISTING ~I2TDSAAB.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0010_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0010_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0010_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0010_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0010_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0010_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: I2TDSAAB_0010_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0011_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0011_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0012_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0012_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0051_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0051_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0051_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0051_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0051_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0051_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: I2TDSAAB_0051_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0052_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0052_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0053_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0053_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0054_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0054_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0055_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0055_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0056_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TDSAAB_0056_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+// Optional encounter-owned resource; never create its encounter here.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TJESZC.BCS~ BEGIN
+COPY_EXISTING ~I2TJESZC.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TJESZC_0029_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TJESZC_0029_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TJESZC_0029_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TJESZC_0029_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TJESZC_0029_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TJESZC_0029_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: I2TJESZC_0029_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TJESZC_0030_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TJESZC_0030_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+// Optional encounter-owned Narinian copy.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TPSERA.BCS~ BEGIN
+COPY_EXISTING ~I2TPSERA.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TPSERA_0009_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TPSERA_0009_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TPSERA_0009_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TPSERA_0009_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TPSERA_0009_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TPSERA_0009_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: I2TPSERA_0009_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+// Optional encounter-owned resource; never create its encounter here.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TRUINC.BCS~ BEGIN
+COPY_EXISTING ~I2TRUINC.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TRUINC_0017_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TRUINC_0017_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TRUINC_0017_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TRUINC_0017_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TRUINC_0017_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TRUINC_0017_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: I2TRUINC_0017_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+// Optional encounter-owned resource; never create its encounter here.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2TSGUAR.BCS~ BEGIN
+// E summon combat inherits the final Guardian body after B; do not patch
+// an intermediate clone with assumptions from a different preparation stage.
+ACTION_IF NOT (i2te_guardian) BEGIN
+COPY_EXISTING ~I2TSGUAR.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0036_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0036_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0036_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0036_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0036_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0036_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: I2TSGUAR_0036_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0037_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0037_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0038_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0038_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0041_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0041_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0041_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0041_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0041_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0041_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: I2TSGUAR_0041_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0042_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0042_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0043_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0043_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0044_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0044_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0044_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0044_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0044_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0044_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: I2TSGUAR_0044_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0045_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0045_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0046_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0046_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0047_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0047_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0048_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0048_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0049_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0049_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0055_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0055_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0055_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0055_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0055_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0055_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: I2TSGUAR_0055_before.~ END
+ END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0056_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0056_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0056_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0056_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0056_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0056_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: I2TSGUAR_0056_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0057_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0057_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0058_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0058_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0059_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0059_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0060_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0060_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0061_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0061_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0062_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0062_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0062_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0062_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0062_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0062_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: I2TSGUAR_0062_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0063_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0063_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0064_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0064_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0065_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0065_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0066_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0066_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0067_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/I2TSGUAR_0067_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+END
+END
+COPY_EXISTING ~I2TUSA02.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USADEVEN_0004_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USADEVEN_0004_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USADEVEN_0004_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USADEVEN_0004_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USADEVEN_0004_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USADEVEN_0004_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: USADEVEN_0004_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2TUSDRE.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USDREAML_0003_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USDREAML_0003_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USDREAML_0003_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USDREAML_0003_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USDREAML_0003_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USDREAML_0003_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: USDREAML_0003_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USDREAML_0004_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USDREAML_0004_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USDREAML_0005_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USDREAML_0005_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USDREAML_0006_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USDREAML_0006_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USDREAML_0007_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USDREAML_0007_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USDREAML_0008_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USDREAML_0008_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2TUSHDR.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USHDRBLU_0009_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USHDRBLU_0009_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USHDRBLU_0009_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USHDRBLU_0009_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USHDRBLU_0009_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USHDRBLU_0009_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: USHDRBLU_0009_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2TUSSGM.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0002_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0002_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0002_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0002_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0002_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0002_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: USSGMUM_0002_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0003_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0003_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0004_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0004_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0005_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0005_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0006_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0006_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0007_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0007_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0008_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0008_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0008_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0008_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0008_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: USSGMUM_0008_before.~ END
+ END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0009_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0009_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0010_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0010_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0011_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0011_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0012_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0012_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0013_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0013_after.baf~ ON_MISMATCH SET i2t_merged_legacy_absent=1 END
+ END
+ SET i2tw_variant=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/212_USSGMUM_before.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/212_USSGMUM_after.baf~ ON_MISMATCH SET i2tw_variant=0 END
+  PATCH_IF i2tw_variant=0 BEGIN
+   SET i2tw_verified=1
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/warning_compat/212_USSGMUM_after.baf~ ~Tactics4IWD2EE/cre_fixes/warning_compat/212_USSGMUM_after.baf~ ON_MISMATCH SET i2tw_verified=0 END
+   PATCH_IF i2tw_verified=0 BEGIN
+    SET i2tw_legacy_done=1
+    REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0015_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0015_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+    PATCH_IF i2tw_legacy_done=0 BEGIN
+     REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0015_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSGMUM_0015_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: audited casting variant differs (212); refusing to overwrite current BCS.~ END
+    END
+   END
+  END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~I2TUSSTR.BCS~ ~override~
+ SET i2t_completion_done=1
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSTROLS_0024_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSTROLS_0024_after.baf~ ON_MISMATCH SET i2t_completion_done=0 END
+ PATCH_IF i2t_completion_done=0 BEGIN
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSTROLS_0024_before.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSTROLS_0024_after.baf~ ON_MISMATCH
+ REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSTROLS_0024_after.baf~ ~Tactics4IWD2EE/cre_fixes/aoe_completion/USSTROLS_0024_after.baf~ ON_MISMATCH PATCH_FAIL ~Unknown AOE input or merged output: USSTROLS_0024_before.~ END
+ END
+ END
+BUT_ONLY_IF_IT_CHANGES

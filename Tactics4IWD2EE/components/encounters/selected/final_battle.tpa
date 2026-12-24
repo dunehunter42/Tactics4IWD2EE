@@ -1,0 +1,46 @@
+// Improved final battle
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+
+OUTER_SET i2te_final_battle=1
+
+OUTER_SET i2te_any=1
+
+// Original encounter operation O003.
+
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6305/martial_combat/ensure_combat.tpa~
+
+// Original encounter operation O009.
+
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6305/narinian/ensure_combat.tpa~
+
+// Original encounter operation O019.
+
+COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2T63MAD.baf~
+
+// Original encounter operation O021.
+
+COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2T63ISA.baf~
+
+// Original encounter operation O051.
+
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6305/madae_spirit_of_flame.tpa~
+
+// Original encounter operation O052.
+
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6305/tilzen_combat_reflexes.tpa~
+
+// Original encounter operation O061.
+
+INCLUDE ~Tactics4IWD2EE/cre_fixes/isair_see_invisible.tpa~
+
+// Original encounter operation O062.
+
+INCLUDE ~Tactics4IWD2EE/components/encounters/selected/final_battle_polymorph.tpa~
+
+
+OUTER_SET i2t_alias_limit=1
+OUTER_SPRINT i2t_alias_cre_pattern ~^\(63ISAIR\|63ISAIR2\|63ISARN\|63ISARN2\|63MADAE\|63MADAE2\|63MADAN\|63MADAN2\|63PHAEN\|63TILZEN\|65IYTXM\)\.CRE$~
+OUTER_SPRINT i2t_alias_are_pattern ~^\(AR6305\)\.ARE$~
+OUTER_SPRINT i2t_alias_bcs_pattern ~^\(I2PPHAEN\|I2PTILZE\|I2T63ISA\|I2T63MAD\|I2TPSERA\)\.BCS$~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/after_encounters.tpa~
+OUTER_SET i2t_alias_limit=0

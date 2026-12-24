@@ -1,0 +1,15 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  LevelGT(Myself,19)
+  !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Stygian","LOCALS")
+  IEex_LuaTrigger("return IEex_MatchAOE(3,200,{pconly=true,strict=true,spell='USIW751',target={{'not',{'general',4}},{'stat',15,30,'lt'},{'not',{'spellState',104}},{'not',{'spellState',41}},{'not',{'spellState',129}},{'not',{'spellState',159}},{'not',{'spellState',160}},{'not',{'state',8}},{'not',{'state',1048576}},{'not',{'state',32}},{'not',{'state',2147483648}}}})")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Stygian","LOCALS",120)
+    SpellNoDecRES("USIW751",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

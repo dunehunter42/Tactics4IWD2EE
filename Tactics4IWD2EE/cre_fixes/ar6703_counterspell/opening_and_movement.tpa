@@ -1,0 +1,28 @@
+// Do not Continue before the queued Lua timer action has executed.
+COPY_EXISTING ~I2T67RWZ.BCS~ ~override~
+ SET i2tw_legacy_done=1
+  REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/ar6703_counterspell/opening_after.baf~ ~Tactics4IWD2EE/cre_fixes/ar6703_counterspell/opening_after.baf~ ON_MISMATCH SET i2tw_legacy_done=0 END
+  PATCH_IF i2tw_legacy_done=0 BEGIN
+   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/cre_fixes/ar6703_counterspell/opening_before.baf~ ~Tactics4IWD2EE/cre_fixes/ar6703_counterspell/opening_after.baf~ ON_MISMATCH PATCH_FAIL ~%SOURCE_RES%: expected audited target block differs (213); review current BCS.~ END
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+// Only these two ARE actors: preserve combat and hostility/team scripts.
+COPY_EXISTING ~AR6703.ARE~ ~override~
+ READ_LONG 0x64 i2trw_base
+ READ_SHORT 0x68 i2trw_count
+ SET i2trw_found=0
+ FOR(i2trw_i=0;i2trw_i<i2trw_count;++i2trw_i) BEGIN
+  SET i2trw_a=i2trw_base+i2trw_i*272
+  READ_ASCII i2trw_a i2trw_name (32) NULL
+  READ_ASCII (i2trw_a+0x80) i2trw_cre (8) NULL
+  PATCH_IF (~%i2trw_name%~ STRING_EQUAL_CASE ~RedWizard1~ OR ~%i2trw_name%~ STRING_EQUAL_CASE ~RedWizard2~) AND (~%i2trw_cre%~ STRING_EQUAL_CASE ~67REDWI3~) BEGIN
+   SET i2trw_found+=1
+   READ_ASCII (i2trw_a+0x70) i2trw_script (8) NULL
+   PATCH_IF ~%i2trw_script%~ STRING_EQUAL_CASE ~00AMVFPE~ BEGIN
+    WRITE_ASCII (i2trw_a+0x70) ~NONE~ #8
+   END
+  END
+ END
+ PATCH_IF i2trw_found!=2 BEGIN PATCH_FAIL ~Expected two AR6703 Red Wizards.~ END
+BUT_ONLY_IF_IT_CHANGES

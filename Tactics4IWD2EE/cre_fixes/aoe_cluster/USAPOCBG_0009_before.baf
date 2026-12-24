@@ -1,0 +1,22 @@
+IF
+  Allegiance(Myself,ENEMY)
+  See(FarthestEnemyOf(Myself),0)
+  LevelGT(Myself,25)
+  Range(LastSeenBy(Myself),10,LESS_THAN)
+  CheckStatLT(LastSeenBy(Myself),40,RESISTFIRE)
+  !StateCheck(LastSeenBy(Myself),STATE_MIRRORIMAGE)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Meteor_Swarm_Sync","GLOBAL")
+  !GlobalTimerNotExpired("US_Meteor_Swarm","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Meteor_Swarm","LOCALS",2400)
+    SetGlobalTimer("US_Meteor_Swarm_Sync","GLOBAL",24)
+    SpellNoDec(LastMarkedObject,WIZARD_METEOR_SWARM)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

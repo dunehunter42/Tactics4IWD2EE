@@ -1,0 +1,33 @@
+/* Audited Martial High enemies only. FEATS.2DA: Great Fortitude=26,
+   Iron Will=34, Lightning Reflexes=35. Creature feat flags alone do not
+   raise the displayed NPC saves: add +3 to the corresponding base save
+   only when this component grants a previously absent feat. */
+ACTION_FOR_EACH i2tpa_high_cre IN
+  ~60KAERVA~ ~60JAIGER~ ~60KHREE~ ~60KAIRN~
+  ~63PHAEN~ ~63TILZEN~ ~67PUSJU~ ~67HARC~
+  ~66MORVYN~ ~66ELTOB~ ~62PUUK~ ~62GORG~
+  ~66PUDU~ ~66DGAERN~ ~67TRMAL~
+BEGIN
+  COPY_EXISTING ~%i2tpa_high_cre%.CRE~ ~override~
+    READ_LONG 0x1c0 i2tpa_feats1
+    READ_LONG 0x1c4 i2tpa_feats2
+    READ_BYTE 0x52 i2tpa_fort_save
+    READ_BYTE 0x53 i2tpa_reflex_save
+    READ_BYTE 0x54 i2tpa_will_save
+    PATCH_IF ((i2tpa_feats1 BAND 0x04000000) = 0) BEGIN
+      WRITE_BYTE 0x52 (i2tpa_fort_save + 3)
+    END
+    PATCH_IF ((i2tpa_feats2 BAND 0x00000008) = 0) BEGIN
+      WRITE_BYTE 0x53 (i2tpa_reflex_save + 3)
+    END
+    PATCH_IF ((i2tpa_feats2 BAND 0x00000004) = 0) BEGIN
+      WRITE_BYTE 0x54 (i2tpa_will_save + 3)
+    END
+    i2tpa_feats1 |= 0x04000000  // Great Fortitude (feat 26)
+    i2tpa_feats2 |= 0x00000004  // Iron Will (feat 34)
+    i2tpa_feats2 |= 0x00000008  // Lightning Reflexes (feat 35)
+    WRITE_LONG 0x1c0 i2tpa_feats1
+    WRITE_LONG 0x1c4 i2tpa_feats2
+  BUT_ONLY_IF_IT_CHANGES
+END
+

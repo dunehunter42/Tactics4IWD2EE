@@ -1,0 +1,584 @@
+ACTION_IF NOT VARIABLE_IS_SET i2t_alias_limit BEGIN OUTER_SET i2t_alias_limit=0 END
+ACTION_IF i2t_alias_limit=0 BEGIN OUTER_SPRINT i2t_alias_bcs_pattern ~^.+\.BCS$~ END
+ACTION_IF NOT (~%i2t_alias_bcs_pattern%~ STRING_EQUAL ~~) BEGIN
+// Change only script parameters of ChangeAIScript (60) and ChangeCurrentScript (252).
+COPY_EXISTING_REGEXP GLOB ~%i2t_alias_bcs_pattern%~ ~override~
+ PATCH_IF INDEX_BUFFER(~"00CHIMRA"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)00CHIMRA\("\)~ ~\1I2T00CHI\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"00CRNE"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)00CRNE\("\)~ ~\1I2T00CRN\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"00DDRP0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)00DDRP0\("\)~ ~\1I2TDDRP0\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"00DDRW0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)00DDRW0\("\)~ ~\1I2T00DDR\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"00GFEYR0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)00GFEYR0\("\)~ ~\1I2T00GFE\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"00GLBE"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)00GLBE\("\)~ ~\1I2T00GLB\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"00HADRBK"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)00HADRBK\("\)~ ~\1I2THDRBK\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"00HADRRD"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)00HADRRD\("\)~ ~\1I2T00HAD\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"00MFLYR0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)00MFLYR0\("\)~ ~\1I2T00MFL\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"00PITFIE"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)00PITFIE\("\)~ ~\1I2T00PIT\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"00SBARGH"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)00SBARGH\("\)~ ~\1I2T00SBA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"00SCRN"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)00SCRN\("\)~ ~\1I2T00SCR\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"00SGFYR"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)00SGFYR\("\)~ ~\1I2T00SGF\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"00SGLB"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)00SGLB\("\)~ ~\1I2T00SGL\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"00SPITFI"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)00SPITFI\("\)~ ~\1I2T00SPI\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"11PHAEN0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)11PHAEN0\("\)~ ~\1I2T11PHA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"12CABAL0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)12CABAL0\("\)~ ~\1I2T12CAB\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"12PHAEN0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)12PHAEN0\("\)~ ~\1I2T12PHA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"20MALAA"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)20MALAA\("\)~ ~\1I2T20MAL\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"20MALAH"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)20MALAH\("\)~ ~\1I2T20M01\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"20MALAP"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)20MALAP\("\)~ ~\1I2T20M02\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"20ORCSH1"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)20ORCSH1\("\)~ ~\1I2T20ORC\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"21ELFMG0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)21ELFMG0\("\)~ ~\1I2T21ELF\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"21KRISC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)21KRISC\("\)~ ~\1I2T21KRI\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"30ORCS1"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)30ORCS1\("\)~ ~\1I2T30ORC\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"30TRUGN0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)30TRUGN0\("\)~ ~\1I2T30TRU\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"30WCHDR0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)30WCHDR0\("\)~ ~\1I2T30WCH\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"31GOBSH4"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)31GOBSH4\("\)~ ~\1I2T31GOB\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"31GOBSR0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)31GOBSR0\("\)~ ~\1I2T31G01\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"31ORCS00"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)31ORCS00\("\)~ ~\1I2T31ORC\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"31ORCS01"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)31ORCS01\("\)~ ~\1I2T31O01\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"31ORCS02"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)31ORCS02\("\)~ ~\1I2T31O02\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"31ORCS03"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)31ORCS03\("\)~ ~\1I2T31O03\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"31ORCS07"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)31ORCS07\("\)~ ~\1I2T31O04\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"31ORCS08"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)31ORCS08\("\)~ ~\1I2T31O05\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"31ORCS09"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)31ORCS09\("\)~ ~\1I2T31O06\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"31ORCS10"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)31ORCS10\("\)~ ~\1I2T31O07\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"31ORCSH0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)31ORCSH0\("\)~ ~\1I2T31O08\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"31ORCSH4"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)31ORCSH4\("\)~ ~\1I2T31O09\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"31ORCSH5"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)31ORCSH5\("\)~ ~\1I2T31O0A\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"40BDAWN1"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)40BDAWN1\("\)~ ~\1I2T40BDA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"40BFDRU1"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)40BFDRU1\("\)~ ~\1I2T40BFD\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"40BFDRU2"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)40BFDRU2\("\)~ ~\1I2T40B01\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"40ILLIUM"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)40ILLIUM\("\)~ ~\1I2T40ILL\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"40ODEA"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)40ODEA\("\)~ ~\1I2T40ODE\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"40RANGRC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)40RANGRC\("\)~ ~\1I2T40RAN\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"41BARSHA"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)41BARSHA\("\)~ ~\1I2T41BAR\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"41BISHOP"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)41BISHOP\("\)~ ~\1I2T41BIS\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"41BORIA"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)41BORIA\("\)~ ~\1I2T41BOR\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"41CATHIN"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)41CATHIN\("\)~ ~\1I2T41CAT\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"41CLERIC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)41CLERIC\("\)~ ~\1I2T41CLE\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"41LYSARA"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)41LYSARA\("\)~ ~\1I2T41LYS\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"41MYSTIC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)41MYSTIC\("\)~ ~\1I2T41MYS\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"41NECROM"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)41NECROM\("\)~ ~\1I2T41NEC\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"41PARENA"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)41PARENA\("\)~ ~\1I2T41PAR\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"41PRIEST"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)41PRIEST\("\)~ ~\1I2T41PRI\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"41REMORH"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)41REMORH\("\)~ ~\1I2T41REM\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"41RENGAR"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)41RENGAR\("\)~ ~\1I2T41REN\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"41RQUEEN"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)41RQUEEN\("\)~ ~\1I2T41RQU\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"41SHAMAN"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)41SHAMAN\("\)~ ~\1I2T41SHA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"41SHERIN"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)41SHERIN\("\)~ ~\1I2T41SHE\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"41WABISH"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)41WABISH\("\)~ ~\1I2T41WAB\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"50BARS00"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)50BARS00\("\)~ ~\1I2T50BAR\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"50BARS01"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)50BARS01\("\)~ ~\1I2T50B01\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"50BARSG0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)50BARSG0\("\)~ ~\1I2T50B02\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"50DRAWY0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)50DRAWY0\("\)~ ~\1I2T50DRA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"50HADBR0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)50HADBR0\("\)~ ~\1I2T50HAD\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"50LIMHA1"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)50LIMHA1\("\)~ ~\1I2T50LIM\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"50THVAR0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)50THVAR0\("\)~ ~\1I2T50THV\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"51BARUD0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)51BARUD0\("\)~ ~\1I2T51BAR\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"51DRAWY1"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)51DRAWY1\("\)~ ~\1I2T51DRA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"51DUECL0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)51DUECL0\("\)~ ~\1I2T51DUE\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"51HARMG0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)51HARMG0\("\)~ ~\1I2T51HAR\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"51HARSH0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)51HARSH0\("\)~ ~\1I2T51H01\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"51ZAMA0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)51ZAMA0\("\)~ ~\1I2T51ZAM\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"52BARUD0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)52BARUD0\("\)~ ~\1I2T52BAR\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"52DUELC0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)52DUELC0\("\)~ ~\1I2T52DUE\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"52DUELC1"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)52DUELC1\("\)~ ~\1I2T52D01\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"52ZAMA0"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)52ZAMA0\("\)~ ~\1I2T52ZAM\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"53CRDDRC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)53CRDDRC\("\)~ ~\1I2T53CRD\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"53DESAT2"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)53DESAT2\("\)~ ~\1I2T53DES\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"53DROASC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)53DROASC\("\)~ ~\1I2T53D01\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"53DROPRC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)53DROPRC\("\)~ ~\1I2T53DRO\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"53DRWITC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)53DRWITC\("\)~ ~\1I2T53DRW\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"53ELDERC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)53ELDERC\("\)~ ~\1I2T53ELD\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"53GINAFC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)53GINAFC\("\)~ ~\1I2T53GIN\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"53IMPHRC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)53IMPHRC\("\)~ ~\1I2T53IMP\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"53KADREC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)53KADREC\("\)~ ~\1I2T53KAD\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"53MAJRAC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)53MAJRAC\("\)~ ~\1I2T53MAJ\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"53MALAVC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)53MALAVC\("\)~ ~\1I2T53MAL\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"53MFTELE"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)53MFTELE\("\)~ ~\1I2T53MFT\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"53MIRABC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)53MIRABC\("\)~ ~\1I2T53MIR\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"53MYRVEC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)53MYRVEC\("\)~ ~\1I2T53MYR\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"53SORAPC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)53SORAPC\("\)~ ~\1I2T53SOR\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"53SORNC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)53SORNC\("\)~ ~\1I2T53S01\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"53VICISC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)53VICISC\("\)~ ~\1I2T53VIC\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"53VIIZRC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)53VIIZRC\("\)~ ~\1I2T53VII\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"6001UNH1"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)6001UNH1\("\)~ ~\1I2T6001U\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"6001UNH2"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)6001UNH2\("\)~ ~\1I2T60001\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"6001UNH3"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)6001UNH3\("\)~ ~\1I2T60002\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"6001UNH4"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)6001UNH4\("\)~ ~\1I2T60003\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"60ABPRIC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)60ABPRIC\("\)~ ~\1I2T60ABP\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"60ATALA"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)60ATALA\("\)~ ~\1I2T60ATA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"60CCABAC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)60CCABAC\("\)~ ~\1I2T60CCA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"60CEDRAC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)60CEDRAC\("\)~ ~\1I2T60CED\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"60GUARDC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)60GUARDC\("\)~ ~\1I2T60GUA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"60HIEPHC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)60HIEPHC\("\)~ ~\1I2T60HIE\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"60INHAT2"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)60INHAT2\("\)~ ~\1I2T60INH\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"60INHATC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)60INHATC\("\)~ ~\1I2T60I01\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"60INHEIN"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)60INHEIN\("\)~ ~\1I2T60I02\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"60ISELOC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)60ISELOC\("\)~ ~\1I2T60ISE\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"60NORP1C"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)60NORP1C\("\)~ ~\1I2T60NOR\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"60NORP2C"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)60NORP2C\("\)~ ~\1I2T60N01\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"60OJAIHC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)60OJAIHC\("\)~ ~\1I2T60OJA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"60PBSO2C"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)60PBSO2C\("\)~ ~\1I2T60PBS\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"60PBSORC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)60PBSORC\("\)~ ~\1I2T60P01\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"60RITUAL"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)60RITUAL\("\)~ ~\1I2T60RIT\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"60VIFNGC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)60VIFNGC\("\)~ ~\1I2T60VIF\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"60YTPR2C"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)60YTPR2C\("\)~ ~\1I2T60YTP\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"60YTPRIC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)60YTPRIC\("\)~ ~\1I2T60Y01\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"60YTSORC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)60YTSORC\("\)~ ~\1I2T60YTS\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"61IZBELA"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)61IZBELA\("\)~ ~\1I2T61IZB\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"61LIZSHA"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)61LIZSHA\("\)~ ~\1I2T61LIZ\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"61PRISI1"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)61PRISI1\("\)~ ~\1I2T61PRI\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"61RAKSHA"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)61RAKSHA\("\)~ ~\1I2T61RAK\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"61THORAA"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)61THORAA\("\)~ ~\1I2T61T01\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"61THORAS"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)61THORAS\("\)~ ~\1I2T61THO\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"61YAPRIE"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)61YAPRIE\("\)~ ~\1I2T61YAP\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"61YHPRIE"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)61YHPRIE\("\)~ ~\1I2T61YHP\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"61YHSORC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)61YHSORC\("\)~ ~\1I2T61YHS\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"62GORGC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)62GORGC\("\)~ ~\1I2T62GOR\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"62KRATUC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)62KRATUC\("\)~ ~\1I2T62KRA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"62KRORCC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)62KRORCC\("\)~ ~\1I2T62KRO\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"62MDARFC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)62MDARFC\("\)~ ~\1I2T62MDA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"62NORSHC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)62NORSHC\("\)~ ~\1I2T62NOR\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"62REDW3C"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)62REDW3C\("\)~ ~\1I2T62RED\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"62SAAB2C"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)62SAAB2C\("\)~ ~\1I2T62SAA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"6303CRNC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)6303CRNC\("\)~ ~\1I2T6303C\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"6303PFC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)6303PFC\("\)~ ~\1I2T6303P\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"63BUVAIC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)63BUVAIC\("\)~ ~\1I2T63BUV\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"63CEDRIC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)63CEDRIC\("\)~ ~\1I2T63CED\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"63DMNCC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)63DMNCC\("\)~ ~\1I2T63DMN\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"63DRACEC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)63DRACEC\("\)~ ~\1I2T63DRA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"63DROTHC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)63DROTHC\("\)~ ~\1I2T63DRO\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"63GARUKC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)63GARUKC\("\)~ ~\1I2T63GAR\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"63GLABRC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)63GLABRC\("\)~ ~\1I2T63GLA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"63ISAIRC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)63ISAIRC\("\)~ ~\1I2T63ISA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"63MADAEC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)63MADAEC\("\)~ ~\1I2T63MAD\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"63MOURNC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)63MOURNC\("\)~ ~\1I2T63MOU\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"63RUINLC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)63RUINLC\("\)~ ~\1I2T63RUI\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"63THAYMC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)63THAYMC\("\)~ ~\1I2T63THA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"63VESEC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)63VESEC\("\)~ ~\1I2T63VES\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"63ZILVAC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)63ZILVAC\("\)~ ~\1I2T63ZIL\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"65BRUTAC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)65BRUTAC\("\)~ ~\1I2T65BRU\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"65HMSTRC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)65HMSTRC\("\)~ ~\1I2T65HMS\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"65IYACHC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)65IYACHC\("\)~ ~\1I2T65IYA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"65MAYZOC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)65MAYZOC\("\)~ ~\1I2T65MAY\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"65RLORDC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)65RLORDC\("\)~ ~\1I2T65RLO\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"67RWZRDC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)67RWZRDC\("\)~ ~\1I2T67RWZ\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USADEIZB"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USADEIZB\("\)~ ~\1I2TUSADE\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USADELOT"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USADELOT\("\)~ ~\1I2TUSA01\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USADEVEN"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USADEVEN\("\)~ ~\1I2TUSA02\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USAPOCBG"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USAPOCBG\("\)~ ~\1I2TUSAPO\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USBERED"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USBERED\("\)~ ~\1I2TUSBER\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USBLADES"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USBLADES\("\)~ ~\1I2TUSBLA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USCFURY"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USCFURY\("\)~ ~\1I2TUSCFU\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USDARKTR"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USDARKTR\("\)~ ~\1I2TUSDAR\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USDEATHC"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USDEATHC\("\)~ ~\1I2TUSD02\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USDEATHK"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USDEATHK\("\)~ ~\1I2TUSDEA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USDHARSH"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USDHARSH\("\)~ ~\1I2TUSDHA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USDRDAR"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USDRDAR\("\)~ ~\1I2TUSDRD\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USDRDEL"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USDRDEL\("\)~ ~\1I2TUSD01\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USDREAML"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USDREAML\("\)~ ~\1I2TUSDRE\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USFEYR"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USFEYR\("\)~ ~\1I2TUSFEY\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USHDRBLU"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USHDRBLU\("\)~ ~\1I2TUSHDR\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USHRPINF"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USHRPINF\("\)~ ~\1I2TUSHRP\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USMARILI"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USMARILI\("\)~ ~\1I2TUSMAR\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USNALAK"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USNALAK\("\)~ ~\1I2TUSNAL\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USPITFIE"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USPITFIE\("\)~ ~\1I2TUSPIT\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USPUDU"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USPUDU\("\)~ ~\1I2TUSPUD\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USRABISH"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USRABISH\("\)~ ~\1I2TUSRAB\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USSDEVA"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USSDEVA\("\)~ ~\1I2TUSSDE\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USSGMUM"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USSGMUM\("\)~ ~\1I2TUSSGM\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USSHADVO"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USSHADVO\("\)~ ~\1I2TUSSHA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USSKXVIM"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USSKXVIM\("\)~ ~\1I2TUSSKX\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USSMARIL"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USSMARIL\("\)~ ~\1I2TUSSMA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USSTROLS"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USSTROLS\("\)~ ~\1I2TUSSTR\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USVYXEIN"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USVYXEIN\("\)~ ~\1I2TUSVYX\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USWIGHTI"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USWIGHTI\("\)~ ~\1I2TUSWIG\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USWITCHL"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USWITCHL\("\)~ ~\1I2TUSWIT\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USWRAIGR"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USWRAIGR\("\)~ ~\1I2TUSWRA\3~
+ END
+ PATCH_IF INDEX_BUFFER(~"USYUANRA"~)>=0 BEGIN
+  REPLACE_TEXTUALLY ~\(AC[%LNL%%MNL%]+\(60\|252\)OB[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"[^"]*"\)USYUANRA\("\)~ ~\1I2TUSYUA\3~
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+END

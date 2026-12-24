@@ -1,0 +1,39 @@
+// Ghostform point-target spells must approach until in native cast range.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+ SET i2pgp_start=INDEX_BUFFER(CASE_SENSITIVE ~function MEGHOSTW(~)
+ SET i2pgp_end=INDEX_BUFFER(CASE_SENSITIVE ~function IEex_RemoveEffectsByResource(~)
+ PATCH_IF i2pgp_start<0 OR i2pgp_end<=i2pgp_start BEGIN PATCH_FAIL ~Ghostform point casting: function boundaries missing.~ END
+ SET i2pgp_length=i2pgp_end - i2pgp_start
+ READ_ASCII i2pgp_start i2pgp_body (i2pgp_length)
+ INNER_PATCH_SAVE i2pgp_body ~%i2pgp_body%~ BEGIN
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~local i2pgGroundSpell =~)<0 BEGIN
+   REPLACE_TEXTUALLY EXACT_MATCH ~~~~~	if actionID == 95 or actionID == 97 then~~~~~ ~~~~~    -- I2EEP: point spells have coordinates, not a creature target.
+    local i2pgGroundSpell = IEex_GetActorSpellState(sourceID, 189)
+        and (actionID == 95 or actionID == 192)
+    if i2pgGroundSpell then targetID = -1 end
+	if actionID == 95 or actionID == 97 or (i2pgGroundSpell and actionID == 192) then~~~~~
+   REPLACE_TEXTUALLY EXACT_MATCH ~~~~~if ((actionID == 95 or actionID == 97 or actionID == 192) and IEex_CheckActorLOS(sourceID, actionX, actionY)) or actionID == 114 or actionID == 34 or (actionID == 31 and destinationX <= 0) then return end~~~~~ ~~~~~if ((actionID == 95 or actionID == 97 or actionID == 192)
+        and not i2pgGroundSpell and IEex_CheckActorLOS(sourceID, actionX, actionY))
+        or actionID == 114 or actionID == 34
+        or (actionID == 31 and destinationX <= 0) then return end~~~~~
+   REPLACE_TEXTUALLY EXACT_MATCH ~~~~~actionRange = IEex_ReadWord(spellData + 0x90, 0x0)~~~~~ ~~~~~actionRange = IEex_ReadWord(spellData + 0x90, 0x0)
+                -- I2EEP: visibility alone does not put a ground spell in range.
+                if i2pgGroundSpell then
+                    actionRange = I2PGhostPointRange(spellData) or actionRange
+                    if I2PGhostTouchInRange(targetX, targetY, actionX, actionY, actionRange)
+                        and IEex_CheckActorLOS(sourceID, actionX, actionY) then
+                        ex_ghostwalk_dest["" .. sourceID] = nil
+                        resWrapper:free()
+                        return
+                    end
+                end~~~~~
+  END
+  PATCH_IF INDEX_BUFFER(CASE_SENSITIVE ~local i2pgGroundSpell =~)<0 OR
+           INDEX_BUFFER(CASE_SENSITIVE ~actionRange = I2PGhostPointRange(spellData) or actionRange~)<0 BEGIN
+   PATCH_FAIL ~Ghostform point casting: expected approach blocks missing.~
+  END
+ END
+ DELETE_BYTES i2pgp_start i2pgp_length
+ INSERT_BYTES i2pgp_start (STRING_LENGTH ~%i2pgp_body%~)
+ WRITE_ASCIIE i2pgp_start ~%i2pgp_body%~
+BUT_ONLY_IF_IT_CHANGES

@@ -1,0 +1,2 @@
+COPY ~Tactics4IWD2EE/cre_fixes/melee_reach/reach.lua~ ~override/I2T_MeleeReach.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_MeleeReach.lua")~ UNLESS ~dofile("override/I2T_MeleeReach.lua")~

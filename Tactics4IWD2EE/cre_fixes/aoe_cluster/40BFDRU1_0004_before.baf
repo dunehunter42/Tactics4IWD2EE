@@ -1,0 +1,18 @@
+IF
+  See(NearestEnemyOf(Myself),0)
+  HaveSpell(CLERIC_ENTANGLE)
+  !CheckSpellState(LastMarkedObject,FREE_ACTION)
+  !GlobalTimerNotExpired("US_Entangle_Sync","GLOBAL")
+  LevelInClassGT(Myself,0,DRUID)
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Entangle_Sync","GLOBAL",12)
+    Spell(LastMarkedObject,CLERIC_ENTANGLE)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END

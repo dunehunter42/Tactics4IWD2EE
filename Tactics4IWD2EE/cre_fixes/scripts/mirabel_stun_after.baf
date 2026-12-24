@@ -1,0 +1,154 @@
+// General protection: nearest through sixth. Protection from Evil is controlled by Patch #13 state 201 configuration.
+// Separate branches preserve Patch #13 compatibility without nested OR groups.
+
+IF
+  See(NearestEnemyOf(Myself),0)
+  CheckSpellState(LastMarkedObject,201)
+  IEex_LuaTrigger("return I2TPA_HaveSpellRES('USWI352')")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",54)
+    SpellRES("USWI352",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SecondNearestEnemyOf(Myself),0)
+  CheckSpellState(LastMarkedObject,201)
+  IEex_LuaTrigger("return I2TPA_HaveSpellRES('USWI352')")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",54)
+    SpellRES("USWI352",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(ThirdNearestEnemyOf(Myself),0)
+  CheckSpellState(LastMarkedObject,201)
+  IEex_LuaTrigger("return I2TPA_HaveSpellRES('USWI352')")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",54)
+    SpellRES("USWI352",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FourthNearestEnemyOf(Myself),0)
+  CheckSpellState(LastMarkedObject,201)
+  IEex_LuaTrigger("return I2TPA_HaveSpellRES('USWI352')")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",54)
+    SpellRES("USWI352",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(FifthNearestEnemyOf(Myself),0)
+  CheckSpellState(LastMarkedObject,201)
+  IEex_LuaTrigger("return I2TPA_HaveSpellRES('USWI352')")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",54)
+    SpellRES("USWI352",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+  See(SixthNearestEnemyOf(Myself),0)
+  CheckSpellState(LastMarkedObject,201)
+  IEex_LuaTrigger("return I2TPA_HaveSpellRES('USWI352')")
+  Or(2)
+    !CheckStat(Myself,0,AURACLEANSING)
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+  !GlobalTimerNotExpired("US_Dispel","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("US_Cast","LOCALS",6)
+    SetGlobalTimer("US_Dispel","LOCALS",54)
+    SpellRES("USWI352",LastMarkedObject)
+    WaitAnimation(Myself,WALK)
+    WaitAnimation(Myself,CONJURE)
+    WaitAnimation(Myself,CAST)
+END
+
+IF
+
+  See(NearestEnemyOf(Myself),0)
+
+  General(LastMarkedObject,HUMANOID)
+
+  HPLT(LastMarkedObject,100)
+
+  HaveSpell(WIZARD_POWER_WORD_STUN)
+
+  LevelInClassGT(Myself,12,MAGE)
+
+  !StateCheck(LastMarkedObject,STATE_HELPLESS)
+
+  !StateCheck(LastMarkedObject,STATE_STUNNED)
+
+  !CheckSpellState(LastMarkedObject,SPELL_SHIELD)
+
+  Or(2)
+
+    !CheckStat(Myself,0,AURACLEANSING)
+
+    !GlobalTimerNotExpired("US_Cast","LOCALS")
+
+  !GlobalTimerNotExpired("US_Power_Word_Stun","LOCALS")
+
+THEN
+
+  RESPONSE #100
+
+    SetGlobalTimer("US_Cast","LOCALS",6)
+
+    SetGlobalTimer("US_Power_Word_Stun","LOCALS",12)
+
+    Spell(LastMarkedObject,WIZARD_POWER_WORD_STUN)
+
+    WaitAnimation(Myself,WALK)
+
+    WaitAnimation(Myself,CONJURE)
+
+    WaitAnimation(Myself,CAST)
+
+END
