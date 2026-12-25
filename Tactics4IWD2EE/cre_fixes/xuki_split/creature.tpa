@@ -7,6 +7,12 @@ COPY_EXISTING ~21XUKI.CRE~ ~override~
  WRITE_LONG 0x1c0 (i2txu_feats1 BOR 0x200) // Combat Casting, feat 9
  WRITE_BYTE 0x170 1 // explicit rank, not deferred 0xff
  READ_LONG 0x1c4 i2txu_feats2
+ // NPC save fields include feat bonuses explicitly. Grant once only.
+ PATCH_IF (i2txu_feats2 BAND 4)=0 BEGIN
+  READ_SBYTE 0x54 i2txu_will
+  WRITE_BYTE 0x54 (i2txu_will+3)
+  SET i2txu_feats2=(i2txu_feats2 BOR 4) // Iron Will, feat 34
+ END
  WRITE_LONG 0x1c4 (i2txu_feats2 BOR 0xf0000000) // Spell Focus feats 60-63
  WRITE_BYTE 0x1e8 1 // Enchantment / Illusion
  WRITE_BYTE 0x1e9 2 // Evocation / Conjuration
