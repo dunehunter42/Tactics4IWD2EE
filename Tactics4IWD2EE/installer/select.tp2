@@ -44,6 +44,8 @@ ACTION_IF NOT VARIABLE_IS_SET i2t_queue_12 BEGIN OUTER_SET i2t_queue_12=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_13 BEGIN OUTER_SET i2t_queue_13=0 END
 
+ACTION_IF NOT VARIABLE_IS_SET i2t_queue_50 BEGIN OUTER_SET i2t_queue_50=0 END
+
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_15 BEGIN OUTER_SET i2t_queue_15=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_16 BEGIN OUTER_SET i2t_queue_16=0 END
@@ -358,6 +360,20 @@ GROUP ~Tactical Challenges~
 NO_LOG_RECORD
 
 OUTER_SET i2t_queue_13=1
+
+PRINT ~Selected for batch installation; no game resources changed.~
+
+
+
+BEGIN ~Improved Thorasskus encounter~
+
+DESIGNATED 50
+
+GROUP ~Tactical Challenges~
+
+NO_LOG_RECORD
+
+OUTER_SET i2t_queue_50=1
 
 PRINT ~Selected for batch installation; no game resources changed.~
 
@@ -746,6 +762,7 @@ ACTION_IF i2t_queue_11 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR
 ACTION_IF i2t_queue_12 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
 
 ACTION_IF i2t_queue_13 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
+ACTION_IF i2t_queue_50 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
 
 ACTION_IF i2t_queue_15 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
 
@@ -841,6 +858,7 @@ ACTION_IF i2t_queue_11 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 11~ END
 ACTION_IF i2t_queue_12 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 12~ END
 
 ACTION_IF i2t_queue_13 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 13~ END
+ACTION_IF i2t_queue_50 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 50~ END
 
 ACTION_IF i2t_queue_15 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 15~ END
 

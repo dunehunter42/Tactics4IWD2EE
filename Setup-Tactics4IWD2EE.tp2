@@ -352,6 +352,16 @@ REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
 INCLUDE ~Tactics4IWD2EE/components/encounters/ar6050/install.tpa~
 
+BEGIN ~Improved Thorasskus encounter~
+DESIGNATED 50
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_thorasskus
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6103/install.tpa~
+
 BEGIN ~Improved M'darfein~
 DESIGNATED 15
 GROUP ~Tactical Challenges~

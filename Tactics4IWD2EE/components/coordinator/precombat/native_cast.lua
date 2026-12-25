@@ -5,7 +5,6 @@ I2TN_Loaded=true
 -- I2THG_GhostformDelivery: only the private spell crosses from Harshom to animals.
 if type(ex_ethereal_sources)=="table" then ex_ethereal_sources["SPWI597"]=true end
 
-dofile("override/I2T_BuffLevel.lua")
 dofile("override/I2T_BuffVisuals.lua")
 local pending={}
 local launching

@@ -1,4 +1,0 @@
-// Confirmed Thorasskus duration fix; no global RES casting changes.
-COPY ~Tactics4IWD2EE/cre_fixes/thorasskus_buff_level.lua~ ~override/I2P_ThorBuffLevel.lua~
-APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2P_ThorBuffLevel.lua")~
-  UNLESS ~dofile("override/I2P_ThorBuffLevel.lua")~

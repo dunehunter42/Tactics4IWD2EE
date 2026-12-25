@@ -25,7 +25,7 @@ Install IWD2EE first. Tactics requires **IWD2EE Core**; the creature, equipment,
 
 Alternatively, run **`Install-Tactics.cmd`** for **Install/reinstall all components**, selecting components before installing them together, entering the normal installer, or **Uninstall all components**. Batch selection does not uninstall existing gameplay components while you choose.
 
-Install **Initialize Tactics components** before tactical enhancements. The combat AI, caster buffing, and martial potion components also require **Initialize AI enhancements component**. Other dependencies are checked by the installer. Components run in the supplied menu order.
+Install **Initialize Tactics components** before tactical enhancements. It includes the shared caster-level repair for Ghostform, Unholy Aura and Sseth's Scales, independently of automatic buffing. **Improved Thorasskus encounter** (#50, AR6103) contains his combat scripts, extra Marilith and snake behavior; it does not require **Enhanced creature abilities**. The combat AI, caster buffing, and martial potion components also require **Initialize AI enhancements component**. Other dependencies are checked by the installer. Components run in the supplied menu order.
 
 The former standalone **IWD2EE Patch** is integrated into the five fix categories. **Animations, appearance and combat messages** also includes spell-name corrections formerly provided by component #45. Uninstall the old standalone Patch before using the integrated fixes.
 

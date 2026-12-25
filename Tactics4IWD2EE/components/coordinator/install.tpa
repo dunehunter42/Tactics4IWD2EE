@@ -1,6 +1,5 @@
 // Shared coordinator runtime. Empty registries perform no automatic preparation.
 COPY ~Tactics4IWD2EE/components/coordinator/precombat/visual_dedup.lua~ ~override/I2T_BuffVisuals.lua~
-COPY ~Tactics4IWD2EE/components/coordinator/precombat/buff_level.lua~ ~override/I2T_BuffLevel.lua~
 COPY ~Tactics4IWD2EE/components/coordinator/precombat/native_cast.lua~ ~override/I2T_BuffNative.lua~
 COPY ~Tactics4IWD2EE/components/coordinator/precombat/global_area.lua~ ~override/I2T_GlobalArea.lua~
 COPY ~Tactics4IWD2EE/components/coordinator/precombat/plans_header.lua~ ~override/I2T_GlobalPlans.lua~

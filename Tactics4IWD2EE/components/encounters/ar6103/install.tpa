@@ -1,0 +1,13 @@
+// Improved Thorasskus encounter; Marilith race enhancements remain optional.
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+OUTER_SET i2te_thorasskus=1
+OUTER_SET i2te_any=1
+// The foundation supplies I2TUSMAR. With #2 installed it is the enhanced race
+// script; otherwise the encounter inherits the original Marilith behavior.
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar6103/encounter.tpa~
+OUTER_SET i2t_alias_limit=1
+OUTER_SPRINT i2t_alias_cre_pattern ~^\(61THORAS\|I2PTHMAR\|I2PTHSNA\)\.CRE$~
+OUTER_SPRINT i2t_alias_are_pattern ~^\(AR6103\)\.ARE$~
+OUTER_SPRINT i2t_alias_bcs_pattern ~^\(I2T61THO\|I2T61T01\|I2PTHSN\)\.BCS$~
+INCLUDE ~Tactics4IWD2EE/components/menu_entries/after_encounters.tpa~
+OUTER_SET i2t_alias_limit=0

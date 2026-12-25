@@ -81,7 +81,6 @@ COPY_EXISTING ~EFFEE.SPL~ ~override/I2TXBE01.SPL~
   WRITE_BYTE (i2txb_e+0xd) (i2txb_flags BAND 0xfe)
  END
 // These are shared #0 delivery helpers; also keep #2 usable on its own.
-COPY ~Tactics4IWD2EE/components/coordinator/precombat/buff_level.lua~ ~override/I2T_BuffLevel.lua~
 COPY ~Tactics4IWD2EE/components/coordinator/precombat/visual_dedup.lua~ ~override/I2T_BuffVisuals.lua~
 COPY ~Tactics4IWD2EE/components/coordinator/precombat/native_cast.lua~ ~override/I2T_BuffNative.lua~
 COPY ~Tactics4IWD2EE/components/encounters/ar6500/resources/buffs/runtime.lua~ ~override/I2T_XvimBuffs.lua~

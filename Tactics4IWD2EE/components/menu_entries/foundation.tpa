@@ -84,3 +84,6 @@ INCLUDE ~Tactics4IWD2EE/components/shared_runtime/enemy_metamagic/install.tpa~
 
 // Common message formatting; no optional spell/feat behavior.
 INCLUDE ~Tactics4IWD2EE/components/shared_runtime/combat_messages/install.tpa~
+
+// Lost-level repair is a casting correctness fix, independent of buff automation.
+INCLUDE ~Tactics4IWD2EE/components/shared_runtime/buff_caster_level/install.tpa~

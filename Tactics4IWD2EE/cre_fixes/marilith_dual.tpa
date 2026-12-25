@@ -42,8 +42,6 @@ BUT_ONLY_IF_IT_CHANGES
 
 INCLUDE ~Tactics4IWD2EE/cre_fixes/greater_marilith_dual.tpa~
 
-INCLUDE ~Tactics4IWD2EE/cre_fixes/thorasskus_marilith.tpa~
 
 INCLUDE ~Tactics4IWD2EE/cre_fixes/gate_marilith.tpa~
 
-INCLUDE ~Tactics4IWD2EE/cre_fixes/thorasskus_buff_level.tpa~

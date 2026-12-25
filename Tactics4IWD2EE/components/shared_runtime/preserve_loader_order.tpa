@@ -25,8 +25,7 @@ ACTION_IF (i2te_any) BEGIN
   LPF I2T_POSITION_LOADER STR_VAR loader=~I2P_MdarGhost.lua~ anchor=~dofile("override/I2T_LowSave.lua")~ END
   LPF I2T_POSITION_LOADER STR_VAR loader=~I2P_MarilithGrab.lua~ anchor=~ex_source_spell["I2PEBDOM"] = "SPIN220"~ anchor_pattern=~ex_source_spell\["I2PEBDOM"\] = "SPIN220"~ END
   LPF I2T_POSITION_LOADER STR_VAR loader=~I2P_ThorFacing.lua~ anchor=~dofile("override/I2P_MarilithGrab.lua")~ END
-  LPF I2T_POSITION_LOADER STR_VAR loader=~I2P_ThorBuffLevel.lua~ anchor=~dofile("override/I2P_ThorFacing.lua")~ END
-  LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_XvimianOrder.lua~ anchor=~dofile("override/I2P_ThorBuffLevel.lua")~ END
+  LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_XvimianOrder.lua~ anchor=~dofile("override/I2P_ThorFacing.lua")~ END
   LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_WoundedAlly.lua~ anchor=~dofile("override/I2T_XvimianOrder.lua")~ END
   LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_EquippedSpellWeapon.lua~ anchor=~dofile("override/I2T_WoundedAlly.lua")~ END
   LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_LowestAC.lua~ anchor=~dofile("override/I2T_EquippedSpellWeapon.lua")~ END
@@ -42,4 +41,15 @@ END
 COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
  LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_GlobalArea.lua~ anchor=~dofile("override/I2T_TargetCheck.lua")~ END
  LPF I2T_POSITION_LOADER STR_VAR loader=~I2TCB_Combat.lua~ anchor=~dofile("override/I2T_GlobalArea.lua")~ END
+BUT_ONLY_IF_IT_CHANGES
+
+// The foundation loads the common repair even without any coordinator. In a
+// full installation retain its old position immediately before native buff
+// delivery, preserving the established effect-modifier wrapper order.
+COPY_EXISTING ~IEex_IWD2_State.lua~ ~override~
+ PATCH_IF FILE_EXISTS_IN_GAME ~I2T_XvimBuffs.lua~ BEGIN
+  LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_BuffLevel.lua~ anchor=~dofile("override/I2T_MeleeReach.lua")~ END
+ END ELSE PATCH_IF FILE_EXISTS_IN_GAME ~I2T_GlobalArea.lua~ BEGIN
+  LPF I2T_POSITION_LOADER STR_VAR loader=~I2T_BuffLevel.lua~ anchor=~dofile("override/I2T_TargetCheck.lua")~ END
+ END
 BUT_ONLY_IF_IT_CHANGES

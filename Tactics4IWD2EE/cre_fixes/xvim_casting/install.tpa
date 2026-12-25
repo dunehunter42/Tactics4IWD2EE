@@ -2,9 +2,6 @@
 COPY ~Tactics4IWD2EE/cre_fixes/xvim_casting/profile.lua~ ~override/I2T_XvimCasting.lua~
 COPY ~Tactics4IWD2EE/cre_fixes/xvim_casting/profile_patch.lua~ ~override/I2T_XvimCasting_Patch.lua~
 COPY ~Tactics4IWD2EE/cre_fixes/remove_magic_primary_stat.lua~ ~override/I2T_RemoveMagicPrimaryStat.lua~
-ACTION_IF FILE_EXISTS_IN_GAME ~I2T_BuffLevel.lua~ BEGIN
- COPY ~Tactics4IWD2EE/components/coordinator/precombat/buff_level.lua~ ~override/I2T_BuffLevel.lua~
-END
 APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_RemoveMagicPrimaryStat.lua")~ UNLESS ~dofile("override/I2T_RemoveMagicPrimaryStat.lua")~
 APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_XvimCasting.lua")~ UNLESS ~dofile("override/I2T_XvimCasting.lua")~
 APPEND ~IEex_MiscFixes_Patch.lua~ ~dofile("override/I2T_XvimCasting_Patch.lua")~ UNLESS ~dofile("override/I2T_XvimCasting_Patch.lua")~
