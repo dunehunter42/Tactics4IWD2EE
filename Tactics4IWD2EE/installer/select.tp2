@@ -88,7 +88,6 @@ ACTION_IF NOT VARIABLE_IS_SET i2t_queue_39 BEGIN OUTER_SET i2t_queue_39=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_42 BEGIN OUTER_SET i2t_queue_42=0 END
 
-ACTION_IF NOT VARIABLE_IS_SET i2t_queue_45 BEGIN OUTER_SET i2t_queue_45=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_46 BEGIN OUTER_SET i2t_queue_46=0 END
 
@@ -602,7 +601,7 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Revise True Polymorph's casting time and save DC~
+BEGIN ~Revise casting time and save DC for True Polymorph~
 
 DESIGNATED 35
 
@@ -667,20 +666,6 @@ GROUP ~Spell and ability revisions~
 NO_LOG_RECORD
 
 OUTER_SET i2t_queue_42=1
-
-PRINT ~Selected for batch installation; no game resources changed.~
-
-
-
-BEGIN ~Correct spell names in combat messages~
-
-DESIGNATED 45
-
-GROUP ~Spell and ability revisions~
-
-NO_LOG_RECORD
-
-OUTER_SET i2t_queue_45=1
 
 PRINT ~Selected for batch installation; no game resources changed.~
 
@@ -812,7 +797,6 @@ ACTION_IF i2t_queue_39 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR
 
 ACTION_IF i2t_queue_42 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
 
-ACTION_IF i2t_queue_45 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
 
 ACTION_IF i2t_queue_46 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
 
@@ -902,7 +886,6 @@ ACTION_IF i2t_queue_39 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 39~ END
 
 ACTION_IF i2t_queue_42 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 42~ END
 
-ACTION_IF i2t_queue_45 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 45~ END
 
 ACTION_IF i2t_queue_46 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 46~ END
 

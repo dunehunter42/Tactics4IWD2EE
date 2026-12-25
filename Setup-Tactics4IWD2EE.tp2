@@ -521,7 +521,7 @@ REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
 INCLUDE ~Tactics4IWD2EE/spell_changes/casting_time.tpa~
 
-BEGIN ~Revise True Polymorph's casting time and save DC~
+BEGIN ~Revise casting time and save DC for True Polymorph~
 DESIGNATED 35
 GROUP ~Spell and ability revisions~
 LABEL i2t_spell_true_polymorph
@@ -592,14 +592,10 @@ BEGIN ~Retired: merged into visual and combat message fixes~
 DESIGNATED 44
 DEPRECATED ~Included in Animations, appearance and combat messages (#153).~
 
-BEGIN ~Correct spell names in combat messages~
+BEGIN ~Retired: merged into visual and combat message fixes~
 DESIGNATED 45
-GROUP ~Spell and ability revisions~
 LABEL i2t_spell_spell_names
-REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
-REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
-INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
-INCLUDE ~Tactics4IWD2EE/spell_changes/spell_names.tpa~
+DEPRECATED ~Included in Animations, appearance and combat messages (#153). This ID remains reserved for uninstall compatibility.~
 
 BEGIN ~Add ability to cancel metamagic~
 DESIGNATED 46

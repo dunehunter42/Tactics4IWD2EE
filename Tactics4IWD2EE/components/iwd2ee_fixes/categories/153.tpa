@@ -22,3 +22,6 @@ INCLUDE ~Tactics4IWD2EE/spell_changes/subvocal_casting_log.tpa~
 INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
 INCLUDE ~Tactics4IWD2EE/spell_changes/true_seeing.tpa~
 INCLUDE ~Tactics4IWD2EE/spell_changes/horrid_wilting.tpa~
+
+// Former component #45: use the main spell names in child-effect messages.
+INCLUDE ~Tactics4IWD2EE/spell_changes/spell_names.tpa~

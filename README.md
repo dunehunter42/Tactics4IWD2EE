@@ -27,7 +27,7 @@ Alternatively, run **`Install-Tactics.cmd`** for **Install/reinstall all compone
 
 Install **Initialize Tactics components** before tactical enhancements. The combat AI, caster buffing, and martial potion components also require **Initialize AI enhancements component**. Other dependencies are checked by the installer. Components run in the supplied menu order.
 
-The former standalone **IWD2EE Patch** is integrated into the five fix categories. Uninstall the old standalone Patch before using the integrated fixes.
+The former standalone **IWD2EE Patch** is integrated into the five fix categories. **Animations, appearance and combat messages** also includes spell-name corrections formerly provided by component #45. Uninstall the old standalone Patch before using the integrated fixes.
 
 ## Updating and uninstalling
 
