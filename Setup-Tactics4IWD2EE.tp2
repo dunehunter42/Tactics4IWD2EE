@@ -512,7 +512,7 @@ REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 30 OR MOD_IS_INST
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
 INCLUDE ~Tactics4IWD2EE/components/potions/install.tpa~
 
-BEGIN ~Revise save DCs for dispel spells~
+BEGIN ~Revise save DCs for dispel spells and Steal Effects~
 DESIGNATED 34
 GROUP ~Spell and ability revisions~
 LABEL i2t_spell_dispel_casting_time

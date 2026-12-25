@@ -1,5 +1,5 @@
 // Standard learnable spells retain casting time 5; private instant variants retain 0.
-ACTION_FOR_EACH i2psc_spell IN ~SPWI302~ ~SPPR303~ ~USWI352~ BEGIN
+ACTION_FOR_EACH i2psc_spell IN ~SPWI302~ ~SPPR303~ ~USWI352~ ~USWI960~ BEGIN
   COPY_EXISTING ~%i2psc_spell%.SPL~ ~override~
     READ_LONG 0x64 i2psc_headers
     READ_SHORT 0x68 i2psc_count
@@ -18,21 +18,31 @@ ACTION_FOR_EACH i2psc_spell IN ~SPWI302~ ~SPPR303~ ~USWI352~ BEGIN
         WRITE_LONG (i2psc_e+0x2c) 5
       END
     END
+    READ_LONG 0x50 i2psc_primary_strref
+    GET_STRREF i2psc_primary_strref i2psc_primary_text
     PATCH_FOR_EACH i2psc_desc_offset IN 0x50 0x54 BEGIN
       READ_LONG i2psc_desc_offset i2psc_strref
       PATCH_IF i2psc_strref != 0xffffffff BEGIN
         GET_STRREF i2psc_strref i2psc_description
-        INNER_PATCH_SAVE i2psc_description ~%i2psc_description%~ BEGIN
-          REPLACE_TEXTUALLY CASE_INSENSITIVE ~Casting Time:[ %TAB%]*[0 - 9]+~ ~Casting Time: 5~
+        // The divine resource uses 9999999 as a missing secondary description.
+        // Use its original primary text rather than publishing an invalid ref.
+        PATCH_IF i2psc_strref=9999999 BEGIN
+          SPRINT i2psc_description ~%i2psc_primary_text%~
         END
-        SPRINT i2psc_description ~%i2psc_description%%WNL%%WNL%The saving throw DC increases by +1 for every 5 caster levels beyond level 5, up to +5 at level 30.~
+        INNER_PATCH_SAVE i2psc_description ~%i2psc_description%~ BEGIN
+          REPLACE_TEXTUALLY CASE_INSENSITIVE ~a Will save with \+5 DC~ ~a Will save~
+          REPLACE_TEXTUALLY CASE_INSENSITIVE ~Casting Time:[^%LNL%%MNL%]*~ ~Casting Time: 5~
+        END
+        PATCH_IF NOT (~%i2psc_spell%~ STRING_EQUAL_CASE ~USWI960~) BEGIN
+          SPRINT i2psc_description ~%i2psc_description%%WNL%%WNL%The saving throw DC increases by +1 for every 5 caster levels beyond level 5, up to +5 at level 30.~
+        END
         SAY_EVALUATED i2psc_desc_offset ~%i2psc_description%~
       END
     END
   BUT_ONLY_IF_IT_CHANGES
 END
 
-// Use native caster - level ability selection for both native saves (divine
+// Use native caster-level ability selection for both native saves (divine
 // Dispel Magic) and MESPLSAV (arcane Dispel/Remove Magic). Keep the global
 // casting effects, target exclusions and all other ability fields intact.
 // No runtime hooks or persistent DC modifiers are added.
@@ -50,8 +60,8 @@ DEFINE_PATCH_FUNCTION I2T_DISPEL_LEVEL_DC INT_VAR special_version=0 BEGIN
  PATCH_IF dc_fxfirst+dc_fxcount>dc_totalfx BEGIN
   PATCH_FAIL ~Dispel ability effects exceed the effect table.~
  END
- // Replace the old special version's total - character - level bonus with actual
- // caster - level scaling below, rather than applying both bonuses.
+ // Replace the old special version's total character level bonus with actual
+ // caster-level scaling below, rather than applying both bonuses.
  SET dc_saves=0
  FOR (dc_i=0;dc_i<dc_fxcount;++dc_i) BEGIN
   SET dc_pos=dc_effects+(dc_fxfirst+dc_i)*0x30
@@ -61,6 +71,16 @@ DEFINE_PATCH_FUNCTION I2T_DISPEL_LEVEL_DC INT_VAR special_version=0 BEGIN
   PATCH_IF (dc_flags BAND 0x1c)!=0 OR
    (dc_opcode=500 AND ~%dc_resource%~ STRING_EQUAL_CASE ~MESPLSAV~) BEGIN
    SET dc_saves+=1
+   // Ordinary spells replace their old fixed +5 DC with level scaling.
+   // MESPLSAV stores +5 alone; the divine native save stores 3 + 5.
+   PATCH_IF special_version=0 BEGIN
+    READ_LONG (dc_pos+0x28) dc_oldbonus
+    PATCH_IF (dc_opcode=500 AND dc_oldbonus!=5) OR
+     (dc_opcode!=500 AND dc_oldbonus!=8) BEGIN
+     PATCH_FAIL ~Unexpected ordinary dispel fixed DC bonus.~
+    END
+    WRITE_LONG (dc_pos+0x28) (dc_oldbonus - 5)
+   END
    PATCH_IF special_version=1 AND dc_opcode=500 BEGIN
     READ_LONG (dc_pos+0x2c) dc_oldstat
     PATCH_IF dc_oldstat!=0 AND dc_oldstat!=328031 BEGIN
@@ -110,7 +130,7 @@ ACTION_FOR_EACH dc_spell IN ~SPWI302~ ~SPPR303~ ~USWI352~ BEGIN
   LPF I2T_DISPEL_LEVEL_DC END
  BUT_ONLY_IF_IT_CHANGES
 END
-// Optional encounter - only instant Remove Magic: no player - facing description.
+// Optional encounter - only instant Remove Magic: no player-facing description.
 // The engine carries caster level in a byte: cover every representable level,
 // without imposing the ordinary spells' +5 cap.
 ACTION_IF FILE_EXISTS_IN_GAME ~I2PW352.SPL~ BEGIN
@@ -118,3 +138,30 @@ ACTION_IF FILE_EXISTS_IN_GAME ~I2PW352.SPL~ BEGIN
   LPF I2T_DISPEL_LEVEL_DC INT_VAR special_version=1 END
  BUT_ONLY_IF_IT_CHANGES
 END
+
+// Steal Effects retains its existing single-target behavior and casting time.
+COPY_EXISTING ~USWI764.SPL~ ~override~
+ READ_LONG 0x6a i2tsteal_effects
+ SET i2tsteal_count=0
+ FOR (i2tsteal_e=i2tsteal_effects;i2tsteal_e+0x30<=SOURCE_SIZE;i2tsteal_e+=0x30) BEGIN
+  READ_SHORT i2tsteal_e i2tsteal_opcode
+  READ_ASCII (i2tsteal_e+0x14) i2tsteal_resource (8) NULL
+  PATCH_IF i2tsteal_opcode=500 AND ~%i2tsteal_resource%~ STRING_EQUAL_CASE ~MESPLSAV~ BEGIN
+   READ_LONG (i2tsteal_e+0x28) i2tsteal_bonus
+   PATCH_IF i2tsteal_bonus!=5 BEGIN PATCH_FAIL ~Unexpected Steal Effects DC bonus.~ END
+   WRITE_LONG (i2tsteal_e+0x28) 2
+   SET i2tsteal_count+=1
+  END
+ END
+ PATCH_IF i2tsteal_count!=1 BEGIN PATCH_FAIL ~Expected one Steal Effects saving throw.~ END
+ PATCH_FOR_EACH i2tsteal_desc IN 0x50 0x54 BEGIN
+  READ_LONG i2tsteal_desc i2tsteal_strref
+  PATCH_IF i2tsteal_strref!=0xffffffff BEGIN
+   GET_STRREF i2tsteal_strref i2tsteal_text
+   INNER_PATCH_SAVE i2tsteal_text ~%i2tsteal_text%~ BEGIN
+    REPLACE_TEXTUALLY CASE_INSENSITIVE ~with \+5 DC~ ~with +2 DC~
+   END
+   SAY_EVALUATED i2tsteal_desc ~%i2tsteal_text%~
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES

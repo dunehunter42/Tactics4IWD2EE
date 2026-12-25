@@ -10,7 +10,7 @@ Optional tactical challenges, smarter enemy AI, and fixes for **Icewind Dale II:
 - Five optional fix categories: combat rules and feats; spells and effects; engine and AI; visuals and combat messages; items and convenience.
 - Optional spell revisions, BG2-style Celestial Fury, and difficulty damage modifiers for allied summons.
 
-The optional **Revise save DCs for dispel spells** component keeps Dispel Magic and Remove Magic at casting time 5. Their save DC gains +1 per 5 caster levels beyond level 5, up to +5 at level 30. Enemy-only instant Remove Magic instead gains one-fifth of caster level (rounded down), without that cap. Other DC bonuses remain unchanged.
+The optional **Revise save DCs for dispel spells and Steal Effects** component sets Dispel Magic, Remove Magic and Mordenkainen's Disjunction to casting time 5. For Dispel Magic and Remove Magic, the old fixed +5 save DC bonus is replaced by +1 per 5 caster levels beyond level 5, up to +5 at level 30. Enemy-only instant Remove Magic instead gains one-fifth of caster level (rounded down), without that cap. Steal Effects has a fixed +2 save DC bonus instead of +5. Other DC bonuses remain unchanged.
 
 ## Requirements
 
