@@ -1,4 +1,4 @@
-// Standard learnable spells only; private instant boss variants are unchanged.
+// Standard learnable spells retain casting time 5; private instant variants retain 0.
 ACTION_FOR_EACH i2psc_spell IN ~SPWI302~ ~SPPR303~ ~USWI352~ BEGIN
   COPY_EXISTING ~%i2psc_spell%.SPL~ ~override~
     READ_LONG 0x64 i2psc_headers
@@ -23,10 +23,98 @@ ACTION_FOR_EACH i2psc_spell IN ~SPWI302~ ~SPPR303~ ~USWI352~ BEGIN
       PATCH_IF i2psc_strref != 0xffffffff BEGIN
         GET_STRREF i2psc_strref i2psc_description
         INNER_PATCH_SAVE i2psc_description ~%i2psc_description%~ BEGIN
-          REPLACE_TEXTUALLY CASE_INSENSITIVE ~Casting Time:[ %TAB%]*[0-9]+~ ~Casting Time: 5~
+          REPLACE_TEXTUALLY CASE_INSENSITIVE ~Casting Time:[ %TAB%]*[0 - 9]+~ ~Casting Time: 5~
         END
+        SPRINT i2psc_description ~%i2psc_description%%WNL%%WNL%The saving throw DC increases by +1 for every 5 caster levels beyond level 5, up to +5 at level 30.~
         SAY_EVALUATED i2psc_desc_offset ~%i2psc_description%~
       END
     END
   BUT_ONLY_IF_IT_CHANGES
+END
+
+// Use native caster - level ability selection for both native saves (divine
+// Dispel Magic) and MESPLSAV (arcane Dispel/Remove Magic). Keep the global
+// casting effects, target exclusions and all other ability fields intact.
+// No runtime hooks or persistent DC modifiers are added.
+DEFINE_PATCH_FUNCTION I2T_DISPEL_LEVEL_DC INT_VAR special_version=0 BEGIN
+ READ_LONG 0x64 dc_headers
+ READ_SHORT 0x68 dc_count
+ READ_LONG 0x6a dc_effects
+ PATCH_IF dc_count != 1 OR dc_headers+0x28>dc_effects OR
+  dc_effects>SOURCE_SIZE OR (SOURCE_SIZE - dc_effects) MODULO 0x30 != 0 BEGIN
+  PATCH_FAIL ~Unexpected dispel spell layout; review DC ability expansion.~
+ END
+ READ_SHORT (dc_headers+0x1e) dc_fxcount
+ READ_SHORT (dc_headers+0x20) dc_fxfirst
+ SET dc_totalfx=(SOURCE_SIZE - dc_effects)/0x30
+ PATCH_IF dc_fxfirst+dc_fxcount>dc_totalfx BEGIN
+  PATCH_FAIL ~Dispel ability effects exceed the effect table.~
+ END
+ // Replace the old special version's total - character - level bonus with actual
+ // caster - level scaling below, rather than applying both bonuses.
+ SET dc_saves=0
+ FOR (dc_i=0;dc_i<dc_fxcount;++dc_i) BEGIN
+  SET dc_pos=dc_effects+(dc_fxfirst+dc_i)*0x30
+  READ_SHORT dc_pos dc_opcode
+  READ_ASCII (dc_pos+0x14) dc_resource (8) NULL
+  READ_LONG (dc_pos+0x24) dc_flags
+  PATCH_IF (dc_flags BAND 0x1c)!=0 OR
+   (dc_opcode=500 AND ~%dc_resource%~ STRING_EQUAL_CASE ~MESPLSAV~) BEGIN
+   SET dc_saves+=1
+   PATCH_IF special_version=1 AND dc_opcode=500 BEGIN
+    READ_LONG (dc_pos+0x2c) dc_oldstat
+    PATCH_IF dc_oldstat!=0 AND dc_oldstat!=328031 BEGIN
+     PATCH_FAIL ~Unexpected special dispel DC stat bonus.~
+    END
+    WRITE_LONG (dc_pos+0x2c) 0
+   END
+  END
+ END
+ PATCH_IF dc_saves!=1 BEGIN PATCH_FAIL ~Expected one hostile dispel saving throw.~ END
+ READ_ASCII dc_headers dc_header (0x28)
+ READ_ASCII (dc_effects+dc_fxfirst*0x30) dc_payload (dc_fxcount*0x30)
+ SET dc_added=5
+ PATCH_IF special_version=1 BEGIN SET dc_added=51 END
+ SET dc_size=SOURCE_SIZE+dc_added*0x28
+ INSERT_BYTES (dc_headers+0x28) (dc_added*0x28)
+ SET dc_effects+=dc_added*0x28
+ WRITE_LONG 0x6a dc_effects
+ WRITE_SHORT 0x68 (dc_added+1)
+ FOR (dc_tier=1;dc_tier<=dc_added;++dc_tier) BEGIN
+  SET dc_headerpos=dc_headers+dc_tier*0x28
+  WRITE_ASCIIE dc_headerpos ~%dc_header%~ (0x28)
+  SET dc_level=(dc_tier+1)*5
+  PATCH_IF special_version=1 BEGIN SET dc_level=dc_tier*5 END
+  WRITE_SHORT (dc_headerpos+0x10) dc_level
+  WRITE_SHORT (dc_headerpos+0x20) (dc_totalfx+(dc_tier - 1)*dc_fxcount)
+  SET dc_append=dc_size
+  INSERT_BYTES dc_append (dc_fxcount*0x30)
+  SET dc_size+=dc_fxcount*0x30
+  WRITE_ASCIIE dc_append ~%dc_payload%~ (dc_fxcount*0x30)
+  FOR (dc_i=0;dc_i<dc_fxcount;++dc_i) BEGIN
+   SET dc_pos=dc_append+dc_i*0x30
+   READ_SHORT dc_pos dc_opcode
+   READ_ASCII (dc_pos+0x14) dc_resource (8) NULL
+   READ_LONG (dc_pos+0x24) dc_flags
+   PATCH_IF (dc_flags BAND 0x1c)!=0 OR
+    (dc_opcode=500 AND ~%dc_resource%~ STRING_EQUAL_CASE ~MESPLSAV~) BEGIN
+    READ_LONG (dc_pos+0x28) dc_base
+    WRITE_LONG (dc_pos+0x28) (dc_base+dc_tier)
+   END
+  END
+ END
+END
+
+ACTION_FOR_EACH dc_spell IN ~SPWI302~ ~SPPR303~ ~USWI352~ BEGIN
+ COPY_EXISTING ~%dc_spell%.SPL~ ~override~
+  LPF I2T_DISPEL_LEVEL_DC END
+ BUT_ONLY_IF_IT_CHANGES
+END
+// Optional encounter - only instant Remove Magic: no player - facing description.
+// The engine carries caster level in a byte: cover every representable level,
+// without imposing the ordinary spells' +5 cap.
+ACTION_IF FILE_EXISTS_IN_GAME ~I2PW352.SPL~ BEGIN
+ COPY_EXISTING ~I2PW352.SPL~ ~override~
+  LPF I2T_DISPEL_LEVEL_DC INT_VAR special_version=1 END
+ BUT_ONLY_IF_IT_CHANGES
 END
