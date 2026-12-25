@@ -11,10 +11,8 @@ DESIGNATED 0
 NO_LOG_RECORD
 
 PRINT ~1: Install/reinstall all components
-
-2: Select components first, then install them together
-
-3: Choose components normally (install each as you go)
+2: Install in batch mode
+3: Choose components normally
 4: Uninstall all components~
 
 ACTION_READLN i2t_mode
