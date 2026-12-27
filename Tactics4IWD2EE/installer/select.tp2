@@ -93,6 +93,8 @@ ACTION_IF NOT VARIABLE_IS_SET i2t_queue_42 BEGIN OUTER_SET i2t_queue_42=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_46 BEGIN OUTER_SET i2t_queue_46=0 END
 
+ACTION_IF NOT VARIABLE_IS_SET i2t_queue_51 BEGIN OUTER_SET i2t_queue_51=0 END
+
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_48 BEGIN OUTER_SET i2t_queue_48=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_49 BEGIN OUTER_SET i2t_queue_49=0 END
@@ -701,6 +703,15 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
+BEGIN ~Use PnP bonus stacking for buffs~
+
+DESIGNATED 51
+
+GROUP ~Spell and ability revisions~
+NO_LOG_RECORD
+OUTER_SET i2t_queue_51=1
+PRINT ~Selected for batch installation; no game resources changed.~
+
 BEGIN ~BG2 style Celestial Fury~
 
 DESIGNATED 48
@@ -906,6 +917,8 @@ ACTION_IF i2t_queue_42 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 42~ END
 
 
 ACTION_IF i2t_queue_46 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 46~ END
+
+ACTION_IF i2t_queue_51 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 51~ END
 
 ACTION_IF i2t_queue_48 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 48~ END
 

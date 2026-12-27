@@ -616,6 +616,14 @@ REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
 INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
 INCLUDE ~Tactics4IWD2EE/spell_changes/cancel_metamagic.tpa~
 
+BEGIN ~Use PnP bonus stacking for buffs~
+DESIGNATED 51
+GROUP ~Spell and ability revisions~
+LABEL i2t_typed_buff_bonuses
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+INCLUDE ~Tactics4IWD2EE/spell_changes/typed_buff_bonuses/install.tpa~
+
 BEGIN ~Retired: merged into IWD2EE fix categories~
 DESIGNATED 47
 DEPRECATED ~Install the corresponding fix category instead. This ID is reserved for uninstall compatibility.~

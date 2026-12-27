@@ -1,0 +1,58 @@
+// Replace only the positive combat modifiers. Keep delivery, durations,
+// dispel identity, icons, Aid's native HP effect and all hostile payloads.
+DEFINE_PATCH_FUNCTION I2T_TYPED_BONUS
+ INT_VAR kind=0 old_opcode=0 amount=0 spell_state=0
+ STR_VAR old_resource=~~
+BEGIN
+ READ_LONG 0x6a effects
+ SET matches=0
+ FOR (pos=effects; pos+48<=SOURCE_SIZE; pos+=48) BEGIN
+  READ_SHORT pos opcode
+  READ_ASCII (pos+0x14) resource (8) NULL
+  READ_LONG (pos+0x08) mode
+  PATCH_IF opcode=old_opcode AND mode=0 AND ~%resource%~ STRING_EQUAL_CASE ~%old_resource%~ BEGIN
+   WRITE_SHORT pos 500
+   WRITE_LONG (pos+0x04) amount
+   WRITE_LONG (pos+0x08) kind
+   WRITE_ASCII (pos+0x14) ~I2TBNSTK~ #8
+   SET matches+=1
+  END
+ END
+ PATCH_IF matches!=1 BEGIN PATCH_FAIL ~Unexpected typed bonus layout in %SOURCE_RES%.~ END
+ PATCH_IF spell_state>0 BEGIN
+  LPF CLONE_EFFECT INT_VAR match_opcode=500 match_parameter2=kind
+   opcode=288 parameter1=1 parameter2=spell_state
+   STR_VAR match_resource=~I2TBNSTK~ resource=~~ END
+ END
+END
+
+COPY_EXISTING ~SPPR101.SPL~ ~override~
+ LPF I2T_TYPED_BONUS INT_VAR kind=1 old_opcode=500 amount=1 STR_VAR old_resource=~MEOP130~ END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~EFFC1.SPL~ ~override~
+ LPF I2T_TYPED_BONUS INT_VAR kind=2 old_opcode=131 amount=1 spell_state=10 END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~EFFP1.SPL~ ~override~
+ LPF I2T_TYPED_BONUS INT_VAR kind=3 old_opcode=244 amount=1 spell_state=12 END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~EFFR1.SPL~ ~override~
+ LPF I2T_TYPED_BONUS INT_VAR kind=4 old_opcode=249 amount=2 spell_state=14 END
+BUT_ONLY_IF_IT_CHANGES
+ACTION_FOR_EACH spell IN ~EFFRWF1~ ~EFFRWF2~ ~SPWI421~ BEGIN
+ OUTER_SET kind=5
+ OUTER_SET amount=2
+ ACTION_IF ~%spell%~ STRING_EQUAL_CASE ~EFFRWF2~ BEGIN
+  OUTER_SET kind=6
+  OUTER_SET amount=1
+ END
+ ACTION_IF ~%spell%~ STRING_EQUAL_CASE ~SPWI421~ BEGIN OUTER_SET kind=7 END
+ COPY_EXISTING ~%spell%.SPL~ ~override~
+  LPF I2T_TYPED_BONUS INT_VAR kind amount old_opcode=54 END
+  LPF DELETE_EFFECT INT_VAR match_opcode=73 match_parameter1=amount match_parameter2=0 END
+  LPF DELETE_EFFECT INT_VAR match_opcode=238 match_parameter1=amount match_parameter2=0 END
+ BUT_ONLY_IF_IT_CHANGES
+END
+
+COPY ~Tactics4IWD2EE/spell_changes/typed_buff_bonuses/runtime.lua~ ~override/I2T_BuffBonusStacking.lua~
+APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_BuffBonusStacking.lua")~
+ UNLESS ~dofile("override/I2T_BuffBonusStacking.lua")~
