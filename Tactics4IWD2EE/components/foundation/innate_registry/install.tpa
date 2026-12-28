@@ -1,7 +1,8 @@
 // Stable innate row positions, matching saves made before the component split.
 // Engine uses physical row positions, not the displayed 2DA row labels.
 // Reserve the existing Tactics abilities before individual components add them.
-// Reject unknown layouts instead of silently changing another mod's abilities.
+// Unknown layouts retain their existing indices; append only missing Tactics abilities.
+ACTION_CLEAR_ARRAY i2tir_reserve
 ACTION_CLEAR_ARRAY i2tir_new
 ACTION_CLEAR_ARRAY i2tir_map
 ACTION_CLEAR_ARRAY i2tir_seen
@@ -9,33 +10,38 @@ COPY ~Tactics4IWD2EE/components/foundation/innate_registry/stable.2da~ ~Tactics4
  READ_2DA_ENTRIES_NOW i2tir_expected 2
  FOR (i2tir_i=0;i2tir_i<277;++i2tir_i) BEGIN
   READ_2DA_ENTRY (i2tir_i+1) 1 2 i2tir_res
+  SPRINT $i2tir_reserve(~%i2tir_i%~) ~%i2tir_res%~
   SET $i2tir_new(~%i2tir_res%~)=i2tir_i
   SET $i2tir_seen(~%i2tir_res%~)=0
  END
 BUT_ONLY_IF_IT_CHANGES
+OUTER_SET i2tir_legacy_layout=1
+OUTER_SET i2tir_next_label=0
 OUTER_SET i2tir_reindex=0
 OUTER_SET i2tir_bad_labels=0
 COPY_EXISTING ~LISTINNT.2DA~ ~override~
  COUNT_2DA_ROWS 2 i2tir_rows
  SET i2tir_rows = i2tir_rows - 1
- PATCH_IF i2tir_rows<260 OR i2tir_rows>277 BEGIN
-  PATCH_FAIL ~Innate registry: unrecognized table length; refusing to renumber other mods.~
+ PATCH_IF i2tir_rows<=0 BEGIN
+  PATCH_FAIL ~Innate registry: LISTINNT.2DA has no ability rows.~
  END
+ // The stock IWD2EE table ends before Tactics' Wing Buffet at index 259.
+ PATCH_IF i2tir_rows<259 OR i2tir_rows>277 BEGIN SET i2tir_legacy_layout=0 END
  FOR (i2tir_i=0;i2tir_i<i2tir_rows;++i2tir_i) BEGIN
   READ_2DA_ENTRY (i2tir_i+1) 0 2 i2tir_label
   READ_2DA_ENTRY (i2tir_i+1) 1 2 i2tir_res
   TO_UPPER i2tir_res
-  PATCH_IF NOT VARIABLE_IS_SET $i2tir_new(~%i2tir_res%~) BEGIN
-   PATCH_FAIL ~Innate registry: unknown ability %i2tir_res%; refusing automatic reordering.~
-  END
-  PATCH_IF $i2tir_seen(~%i2tir_res%~) BEGIN PATCH_FAIL ~Innate registry: duplicate ability %i2tir_res%.~ END
-  SET $i2tir_seen(~%i2tir_res%~)=1
-  SET i2tir_to=$i2tir_new(~%i2tir_res%~)
-  PATCH_IF i2tir_i<260 AND i2tir_to!=i2tir_i BEGIN
-   PATCH_FAIL ~Innate registry: base-game prefix changed; refusing automatic reordering.~
-  END
-  SET $i2tir_map(~%i2tir_i%~)=i2tir_to
-  PATCH_IF i2tir_to!=i2tir_i BEGIN SET i2tir_reindex=1 END
+  PATCH_IF IS_AN_INT ~%i2tir_label%~ BEGIN
+   PATCH_IF i2tir_label>=i2tir_next_label BEGIN SET i2tir_next_label=i2tir_label+1 END
+  END ELSE BEGIN SET i2tir_legacy_layout=0 END
+  PATCH_IF VARIABLE_IS_SET $i2tir_new(~%i2tir_res%~) BEGIN
+   PATCH_IF $i2tir_seen(~%i2tir_res%~) BEGIN SET i2tir_legacy_layout=0 END
+   SET $i2tir_seen(~%i2tir_res%~)=1
+   SET i2tir_to=$i2tir_new(~%i2tir_res%~)
+   PATCH_IF i2tir_i<260 AND i2tir_to!=i2tir_i BEGIN SET i2tir_legacy_layout=0 END
+   SET $i2tir_map(~%i2tir_i%~)=i2tir_to
+   PATCH_IF i2tir_to!=i2tir_i BEGIN SET i2tir_reindex=1 END
+  END ELSE BEGIN SET i2tir_legacy_layout=0 END
   PATCH_IF i2tir_label!=i2tir_i BEGIN SET i2tir_bad_labels=1 END
  END
 BUT_ONLY_IF_IT_CHANGES
@@ -88,7 +94,7 @@ END
 COPY_EXISTING ~LISTINNT.2DA~ ~override~
  READ_2DA_ENTRIES_NOW i2tir_original 2
 BUT_ONLY_IF_IT_CHANGES
-ACTION_IF i2tir_reindex BEGIN
+ACTION_IF i2tir_legacy_layout AND i2tir_reindex BEGIN
  COPY_EXISTING_REGEXP GLOB ~.*\.cre~ ~override~
   LPF I2T_REINDEX_INNATES STR_VAR i2tir_cre=EVAL ~%SOURCE_FILE%~ END
  BUT_ONLY_IF_IT_CHANGES
@@ -106,4 +112,17 @@ ACTION_IF i2tir_reindex BEGIN
   END
  BUT_ONLY_IF_IT_CHANGES
 END
-COPY ~Tactics4IWD2EE/components/foundation/innate_registry/stable.2da~ ~override/LISTINNT.2DA~
+ACTION_IF i2tir_legacy_layout BEGIN
+ COPY ~Tactics4IWD2EE/components/foundation/innate_registry/stable.2da~ ~override/LISTINNT.2DA~
+END ELSE BEGIN
+ PRINT ~Innate registry: preserving existing ability indices and appending missing Tactics entries.~
+ // The existing table defines every existing CRE and save's innate indices.
+ // Append Wing Buffet and the Tactics abilities only, in reservation order.
+ OUTER_FOR (i2tir_i=259;i2tir_i<277;++i2tir_i) BEGIN
+  OUTER_SPRINT i2tir_res EVAL $i2tir_reserve(~%i2tir_i%~)
+  ACTION_IF !$i2tir_seen(~%i2tir_res%~) BEGIN
+   APPEND ~LISTINNT.2DA~ ~%i2tir_next_label% %i2tir_res%~
+   OUTER_SET i2tir_next_label+=1
+  END
+ END
+END
