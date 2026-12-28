@@ -38,11 +38,3 @@ Creatures already generated in a save may retain their old stats, equipment, or 
 Open an issue with your IWD2EE version, selected Tactics components, `WeiDU.log`, and steps to reproduce the problem. For installation errors, include `SETUP-TACTICS4IWD2EE.DEBUG`.
 
 Version: **v0.60-fix-categories**. This is an actively developed mod; component availability and compatibility depend on your installed IWD2EE resources.
-
-## Source layout
-
-Caster preparation is grouped by character/script under `components/preparation/scripts/`; shared injection and registration code is under `components/preparation/shared/`. Martial potion and healing scripts are under `components/potions/`, with item and spell resources in `resources/items/` and `resources/spells/`. This organization does not change component IDs or gameplay.
-
-Encounter entry points and area-specific implementation are grouped together under `components/encounters/arXXXX/`. Separate encounters in one area keep separate entry files and independent installation choices. `minor.tpa` dispatches minor encounters; `shared/` contains common infrastructure.
-
-Foundation helpers live in `components/foundation/`. Coordinator runtime lives in `components/coordinator/`; generic preparation patches stay with preparation, and encounter-specific additions stay with their areas. There are no separate root-level `foundation` or `caster_additions` directories.
