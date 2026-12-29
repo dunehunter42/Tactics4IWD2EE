@@ -315,7 +315,6 @@ function I2TC_Setup(kind,trigger,list,actor)
     arm(actor,{kind=kind,mode=3,condition=trigger,expires=IEex_GetGameTick()+duration,slots=slots})
     if get(actor,"I2TCEDIT")==kind then put(actor,"I2TCEDIT",0) end
     refresh(actor)
-    for _,slot in ipairs(slots) do storedMessage(actor,slot.res,kind) end
     return true
 end
 -- Explicit testing helper; never called automatically and never changes class levels.

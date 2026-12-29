@@ -1,0 +1,99 @@
+// Resolve actual users after encounter and private-script bindings have been applied.
+DEFINE_PATCH_MACRO I2T_CONTINGENCY_ELIGIBLE_SCRIPT BEGIN
+ READ_ASCII i2tce_slot i2tce_script (8) NULL
+ TO_UPPER i2tce_script
+ PATCH_IF ~%i2tce_script%~ STRING_MATCHES_REGEXP ~^[A-Z0-9_]+$~=0 AND NOT (~%i2tce_script%~ STRING_EQUAL ~NONE~) BEGIN
+  SET $i2tce_scripts(~%i2tce_script%~)=1
+ END
+END
+
+COPY_EXISTING_REGEXP GLOB ~^.+\.CRE$~ ~override~
+ PATCH_IF SOURCE_SIZE >= 0x29c BEGIN
+  READ_ASCII 0 i2tce_sig (8)
+  PATCH_IF ~%i2tce_sig%~ STRING_EQUAL_CASE ~CRE V2.2~ BEGIN
+   READ_BYTE 0x94 i2tce_sorcerer
+   READ_BYTE 0x95 i2tce_wizard
+   PATCH_IF i2tce_sorcerer>=20 OR i2tce_wizard>=20 BEGIN
+    SPRINT i2tce_cre ~%SOURCE_RES%~
+    TO_UPPER i2tce_cre
+    SET $i2tce_creatures(~%i2tce_cre%~)=1
+    PATCH_FOR_EACH i2tce_offset IN 0x274 0x27c 0x284 0x28c 0x294 0x1ac 0x1b4 BEGIN
+     SET i2tce_slot=i2tce_offset
+     LPM I2T_CONTINGENCY_ELIGIBLE_SCRIPT
+    END
+   END
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING_REGEXP GLOB ~^.+\.ARE$~ ~override~
+ READ_LONG 0x64 i2tce_base
+ READ_SHORT 0x68 i2tce_count
+ PATCH_IF i2tce_base>=0 AND i2tce_base+i2tce_count*0x110<=SOURCE_SIZE BEGIN
+  FOR (i2tce_i=0; i2tce_i<i2tce_count; ++i2tce_i) BEGIN
+   SET i2tce_actor=i2tce_base+i2tce_i*0x110
+   READ_ASCII (i2tce_actor+0x80) i2tce_cre (8) NULL
+   TO_UPPER i2tce_cre
+   READ_LONG (i2tce_actor+0x88) i2tce_embedded
+   READ_LONG (i2tce_actor+0x8c) i2tce_length
+   SET i2tce_eligible=0
+   PATCH_IF i2tce_embedded>0 AND i2tce_length>=0x29c AND i2tce_embedded<=SOURCE_SIZE - i2tce_length BEGIN
+    READ_ASCII i2tce_embedded i2tce_sig (8)
+    PATCH_IF ~%i2tce_sig%~ STRING_EQUAL_CASE ~CRE V2.2~ BEGIN
+     READ_BYTE (i2tce_embedded+0x94) i2tce_sorcerer
+     READ_BYTE (i2tce_embedded+0x95) i2tce_wizard
+     PATCH_IF i2tce_sorcerer>=20 OR i2tce_wizard>=20 BEGIN
+      SET i2tce_eligible=1
+      PATCH_FOR_EACH i2tce_offset IN 0x274 0x27c 0x284 0x28c 0x294 0x1ac 0x1b4 BEGIN
+       SET i2tce_slot=i2tce_embedded+i2tce_offset
+       LPM I2T_CONTINGENCY_ELIGIBLE_SCRIPT
+      END
+     END
+    END
+   END ELSE BEGIN
+    PATCH_IF VARIABLE_IS_SET $i2tce_creatures(~%i2tce_cre%~) BEGIN SET i2tce_eligible=1 END
+   END
+   PATCH_IF i2tce_eligible BEGIN
+    PATCH_FOR_EACH i2tce_offset IN 0x50 0x58 0x60 0x68 0x70 0x78 0x90 BEGIN
+     SET i2tce_slot=i2tce_actor+i2tce_offset
+     LPM I2T_CONTINGENCY_ELIGIBLE_SCRIPT
+    END
+   END
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+// Keep the runtime level check for scripts shared by eligible and ineligible NPCs.
+// Remove the scripted call altogether when there is no eligible user.
+COPY_EXISTING_REGEXP GLOB ~^.+\.BCS$~ ~override~
+ SPRINT i2tce_script ~%SOURCE_RES%~
+ TO_UPPER i2tce_script
+ PATCH_IF NOT VARIABLE_IS_SET $i2tce_scripts(~%i2tce_script%~) AND INDEX_BUFFER(~I2TAG_PrepareContingency(~)>=0 BEGIN
+  // Remove only the compiled Lua action. Preserve unrelated actions verbatim.
+  SET i2tce_call=INDEX_BUFFER(~"I2TAG_PrepareContingency(~)
+  WHILE i2tce_call>=0 BEGIN
+   SET i2tce_start=RINDEX_BUFFER(~^AC[%LNL%%MNL%]+~ i2tce_call)
+   SET i2tce_end=INDEX_BUFFER(~ AC[%LNL%%MNL%]+~ i2tce_call)
+   PATCH_IF i2tce_start<0 OR i2tce_end<0 BEGIN
+    PATCH_FAIL ~Contingency eligibility: unexpected action boundary in %i2tce_script%.~
+   END
+   SET i2tce_length=i2tce_end - i2tce_start
+   READ_ASCII i2tce_start i2tce_action (i2tce_length)
+   PATCH_IF INDEX(~^AC[%LNL%%MNL%]+326OB~ ~%i2tce_action%~)<0 BEGIN
+    PATCH_FAIL ~Contingency eligibility: unexpected Lua action in %i2tce_script%.~
+   END
+   SET i2tce_end+=4
+   READ_BYTE (i2tce_end - 1) i2tce_newline
+   PATCH_IF i2tce_newline=13 BEGIN SET i2tce_end+=1 END
+   SET i2tce_length=i2tce_end - i2tce_start
+   DELETE_BYTES i2tce_start i2tce_length
+   SET i2tce_call=INDEX_BUFFER(~"I2TAG_PrepareContingency(~ i2tce_start)
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES
+
+OUTER_SPRINT i2tce_registry ~I2TAG_ContingencyScripts = {~
+ACTION_PHP_EACH i2tce_scripts AS i2tce_key => i2tce_value BEGIN
+ OUTER_SPRINT i2tce_registry ~%i2tce_registry%%WNL%    ["%i2tce_key%"] = true,~
+END
+APPEND ~I2T_GlobalPlans.lua~ ~%i2tce_registry%%WNL%}~

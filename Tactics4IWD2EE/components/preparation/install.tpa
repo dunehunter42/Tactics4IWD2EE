@@ -104,3 +104,6 @@ INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/references.tpa
 
 // Publish coordinator registrations from the completed caster scripts.
 INCLUDE ~Tactics4IWD2EE/components/preparation/shared/combat_registration/install.tpa~
+
+// Drop Contingency presets without an eligible user in the completed bindings.
+INCLUDE ~Tactics4IWD2EE/components/preparation/shared/precombat/contingency_eligibility.tpa~
