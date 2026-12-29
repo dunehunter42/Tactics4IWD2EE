@@ -1,0 +1,20 @@
+IF
+  !Global("AR5100_VISITED","GLOBAL",0)
+  Global("I2TWD_ReachedCave","GLOBAL",1)
+  !InCutsceneMode()
+  !Dead("50DRAWY_01")  // 
+THEN
+  RESPONSE #100
+    ActionOverride("50DRAWY_01",DestroySelf())
+    Continue()
+END
+
+IF
+  Global("5005_DRAGON_DEAD","GLOBAL",0)
+  Global("I2TWD_ReachedCave","GLOBAL",0)
+  Dead("50DRAWY_01")  // 
+THEN
+  RESPONSE #100
+    SetGlobal("5005_DRAGON_DEAD","GLOBAL",1)
+    Continue()
+END

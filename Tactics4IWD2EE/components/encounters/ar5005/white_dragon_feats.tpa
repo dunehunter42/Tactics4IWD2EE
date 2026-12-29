@@ -1,0 +1,36 @@
+COPY_EXISTING ~50DRAWY.CRE~ ~override~ ~51DRAWY.CRE~ ~override~
+  // Armor Proficiency, Blind-Fight, Dash and Bastard Sword.
+  WRITE_LONG 0x1c0 (THIS BOR 0x00041048)
+  // Improved Initiative, Shield Proficiency and the other twelve weapon categories.
+  WRITE_LONG 0x1c4 (THIS BOR 0x03f01fc1)
+  WRITE_LONG 0x1c8 (THIS BOR 0x00000020) // Toughness.
+  // Rank 2 is Weapon Focus; keep any existing Specialization.
+  FOR (offset = 0x1d8; offset <= 0x1e3; ++offset) BEGIN
+    READ_BYTE offset proficiency_rank
+    PATCH_IF proficiency_rank < 2 BEGIN
+      WRITE_BYTE offset 2
+    END
+  END
+  READ_BYTE 0x1f1 bastard_sword_rank
+  PATCH_IF bastard_sword_rank < 2 BEGIN
+    WRITE_BYTE 0x1f1 2
+  END
+  READ_BYTE 0x1e4 toughness_rank
+  PATCH_IF toughness_rank < 1 BEGIN
+    READ_BYTE 0x8a total_level
+    READ_BYTE 0x8b barbarian_level
+    SET toughness_hp = 3 + total_level + 2 * barbarian_level
+    WRITE_BYTE 0x1e4 1
+    WRITE_SHORT 0x24 (THIS + toughness_hp)
+    WRITE_SHORT 0x26 (THIS + toughness_hp)
+  END
+  READ_BYTE 0x1e7 armor_rank
+  PATCH_IF armor_rank < 3 BEGIN
+    WRITE_BYTE 0x1e7 3
+  END
+  READ_BYTE 0x8a total_level
+  READ_BYTE 0x21b concentration_ranks
+  PATCH_IF concentration_ranks < total_level + 3 BEGIN
+    WRITE_BYTE 0x21b (total_level + 3)
+  END
+BUT_ONLY_IF_IT_CHANGES

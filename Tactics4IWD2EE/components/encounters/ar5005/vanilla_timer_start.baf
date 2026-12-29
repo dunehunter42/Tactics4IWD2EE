@@ -1,0 +1,8 @@
+IF
+  Global("UNHIDE_STATE","LOCALS",0)
+  Global("5005_DRAGON_DEAD","GLOBAL",0)
+THEN
+  RESPONSE #100
+    StartTimer(4,5)
+    SetGlobal("UNHIDE_STATE","LOCALS",1)
+END

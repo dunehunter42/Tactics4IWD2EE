@@ -383,6 +383,7 @@ THEN
   RESPONSE #100
     SetGlobal("US_Fear_Aura_Active","LOCALS",1)
     ReallyForceSpell(Myself,INNATE_GUARDIAN_INNATE_FEAR)
+    Continue()
 END
 
 IF

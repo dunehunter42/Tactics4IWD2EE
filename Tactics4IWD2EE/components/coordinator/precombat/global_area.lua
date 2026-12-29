@@ -39,6 +39,17 @@ end
 local function metadata(actor,plan,res)
     return I2TBCL_ScriptedMetadata(actor) -- same level/class as native BCS ReallyForceSpell
 end
+local whiteDragonScripts={
+    I2T50DRA=true, I2T51DRA=true, ["50DRAWY0"]=true, ["51DRAWY1"]=true,
+}
+local function initializeWhiteDragonRage(actor,now)
+    if localValue(actor,"US_Rage_Reset")>now then return false end
+    local level=IEex_GetActorStat(actor,96) or 0
+    if level<=0 then return false end
+    IEex_SetActorLocal(actor,"US_Rage_Count",math.min(8,1+math.floor(level/4)))
+    IEex_SetActorLocal(actor,"US_Rage_Reset",now+36000)
+    return true
+end
 local function initializeSorcerer(actor,now,stats)
     if localValue(actor,"US_Sorcerer_Rest")>now then return end
     local level=IEex_GetActorStat(actor,105) or 0
@@ -132,7 +143,7 @@ function I2TAG_AreaPreBuff()
     local name=IEex_ReadLString(area,8):upper()
     if not I2TAG_Areas[name] then return false end
     local now=IEex_GetGameTick()
-    local stats={area=name,actors=0,applied=0,hidden=0,counters=0,errors=0,initialized=0}
+    local stats={area=name,actors=0,applied=0,hidden=0,counters=0,errors=0,initialized=0,rageInitialized=0}
     IEex_IterateIDs(area,0x31,function(actor)
         if busy[actor] or not IEex_IsSprite(actor,false) or IEex_GetActorStat(actor,200)<=0 then return end
         local p=IEex_GetActorShare(actor)
@@ -142,10 +153,16 @@ function I2TAG_AreaPreBuff()
         busy[actor]=true
         local seen={}
         local okay,err=pcall(function()
-            -- Resolve uses from every matching script slot before casting any prebuff.
+            -- Initialize the matching ability counters before any prebuff.
+            local sorcerer,whiteDragon=false,false
             for _,offset in ipairs(refs) do
                 local script=IEex_ReadLString(p+offset,8):upper()
-                if I2TAG_SorcererScripts[script] then initializeSorcerer(actor,now,stats);break end
+                sorcerer=sorcerer or I2TAG_SorcererScripts[script]
+                whiteDragon=whiteDragon or whiteDragonScripts[script]
+            end
+            if sorcerer then initializeSorcerer(actor,now,stats) end
+            if whiteDragon and (name=="AR5005" or name=="AR5100") and initializeWhiteDragonRage(actor,now) then
+                stats.rageInitialized=stats.rageInitialized+1
             end
             for _,offset in ipairs(refs) do
                 local script=IEex_ReadLString(p+offset,8):upper()
@@ -160,7 +177,7 @@ function I2TAG_AreaPreBuff()
         if not okay then stats.errors=stats.errors+1;log("ERROR dispatch actor="..actor.." "..tostring(err)) end
     end)
     log("INIT area="..name.." matched="..stats.actors.." applied="..stats.applied
-        .." initialized="..stats.initialized.." native_hidden="..stats.hidden.." native_counters="..stats.counters.." errors="..stats.errors)
+        .." initialized="..stats.initialized.." rage_initialized="..stats.rageInitialized.." native_hidden="..stats.hidden.." native_counters="..stats.counters.." errors="..stats.errors)
     return stats.applied>0
 end
 

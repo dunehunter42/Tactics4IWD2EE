@@ -472,6 +472,15 @@ REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
 INCLUDE ~Tactics4IWD2EE/components/encounters/ar4102/install.tpa~
 
+BEGIN ~Improved White Dragon encounter~
+DESIGNATED 52
+GROUP ~Tactical Challenges~
+LABEL i2t_encounter_white_dragon
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 0) ~Install the Tactics foundation (#0) first.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~1000~ ~IWD2EE Core is required.~
+REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required.~
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar5005/install.tpa~
+
 BEGIN ~Improved minor encounters~
 DESIGNATED 17
 GROUP ~Tactical Challenges~

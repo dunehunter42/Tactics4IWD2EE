@@ -68,6 +68,7 @@ ACTION_IF NOT VARIABLE_IS_SET i2t_queue_25 BEGIN OUTER_SET i2t_queue_25=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_26 BEGIN OUTER_SET i2t_queue_26=0 END
 
+ACTION_IF NOT VARIABLE_IS_SET i2t_queue_52 BEGIN OUTER_SET i2t_queue_52=0 END
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_17 BEGIN OUTER_SET i2t_queue_17=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_30 BEGIN OUTER_SET i2t_queue_30=0 END
@@ -535,6 +536,13 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
+BEGIN ~Improved White Dragon encounter~
+DESIGNATED 52
+GROUP ~Tactical Challenges~
+NO_LOG_RECORD
+OUTER_SET i2t_queue_52=1
+PRINT ~Selected for batch installation; no game resources changed.~
+
 BEGIN ~Improved minor encounters~
 
 DESIGNATED 17
@@ -797,6 +805,7 @@ ACTION_IF i2t_queue_25 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR
 
 ACTION_IF i2t_queue_26 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
 
+ACTION_IF i2t_queue_52 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
 ACTION_IF i2t_queue_17 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
 
 ACTION_IF i2t_queue_30 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
@@ -893,6 +902,7 @@ ACTION_IF i2t_queue_25 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 25~ END
 
 ACTION_IF i2t_queue_26 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 26~ END
 
+ACTION_IF i2t_queue_52 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 52~ END
 ACTION_IF i2t_queue_17 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 17~ END
 
 ACTION_IF i2t_queue_30 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 30~ END

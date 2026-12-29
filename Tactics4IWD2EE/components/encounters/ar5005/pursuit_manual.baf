@@ -1,0 +1,7 @@
+IF
+  !Global("AWAKE","LOCALS",0)
+THEN
+  RESPONSE #100
+    ChangeCurrentScript("")
+    MoveToObjectUntilSee(NearestPC)
+END

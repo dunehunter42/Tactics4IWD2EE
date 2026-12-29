@@ -1,0 +1,9 @@
+IF
+  !TimerActive(4)
+  !Global("UNHIDE_STATE","LOCALS",0)
+THEN
+  RESPONSE #100
+    FaceObject(NearestPC)
+    HideCreature(Myself,FALSE)
+    Continue()
+END

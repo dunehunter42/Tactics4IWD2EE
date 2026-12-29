@@ -1,0 +1,13 @@
+IF
+  Global("I2TWD_ReachedCave","GLOBAL",1)
+  Global("I2TWD_ResidentAwake","MYAREA",0)
+  Exists(NearestPC)
+  Exists("02_51DRAWY_01")
+  !Dead("02_51DRAWY_01")
+THEN
+  RESPONSE #100
+    SetGlobal("I2TWD_ResidentAwake","MYAREA",1)
+    JumpToPointInstant("02_51DRAWY_01",[560.450])
+    ActionOverride("02_51DRAWY_01",SetGlobal("AWAKE","LOCALS",1))
+    Continue()
+END

@@ -1,0 +1,18 @@
+IF
+  Global("I2TWD_Retreated","MYAREA",0)
+  Exists("50DRAWY_01")
+  !StateCheck("50DRAWY_01",STATE_DEAD)
+  HPGT("50DRAWY_01",0)
+  !CreatureHidden("50DRAWY_01")
+  Allegiance("50DRAWY_01",ENEMY)
+  HPPercentLT("50DRAWY_01",51)
+  !InCutsceneMode()
+THEN
+  RESPONSE #100
+    SetGlobal("I2TWD_Retreated","MYAREA",1)
+    ClearActions("50DRAWY_01")
+    StartCutSceneMode()
+    ClearAllActions()
+    MultiPlayerSync()
+    StartCutScene("I2TWDCUT")
+END

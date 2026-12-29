@@ -1,15 +1,6 @@
 INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
 // C: selected category only.
 
-// O028: cre_fixes/wing_buffet/wing_buffet.tpa
-INCLUDE ~Tactics4IWD2EE/components/race_class/dragons/white_dragon_breath.tpa~
-
-// O030: cre_fixes/wing_buffet/wing_buffet.tpa
-INCLUDE ~Tactics4IWD2EE/components/race_class/dragons/white_dragon_apr.tpa~
-
-// O058: cre_fixes/dragon_saves.tpa
-INCLUDE ~Tactics4IWD2EE/components/race_class/dragons/white_dragon_saves.tpa~
-
 // O060: components/creatures/install.tpa
 INCLUDE ~Tactics4IWD2EE/cre_fixes/fiend_see_invisible.tpa~
 

@@ -1,0 +1,12 @@
+IF
+  Global("I2TWD_ReachedCave","GLOBAL",1)
+  Global("5005_DRAGON_DEAD","GLOBAL",0)
+  CreatureHidden(Myself)
+  IEex_LuaTrigger("return IEex_GetActorStat(IEex_Lua_ActorID,1)>0")
+THEN
+  RESPONSE #100
+    IEex_Lua("I2TWD_ApplyRetreatHealth()")
+    FaceObject(NearestPC)
+    HideCreature(Myself,FALSE)
+    ChangeCurrentScript("")
+END

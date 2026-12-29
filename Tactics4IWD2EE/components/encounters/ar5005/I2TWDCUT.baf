@@ -1,0 +1,14 @@
+IF
+  True()
+THEN
+  RESPONSE #100
+    CutSceneId("50DRAWY_01")
+    IEex_Lua("I2TWD_RecordRetreatHealth()")
+    MoveViewObject(Myself,25)
+    TimedMoveToPoint([1216.668],90)
+    JumpToPointInstant(Myself,[1216.668])
+    HideCreature(Myself,TRUE)
+    SetGlobal("I2TWD_ReachedCave","GLOBAL",1)
+    MoveViewObject(Player1,25)
+    EndCutSceneMode()
+END
