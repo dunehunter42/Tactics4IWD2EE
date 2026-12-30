@@ -70,9 +70,9 @@ end
 local function hasContingencyLevel(actor,minLevel)
     local sorcerer=IEex_GetActorStat(actor,105) or 0
     local wizard=IEex_GetActorStat(actor,106) or 0
-    return math.max(sorcerer,wizard)>=math.max(20,minLevel)
+    return math.max(sorcerer,wizard)>=minLevel
 end
--- #0 prebuff policy. Both banks remain independent; never changes Chain Contingency.
+-- Check the minimum specified by this caller. Only the default policy below uses 20.
 -- Called only when an existing prebuff is applied, not by an additional tick poll.
 function I2TAG_PrepareContingency(minLevel,kind,trigger,spells,actor)
     actor=actor or IEex_Lua_ActorID
@@ -94,11 +94,10 @@ local function applyPlan(actor,p,script,plan,now,stats)
     if localValue(actor,plan.timer)>now then return end
     for _,v in ipairs(plan.conditions) do if not predicate(v,actor,p,now) then return end end
     if plan.defer_hidden then stats.hidden=stats.hidden+1;return end
-    local canStoreContingency=hasContingencyLevel(actor,20)
     local cost={}
     for _,a in ipairs(plan.actions) do
         if a.op=="increment" and a.value<0 then cost[a.name]=(cost[a.name] or 0)-a.value end
-        if a.op=="contingency" and canStoreContingency and type(I2TC_Setup)~="function" then return end
+        if a.op=="contingency" and type(I2TC_Setup)~="function" then return end
         if a.op=="spell" and not metadata(actor,plan,a.res) then return end
     end
     for key,n in pairs(cost) do
@@ -114,7 +113,7 @@ local function applyPlan(actor,p,script,plan,now,stats)
     local previousQuiet=quiet[actor]
     if IEex_ReadByte(p+0x838,0)~=0 then quiet[actor]=true end
     local okay,err=pcall(function()
-        if canStoreContingency and plan.timer=="I2TPA_PreBuff"
+        if plan.timer=="I2TPA_PreBuff"
             and (not I2TAG_ContingencyScripts or I2TAG_ContingencyScripts[script]) then
             I2TAG_HitContingency(actor)
         end
@@ -130,8 +129,8 @@ local function applyPlan(actor,p,script,plan,now,stats)
                     target_x=x,target_y=y,resist_dispel=2,
                 })
                 end
-            elseif a.op=="contingency" and canStoreContingency then
-                assert(I2TAG_PrepareContingency(20,a.kind,a.condition,a.spells,actor),"Contingency setup failed")
+            elseif a.op=="contingency" then
+                assert(I2TC_Setup(a.kind,a.condition,a.spells,actor),"Contingency setup failed")
             end
         end
     end)
