@@ -15,7 +15,6 @@ THEN
     ReallyForceSpell(Myself,WIZARD_SHIELD)
     ReallyForceSpell(Myself,WIZARD_NON_DETECTION)
     ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
-    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
 END
 
 
@@ -31,7 +30,6 @@ THEN
     ReallyForceSpell(Myself,WIZARD_ARMOR)
     ReallyForceSpell(Myself,WIZARD_SHIELD)
     ReallyForceSpell(Myself,WIZARD_NON_DETECTION)
-    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
 END
 
 
@@ -46,7 +44,6 @@ THEN
     SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
     ReallyForceSpell(Myself,WIZARD_ARMOR)
     ReallyForceSpell(Myself,WIZARD_SHIELD)
-    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
 END
 
 

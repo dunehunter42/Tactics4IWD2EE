@@ -18,7 +18,6 @@ THEN
     ReallyForceSpell(Myself,CLERIC_BLESS)
     ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
     ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
-    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
     IEex_Lua("I2TAG_PrepareContingency(0,3,6,{'SPPR215','SPPR609','SPWI909'})") // Chain Contingency: Dispelled -> Draw Upon Holy Might, Divine Shell, Aegis
 END
 

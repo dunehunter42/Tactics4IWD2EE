@@ -8,5 +8,4 @@ THEN
     SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
     ReallyForceSpell(Myself,WIZARD_STRENGTH)
     ReallyForceSpell(Myself,WIZARD_EAGLES_SPLENDOR)
-    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})")
 END

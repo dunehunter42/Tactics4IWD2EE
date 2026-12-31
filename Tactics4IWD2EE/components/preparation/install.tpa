@@ -1,3 +1,5 @@
+// Normalize existing scripts from releases that generated the preset unconditionally.
+INCLUDE ~Tactics4IWD2EE/components/preparation/shared/precombat/normalize_legacy_contingency.tpa~
 INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
 INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/ensure.tpa~
 INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/bindings.tpa~
@@ -105,5 +107,5 @@ INCLUDE ~Tactics4IWD2EE/components/shared_scripts/private_aliases/references.tpa
 // Publish coordinator registrations from the completed caster scripts.
 INCLUDE ~Tactics4IWD2EE/components/preparation/shared/combat_registration/install.tpa~
 
-// Drop Contingency presets without an eligible user in the completed bindings.
+// Inject the default Contingency only after qualifying script users are known.
 INCLUDE ~Tactics4IWD2EE/components/preparation/shared/precombat/contingency_eligibility.tpa~

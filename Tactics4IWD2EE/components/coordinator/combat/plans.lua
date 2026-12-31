@@ -23,7 +23,28 @@ if namedFile then namedFile:close(); all=dofile("override/I2TCB_Named.lua")(all)
 local mookFile=io.open("override/I2TCB_Mooks.lua","r")
 if mookFile then mookFile:close();all=dofile("override/I2TCB_Mooks.lua")(all) end
 all=dofile("override/I2TCB_ArcaneHighGhostform.lua")(all)
+local function loadOptionalTable(path)
+ local file=io.open(path,"r")
+ if not file then return {} end
+ file:close()
+ return dofile(path)
+end
 local enabled=dofile("override/I2TCB_Enabled.lua")
+local potionPlans=loadOptionalTable("override/I2TCB_PotionPlans.lua")
+for script in pairs(loadOptionalTable("override/I2TCB_PotionEnabled.lua")) do
+ local combined={}
+ local rows=potionPlans[script]
+ for _,row in ipairs(rows or {}) do combined[#combined+1]=row end
+ for _,row in ipairs(all[script] or {}) do
+  local martial=row.gate and row.gate.name=="I2TPA_MartialBuff"
+  if (martial and not rows) or (not martial and enabled[script]) then
+   combined[#combined+1]=row
+  end
+ end
+ all[script]=combined
+ enabled[script]=true
+end
+
 local result={}
 for script in pairs(enabled) do result[script]=all[script] end
 return result

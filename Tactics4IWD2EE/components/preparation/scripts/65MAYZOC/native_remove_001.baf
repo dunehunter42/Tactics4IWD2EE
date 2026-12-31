@@ -12,5 +12,4 @@ THEN
     ReallyForceSpell(Myself,CLERIC_BLESS)
     ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
     ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
-    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})")
 END

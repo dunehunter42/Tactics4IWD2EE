@@ -11,7 +11,6 @@ THEN
     ReallyForceSpellRES("SPWI102",Myself)
     IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
     ReallyForceSpellRES("SPWI114",Myself)
-    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
 END
 
 IF
@@ -29,5 +28,4 @@ THEN
     ReallyForceSpellRES("SPWI114",Myself)
     IncrementGlobal("US_Sorcerer_Level_3","LOCALS",-1)
     ReallyForceSpellRES("SPWI310",Myself)
-    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
 END

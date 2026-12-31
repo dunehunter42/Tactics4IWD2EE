@@ -36,7 +36,6 @@ ACTION_IF NOT VARIABLE_IS_SET i2t_queue_8 BEGIN OUTER_SET i2t_queue_8=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_9 BEGIN OUTER_SET i2t_queue_9=0 END
 
-ACTION_IF NOT VARIABLE_IS_SET i2t_queue_10 BEGIN OUTER_SET i2t_queue_10=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_11 BEGIN OUTER_SET i2t_queue_11=0 END
 
@@ -307,20 +306,6 @@ GROUP ~Tactical Challenges~
 NO_LOG_RECORD
 
 OUTER_SET i2t_queue_9=1
-
-PRINT ~Selected for batch installation; no game resources changed.~
-
-
-
-BEGIN ~Improved Mirabel~
-
-DESIGNATED 10
-
-GROUP ~Tactical Challenges~
-
-NO_LOG_RECORD
-
-OUTER_SET i2t_queue_10=1
 
 PRINT ~Selected for batch installation; no game resources changed.~
 
@@ -774,7 +759,6 @@ ACTION_IF i2t_queue_8 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR 
 
 ACTION_IF i2t_queue_9 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
 
-ACTION_IF i2t_queue_10 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
 
 ACTION_IF i2t_queue_11 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
 
@@ -871,7 +855,6 @@ ACTION_IF i2t_queue_8 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 8~ END
 
 ACTION_IF i2t_queue_9 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 9~ END
 
-ACTION_IF i2t_queue_10 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 10~ END
 
 ACTION_IF i2t_queue_11 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 11~ END
 

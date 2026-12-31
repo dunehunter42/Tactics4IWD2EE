@@ -13,9 +13,15 @@ function I2TBNSTK(effect, sprite, isSpecialCall)
     if not isSpecialCall then return end
     local actor = IEex_GetActorIDShare(sprite)
     local bless, chant, prayer, recitation, wrathBase, wrathExtra, hope = 0, 0, 0, 0, 0, 0, 0
+    local insightAttack, insightAC, insightSaves, nativeInsightAttack = 0, 0, 0, 0
     IEex_IterateActorEffects(actor, function(entry)
-        if IEex_ReadDword(entry + 0x10) ~= 500
-            or IEex_ReadLString(entry + 0x30, 8) ~= name then return end
+        if IEex_ReadDword(entry + 0x10) ~= 500 then return end
+        local resource = IEex_ReadLString(entry + 0x30, 8)
+        if resource == "MEOP427" then
+            -- Executioner's Eyes and high-level Kai share one native +4 AB.
+            nativeInsightAttack = 4
+        end
+        if resource ~= name then return end
         local amount = IEex_ReadDword(entry + 0x1C)
         local kind = IEex_ReadDword(entry + 0x20)
         if kind == 1 then bless = math.max(bless, amount)
@@ -25,6 +31,9 @@ function I2TBNSTK(effect, sprite, isSpecialCall)
         elseif kind == 5 then wrathBase = math.max(wrathBase, amount)
         elseif kind == 6 then wrathExtra = math.max(wrathExtra, amount)
         elseif kind == 7 then hope = math.max(hope, amount)
+        elseif kind == 8 then insightAttack = math.max(insightAttack, amount)
+        elseif kind == 9 then insightAC = math.max(insightAC, amount)
+        elseif kind == 10 then insightSaves = math.max(insightSaves, amount)
         end
     end)
 
@@ -40,9 +49,11 @@ function I2TBNSTK(effect, sprite, isSpecialCall)
     local attackAndSaves = math.max(bless, aid, wrath, hope) - aid
         + math.max(chant, prayer, recitation)
     local damage = math.max(aid, wrath, hope) - aid + math.max(chant, prayer)
-    addWord(sprite, 0x938, attackAndSaves)
-    addWord(sprite, 0x93C, attackAndSaves)
-    addWord(sprite, 0x93E, attackAndSaves)
-    addWord(sprite, 0x940, attackAndSaves)
+    local additionalInsightAttack = math.max(insightAttack - nativeInsightAttack, 0)
+    addWord(sprite, 0x92C, insightAC)
+    addWord(sprite, 0x938, attackAndSaves + additionalInsightAttack)
+    addWord(sprite, 0x93C, attackAndSaves + insightSaves)
+    addWord(sprite, 0x93E, attackAndSaves + insightSaves)
+    addWord(sprite, 0x940, attackAndSaves + insightSaves)
     addWord(sprite, 0x9A6, damage)
 end

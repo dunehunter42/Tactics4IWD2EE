@@ -1,13 +1,13 @@
 // Register only the martial producer; do not run caster normalization or inject caster buffs.
-COPY ~Tactics4IWD2EE/components/coordinator/combat/enabled_header.lua~ ~override/I2TCB_Enabled.lua~
-COPY ~Tactics4IWD2EE/components/coordinator/combat/native_variants_header.lua~ ~override/I2TCB_NativeVariants.lua~
+COPY ~Tactics4IWD2EE/components/coordinator/combat/enabled_header.lua~ ~override/I2TCB_PotionEnabled.lua~
+COPY ~Tactics4IWD2EE/components/coordinator/combat/native_variants_header.lua~ ~override/I2TCB_PotionPlans.lua~
 ACTION_IF FILE_EXISTS_IN_GAME ~I2T21KRI.BCS~ BEGIN
  COPY_EXISTING ~I2T21KRI.BCS~ ~override~
  PATCH_IF INDEX_BUFFER(~I2TPA_MartialBuff~)>=0 BEGIN
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/21KRISC_potion_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/21KRISC_potion_after.baf~ ON_MISMATCH PATCH_FAIL ~Martial-only potion header differs in I2T21KRI.~ END
   INNER_ACTION BEGIN
-   APPEND ~I2TCB_NativeVariants.lua~ ~native["I2T21KRI"]={{["gate"]={["kind"]="flag",["name"]="I2TPA_MartialBuff",["value"]=1},["condition"]="!CreatureHidden(Myself)\n  Allegiance(Myself,ENEMY)\n  See(NearestEnemyOf(Myself),0)\n  !Global(\"I2TPA_MartialBuff\",\"LOCALS\",1)",["hint"]=0,["index"]=0,["seconds"]=0,["blockers"]={},["actions"]={{["op"]="display",["strref"]=16233},{["op"]="spell",["res"]="I2P081FX"},{["op"]="spell",["res"]="I2P003FX"},{["op"]="spell",["res"]="I2P002FX"},{["op"]="spell",["res"]="I2P019FX"},{["op"]="spell",["res"]="I2P070FX"},{["op"]="spell",["res"]="I2P025FX"}},["phase"]=0}}~
-   APPEND ~I2TCB_Enabled.lua~ ~enabled["I2T21KRI"]=true~
+   APPEND ~I2TCB_PotionPlans.lua~ ~native["I2T21KRI"]={{["gate"]={["kind"]="flag",["name"]="I2TPA_MartialBuff",["value"]=1},["condition"]="!CreatureHidden(Myself)\n  Allegiance(Myself,ENEMY)\n  See(NearestEnemyOf(Myself),0)\n  !Global(\"I2TPA_MartialBuff\",\"LOCALS\",1)",["hint"]=0,["index"]=0,["seconds"]=0,["blockers"]={},["actions"]={{["op"]="display",["strref"]=16233},{["op"]="spell",["res"]="I2P081FX"},{["op"]="spell",["res"]="I2P003FX"},{["op"]="spell",["res"]="I2P002FX"},{["op"]="spell",["res"]="I2P019FX"},{["op"]="spell",["res"]="I2P070FX"},{["op"]="spell",["res"]="I2P025FX"}},["phase"]=0}}~
+   APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2T21KRI"]=true~
   END
  END
  BUT_ONLY_IF_IT_CHANGES
@@ -17,8 +17,8 @@ ACTION_IF FILE_EXISTS_IN_GAME ~I2T40ILL.BCS~ BEGIN
  PATCH_IF INDEX_BUFFER(~I2TPA_MartialBuff~)>=0 BEGIN
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/40ILLIUM_potion_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/40ILLIUM_potion_after.baf~ ON_MISMATCH PATCH_FAIL ~Martial-only potion header differs in I2T40ILL.~ END
   INNER_ACTION BEGIN
-   APPEND ~I2TCB_NativeVariants.lua~ ~native["I2T40ILL"]={{["gate"]={["kind"]="flag",["name"]="I2TPA_MartialBuff",["value"]=1},["condition"]="!CreatureHidden(Myself)\n  Allegiance(Myself,ENEMY)\n  See(NearestEnemyOf(Myself),0)\n  !Global(\"I2TPA_MartialBuff\",\"LOCALS\",1)",["hint"]=0,["index"]=0,["seconds"]=0,["blockers"]={},["actions"]={{["op"]="display",["strref"]=16233},{["op"]="spell",["res"]="I2P081FX"},{["op"]="spell",["res"]="I2P003FX"},{["op"]="spell",["res"]="I2P002FX"},{["op"]="spell",["res"]="I2P019FX"},{["op"]="spell",["res"]="I2P070FX"},{["op"]="spell",["res"]="I2P025FX"}},["phase"]=0}}~
-   APPEND ~I2TCB_Enabled.lua~ ~enabled["I2T40ILL"]=true~
+   APPEND ~I2TCB_PotionPlans.lua~ ~native["I2T40ILL"]={{["gate"]={["kind"]="flag",["name"]="I2TPA_MartialBuff",["value"]=1},["condition"]="!CreatureHidden(Myself)\n  Allegiance(Myself,ENEMY)\n  See(NearestEnemyOf(Myself),0)\n  !Global(\"I2TPA_MartialBuff\",\"LOCALS\",1)",["hint"]=0,["index"]=0,["seconds"]=0,["blockers"]={},["actions"]={{["op"]="display",["strref"]=16233},{["op"]="spell",["res"]="I2P081FX"},{["op"]="spell",["res"]="I2P003FX"},{["op"]="spell",["res"]="I2P002FX"},{["op"]="spell",["res"]="I2P019FX"},{["op"]="spell",["res"]="I2P070FX"},{["op"]="spell",["res"]="I2P025FX"}},["phase"]=0}}~
+   APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2T40ILL"]=true~
   END
  END
  BUT_ONLY_IF_IT_CHANGES
@@ -36,7 +36,7 @@ COPY_EXISTING ~I2T60VIF.BCS~ ~override~
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/60VIFNGC_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/60VIFNGC_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
-    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2T60VIF"]=true~ END
+    INNER_ACTION BEGIN APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2T60VIF"]=true~ END
   END ELSE BEGIN
     PATCH_WARN ~Combat preparation 60VIFNGC: prefix differs; retained native BCS.~
   END
@@ -57,7 +57,7 @@ COPY_EXISTING ~I2T62GOR.BCS~ ~override~
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/62GORGC_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/62GORGC_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
-    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2T62GOR"]=true~ END
+    INNER_ACTION BEGIN APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2T62GOR"]=true~ END
   END ELSE BEGIN
     PATCH_WARN ~Combat preparation 62GORGC: prefix differs; retained native BCS.~
   END
@@ -78,7 +78,7 @@ COPY_EXISTING ~I2T62KRO.BCS~ ~override~
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/62KRORCC_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/62KRORCC_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
-    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2T62KRO"]=true~ END
+    INNER_ACTION BEGIN APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2T62KRO"]=true~ END
   END ELSE BEGIN
     PATCH_WARN ~Combat preparation 62KRORCC: prefix differs; retained native BCS.~
   END
@@ -99,7 +99,7 @@ COPY_EXISTING ~I2PBUGGU.BCS~ ~override~
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PBUGGU_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PBUGGU_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
-    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PBUGGU"]=true~ END
+    INNER_ACTION BEGIN APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2PBUGGU"]=true~ END
   END ELSE BEGIN
     PATCH_WARN ~Combat preparation I2PBUGGU: prefix differs; retained native BCS.~
   END
@@ -121,7 +121,7 @@ COPY_EXISTING ~I2PCEDN.BCS~ ~override~
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PCEDN_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PCEDN_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
-    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PCEDN"]=true~ END
+    INNER_ACTION BEGIN APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2PCEDN"]=true~ END
   END ELSE BEGIN
     PATCH_WARN ~Combat preparation I2PCEDN: prefix differs; retained native BCS.~
   END
@@ -140,7 +140,7 @@ COPY_EXISTING ~I2PDGAER.BCS~ ~override~
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PDGAER_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PDGAER_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
-    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PDGAER"]=true~ END
+    INNER_ACTION BEGIN APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2PDGAER"]=true~ END
   END ELSE BEGIN
     PATCH_WARN ~Combat preparation I2PDGAER: prefix differs; retained native BCS.~
   END
@@ -161,7 +161,7 @@ COPY_EXISTING ~I2PDGUTH.BCS~ ~override~
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PDGUTH_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PDGUTH_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
-    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PDGUTH"]=true~ END
+    INNER_ACTION BEGIN APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2PDGUTH"]=true~ END
   END ELSE BEGIN
     PATCH_WARN ~Combat preparation I2PDGUTH: prefix differs; retained native BCS.~
   END
@@ -180,7 +180,7 @@ COPY_EXISTING ~I2PGAERN.BCS~ ~override~
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PGAERN_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PGAERN_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
-    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PGAERN"]=true~ END
+    INNER_ACTION BEGIN APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2PGAERN"]=true~ END
   END ELSE BEGIN
     PATCH_WARN ~Combat preparation I2PGAERN: prefix differs; retained native BCS.~
   END
@@ -199,7 +199,7 @@ COPY_EXISTING ~I2PHARC.BCS~ ~override~
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PHARC_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PHARC_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
-    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PHARC"]=true~ END
+    INNER_ACTION BEGIN APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2PHARC"]=true~ END
   END ELSE BEGIN
     PATCH_WARN ~Combat preparation I2PHARC: prefix differs; retained native BCS.~
   END
@@ -218,7 +218,7 @@ COPY_EXISTING ~I2PJAIGE.BCS~ ~override~
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PJAIGE_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PJAIGE_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
-    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PJAIGE"]=true~ END
+    INNER_ACTION BEGIN APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2PJAIGE"]=true~ END
   END ELSE BEGIN
     PATCH_WARN ~Combat preparation I2PJAIGE: prefix differs; retained native BCS.~
   END
@@ -237,7 +237,7 @@ COPY_EXISTING ~I2PKAERV.BCS~ ~override~
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PKAERV_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PKAERV_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
-    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PKAERV"]=true~ END
+    INNER_ACTION BEGIN APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2PKAERV"]=true~ END
   END ELSE BEGIN
     PATCH_WARN ~Combat preparation I2PKAERV: prefix differs; retained native BCS.~
   END
@@ -256,7 +256,7 @@ COPY_EXISTING ~I2PKAIRN.BCS~ ~override~
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PKAIRN_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PKAIRN_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
-    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PKAIRN"]=true~ END
+    INNER_ACTION BEGIN APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2PKAIRN"]=true~ END
   END ELSE BEGIN
     PATCH_WARN ~Combat preparation I2PKAIRN: prefix differs; retained native BCS.~
   END
@@ -275,7 +275,7 @@ COPY_EXISTING ~I2PKHREE.BCS~ ~override~
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PKHREE_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PKHREE_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
-    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PKHREE"]=true~ END
+    INNER_ACTION BEGIN APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2PKHREE"]=true~ END
   END ELSE BEGIN
     PATCH_WARN ~Combat preparation I2PKHREE: prefix differs; retained native BCS.~
   END
@@ -294,7 +294,7 @@ COPY_EXISTING ~I2PMHIGH.BCS~ ~override~
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PMHIGH_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PMHIGH_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
-    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PMHIGH"]=true~ END
+    INNER_ACTION BEGIN APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2PMHIGH"]=true~ END
   END ELSE BEGIN
     PATCH_WARN ~Combat preparation I2PMHIGH: prefix differs; retained native BCS.~
   END
@@ -315,7 +315,7 @@ COPY_EXISTING ~I2PPHAEN.BCS~ ~override~
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PPHAEN_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PPHAEN_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
-    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PPHAEN"]=true~ END
+    INNER_ACTION BEGIN APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2PPHAEN"]=true~ END
   END ELSE BEGIN
     PATCH_WARN ~Combat preparation I2PPHAEN: prefix differs; retained native BCS.~
   END
@@ -336,7 +336,7 @@ COPY_EXISTING ~I2PTILZE.BCS~ ~override~
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PTILZE_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PTILZE_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
-    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PTILZE"]=true~ END
+    INNER_ACTION BEGIN APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2PTILZE"]=true~ END
   END ELSE BEGIN
     PATCH_WARN ~Combat preparation I2PTILZE: prefix differs; retained native BCS.~
   END
@@ -355,7 +355,7 @@ COPY_EXISTING ~I2PTORAK.BCS~ ~override~
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PTORAK_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PTORAK_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
-    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PTORAK"]=true~ END
+    INNER_ACTION BEGIN APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2PTORAK"]=true~ END
   END ELSE BEGIN
     PATCH_WARN ~Combat preparation I2PTORAK: prefix differs; retained native BCS.~
   END
@@ -374,7 +374,7 @@ COPY_EXISTING ~I2PWHIGH.BCS~ ~override~
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PWHIGH_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/I2PWHIGH_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
-    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2PWHIGH"]=true~ END
+    INNER_ACTION BEGIN APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2PWHIGH"]=true~ END
   END ELSE BEGIN
     PATCH_WARN ~Combat preparation I2PWHIGH: prefix differs; retained native BCS.~
   END
@@ -394,7 +394,7 @@ COPY_EXISTING ~I2TUSPUD.BCS~ ~override~
   REPLACE_BCS_BLOCK ~Tactics4IWD2EE/components/preparation/shared/combat_registration/USPUDU_before.baf~ ~Tactics4IWD2EE/components/preparation/shared/combat_registration/USPUDU_after.baf~
   READ_ASCII 0 i2tcb_after (BUFFER_LENGTH)
   PATCH_IF NOT (~%i2tcb_before%~ STRING_EQUAL ~%i2tcb_after%~) BEGIN
-    INNER_ACTION BEGIN APPEND ~I2TCB_Enabled.lua~ ~enabled["I2TUSPUD"]=true~ END
+    INNER_ACTION BEGIN APPEND ~I2TCB_PotionEnabled.lua~ ~enabled["I2TUSPUD"]=true~ END
   END ELSE BEGIN
     PATCH_WARN ~Combat preparation USPUDU: prefix differs; retained native BCS.~
   END
@@ -402,5 +402,5 @@ COPY_EXISTING ~I2TUSPUD.BCS~ ~override~
 BUT_ONLY_IF_IT_CHANGES
 END
 
-APPEND ~I2TCB_Enabled.lua~ ~return enabled~
-APPEND ~I2TCB_NativeVariants.lua~ ~return native~
+APPEND ~I2TCB_PotionEnabled.lua~ ~return enabled~
+APPEND ~I2TCB_PotionPlans.lua~ ~return native~

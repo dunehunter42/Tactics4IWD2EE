@@ -63,38 +63,61 @@ COPY_EXISTING_REGEXP GLOB ~^.+\.ARE$~ ~override~
  END
 BUT_ONLY_IF_IT_CHANGES
 
-// Keep the runtime level check for scripts shared by eligible and ineligible NPCs.
-// Remove only the default on-hit Improved Invisibility preset from ineligible scripts.
-// Encounter-specific presets keep their own minimum level and trigger.
+// Compile the one optional action. All prebuff templates contain the buff-only
+// form, so ineligible scripts are never given a Contingency call.
+OUTER_PATCH_SAVE i2tce_compiled ~IF
+ True()
+THEN
+ RESPONSE #100
+   IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})")
+END~ BEGIN
+ COMPILE_BAF_TO_BCS
+ SET i2tce_start=INDEX_BUFFER(~^100AC[%LNL%%MNL%]+~)
+ SET i2tce_end=INDEX_BUFFER(~^RE[%LNL%%MNL%]+RS~)
+ PATCH_IF i2tce_start<0 OR i2tce_end<0 BEGIN
+  PATCH_FAIL ~Could not compile default Contingency action.~
+ END
+ SET i2tce_start+=3
+ SET i2tce_length=i2tce_end - i2tce_start
+ READ_ASCII i2tce_start i2tce_compiled_action (i2tce_length)
+END
+
 COPY_EXISTING_REGEXP GLOB ~^.+\.BCS$~ ~override~
  SPRINT i2tce_script ~%SOURCE_RES%~
  TO_UPPER i2tce_script
- PATCH_IF NOT VARIABLE_IS_SET $i2tce_scripts(~%i2tce_script%~) AND INDEX_BUFFER(~"I2TAG_PrepareContingency(20,1,4,{'SPWI405'})"~)>=0 BEGIN
-  // Remove only the compiled Lua action. Preserve unrelated actions verbatim.
-  SET i2tce_call=INDEX_BUFFER(~"I2TAG_PrepareContingency(20,1,4,{'SPWI405'})"~)
-  WHILE i2tce_call>=0 BEGIN
-   SET i2tce_start=RINDEX_BUFFER(~^AC[%LNL%%MNL%]+~ i2tce_call)
-   SET i2tce_end=INDEX_BUFFER(~ AC[%LNL%%MNL%]+~ i2tce_call)
-   PATCH_IF i2tce_start<0 OR i2tce_end<0 BEGIN
-    PATCH_FAIL ~Contingency eligibility: unexpected action boundary in %i2tce_script%.~
+ PATCH_IF VARIABLE_IS_SET $i2tce_scripts(~%i2tce_script%~) BEGIN
+  // Only responses that set the generic arcane prebuff timer are candidates.
+  SET i2tce_timer=RINDEX_BUFFER(~"LOCALSI2TPA_PreBuff" "" AC~)
+  WHILE i2tce_timer>=0 BEGIN
+   SET i2tce_response_end=INDEX_BUFFER(~^RE[%LNL%%MNL%]+~ i2tce_timer)
+   PATCH_IF i2tce_response_end<0 BEGIN
+    PATCH_FAIL ~Unexpected prebuff response in %i2tce_script%.~
    END
-   SET i2tce_length=i2tce_end - i2tce_start
-   READ_ASCII i2tce_start i2tce_action (i2tce_length)
-   PATCH_IF INDEX(~^AC[%LNL%%MNL%]+326OB~ ~%i2tce_action%~)<0 BEGIN
-    PATCH_FAIL ~Contingency eligibility: unexpected Lua action in %i2tce_script%.~
+   SET i2tce_insert=i2tce_response_end
+   SET i2tce_last=RINDEX_BUFFER(~^AC[%LNL%%MNL%]+36OB~ i2tce_response_end)
+   PATCH_IF i2tce_last>i2tce_timer BEGIN
+    SET i2tce_insert=i2tce_last
    END
-   SET i2tce_end+=4
-   READ_BYTE (i2tce_end - 1) i2tce_newline
-   PATCH_IF i2tce_newline=13 BEGIN SET i2tce_end+=1 END
-   SET i2tce_length=i2tce_end - i2tce_start
-   DELETE_BYTES i2tce_start i2tce_length
-   SET i2tce_call=INDEX_BUFFER(~"I2TAG_PrepareContingency(20,1,4,{'SPWI405'})"~ i2tce_start)
+   // Preserve the order of the ordinary and encounter-specific presets.
+   SET i2tce_special=INDEX_BUFFER(~"I2TAG_PrepareContingency(~ i2tce_timer)
+   PATCH_IF i2tce_special>i2tce_timer AND i2tce_special<i2tce_insert BEGIN
+    SET i2tce_insert=RINDEX_BUFFER(~^AC[%LNL%%MNL%]+326OB~ i2tce_special)
+   END
+   SET i2tce_length=STRING_LENGTH ~%i2tce_compiled_action%~
+   INSERT_BYTES i2tce_insert i2tce_length
+   WRITE_ASCIIE i2tce_insert ~%i2tce_compiled_action%~ (i2tce_length)
+   SET $i2tce_registered(~%i2tce_script%~)=1
+   PATCH_IF i2tce_timer>0 BEGIN
+    SET i2tce_timer=RINDEX_BUFFER(~"LOCALSI2TPA_PreBuff" "" AC~ (i2tce_timer - 1))
+   END ELSE BEGIN
+    SET i2tce_timer=(0 - 1)
+   END
   END
  END
 BUT_ONLY_IF_IT_CHANGES
 
 OUTER_SPRINT i2tce_registry ~I2TAG_ContingencyScripts = {~
-ACTION_PHP_EACH i2tce_scripts AS i2tce_key => i2tce_value BEGIN
+ACTION_PHP_EACH i2tce_registered AS i2tce_key => i2tce_value BEGIN
  OUTER_SPRINT i2tce_registry ~%i2tce_registry%%WNL%    ["%i2tce_key%"] = true,~
 END
 APPEND ~I2T_GlobalPlans.lua~ ~%i2tce_registry%%WNL%}~

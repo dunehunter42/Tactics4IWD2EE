@@ -13,5 +13,4 @@ THEN
     ReallyForceSpellRES("SPPR101",Myself)
     ReallyForceSpellRES("SPPR424",Myself)
     ReallyForceSpellRES("SPPR520",Myself)
-    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
 END

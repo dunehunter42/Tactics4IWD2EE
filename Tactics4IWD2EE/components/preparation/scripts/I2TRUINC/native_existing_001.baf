@@ -11,5 +11,4 @@ THEN
     ReallyForceSpellRES("SPPR101",Myself)  // ~Bless~
     ReallyForceSpellRES("SPPR424",Myself)  // ~Death Ward~
     ReallyForceSpellRES("SPPR520",Myself)  // ~Iron Skins~
-    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})")
 END

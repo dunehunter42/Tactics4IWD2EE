@@ -12,7 +12,7 @@ BEGIN
   READ_LONG (pos+0x08) mode
   PATCH_IF opcode=old_opcode AND mode=0 AND ~%resource%~ STRING_EQUAL_CASE ~%old_resource%~ BEGIN
    WRITE_SHORT pos 500
-   WRITE_LONG (pos+0x04) amount
+   PATCH_IF amount>0 BEGIN WRITE_LONG (pos+0x04) amount END
    WRITE_LONG (pos+0x08) kind
    WRITE_ASCII (pos+0x14) ~I2TBNSTK~ #8
    SET matches+=1
@@ -52,6 +52,21 @@ ACTION_FOR_EACH spell IN ~EFFRWF1~ ~EFFRWF2~ ~SPWI421~ BEGIN
   LPF DELETE_EFFECT INT_VAR match_opcode=238 match_parameter1=amount match_parameter2=0 END
  BUT_ONLY_IF_IT_CHANGES
 END
+
+// Insight applies separately to attack bonus, generic AC and saving throws.
+// Kai and Executioner's Eyes already share the noncumulative MEOP427 modifier.
+COPY_EXISTING ~USWI151.SPL~ ~override~
+ LPF I2T_TYPED_BONUS INT_VAR kind=8 old_opcode=54 END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~USWI354D.SPL~ ~override~
+ LPF I2T_TYPED_BONUS INT_VAR kind=8 old_opcode=54 END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~USWI354E.SPL~ ~override~
+ LPF I2T_TYPED_BONUS INT_VAR kind=9 old_opcode=0 END
+BUT_ONLY_IF_IT_CHANGES
+COPY_EXISTING ~USWI354F.SPL~ ~override~
+ LPF I2T_TYPED_BONUS INT_VAR kind=10 old_opcode=238 END
+BUT_ONLY_IF_IT_CHANGES
 
 COPY ~Tactics4IWD2EE/spell_changes/typed_buff_bonuses/runtime.lua~ ~override/I2T_BuffBonusStacking.lua~
 APPEND ~IEex_IWD2_State.lua~ ~dofile("override/I2T_BuffBonusStacking.lua")~

@@ -15,7 +15,6 @@ THEN
     ReallyForceSpell(Myself,CLERIC_DEATH_WARD)
     ReallyForceSpell(Myself,CLERIC_IRON_SKINS)
     ReallyForceSpell(Myself,WIZARD_MIND_BLANK)
-    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
 END
 
 

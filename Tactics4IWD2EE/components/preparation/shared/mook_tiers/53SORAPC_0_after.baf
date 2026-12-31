@@ -9,7 +9,6 @@ THEN
     SetGlobalTimer("I2TPA_PreBuff","LOCALS",2400)
     ReallyForceSpellRES("SPWI102",Myself)
     ReallyForceSpellRES("SPWI114",Myself)
-    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
 END
 
 IF
@@ -24,5 +23,4 @@ THEN
     ReallyForceSpellRES("SPWI102",Myself)
     ReallyForceSpellRES("SPWI114",Myself)
     ReallyForceSpellRES("SPWI310",Myself)
-    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
 END

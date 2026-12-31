@@ -43,14 +43,12 @@ COPY_EXISTING_REGEXP ~^.+\.BCS$~ ~override~
       PATCH_IF INDEX_BUFFER(~SetGlobalTimer("I2TPA_PreBuff","LOCALS",~)>=0 AND INDEX_BUFFER(~ReallyForceSpell(Myself,WIZARD_MIND_BLANK)~)>=0 BEGIN
        REPLACE_TEXTUALLY EXACT_MATCH ~ReallyForceSpell(Myself,WIZARD_PROTECTION_FROM_NORMAL_MISSILES)~ ~ReallyForceSpell(Myself,WIZARD_NON_DETECTION)~
       END
-      REPLACE_TEXTUALLY EXACT_MATCH ~IEex_Lua("if I2TAG_HitContingency then I2TAG_HitContingency() end")~ ~IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})")~
       REPLACE_TEXTUALLY EXACT_MATCH ~I2TC_Setup(~ ~I2TAG_PrepareContingency(20,~
       // Preserve the latest audited chain spell order from its complete BAF source.
       PATCH_IF (~%i2tf_script%~ STRING_EQUAL_CASE ~I2T62MDA~) BEGIN
        REPLACE_TEXTUALLY EXACT_MATCH ~I2TAG_PrepareContingency(20,3,6,{'USWI752','SPWI712','SPWI909'})~ ~I2TAG_PrepareContingency(20,3,6,{'SPWI712','USWI752','SPWI909'})~
       END
       // Upgrade existing native presets without changing normal Mirror Image casts.
-      REPLACE_TEXTUALLY EXACT_MATCH ~I2TAG_PrepareContingency(20,1,4,{'SPWI212'})~ ~I2TAG_PrepareContingency(20,1,4,{'SPWI405'})~
       SET i2tf_responses=0
       COUNT_REGEXP_INSTANCES ~RESPONSE #~ i2tf_responses
       PATCH_IF i2tf_responses=1 BEGIN

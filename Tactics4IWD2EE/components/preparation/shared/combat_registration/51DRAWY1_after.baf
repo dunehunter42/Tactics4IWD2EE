@@ -449,7 +449,6 @@ THEN
     ReallyForceSpell(Myself,WIZARD_ARMOR)
     IncrementGlobal("US_Sorcerer_Level_1","LOCALS",-1)
     ReallyForceSpell(Myself,WIZARD_SHIELD)
-    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})") // Wizard/Sorcerer >=20; Contingency: Hit -> Improved Invisibility (self)
 END
 
 

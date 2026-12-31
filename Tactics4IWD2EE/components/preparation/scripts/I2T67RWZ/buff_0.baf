@@ -10,5 +10,4 @@ THEN
     ReallyForceSpellRES("SPWI102",Myself)  // Mage Armor
     ReallyForceSpellRES("SPWI114",Myself)  // Shield
     ReallyForceSpellRES("SPWI310",Myself)  // Nondetection
-    IEex_Lua("I2TAG_PrepareContingency(20,1,4,{'SPWI405'})")
 END

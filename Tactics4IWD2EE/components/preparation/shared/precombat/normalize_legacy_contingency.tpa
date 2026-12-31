@@ -1,0 +1,27 @@
+// Migrate default actions emitted by older #32 and encounter installations.
+COPY_EXISTING_REGEXP GLOB ~^.+\.BCS$~ ~override~
+ SPRINT i2tce_script ~%SOURCE_RES%~
+ TO_UPPER i2tce_script
+ PATCH_IF INDEX_BUFFER(~"I2TAG_PrepareContingency(20,1,4,{'SPWI405'})"~)>=0 BEGIN
+  // Remove only the compiled Lua action. Preserve unrelated actions verbatim.
+  SET i2tce_call=INDEX_BUFFER(~"I2TAG_PrepareContingency(20,1,4,{'SPWI405'})"~)
+  WHILE i2tce_call>=0 BEGIN
+   SET i2tce_start=RINDEX_BUFFER(~^AC[%LNL%%MNL%]+~ i2tce_call)
+   SET i2tce_end=INDEX_BUFFER(~ AC[%LNL%%MNL%]+~ i2tce_call)
+   PATCH_IF i2tce_start<0 OR i2tce_end<0 BEGIN
+    PATCH_FAIL ~Contingency eligibility: unexpected action boundary in %i2tce_script%.~
+   END
+   SET i2tce_length=i2tce_end - i2tce_start
+   READ_ASCII i2tce_start i2tce_action (i2tce_length)
+   PATCH_IF INDEX(~^AC[%LNL%%MNL%]+326OB~ ~%i2tce_action%~)<0 BEGIN
+    PATCH_FAIL ~Contingency eligibility: unexpected Lua action in %i2tce_script%.~
+   END
+   SET i2tce_end+=4
+   READ_BYTE (i2tce_end - 1) i2tce_newline
+   PATCH_IF i2tce_newline=13 BEGIN SET i2tce_end+=1 END
+   SET i2tce_length=i2tce_end - i2tce_start
+   DELETE_BYTES i2tce_start i2tce_length
+   SET i2tce_call=INDEX_BUFFER(~"I2TAG_PrepareContingency(20,1,4,{'SPWI405'})"~ i2tce_start)
+  END
+ END
+BUT_ONLY_IF_IT_CHANGES
