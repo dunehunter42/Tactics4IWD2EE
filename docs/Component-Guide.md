@@ -34,7 +34,7 @@ Components are numbered #0–#45 in the order they appear in the `v0.60-fix-cate
 3. Adds a BG2-style visual effect when Horrid Wilting is cast.
 4. Corrects Subvocal Casting combat feedback.
 5. Reports the amount of damage blocked by damage reduction in the combat log.
-6. Preserves the character’s paper doll when their class changes at level-up. Set `Enabled=0` under `[LevelupAnimationLock]` in `override/LevelupAnimationLock.ini` and restart the game to disable the lock. The default is `Enabled=1`.
+6. Preserves the character’s paper doll when their class changes at level-up. Toggle this feature in `override/LevelupAnimationLock.ini` and restart the game for the change to take effect.
 
 ### #4 Item and convenience tweaks
 
