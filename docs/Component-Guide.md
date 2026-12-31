@@ -47,7 +47,7 @@ Components are numbered #0–#45 in the order they appear in the `v0.60-fix-cate
 
 ### #5 Initialize Tactics components (required)
 
-1. Installs the shared scripts required by the rest of Tactics, including the Wing Buffet ability.
+1. Installs the shared scripts required by the rest of Tactics.
 
 ### #6 Tougher generic enemies
 
@@ -63,7 +63,7 @@ Components are numbered #0–#45 in the order they appear in the `v0.60-fix-cate
 
 ### #8 Better equipment for martial enemies
 
-1. Equips elite martial enemies with an item that grants deflection AC and bonuses to all saves. These bonuses scale by chapter, from +0 to +5 on Normal and from +5 to +10 on Heart of Fury. The item is reserved for enemy use.
+1. Grants elite martial enemies deflection AC and bonuses to all saves. These bonuses scale by chapter, from +0 to +5 on Normal and from +5 to +10 on Heart of Fury.
 
 ### #9 Improved Xuki
 
