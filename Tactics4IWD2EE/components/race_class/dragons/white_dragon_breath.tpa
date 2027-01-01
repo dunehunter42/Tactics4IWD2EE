@@ -6,7 +6,7 @@ COPY ~Tactics4IWD2EE/cre_fixes/wing_buffet/I2PWDBR.SPL~ ~override/I2PWDBR.SPL~
 
 COMPILE ~Tactics4IWD2EE/cre_fixes/scripts/I2T50DRA.baf~
 
-ACTION_IF (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 32 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 32) BEGIN
+ACTION_IF (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 35 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 35) BEGIN
 
  INCLUDE ~Tactics4IWD2EE/components/preparation/scripts/50DRAWY0/variant_install.tpa~
 

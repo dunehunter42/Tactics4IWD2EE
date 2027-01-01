@@ -1,0 +1,40 @@
+INCLUDE ~Tactics4IWD2EE/components/chapter_equipment/armor_upgrades.tph~
+
+COPY_EXISTING ~USCIELC3.ITM~ ~override~
+ SAY NAME1 ~Elven Dread Armor~
+ SAY NAME2 ~Elven Dread Armor~
+ SAY 0x50 ~Armor worn by the Elven Dread warriors. It grants +8 armor AC and 4/- physical damage resistance, with no Dexterity cap, armor check penalty, or arcane spell failure.~
+ SAY 0x54 ~Armor worn by the Elven Dread warriors. It grants +8 armor AC and 4/- physical damage resistance, with no Dexterity cap, armor check penalty, or arcane spell failure.~
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~00CIARMA.ITM~ ~override/USMALTA.ITM~
+              ~00CIARMB.ITM~ ~override/USMALTB.ITM~
+              ~00CIARMC.ITM~ ~override/USMACMC.ITM~
+              ~00CIARMD.ITM~ ~override/USMAHPD.ITM~
+              ~00CHAN01.ITM~ ~override/USMACM1.ITM~
+              ~00PLAT01.ITM~ ~override/USMAHP1.ITM~
+              ~00HIDE06.ITM~ ~override/USMAHD6.ITM~
+              ~USHIDE07.ITM~ ~override/USMAHD7.ITM~
+              ~00LEAT04.ITM~ ~override/USMASL4.ITM~
+              ~00LEAT07.ITM~ ~override/USMASL7.ITM~
+              ~00LEAT95.ITM~ ~override/USMALT9.ITM~
+              ~USCIHDA3.ITM~ ~override/USMAHD3.ITM~
+ LPF I2T_REMOVE_ARMOR_PENALTIES END
+
+ACTION_FOR_EACH armor_cre IN
+ ~12ARCHD~ ~12ARCHER~ ~12DRILL~ ~12DRILLD~ ~12MERC~ ~12MERCD~ ~20KNTVIR~ ~20KRIS~ ~20ORCCHF~ ~30GOBHO~
+ ~30HAGOB~ ~40ILIUM~ ~40RANGRC~ ~40RANGRF~ ~40RANGRM~ ~41ASSASS~ ~41BARWAR~ ~41LUSOLD~ ~41WARRIO~ ~50BARLD~
+ ~50BARW2~ ~50BARWA~ ~50BARWAH~ ~51DUEBO~ ~51DUEWA~ ~51HNTMN~ ~52DUEBO~ ~52DUEBOX~ ~52DUELE~ ~52DUEWA~
+ ~52DUEWAX~ ~53DESPGU~ ~53DRFIT2~ ~53DRFITH~ ~53DUFITH~ ~60ASHRA~ ~60JAIGER~ ~60KAERVA~ ~60KAIRN~ ~60VIFANG~
+ ~61YPBLAD~ ~61YPFIGH~ ~62DRDOR2~ ~62DRDOR3~ ~62DRDOR4~ ~62DRDOR5~ ~62DRDOR6~ ~62DRDOR7~ ~62DRDOR8~ ~62DRDOR9~
+ ~62DRDORE~ ~62DRGARD~ ~62GORG~ ~62HAGOB~ ~62HAGOB1~ ~62HORC2~ ~62HORC4~ ~62PUUK~ ~63GRDAR~ ~63GRDFEA~
+ ~63GRDFN~ ~63GRDFNA~ ~63GRDFP~ ~63GRDLW1~ ~63GRDLW2~ ~63GRDLW3~ ~63GRDLW4~ ~63GRDLW5~ ~63GRDLW6~ ~63GRDMD1~
+ ~63GRDMD2~ ~63GRDMD3~ ~63GRDMD4~ ~63GRDMD5~ ~63GRDMD6~ ~63GRDMN~ ~63GRDMNA~ ~63GRDMP~ ~63TILZEN~ ~66HAGOB~
+ ~66HAGOB1~ ~66HAGOB3~ ~66HAORC1~ ~66HAORC3~ ~66PUDU~ ~67EHAGOB~ ~67HAGOBE~ ~67HAORC~ ~67HAORC2~ ~I2S63GRD~
+BEGIN
+ ACTION_IF FILE_EXISTS_IN_GAME ~%armor_cre%.CRE~ BEGIN
+  COPY_EXISTING ~%armor_cre%.CRE~ ~override~
+   LPF I2T_EQUIP_MARTIAL_ARMOR END
+  BUT_ONLY_IF_IT_CHANGES
+ END
+END

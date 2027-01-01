@@ -29,6 +29,7 @@ INCLUDE ~Tactics4IWD2EE/cre_fixes/pudu_durability.tpa~
 
 INCLUDE ~Tactics4IWD2EE/cre_fixes/pudu_armor.tpa~
 
+
 // Original encounter operation O151.
 
 INCLUDE ~Tactics4IWD2EE/cre_fixes/pudu_hostility.tpa~

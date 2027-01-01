@@ -1,0 +1,58 @@
+INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
+INCLUDE ~Tactics4IWD2EE/components/chapter_equipment/armor_upgrades.tph~
+
+// Standalone encounter installs reuse the same hide armor as component #3.
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~USMAHD7.ITM~ BEGIN
+ ACTION_IF FILE_EXISTS_IN_GAME ~USHIDE07.ITM~ BEGIN
+  COPY_EXISTING ~USHIDE07.ITM~ ~override/USMAHD7.ITM~
+   LPF I2T_REMOVE_ARMOR_PENALTIES END
+ END ELSE BEGIN
+  COPY_EXISTING ~00HIDE06.ITM~ ~override/USMAHD7.ITM~
+   LPF I2T_REMOVE_ARMOR_PENALTIES END
+   SAY NAME1 ~Hide Armor +1~
+   SAY NAME2 ~Hide Armor +1~
+   SAY 0x50 ~Hide armor with +5 armor AC and 2/- physical damage resistance.~
+   SAY 0x54 ~Hide armor with +5 armor AC and 2/- physical damage resistance.~
+   WRITE_LONG 0x4c 20
+   READ_LONG 0x6a effects_offset
+   READ_SHORT 0x6e first_effect
+   READ_SHORT 0x70 effect_count
+   FOR (index = 0; index < effect_count; ++index) BEGIN
+    SET effect = effects_offset + 48 * (first_effect + index)
+    READ_SHORT effect opcode
+    READ_LONG (effect + 8) category
+    PATCH_IF opcode = 0 AND category = 1 BEGIN
+     WRITE_LONG (effect + 4) 5
+    END
+   END
+ END
+END
+
+// Guthma's final Chapter 1 appearance uses 31BUGGUT in AR3101.
+COPY_EXISTING ~31BUGGUT.CRE~ ~override~
+ WRITE_BYTE 0x26a 21 // Constitution 20 and 21 have the same HP modifier.
+
+ READ_BYTE 0x1e4 toughness_rank
+ PATCH_IF toughness_rank < 1 BEGIN
+  READ_BYTE 0x8a total_level
+  READ_BYTE 0x8b barbarian_level
+  SET toughness_hp = 3 + total_level + 2 * barbarian_level
+  WRITE_BYTE 0x1e4 1
+  WRITE_SHORT 0x24 (THIS + toughness_hp)
+  WRITE_SHORT 0x26 (THIS + toughness_hp)
+ END
+ WRITE_LONG 0x1c8 (THIS BOR 0x20) // Toughness (69).
+
+ READ_BYTE (0x1a8 + 105) damage_reduction_rank
+ PATCH_IF damage_reduction_rank < 1 BEGIN
+  LPF ADD_CRE_EXTENDED_FEAT INT_VAR points=1 STR_VAR name=~ME_DAMAGE_REDUCTION~ END
+ END
+ READ_LONG 0x612 slots
+ READ_LONG 0x61a item_count
+ READ_SHORT (slots + 2) armor_index
+ PATCH_IF armor_index >= item_count BEGIN
+  LPF IWD2_ADD_CRE_ITEM INT_VAR equip=1 STR_VAR item=~USMAHD7~ slot=~armor~ flags=~identified undroppable unstealable~ END
+ END ELSE BEGIN
+  LPF I2T_EQUIP_MARTIAL_ARMOR STR_VAR encounter_armor=~USMAHD7~ END
+ END
+BUT_ONLY_IF_IT_CHANGES

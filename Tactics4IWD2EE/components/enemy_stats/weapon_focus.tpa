@@ -1,0 +1,73 @@
+INCLUDE ~Tactics4IWD2EE/components/enemy_stats/weapon_focus.tph~
+
+// Audited non-unique Chapter 6 opponents, grouped by their equipped weapons.
+COPY_EXISTING ~63GRDLW1.cre~ ~override~ ~63GRDMD1.cre~ ~override~
+  LPF I2T_RAISE_WEAPON_FOCUS INT_VAR feat_id=44 rank_offset=0x1de END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~63GRDLW3.cre~ ~override~ ~63GRDLW4.cre~ ~override~ ~63GRDMD3.cre~ ~override~
+  LPF I2T_RAISE_WEAPON_FOCUS INT_VAR feat_id=41 rank_offset=0x1e1 END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~63GRDFN.cre~ ~override~ ~63GRDFNA.cre~ ~override~
+  LPF I2T_RAISE_WEAPON_FOCUS INT_VAR feat_id=43 rank_offset=0x1e2 END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~63GRDFP.cre~ ~override~ ~63GRDMP.cre~ ~override~ ~66HAORC1.cre~ ~override~
+  LPF I2T_RAISE_WEAPON_FOCUS INT_VAR feat_id=18 rank_offset=0x1f1 END
+BUT_ONLY_IF_IT_CHANGES
+
+// Xvimian monks use Small Blade for unarmed attacks.
+COPY_EXISTING ~65MNK.cre~ ~override~ ~65MNK1.cre~ ~override~
+              ~66MNK.cre~ ~override~ ~66MNK1.cre~ ~override~ ~66MNK2.cre~ ~override~
+              ~66MNK3.cre~ ~override~ ~66MNK4.cre~ ~override~
+  LPF I2T_RAISE_WEAPON_FOCUS INT_VAR feat_id=57 rank_offset=0x1e3 END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~67HAORC.cre~ ~override~ ~67HAORC2.cre~ ~override~
+  LPF I2T_RAISE_WEAPON_FOCUS INT_VAR feat_id=38 rank_offset=0x1db END
+BUT_ONLY_IF_IT_CHANGES
+
+// Audited generic martial opponents in Chapters 1-5.
+
+COPY_EXISTING ~20KNTVIR.cre~ ~override~ ~51HNTMN.cre~ ~override~ ~61YPFIGH.cre~ ~override~
+  LPF I2T_RAISE_WEAPON_FOCUS INT_VAR feat_id=18 rank_offset=0x1f1 END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~20ORCW4.cre~ ~override~ ~21ORCELT.cre~ ~override~ ~30DHAGOB.cre~ ~override~ ~30ORCWAE.cre~ ~override~ ~41BARWAR.cre~ ~override~ ~52ORCSS.cre~ ~override~ ~60YTARCH.cre~ ~override~ ~61LIZWAR.cre~ ~override~
+              ~62HORC4.cre~ ~override~
+  LPF I2T_RAISE_WEAPON_FOCUS INT_VAR feat_id=38 rank_offset=0x1db END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~00GOBAR.cre~ ~override~ ~00GOBARE.cre~ ~override~ ~10GOBAR.cre~ ~override~ ~10GOBARW.cre~ ~override~ ~12GOBAR.cre~ ~override~ ~12GOBARE.cre~ ~override~ ~20ORCA4.cre~ ~override~ ~20ORCFIR.cre~ ~override~
+              ~21ORCACE.cre~ ~override~ ~40RANGRC.cre~ ~override~ ~40RANGRF.cre~ ~override~ ~40RANGRM.cre~ ~override~
+  LPF I2T_RAISE_WEAPON_FOCUS INT_VAR feat_id=39 rank_offset=0x1d8 END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~00OROBLA.cre~ ~override~ ~30OROBLS.cre~ ~override~ ~31OROBRA.cre~ ~override~
+  LPF I2T_RAISE_WEAPON_FOCUS INT_VAR feat_id=41 rank_offset=0x1e1 END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~51DUEBO.cre~ ~override~ ~52DUEBO.cre~ ~override~ ~52DUEBOX.cre~ ~override~
+  LPF I2T_RAISE_WEAPON_FOCUS INT_VAR feat_id=42 rank_offset=0x1df END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~31HOBAR.cre~ ~override~ ~31HOBE.cre~ ~override~ ~40RANGRC.cre~ ~override~ ~40RANGRM.cre~ ~override~ ~41LUSOLD.cre~ ~override~
+  LPF I2T_RAISE_WEAPON_FOCUS INT_VAR feat_id=43 rank_offset=0x1e2 END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~30GOBWR.cre~ ~override~ ~30GOBWR1.cre~ ~override~ ~40RANGRF.cre~ ~override~
+  LPF I2T_RAISE_WEAPON_FOCUS INT_VAR feat_id=44 rank_offset=0x1de END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~41ASSASS.cre~ ~override~ ~52DUELE.cre~ ~override~ ~53DESPGU.cre~ ~override~
+  LPF I2T_RAISE_WEAPON_FOCUS INT_VAR feat_id=53 rank_offset=0x1d9 END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~00BUG.cre~ ~override~
+  LPF I2T_RAISE_WEAPON_FOCUS INT_VAR feat_id=54 rank_offset=0x1dc END
+BUT_ONLY_IF_IT_CHANGES
+
+COPY_EXISTING ~40RANGRC.cre~ ~override~ ~41ASSASS.cre~ ~override~ ~53DESPGU.cre~ ~override~
+  LPF I2T_RAISE_WEAPON_FOCUS INT_VAR feat_id=57 rank_offset=0x1e3 END
+BUT_ONLY_IF_IT_CHANGES

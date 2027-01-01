@@ -9,6 +9,13 @@ OUTER_SET i2te_any=1
 
 INCLUDE ~Tactics4IWD2EE/cre_fixes/ar6703_encounter/install.tpa~
 
+ACTION_IF (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 8 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 8) BEGIN
+ INCLUDE ~Tactics4IWD2EE/components/chapter_equipment/weapon_upgrades.tph~
+ COPY_EXISTING ~67HAORC.CRE~ ~override~ ~67HAORC2.CRE~ ~override~
+  LPF I2T_EQUIP_GENERIC_MARTIAL_WEAPONS END
+ BUT_ONLY_IF_IT_CHANGES
+END
+
 // Original encounter operation O162.
 
 INCLUDE ~Tactics4IWD2EE/cre_fixes/ar6703_hostile/install.tpa~

@@ -6,16 +6,6 @@ VERSION ~v0.59-batch-menu~
 
 ALWAYS
 
-ACTION_IF NOT VARIABLE_IS_SET i2t_queue_150 BEGIN OUTER_SET i2t_queue_150=0 END
-
-ACTION_IF NOT VARIABLE_IS_SET i2t_queue_151 BEGIN OUTER_SET i2t_queue_151=0 END
-
-ACTION_IF NOT VARIABLE_IS_SET i2t_queue_152 BEGIN OUTER_SET i2t_queue_152=0 END
-
-ACTION_IF NOT VARIABLE_IS_SET i2t_queue_153 BEGIN OUTER_SET i2t_queue_153=0 END
-
-ACTION_IF NOT VARIABLE_IS_SET i2t_queue_154 BEGIN OUTER_SET i2t_queue_154=0 END
-
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_0 BEGIN OUTER_SET i2t_queue_0=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_1 BEGIN OUTER_SET i2t_queue_1=0 END
@@ -36,22 +26,24 @@ ACTION_IF NOT VARIABLE_IS_SET i2t_queue_8 BEGIN OUTER_SET i2t_queue_8=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_9 BEGIN OUTER_SET i2t_queue_9=0 END
 
+ACTION_IF NOT VARIABLE_IS_SET i2t_queue_10 BEGIN OUTER_SET i2t_queue_10=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_11 BEGIN OUTER_SET i2t_queue_11=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_12 BEGIN OUTER_SET i2t_queue_12=0 END
 
-ACTION_IF NOT VARIABLE_IS_SET i2t_queue_13 BEGIN OUTER_SET i2t_queue_13=0 END
-
-ACTION_IF NOT VARIABLE_IS_SET i2t_queue_50 BEGIN OUTER_SET i2t_queue_50=0 END
+ACTION_IF NOT VARIABLE_IS_SET i2t_queue_14 BEGIN OUTER_SET i2t_queue_14=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_15 BEGIN OUTER_SET i2t_queue_15=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_16 BEGIN OUTER_SET i2t_queue_16=0 END
 
+
+ACTION_IF NOT VARIABLE_IS_SET i2t_queue_17 BEGIN OUTER_SET i2t_queue_17=0 END
+
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_18 BEGIN OUTER_SET i2t_queue_18=0 END
 
-ACTION_IF NOT VARIABLE_IS_SET i2t_queue_29 BEGIN OUTER_SET i2t_queue_29=0 END
+ACTION_IF NOT VARIABLE_IS_SET i2t_queue_19 BEGIN OUTER_SET i2t_queue_19=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_20 BEGIN OUTER_SET i2t_queue_20=0 END
 
@@ -59,21 +51,25 @@ ACTION_IF NOT VARIABLE_IS_SET i2t_queue_21 BEGIN OUTER_SET i2t_queue_21=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_22 BEGIN OUTER_SET i2t_queue_22=0 END
 
-ACTION_IF NOT VARIABLE_IS_SET i2t_queue_24 BEGIN OUTER_SET i2t_queue_24=0 END
+ACTION_IF NOT VARIABLE_IS_SET i2t_queue_23 BEGIN OUTER_SET i2t_queue_23=0 END
 
-ACTION_IF NOT VARIABLE_IS_SET i2t_queue_19 BEGIN OUTER_SET i2t_queue_19=0 END
+ACTION_IF NOT VARIABLE_IS_SET i2t_queue_24 BEGIN OUTER_SET i2t_queue_24=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_25 BEGIN OUTER_SET i2t_queue_25=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_26 BEGIN OUTER_SET i2t_queue_26=0 END
 
-ACTION_IF NOT VARIABLE_IS_SET i2t_queue_52 BEGIN OUTER_SET i2t_queue_52=0 END
-ACTION_IF NOT VARIABLE_IS_SET i2t_queue_17 BEGIN OUTER_SET i2t_queue_17=0 END
+ACTION_IF NOT VARIABLE_IS_SET i2t_queue_27 BEGIN OUTER_SET i2t_queue_27=0 END
+
+ACTION_IF NOT VARIABLE_IS_SET i2t_queue_28 BEGIN OUTER_SET i2t_queue_28=0 END
+
+ACTION_IF NOT VARIABLE_IS_SET i2t_queue_29 BEGIN OUTER_SET i2t_queue_29=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_30 BEGIN OUTER_SET i2t_queue_30=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_31 BEGIN OUTER_SET i2t_queue_31=0 END
 
+ACTION_IF NOT VARIABLE_IS_SET i2t_queue_13 BEGIN OUTER_SET i2t_queue_13=0 END
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_32 BEGIN OUTER_SET i2t_queue_32=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_33 BEGIN OUTER_SET i2t_queue_33=0 END
@@ -86,96 +82,32 @@ ACTION_IF NOT VARIABLE_IS_SET i2t_queue_36 BEGIN OUTER_SET i2t_queue_36=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_37 BEGIN OUTER_SET i2t_queue_37=0 END
 
+ACTION_IF NOT VARIABLE_IS_SET i2t_queue_38 BEGIN OUTER_SET i2t_queue_38=0 END
+
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_39 BEGIN OUTER_SET i2t_queue_39=0 END
+
+ACTION_IF NOT VARIABLE_IS_SET i2t_queue_40 BEGIN OUTER_SET i2t_queue_40=0 END
+
+ACTION_IF NOT VARIABLE_IS_SET i2t_queue_41 BEGIN OUTER_SET i2t_queue_41=0 END
 
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_42 BEGIN OUTER_SET i2t_queue_42=0 END
 
 
+ACTION_IF NOT VARIABLE_IS_SET i2t_queue_43 BEGIN OUTER_SET i2t_queue_43=0 END
+
+ACTION_IF NOT VARIABLE_IS_SET i2t_queue_44 BEGIN OUTER_SET i2t_queue_44=0 END
+
+ACTION_IF NOT VARIABLE_IS_SET i2t_queue_45 BEGIN OUTER_SET i2t_queue_45=0 END
+
 ACTION_IF NOT VARIABLE_IS_SET i2t_queue_46 BEGIN OUTER_SET i2t_queue_46=0 END
-
-ACTION_IF NOT VARIABLE_IS_SET i2t_queue_51 BEGIN OUTER_SET i2t_queue_51=0 END
-
-ACTION_IF NOT VARIABLE_IS_SET i2t_queue_48 BEGIN OUTER_SET i2t_queue_48=0 END
-
-ACTION_IF NOT VARIABLE_IS_SET i2t_queue_49 BEGIN OUTER_SET i2t_queue_49=0 END
 
 END
 
 BEGIN ~Combat rules and feat fixes~
 
-DESIGNATED 150
-
-GROUP ~IWD2EE fixes and improvements~
-
-NO_LOG_RECORD
-
-OUTER_SET i2t_queue_150=1
-
-PRINT ~Selected for batch installation; no game resources changed.~
-
-
-
-BEGIN ~Spell and effect fixes~
-
-DESIGNATED 151
-
-GROUP ~IWD2EE fixes and improvements~
-
-NO_LOG_RECORD
-
-OUTER_SET i2t_queue_151=1
-
-PRINT ~Selected for batch installation; no game resources changed.~
-
-
-
-BEGIN ~Engine and AI fixes~
-
-DESIGNATED 152
-
-GROUP ~IWD2EE fixes and improvements~
-
-NO_LOG_RECORD
-
-OUTER_SET i2t_queue_152=1
-
-PRINT ~Selected for batch installation; no game resources changed.~
-
-
-
-BEGIN ~Animations, appearance and combat messages~
-
-DESIGNATED 153
-
-GROUP ~IWD2EE fixes and improvements~
-
-NO_LOG_RECORD
-
-OUTER_SET i2t_queue_153=1
-
-PRINT ~Selected for batch installation; no game resources changed.~
-
-
-
-BEGIN ~Item and convenience tweaks~
-
-DESIGNATED 154
-
-GROUP ~IWD2EE fixes and improvements~
-
-NO_LOG_RECORD
-
-OUTER_SET i2t_queue_154=1
-
-PRINT ~Selected for batch installation; no game resources changed.~
-
-
-
-BEGIN ~Initialize Tactics components (required)~
-
 DESIGNATED 0
 
-GROUP ~Tactical Challenges~
+GROUP ~IWD2EE fixes and improvements~
 
 NO_LOG_RECORD
 
@@ -185,11 +117,11 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Tougher generic enemies~
+BEGIN ~Spell and effect fixes~
 
 DESIGNATED 1
 
-GROUP ~Tactical Challenges~
+GROUP ~IWD2EE fixes and improvements~
 
 NO_LOG_RECORD
 
@@ -199,11 +131,11 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Enhanced creature abilities~
+BEGIN ~Engine and AI fixes~
 
 DESIGNATED 2
 
-GROUP ~Tactical Challenges~
+GROUP ~IWD2EE fixes and improvements~
 
 NO_LOG_RECORD
 
@@ -213,11 +145,11 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Better equipment for martial enemies~
+BEGIN ~Animations, appearance and combat messages~
 
 DESIGNATED 3
 
-GROUP ~Tactical Challenges~
+GROUP ~IWD2EE fixes and improvements~
 
 NO_LOG_RECORD
 
@@ -227,11 +159,11 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Improved Xuki~
+BEGIN ~Item and convenience tweaks~
 
 DESIGNATED 4
 
-GROUP ~Tactical Challenges~
+GROUP ~IWD2EE fixes and improvements~
 
 NO_LOG_RECORD
 
@@ -241,7 +173,7 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Improved Sherincal~
+BEGIN ~Initialize Tactics components (required)~
 
 DESIGNATED 5
 
@@ -255,7 +187,7 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Improved Limha~
+BEGIN ~Tougher generic enemies~
 
 DESIGNATED 6
 
@@ -269,7 +201,7 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Improved Harshom encounter~
+BEGIN ~Enhanced creature abilities~
 
 DESIGNATED 7
 
@@ -283,7 +215,7 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Improved Malavon~
+BEGIN ~Better equipment for martial enemies~
 
 DESIGNATED 8
 
@@ -297,7 +229,7 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Improved Elder Brain encounter~
+BEGIN ~Improved Xuki~
 
 DESIGNATED 9
 
@@ -311,7 +243,19 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Improved Cedra and her companions~
+BEGIN ~Improved Guthma~
+
+DESIGNATED 10
+
+GROUP ~Tactical Challenges~
+
+NO_LOG_RECORD
+
+OUTER_SET i2t_queue_10=1
+
+PRINT ~Selected for batch installation; no game resources changed.~
+
+BEGIN ~Improved Sherincal~
 
 DESIGNATED 11
 
@@ -325,7 +269,7 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Improved Holy Avenger encounter~
+BEGIN ~Improved Limha~
 
 DESIGNATED 12
 
@@ -339,35 +283,28 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Improved Chahopek the Guardian~
-
+BEGIN ~Improved White Dragon encounter~
 DESIGNATED 13
-
 GROUP ~Tactical Challenges~
-
 NO_LOG_RECORD
-
 OUTER_SET i2t_queue_13=1
-
 PRINT ~Selected for batch installation; no game resources changed.~
 
+BEGIN ~Improved Harshom encounter~
 
-
-BEGIN ~Improved Thorasskus encounter~
-
-DESIGNATED 50
+DESIGNATED 14
 
 GROUP ~Tactical Challenges~
 
 NO_LOG_RECORD
 
-OUTER_SET i2t_queue_50=1
+OUTER_SET i2t_queue_14=1
 
 PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Improved M'darfein~
+BEGIN ~Improved Malavon~
 
 DESIGNATED 15
 
@@ -381,7 +318,7 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Improved Saablic Tan~
+BEGIN ~Improved Elder Brain encounter~
 
 DESIGNATED 16
 
@@ -395,140 +332,7 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Improved Yxbudur and Pfinik~
-
-DESIGNATED 18
-
-GROUP ~Tactical Challenges~
-
-NO_LOG_RECORD
-
-OUTER_SET i2t_queue_18=1
-
-PRINT ~Selected for batch installation; no game resources changed.~
-
-
-
-BEGIN ~Improved Ruinlord Argos Val~
-
-DESIGNATED 29
-
-GROUP ~Tactical Challenges~
-
-NO_LOG_RECORD
-
-OUTER_SET i2t_queue_29=1
-
-PRINT ~Selected for batch installation; no game resources changed.~
-
-
-
-BEGIN ~Improved Mayzom Col~
-
-DESIGNATED 20
-
-GROUP ~Tactical Challenges~
-
-NO_LOG_RECORD
-
-OUTER_SET i2t_queue_20=1
-
-PRINT ~Selected for batch installation; no game resources changed.~
-
-
-
-BEGIN ~Improved Tyrannar Brutai Mar and the undead champions~
-
-DESIGNATED 21
-
-GROUP ~Tactical Challenges~
-
-NO_LOG_RECORD
-
-OUTER_SET i2t_queue_21=1
-
-PRINT ~Selected for batch installation; no game resources changed.~
-
-
-
-BEGIN ~Improved Pudu and Vyxein~
-
-DESIGNATED 22
-
-GROUP ~Tactical Challenges~
-
-NO_LOG_RECORD
-
-OUTER_SET i2t_queue_22=1
-
-PRINT ~Selected for batch installation; no game resources changed.~
-
-
-
-BEGIN ~Improved Nalakora and the Thayvian Archmages~
-
-DESIGNATED 24
-
-GROUP ~Tactical Challenges~
-
-NO_LOG_RECORD
-
-OUTER_SET i2t_queue_24=1
-
-PRINT ~Selected for batch installation; no game resources changed.~
-
-
-
-BEGIN ~Improved Iyachtu Xvim encounter~
-
-DESIGNATED 19
-
-GROUP ~Tactical Challenges~
-
-NO_LOG_RECORD
-
-OUTER_SET i2t_queue_19=1
-
-PRINT ~Selected for batch installation; no game resources changed.~
-
-
-
-BEGIN ~Improved final battle~
-
-DESIGNATED 25
-
-GROUP ~Tactical Challenges~
-
-NO_LOG_RECORD
-
-OUTER_SET i2t_queue_25=1
-
-PRINT ~Selected for batch installation; no game resources changed.~
-
-
-
-BEGIN ~Improved Battle Square~
-
-DESIGNATED 26
-
-GROUP ~Tactical Challenges~
-
-NO_LOG_RECORD
-
-OUTER_SET i2t_queue_26=1
-
-PRINT ~Selected for batch installation; no game resources changed.~
-
-
-
-BEGIN ~Improved White Dragon encounter~
-DESIGNATED 52
-GROUP ~Tactical Challenges~
-NO_LOG_RECORD
-OUTER_SET i2t_queue_52=1
-PRINT ~Selected for batch installation; no game resources changed.~
-
-BEGIN ~Improved minor encounters~
+BEGIN ~Improved Cedra and her companions~
 
 DESIGNATED 17
 
@@ -542,11 +346,179 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Initialize AI enhancements component (required)~
+BEGIN ~Improved Holy Avenger encounter~
+
+DESIGNATED 18
+
+GROUP ~Tactical Challenges~
+
+NO_LOG_RECORD
+
+OUTER_SET i2t_queue_18=1
+
+PRINT ~Selected for batch installation; no game resources changed.~
+
+
+
+BEGIN ~Improved Chahopek the Guardian~
+
+DESIGNATED 19
+
+GROUP ~Tactical Challenges~
+
+NO_LOG_RECORD
+
+OUTER_SET i2t_queue_19=1
+
+PRINT ~Selected for batch installation; no game resources changed.~
+
+
+
+BEGIN ~Improved Thorasskus encounter~
+
+DESIGNATED 20
+
+GROUP ~Tactical Challenges~
+
+NO_LOG_RECORD
+
+OUTER_SET i2t_queue_20=1
+
+PRINT ~Selected for batch installation; no game resources changed.~
+
+
+
+BEGIN ~Improved M'darfein~
+
+DESIGNATED 21
+
+GROUP ~Tactical Challenges~
+
+NO_LOG_RECORD
+
+OUTER_SET i2t_queue_21=1
+
+PRINT ~Selected for batch installation; no game resources changed.~
+
+
+
+BEGIN ~Improved Saablic Tan~
+
+DESIGNATED 22
+
+GROUP ~Tactical Challenges~
+
+NO_LOG_RECORD
+
+OUTER_SET i2t_queue_22=1
+
+PRINT ~Selected for batch installation; no game resources changed.~
+
+
+
+BEGIN ~Improved Yxbudur and Pfinik~
+
+DESIGNATED 23
+
+GROUP ~Tactical Challenges~
+
+NO_LOG_RECORD
+
+OUTER_SET i2t_queue_23=1
+
+PRINT ~Selected for batch installation; no game resources changed.~
+
+
+
+BEGIN ~Improved Ruinlord Argos Val~
+
+DESIGNATED 24
+
+GROUP ~Tactical Challenges~
+
+NO_LOG_RECORD
+
+OUTER_SET i2t_queue_24=1
+
+PRINT ~Selected for batch installation; no game resources changed.~
+
+
+
+BEGIN ~Improved Mayzom Col~
+
+DESIGNATED 25
+
+GROUP ~Tactical Challenges~
+
+NO_LOG_RECORD
+
+OUTER_SET i2t_queue_25=1
+
+PRINT ~Selected for batch installation; no game resources changed.~
+
+
+
+BEGIN ~Improved Tyrannar Brutai Mar and the undead champions~
+
+DESIGNATED 26
+
+GROUP ~Tactical Challenges~
+
+NO_LOG_RECORD
+
+OUTER_SET i2t_queue_26=1
+
+PRINT ~Selected for batch installation; no game resources changed.~
+
+
+
+BEGIN ~Improved Pudu and Vyxein~
+
+DESIGNATED 27
+
+GROUP ~Tactical Challenges~
+
+NO_LOG_RECORD
+
+OUTER_SET i2t_queue_27=1
+
+PRINT ~Selected for batch installation; no game resources changed.~
+
+
+
+BEGIN ~Improved Nalakora and the Thayvian Archmages~
+
+DESIGNATED 28
+
+GROUP ~Tactical Challenges~
+
+NO_LOG_RECORD
+
+OUTER_SET i2t_queue_28=1
+
+PRINT ~Selected for batch installation; no game resources changed.~
+
+
+
+BEGIN ~Improved Iyachtu Xvim encounter~
+
+DESIGNATED 29
+
+GROUP ~Tactical Challenges~
+
+NO_LOG_RECORD
+
+OUTER_SET i2t_queue_29=1
+
+PRINT ~Selected for batch installation; no game resources changed.~
+
+
+
+BEGIN ~Improved final battle~
 
 DESIGNATED 30
 
-GROUP ~AI enhancements~
+GROUP ~Tactical Challenges~
 
 NO_LOG_RECORD
 
@@ -556,11 +528,11 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Improved combat and spellcasting scripts~
+BEGIN ~Improved Battle Square~
 
 DESIGNATED 31
 
-GROUP ~AI enhancements~
+GROUP ~Tactical Challenges~
 
 NO_LOG_RECORD
 
@@ -570,11 +542,11 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Pre-buffing and combat buffing for enemy casters~
+BEGIN ~Improved minor encounters~
 
 DESIGNATED 32
 
-GROUP ~AI enhancements~
+GROUP ~Tactical Challenges~
 
 NO_LOG_RECORD
 
@@ -584,7 +556,7 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Pre-buffing and healing with potions for martial enemies~
+BEGIN ~Initialize AI enhancements component (required)~
 
 DESIGNATED 33
 
@@ -598,11 +570,11 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Revise save DCs for dispel spells and Steal Effects~
+BEGIN ~Improved combat and spellcasting scripts~
 
 DESIGNATED 34
 
-GROUP ~Spell and ability revisions~
+GROUP ~AI enhancements~
 
 NO_LOG_RECORD
 
@@ -612,11 +584,11 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Revise casting time and save DC for True Polymorph~
+BEGIN ~Pre-buffing and combat buffing for enemy casters~
 
 DESIGNATED 35
 
-GROUP ~Spell and ability revisions~
+GROUP ~AI enhancements~
 
 NO_LOG_RECORD
 
@@ -626,11 +598,11 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Cap Lower Resistance's SR reduction~
+BEGIN ~Pre-buffing and healing with potions for martial enemies~
 
 DESIGNATED 36
 
-GROUP ~Spell and ability revisions~
+GROUP ~AI enhancements~
 
 NO_LOG_RECORD
 
@@ -640,7 +612,7 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~True Seeing ignores concealment~
+BEGIN ~Revise save DCs for dispel spells and Steal Effects~
 
 DESIGNATED 37
 
@@ -654,7 +626,21 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 
 
-BEGIN ~Enhance certain enemy only epic spells~
+BEGIN ~Revise casting time and save DC for True Polymorph~
+
+DESIGNATED 38
+
+GROUP ~Spell and ability revisions~
+
+NO_LOG_RECORD
+
+OUTER_SET i2t_queue_38=1
+
+PRINT ~Selected for batch installation; no game resources changed.~
+
+
+
+BEGIN ~Cap Lower Resistance's SR reduction~
 
 DESIGNATED 39
 
@@ -663,6 +649,34 @@ GROUP ~Spell and ability revisions~
 NO_LOG_RECORD
 
 OUTER_SET i2t_queue_39=1
+
+PRINT ~Selected for batch installation; no game resources changed.~
+
+
+
+BEGIN ~True Seeing ignores concealment~
+
+DESIGNATED 40
+
+GROUP ~Spell and ability revisions~
+
+NO_LOG_RECORD
+
+OUTER_SET i2t_queue_40=1
+
+PRINT ~Selected for batch installation; no game resources changed.~
+
+
+
+BEGIN ~Enhance certain enemy only epic spells~
+
+DESIGNATED 41
+
+GROUP ~Spell and ability revisions~
+
+NO_LOG_RECORD
+
+OUTER_SET i2t_queue_41=1
 
 PRINT ~Selected for batch installation; no game resources changed.~
 
@@ -684,13 +698,13 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 BEGIN ~Add ability to cancel metamagic~
 
-DESIGNATED 46
+DESIGNATED 43
 
 GROUP ~Spell and ability revisions~
 
 NO_LOG_RECORD
 
-OUTER_SET i2t_queue_46=1
+OUTER_SET i2t_queue_43=1
 
 PRINT ~Selected for batch installation; no game resources changed.~
 
@@ -698,22 +712,22 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 BEGIN ~Use PnP bonus stacking for buffs~
 
-DESIGNATED 51
+DESIGNATED 44
 
 GROUP ~Spell and ability revisions~
 NO_LOG_RECORD
-OUTER_SET i2t_queue_51=1
+OUTER_SET i2t_queue_44=1
 PRINT ~Selected for batch installation; no game resources changed.~
 
 BEGIN ~BG2 style Celestial Fury~
 
-DESIGNATED 48
+DESIGNATED 45
 
 GROUP ~Item tweaks~
 
 NO_LOG_RECORD
 
-OUTER_SET i2t_queue_48=1
+OUTER_SET i2t_queue_45=1
 
 PRINT ~Selected for batch installation; no game resources changed.~
 
@@ -721,13 +735,13 @@ PRINT ~Selected for batch installation; no game resources changed.~
 
 BEGIN ~Apply difficulty damage modifiers to allied summons~
 
-DESIGNATED 49
+DESIGNATED 46
 
 GROUP ~Game tweaks~
 
 NO_LOG_RECORD
 
-OUTER_SET i2t_queue_49=1
+OUTER_SET i2t_queue_46=1
 
 PRINT ~Selected for batch installation; no game resources changed.~
 
@@ -741,99 +755,91 @@ NO_LOG_RECORD
 
 OUTER_SPRINT i2t_ids ~~
 
-ACTION_IF i2t_queue_1 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
+ACTION_IF i2t_queue_6 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
 
-ACTION_IF i2t_queue_2 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
+ACTION_IF i2t_queue_7 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
 
-ACTION_IF i2t_queue_3 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
+ACTION_IF i2t_queue_8 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
 
-ACTION_IF i2t_queue_4 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
+ACTION_IF i2t_queue_9 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
 
-ACTION_IF i2t_queue_5 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
+ACTION_IF i2t_queue_10 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
 
-ACTION_IF i2t_queue_6 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
+ACTION_IF i2t_queue_11 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
 
-ACTION_IF i2t_queue_7 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
+ACTION_IF i2t_queue_12 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
 
-ACTION_IF i2t_queue_8 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
+ACTION_IF i2t_queue_14 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
 
-ACTION_IF i2t_queue_9 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
+ACTION_IF i2t_queue_15 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
 
-
-ACTION_IF i2t_queue_11 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_12 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_13 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-ACTION_IF i2t_queue_50 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_15 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_16 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_18 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_29 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_20 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_21 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_22 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_24 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_19 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_25 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_26 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_52 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-ACTION_IF i2t_queue_17 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_30 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_31 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_31 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 30 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 30) BEGIN OUTER_SET i2t_queue_30=1 END
-
-ACTION_IF i2t_queue_32 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_32 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 30 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 30) BEGIN OUTER_SET i2t_queue_30=1 END
-
-ACTION_IF i2t_queue_33 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_33 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 30 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 30) BEGIN OUTER_SET i2t_queue_30=1 END
-
-ACTION_IF i2t_queue_34 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_35 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_36 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_37 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_39 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
-
-ACTION_IF i2t_queue_42 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
+ACTION_IF i2t_queue_16 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
 
 
-ACTION_IF i2t_queue_46 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
+ACTION_IF i2t_queue_17 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
 
-ACTION_IF i2t_queue_48 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
+ACTION_IF i2t_queue_18 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
 
-ACTION_IF i2t_queue_49 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 0 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 0) BEGIN OUTER_SET i2t_queue_0=1 END
+ACTION_IF i2t_queue_19 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+ACTION_IF i2t_queue_20 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
 
-ACTION_IF i2t_queue_150 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 150~ END
+ACTION_IF i2t_queue_21 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
 
-ACTION_IF i2t_queue_151 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 151~ END
+ACTION_IF i2t_queue_22 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
 
-ACTION_IF i2t_queue_152 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 152~ END
+ACTION_IF i2t_queue_23 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
 
-ACTION_IF i2t_queue_153 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 153~ END
+ACTION_IF i2t_queue_24 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
 
-ACTION_IF i2t_queue_154 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 154~ END
+ACTION_IF i2t_queue_25 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+
+ACTION_IF i2t_queue_26 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+
+ACTION_IF i2t_queue_27 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+
+ACTION_IF i2t_queue_28 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+
+ACTION_IF i2t_queue_29 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+
+ACTION_IF i2t_queue_30 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+
+ACTION_IF i2t_queue_31 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+
+ACTION_IF i2t_queue_13 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+ACTION_IF i2t_queue_32 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+
+ACTION_IF i2t_queue_33 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+
+ACTION_IF i2t_queue_34 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+
+ACTION_IF i2t_queue_34 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 33 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 33) BEGIN OUTER_SET i2t_queue_33=1 END
+
+ACTION_IF i2t_queue_35 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+
+ACTION_IF i2t_queue_35 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 33 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 33) BEGIN OUTER_SET i2t_queue_33=1 END
+
+ACTION_IF i2t_queue_36 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+
+ACTION_IF i2t_queue_36 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 33 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 33) BEGIN OUTER_SET i2t_queue_33=1 END
+
+ACTION_IF i2t_queue_37 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+
+ACTION_IF i2t_queue_38 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+
+ACTION_IF i2t_queue_39 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+
+ACTION_IF i2t_queue_40 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+
+ACTION_IF i2t_queue_41 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+
+ACTION_IF i2t_queue_42 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+
+
+ACTION_IF i2t_queue_43 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+
+ACTION_IF i2t_queue_45 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
+
+ACTION_IF i2t_queue_46 AND NOT (MOD_IS_INSTALLED ~Setup-Tactics4IWD2EE.tp2~ 5 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/Setup-Tactics4IWD2EE.tp2~ 5) BEGIN OUTER_SET i2t_queue_5=1 END
 
 ACTION_IF i2t_queue_0 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 0~ END
 
@@ -855,21 +861,25 @@ ACTION_IF i2t_queue_8 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 8~ END
 
 ACTION_IF i2t_queue_9 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 9~ END
 
+ACTION_IF i2t_queue_10 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 10~ END
 
 ACTION_IF i2t_queue_11 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 11~ END
 
 ACTION_IF i2t_queue_12 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 12~ END
 
 ACTION_IF i2t_queue_13 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 13~ END
-ACTION_IF i2t_queue_50 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 50~ END
+
+ACTION_IF i2t_queue_14 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 14~ END
 
 ACTION_IF i2t_queue_15 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 15~ END
 
 ACTION_IF i2t_queue_16 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 16~ END
 
+ACTION_IF i2t_queue_17 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 17~ END
+
 ACTION_IF i2t_queue_18 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 18~ END
 
-ACTION_IF i2t_queue_29 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 29~ END
+ACTION_IF i2t_queue_19 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 19~ END
 
 ACTION_IF i2t_queue_20 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 20~ END
 
@@ -877,16 +887,19 @@ ACTION_IF i2t_queue_21 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 21~ END
 
 ACTION_IF i2t_queue_22 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 22~ END
 
-ACTION_IF i2t_queue_24 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 24~ END
+ACTION_IF i2t_queue_23 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 23~ END
 
-ACTION_IF i2t_queue_19 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 19~ END
+ACTION_IF i2t_queue_24 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 24~ END
 
 ACTION_IF i2t_queue_25 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 25~ END
 
 ACTION_IF i2t_queue_26 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 26~ END
 
-ACTION_IF i2t_queue_52 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 52~ END
-ACTION_IF i2t_queue_17 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 17~ END
+ACTION_IF i2t_queue_27 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 27~ END
+
+ACTION_IF i2t_queue_28 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 28~ END
+
+ACTION_IF i2t_queue_29 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 29~ END
 
 ACTION_IF i2t_queue_30 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 30~ END
 
@@ -904,18 +917,23 @@ ACTION_IF i2t_queue_36 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 36~ END
 
 ACTION_IF i2t_queue_37 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 37~ END
 
+ACTION_IF i2t_queue_38 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 38~ END
+
 ACTION_IF i2t_queue_39 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 39~ END
+
+ACTION_IF i2t_queue_40 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 40~ END
+
+ACTION_IF i2t_queue_41 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 41~ END
 
 ACTION_IF i2t_queue_42 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 42~ END
 
+ACTION_IF i2t_queue_43 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 43~ END
+
+ACTION_IF i2t_queue_44 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 44~ END
+
+ACTION_IF i2t_queue_45 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 45~ END
 
 ACTION_IF i2t_queue_46 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 46~ END
-
-ACTION_IF i2t_queue_51 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 51~ END
-
-ACTION_IF i2t_queue_48 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 48~ END
-
-ACTION_IF i2t_queue_49 BEGIN OUTER_SPRINT i2t_ids ~%i2t_ids% 49~ END
 
 ACTION_IF NOT ~%i2t_ids%~ STRING_EQUAL ~~ BEGIN
 

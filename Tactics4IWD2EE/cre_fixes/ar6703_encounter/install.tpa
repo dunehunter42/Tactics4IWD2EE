@@ -23,6 +23,12 @@ COPY_EXISTING ~SAVEWAR.2DA~ ~Tactics4IWD2EE/reports/AR6703_SAVEWAR.2da~
    SET $i2t67_war(~%i2t67_level%~ ~%i2t67_s%~)=i2t67_value
   END
  END
+OUTER_SET i2t67_refresh_focus = 0
+ACTION_IF MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ ~6~ OR
+          MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ ~6~ BEGIN
+ INCLUDE ~Tactics4IWD2EE/components/enemy_stats/weapon_focus.tph~
+ OUTER_SET i2t67_refresh_focus = 1
+END
 ACTION_FOR_EACH i2t67_cre IN ~67HAORC~ ~67HAORC2~ BEGIN
  OUTER_SET i2t67_target=18
  ACTION_IF ~%i2t67_cre%~ STRING_EQUAL_CASE ~67HAORC~ BEGIN OUTER_SET i2t67_target=16 END
@@ -37,6 +43,9 @@ ACTION_FOR_EACH i2t67_cre IN ~67HAORC~ ~67HAORC2~ BEGIN
    WRITE_BYTE (0x52+i2t67_s) (i2t67_oldsave+$i2t67_war(~%i2t67_target%~ ~%i2t67_s%~)-$i2t67_war(~%i2t67_oldlevel%~ ~%i2t67_s%~))
   END
   LPF SET_CLASS_LEVELS_IWD2 INT_VAR newlevelfighter=i2t67_target STR_VAR updatehp=~max~ END
+   PATCH_IF i2t67_refresh_focus BEGIN
+    LPF I2T_RAISE_WEAPON_FOCUS INT_VAR feat_id=38 rank_offset=0x1db END
+   END
   READ_LONG 0x616 i2t67_items
   READ_LONG 0x61a i2t67_count
   FOR (i2t67_i=0;i2t67_i<i2t67_count;++i2t67_i) BEGIN

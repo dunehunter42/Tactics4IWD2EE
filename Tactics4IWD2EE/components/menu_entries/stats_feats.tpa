@@ -21,3 +21,5 @@ INCLUDE ~Tactics4IWD2EE/components/enemy_stats/specialist_focus.tpa~
 
 // O197: cre_fixes/combat_casting2/install.tpa
 INCLUDE ~Tactics4IWD2EE/components/enemy_stats/combat_casting2.tpa~
+
+INCLUDE ~Tactics4IWD2EE/components/enemy_stats/weapon_focus.tpa~

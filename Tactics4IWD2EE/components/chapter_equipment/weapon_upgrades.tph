@@ -1,0 +1,127 @@
+// Standard weapon replacements for audited humanoid encounter loadouts.
+ACTION_DEFINE_ASSOCIATIVE_ARRAY i2t_martial_weapon_upgrades BEGIN
+ ~1~, ~00CWAXEB~ => ~USMW1AXE~
+ ~1~, ~00CWBOWE~ => ~USMW1BOW~
+ ~1~, ~00CWSWDA~ => ~USMW1SWL~
+ ~1~, ~USCWOGRE~ => ~USMW1OGM~
+ ~1~, ~00AX2H01~ => ~USMW1GAX~
+ ~1~, ~00CWSWDK~ => ~USMW1SWT~
+ ~1~, ~00CWSWDE~ => ~USMW1SWB~
+ ~1-masterwork~, ~00CWBOWA~ => ~USMW1SBS~
+ ~1-masterwork~, ~00CWBOWD~ => ~USMW1CBS~
+ ~1-masterwork~, ~00CWSWDA~ => ~USMW1SLS~
+ ~1-masterwork~, ~00CWAXEA~ => ~USMW1AXS~
+ ~2~, ~00CWBOWD~ => ~USMW2BOW~
+ ~2~, ~00CWHALA~ => ~USMW2HAL~
+ ~2~, ~00CWSWDA~ => ~USMW2SWL~
+ ~2~, ~00CWSWDB~ => ~USMW2SWL~
+ ~2~, ~00CWSWDC~ => ~USMW2SWL~
+ ~2~, ~00CWDAGA~ => ~USMW2DAG~
+ ~2~, ~USCWDOGU~ => ~USMW2DGM~
+ ~2~, ~00CWAXEA~ => ~USMW2AXE~
+ ~2~, ~00CWBOWJ~ => ~USMW2LCB~
+ ~2~, ~00CWSWDI~ => ~USMW2SWS~
+ ~3~, ~00RWBARB~ => ~USMW3BAR~
+ ~3~, ~00AX1H05~ => ~USMW3THR~
+ ~3~, ~USCWBOW2~ => ~USMW3HCB~
+ ~3~, ~00CWHAMB~ => ~USMW3HAM~
+ ~3~, ~00CWBOWH~ => ~USMW3BOW~
+ ~3~, ~00CWSWDF~ => ~USMW3SWB~
+ ~3~, ~00AX1H01~ => ~USMW3AXE~
+ ~4~, ~USCWBOW2~ => ~USMW4HCB~
+ ~4~, ~00BWHX02~ => ~USMW4HCB~
+ ~4~, ~00CWBOWJ~ => ~USMW4LCB~
+ ~4~, ~00CWHAMB~ => ~USMW4HAM~
+ ~4~, ~00CWSWDC~ => ~USMW4SWL~
+ ~4~, ~00SWDL02~ => ~USMW4SWL~
+ ~4~, ~00CWSWDI~ => ~USMW4SWS~
+ ~4~, ~00CWAXEB~ => ~USMW4AXE~
+ ~4~, ~00AX1H03~ => ~USMW4AXE~
+ ~4~, ~00AX1H01~ => ~USMW4AXE~
+ ~5~, ~00CWHALC~ => ~USMW5HAL~
+ ~5~, ~00CWSWDL~ => ~USMW5SWT~
+ ~5~, ~00CWAXEC~ => ~USMW5AXE~
+ ~5~, ~00AX1H77~ => ~USMW5THR~
+ ~5~, ~00CWBLUI~ => ~USMW5MST~
+ ~5~, ~00CWBOWG~ => ~USMW5LBW~
+ ~5~, ~00CWSPEA~ => ~USMW5SPR~
+ ~5~, ~00CWDAGF~ => ~USMW5DAG~
+ ~5~, ~00CWSWDC~ => ~USMW5SWL~
+ ~5~, ~00CWBOWD~ => ~USMW5BOW~
+ ~5~, ~00CWSWDI~ => ~USMW5SWS~
+ ~5~, ~00CWSWDF~ => ~USMW5SWB~
+ ~6~, ~00CWHALA~ => ~USMW6HAL~
+ ~6~, ~00CWHALC~ => ~USMW6HAL~
+ ~6~, ~00CWHALD~ => ~USMW6HAL~
+ ~6~, ~00CWSWDI~ => ~USMW6SWS~
+ ~6~, ~00CWSWDJ~ => ~USMW6SWT~
+ ~6~, ~00CWSWDL~ => ~USMW6SWT~
+ ~6~, ~00CWSPEB~ => ~USMW6SPR~
+ ~6~, ~00CWSWDC~ => ~USMW6SWL~
+ ~6~, ~USCWSWL3~ => ~USMW6SWL~
+ ~6~, ~00CWSWDF~ => ~USMW6SWB~
+ ~6~, ~USCWNEOO~ => ~USMW6SWB~
+ ~6~, ~00CWAXEB~ => ~USMW6AXE~
+ ~6~, ~00CWAXEC~ => ~USMW6AXE~
+ ~6~, ~00CWBOWE~ => ~USMW6BOW~
+ ~6~, ~00CWBOWF~ => ~USMW6BOW~
+END
+
+// Original sources whose ITM flags allow them to drop.
+ACTION_DEFINE_ASSOCIATIVE_ARRAY i2t_martial_weapon_loot BEGIN
+ ~00AX2H01~ => 1
+ ~00AX1H01~ => 1
+ ~00AX1H05~ => 1
+ ~00AX1H77~ => 1
+ ~00AX1H03~ => 1
+ ~00BWHX02~ => 1
+ ~00SWDL02~ => 1
+END
+
+// Call after assigning final weapons. Preserve an originally droppable weapon
+// as an inventory item, and reuse its equipped slot for the replacement.
+DEFINE_PATCH_FUNCTION I2T_EQUIP_GENERIC_MARTIAL_WEAPONS
+ INT_VAR weapon_chapter = 6
+ STR_VAR weapon_profile = ~~
+BEGIN
+ PATCH_IF ~%weapon_profile%~ STRING_EQUAL ~~ BEGIN
+  SPRINT weapon_profile ~%weapon_chapter%~
+ END
+ READ_LONG 0x612 weapon_slots
+ READ_LONG 0x616 item_list
+ READ_LONG 0x61a item_count
+ PATCH_FOR_EACH slot IN 9 10 11 12 13 14 15 16 BEGIN
+  READ_SHORT (weapon_slots + 2 * slot) item_index
+  PATCH_IF item_index < item_count BEGIN
+   SET item_offset = item_list + 20 * item_index
+   READ_ASCII item_offset weapon (8) NULL
+   TO_UPPER weapon
+   PATCH_IF VARIABLE_IS_SET $i2t_martial_weapon_upgrades(~%weapon_profile%~ ~%weapon%~) BEGIN
+    SPRINT upgraded_weapon $i2t_martial_weapon_upgrades(~%weapon_profile%~ ~%weapon%~)
+    READ_LONG (item_offset + 16) item_flags
+    PATCH_IF VARIABLE_IS_SET $i2t_martial_weapon_loot(~%weapon%~) AND (item_flags BAND 8) = 0 BEGIN
+     SET free_slot = 25
+     SET free_index = 0
+     WHILE free_slot < 49 AND free_index != 65535 BEGIN
+      READ_SHORT (weapon_slots + 2 * free_slot) free_index
+      PATCH_IF free_index != 65535 BEGIN SET free_slot += 1 END
+     END
+     SET item_end = item_list + 20 * item_count
+     READ_LONG 0x61e effects_offset
+     PATCH_IF free_slot >= 49 OR weapon_slots + 104 > item_list OR item_end > effects_offset BEGIN
+      PATCH_FAIL ~Cannot preserve original weapon loot on %SOURCE_RES% (%weapon%).~
+     END
+     READ_ASCII item_offset original_item (20)
+     INSERT_BYTES item_end 20
+     WRITE_ASCIIE item_end ~%original_item%~ #20
+     WRITE_SHORT (weapon_slots + 2 * free_slot) item_count
+     SET item_count += 1
+     WRITE_LONG 0x61a item_count
+     WRITE_LONG 0x61e (effects_offset + 20)
+    END
+    WRITE_ASCIIE item_offset ~%upgraded_weapon%~ #8
+    WRITE_LONG (item_offset + 16) (item_flags BOR 8)
+   END
+  END
+ END
+END

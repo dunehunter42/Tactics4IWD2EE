@@ -31,8 +31,4 @@ INCLUDE ~Tactics4IWD2EE/components/encounters/ar6701/install.tpa~
 INCLUDE ~Tactics4IWD2EE/components/encounters/ar4100/rengar.tpa~
 INCLUDE ~Tactics4IWD2EE/components/encounters/ar6051/jeszrael.tpa~
 
-// An older installation of #10 may already own these exact changes.
-ACTION_IF NOT (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 10 OR
-               MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 10) BEGIN
- INCLUDE ~Tactics4IWD2EE/components/encounters/ar5303/install.tpa~
-END
+INCLUDE ~Tactics4IWD2EE/components/encounters/ar5303/install.tpa~

@@ -1,0 +1,21 @@
+DEFINE_PATCH_FUNCTION I2T_RAISE_WEAPON_FOCUS
+  INT_VAR feat_id = 0 rank_offset = 0
+BEGIN
+  READ_BYTE 0x8f fighter_level
+  SET minimum_rank = 2
+  PATCH_IF fighter_level >= 12 BEGIN
+    SET minimum_rank = 5
+  END ELSE PATCH_IF fighter_level >= 8 BEGIN
+    SET minimum_rank = 4
+  END ELSE PATCH_IF fighter_level >= 4 BEGIN
+    SET minimum_rank = 3
+  END
+  READ_BYTE rank_offset current_rank
+  PATCH_IF current_rank < minimum_rank BEGIN
+    WRITE_BYTE rank_offset minimum_rank
+  END
+  SET flag_group = feat_id / 32
+  SET flag_offset = 0x1c0 + (flag_group * 4)
+  SET flag_mask = 1 BLSL (feat_id - (flag_group * 32))
+  WRITE_LONG flag_offset (THIS BOR flag_mask)
+END

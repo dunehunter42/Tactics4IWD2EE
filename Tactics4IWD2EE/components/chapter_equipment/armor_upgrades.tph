@@ -1,0 +1,85 @@
+ACTION_DEFINE_ASSOCIATIVE_ARRAY i2t_martial_armor BEGIN
+ ~00CIARMA~ => ~USMALTA~
+ ~00CIARMB~ => ~USMALTB~
+ ~00CIARMC~ => ~USMACMC~
+ ~00CIARMD~ => ~USMAHPD~
+ ~00CHAN01~ => ~USMACM1~
+ ~00PLAT01~ => ~USMAHP1~
+ ~00HIDE06~ => ~USMAHD6~
+ ~USHIDE07~ => ~USMAHD7~
+ ~00LEAT04~ => ~USMASL4~
+ ~00LEAT07~ => ~USMASL7~
+ ~00LEAT95~ => ~USMALT9~
+ ~USCIHDA3~ => ~USMAHD3~
+END
+
+ACTION_DEFINE_ASSOCIATIVE_ARRAY i2t_martial_armor_loot BEGIN
+ ~00CHAN01~ => 1
+ ~00HIDE06~ => 1
+ ~00LEAT04~ => 1
+ ~00LEAT07~ => 1
+ ~00LEAT95~ => 1
+ ~00PLAT01~ => 1
+ ~USHIDE07~ => 1
+END
+
+DEFINE_PATCH_FUNCTION I2T_EQUIP_MARTIAL_ARMOR
+ STR_VAR encounter_armor = ~~
+BEGIN
+ READ_LONG 0x612 armor_slots
+ READ_LONG 0x616 armor_items
+ READ_LONG 0x61a armor_count
+ READ_SHORT (armor_slots + 2) armor_index
+ PATCH_IF armor_index < armor_count BEGIN
+  SET armor_item = armor_items + 20 * armor_index
+  READ_ASCII armor_item armor_source (8) NULL
+  TO_UPPER armor_source
+  SPRINT armor_target ~%encounter_armor%~
+  PATCH_IF (~%armor_target%~ STRING_EQUAL ~~) AND VARIABLE_IS_SET $i2t_martial_armor(~%armor_source%~) BEGIN
+   SPRINT armor_target $i2t_martial_armor(~%armor_source%~)
+  END
+  PATCH_IF NOT (~%armor_target%~ STRING_EQUAL ~~) AND NOT (~%armor_source%~ STRING_EQUAL_CASE ~%armor_target%~) BEGIN
+   READ_LONG (armor_item + 16) armor_flags
+   PATCH_IF VARIABLE_IS_SET $i2t_martial_armor_loot(~%armor_source%~) AND (armor_flags BAND 8) = 0 BEGIN
+    SET free_slot = 25
+    SET free_index = 0
+    WHILE free_slot < 49 AND free_index != 65535 BEGIN
+     READ_SHORT (armor_slots + 2 * free_slot) free_index
+     PATCH_IF free_index != 65535 BEGIN SET free_slot += 1 END
+    END
+    SET item_end = armor_items + 20 * armor_count
+    READ_LONG 0x61e effects_offset
+    PATCH_IF free_slot >= 49 OR armor_slots + 104 > armor_items OR item_end > effects_offset BEGIN
+     PATCH_FAIL ~Cannot preserve original armor loot on %SOURCE_RES% (%armor_source%).~
+    END
+    READ_ASCII armor_item original_armor (20)
+    INSERT_BYTES item_end 20
+    WRITE_ASCIIE item_end ~%original_armor%~ #20
+    WRITE_SHORT (armor_slots + 2 * free_slot) armor_count
+    WRITE_LONG 0x61a (armor_count + 1)
+    WRITE_LONG 0x61e (effects_offset + 20)
+   END
+   WRITE_ASCIIE armor_item ~%armor_target%~ #8
+   WRITE_LONG (armor_item + 16) (armor_flags BOR 8)
+  END
+ END
+END
+
+DEFINE_PATCH_FUNCTION I2T_REMOVE_ARMOR_PENALTIES BEGIN
+ WRITE_LONG 0x18 (THIS BAND 0xfffffffb)
+ READ_LONG 0x6a effects_offset
+ READ_SHORT 0x6e first_effect
+ READ_SHORT 0x70 effect_count
+ SET armor_type_count = 0
+ FOR (effect_index = 0; effect_index < effect_count; ++effect_index) BEGIN
+  SET effect = effects_offset + 48 * (first_effect + effect_index)
+  READ_SHORT effect opcode
+  READ_LONG (effect + 8) state
+  READ_ASCII (effect + 20) effect_res (8) NULL
+  PATCH_IF opcode = 288 AND state = 241 AND ~%effect_res%~ STRING_EQUAL_CASE ~USEQTYPE~ BEGIN
+   WRITE_LONG (effect + 4) 67
+   SET armor_type_count += 1
+  END
+ END
+ PATCH_IF armor_type_count != 1 BEGIN PATCH_FAIL ~Unexpected armor category effects on %SOURCE_RES%.~ END
+END

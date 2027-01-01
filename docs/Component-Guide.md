@@ -1,6 +1,6 @@
 # Tactics4IWD2EE Component Guide
 
-Components are numbered #0–#45 in the order they appear in the `v0.60-fix-categories` installation menu.
+WeiDU component IDs run from #0 to #46 in the `v0.61-sequential-components` installation order.
 
 ## IWD2EE fixes and improvements
 
@@ -53,6 +53,7 @@ Components are numbered #0–#45 in the order they appear in the `v0.60-fix-cate
 
 1. Adds Improved Initiative and saving throw feats to eligible enemies and raises elite martial enemies’ saves.
 2. Raises Combat Casting to rank 2 for qualifying enemy spellcasters, including certain boss and fighter/mage cases. Also adjusts affected casters’ Concentration, casting speed, and specialization feats.
+3. Fills in missing weapon focus and specialization ranks for generic martial enemies based on their equipped weapons and fighter level.
 
 ### #7 Enhanced creature abilities
 
@@ -64,118 +65,125 @@ Components are numbered #0–#45 in the order they appear in the `v0.60-fix-cate
 ### #8 Better equipment for martial enemies
 
 1. Grants elite martial enemies deflection AC and bonuses to all saves. These bonuses scale by chapter, from +0 to +5 on Normal and from +5 to +10 on Heart of Fury.
+2. Upgrades weapons for selected generic humanoid martial enemies by chapter. Heart of Fury weapons have two additional enhancement levels. Replacements preserve the original loot.
+3. Removes Dexterity caps, armor check penalties, and arcane spell failure from selected enemy armor. Original loot is preserved.
 
 ### #9 Improved Xuki
 
 1. Gives Xuki a separate Conjurer spellbook and combat script. His additional prepared spells include Grease, Web, Fireball, Shout, and Remove Magic.
 2. Gives Xuki two ranks of Spell Focus in Conjuration and adds Spell Penetration, Combat Casting, Subvocal Casting, and Iron Will.
 
-### #10 Improved Sherincal
+### #10 Improved Guthma
+
+1. Gives Guthma a suit of Hide Armor +1 in his Chapter 1 encounter.
+2. Raises Guthma's Constitution to 21 and gives him one rank each in Toughness and Damage Reduction.
+
+### #11 Improved Sherincal
 
 1. Sherincal aims her opening breath at the farthest visible enemy. Her combat script checks for Death Ward before casting Finger of Death and looks for valid targets for Hold Monster.
 
-### #11 Improved Limha
+### #12 Improved Limha
 
 1. Gives Limha a dedicated combat script that lets her recast Mirror Image after her opening buffs.
 
-### #12 Improved White Dragon encounter
+### #13 Improved White Dragon encounter
 
 1. Gives both white dragons an additional attack per round and improves their breath weapons, saves, and feats.
 2. Lets both white dragons use Pounce and Wing Buffet.
 3. The outdoor dragon retreats below half health. If it completes the retreat, it enters the cave at 60% health and wakes the resident dragon early.
 
-### #13 Improved Harshom encounter
+### #14 Improved Harshom encounter
 
 1. Gives Harshom an arcane version of Animal Growth that buffs nearby allied animals at the start of combat.
 2. Lets the Hosttower mages counterspell.
 
-### #14 Improved Malavon
+### #15 Improved Malavon
 
 1. Makes Malavon immune to damage during his neutral phase.
 2. Malavon’s Rage knocks targets back on a failed Reflex save, and Malavon’s Corrosive Fog casts faster.
 
-### #15 Improved Elder Brain encounter
+### #16 Improved Elder Brain encounter
 
 1. Gives the Elder Brain two tentacles that can grapple targets on hit and drain Intelligence from held victims.
 2. Replaces the duergar thralls around the Elder Brain with three mind golem guards.
 
-### #16 Improved Cedra and her companions
+### #17 Improved Cedra and her companions
 
 1. Raises Cedra’s marauder’s level and gives him a dedicated combat script.
 2. Raises the scout’s Hide and Move Silently skills and gives the scout a dedicated script.
 
-### #17 Improved Holy Avenger encounter
+### #18 Improved Holy Avenger encounter
 
 1. Opens the fight with a forced dispel and gives selected enemies better gear and feats.
 
-### #18 Improved Chahopek the Guardian
+### #19 Improved Chahopek the Guardian
 
 1. Gives Chahopek more attacks per round and improves his acid breath, saves, and feats.
 2. Lets Chahopek use Pounce and Wing Buffet.
 
-### #19 Improved Thorasskus encounter
+### #20 Improved Thorasskus encounter
 
 1. Adds another Marilith to Thorasskus’s encounter.
 2. Gives Thorasskus encounter-specific spell logic and changes how his snakes engage the party.
 
-### #20 Improved M'darfein
+### #21 Improved M'darfein
 
 1. Gives M’darfein a dedicated script that casts Time Stop and sets up Teleport Field before combat.
 
-### #21 Improved Saablic Tan
+### #22 Improved Saablic Tan
 
 1. Gives Saablic Tan a dedicated script that casts Time Stop.
 2. Lets his two sorcerers counterspell.
 
-### #22 Improved Yxbudur and Pfinik
+### #23 Improved Yxbudur and Pfinik
 
 1. Gives Yxbudur and Pfinik dedicated weapons and combat scripts.
-2. Adds red Fire Shield to Pfinik’s opening preparations and updates the two fiends’ combat abilities.
+2. Adds red Fire Shield to Pfinik and updates the two fiends’ combat abilities.
 
-### #23 Improved Ruinlord Argos Val
+### #24 Improved Ruinlord Argos Val
 
 1. Assigns Argos Val a dedicated cleric script so his spell choices and transition to melee can be tuned separately from ordinary Ruinlords.
 
-### #24 Improved Mayzom Col
+### #25 Improved Mayzom Col
 
 1. Gives Mayzom Col one prepared Heal and one prepared Unholy Word.
 2. His dedicated script prioritizes Heal when he is badly wounded.
 
-### #25 Improved Tyrannar Brutai Mar and the undead champions
+### #26 Improved Tyrannar Brutai Mar and the undead champions
 
 1. Gives Brutai Mar upgraded armor and feats and adjusts when he heals.
 2. Gives the undead champions separate combat setups.
 3. Adds the undead Saablic Tan to the encounter.
 
-### #26 Improved Pudu and Vyxein
+### #27 Improved Pudu and Vyxein
 
 1. Gives Pudu and Vyxein separate combat scripts and improves Pudu’s durability and armor.
 2. Adjusts the AR6603 monks’ opening positions, introduction, and peaceful departure.
 
-### #27 Improved Nalakora and the Thayvian Archmages
+### #28 Improved Nalakora and the Thayvian Archmages
 
 1. Lets the Thayvian Archmages counterspell.
 2. Improves Trsosl Malign’s stats and equipment.
 3. Revises the half-orc guards’ levels and feats.
 
-### #28 Improved Iyachtu Xvim encounter
+### #29 Improved Iyachtu Xvim encounter
 
 1. Revises Xvim’s caster levels, save DCs, weapon, and defenses.
 2. Gives Xvim new abilities, including Divine Blast and Divine Shield.
 3. Below 60% HP, Xvim teleports and summons four Slayer Knights.
 4. Changes Xvim’s minions to include Cornugons and Gelugons.
 
-### #29 Improved final battle
+### #30 Improved final battle
 
 1. Gives Isair and Madae dedicated spellcasting scripts and better feats.
 2. Improves their allies' combat behavior and better feats.
 
-### #30 Improved Battle Square
+### #31 Improved Battle Square
 
 1. Recalculates the Battle Square giants’ base HP by creature template and level.
 2. Gives eligible giants Knockdown, upgraded to Improved Knockdown at level 16 or higher.
 
-### #31 Improved minor encounters
+### #32 Improved minor encounters
 
 1. Gives ordinary Ruinlords their own cleric combat script so they can use level-appropriate divine buffs and spells.
 2. Gives the seven drow assassins in AR5300 a dedicated script that places their smoke ability before healing and attack decisions.
@@ -184,70 +192,70 @@ Components are numbered #0–#45 in the order they appear in the `v0.60-fix-cate
 
 ## AI enhancements
 
-### #32 Initialize AI enhancements component (required)
+### #33 Initialize AI enhancements component (required)
 
 1. Provides the shared coordinator that applies registered spell and potion preparations, tracks their cooldowns, and initializes supported monster abilities and sorcerer spell uses.
 
-### #33 Improved combat and spellcasting scripts
+### #34 Improved combat and spellcasting scripts
 
 1. Lets casters aim area spells at clusters of eligible party members. Spells such as Remove Magic check for active protections, and offensive targeting can exclude immune targets.
 2. Reorders selected caster scripts by spell priority and adds distance conditions for when enemies advance or retreat.
 
-### #34 Pre-buffing and combat buffing for enemy casters
+### #35 Pre-buffing and combat buffing for enemy casters
 
 1. Assigns tiered pre-battle and opening buffs to eligible enemy casters.
 2. Gives eligible arcane casters an on-hit Contingency that casts Improved Invisibility.
 
-### #35 Pre-buffing and healing with potions for martial enemies
+### #36 Pre-buffing and healing with potions for martial enemies
 
 1. Gives eligible martial enemies opening potions, such as Oil of Speed, and lets them use healing potions when wounded.
 
 ## Spell and ability revisions
 
-### #36 Revise save DCs for dispel spells and Steal Effects
+### #37 Revise save DCs for dispel spells and Steal Effects
 
 1. Sets the casting time of Dispel Magic, Remove Magic, and Mordenkainen’s Disjunction to 5.
 2. Dispel Magic and Remove Magic gain +1 save DC per five caster levels beyond level 5, up to +5 at level 30.
 3. The enemy-only instant version adds one-fifth of caster level to the DC, rounded down, with no cap.
 4. Steal Effects’ fixed save DC bonus drops from +5 to +2.
 
-### #37 Revise casting time and save DC for True Polymorph
+### #38 Revise casting time and save DC for True Polymorph
 
 1. Sets True Polymorph’s casting time to 5 and removes the spell’s extra Fortitude save DC modifier.
 
-### #38 Cap Lower Resistance's SR reduction
+### #39 Cap Lower Resistance's SR reduction
 
 1. Lower Resistance still scales with caster level, but can reduce spell resistance by at most 15 points.
 
-### #39 True Seeing ignores concealment
+### #40 True Seeing ignores concealment
 
 1. A character with True Seeing bypasses the miss chance caused by concealment.
 
-### #40 Enhance certain enemy only epic spells
+### #41 Enhance certain enemy only epic spells
 
 1. Doubles the damage of Xvimian Storm per round.
 2. Gives Animus Blizzard the same casting time and area radius as Animus Blast.
 
-### #41 Suspend Teleport Field during Time Stop
+### #42 Suspend Teleport Field during Time Stop
 
 1. Creatures inside Teleport Field stay in place during Time Stop. The field resumes teleporting them once the spell ends.
 
-### #42 Add ability to cancel metamagic
+### #43 Add ability to cancel metamagic
 
 1. Adds an ability that turns off active metamagic toggles without needing to cast a spell.
 
-### #43 Use PnP bonus stacking for buffs
+### #44 Use PnP bonus stacking for buffs
 
 1. Uses PnP-style bonus types for buffs. Bless, Aid, Emotion: Hope, and Righteous Wrath of the Faithful count as Morale. Chant, Prayer, and Recitation use a separate Luck type. True Strike, high-level Kai, Executioner’s Eyes, and the attack bonus from Moment of Prescience share the Insight type.
 
 ## Item tweaks
 
-### #44 BG2 style Celestial Fury
+### #45 BG2 style Celestial Fury
 
 1. BG2-style Celestial Fury forces a Fortitude save on hit or stuns the target for one round. The save DC is 21 for the standard weapon and 32 for the Heart of Fury version.
 
 ## Game tweaks
 
-### #45 Apply difficulty damage modifiers to allied summons
+### #46 Apply difficulty damage modifiers to allied summons
 
 1. Allied summons take the same incoming damage multiplier as party members. On Insane, they take double damage.

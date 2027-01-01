@@ -1,0 +1,5 @@
+// WeiDU IDs were reassigned in v0.61. The previous installer owns old backups.
+ACTION_IF FILE_EXISTS ~WeiDU.log~ AND
+          FILE_CONTAINS ~WeiDU.log~ ~^[^/].*[Ss][Ee][Tt][Uu][Pp]-[Tt][Aa][Cc][Tt][Ii][Cc][Ss]4[Ii][Ww][Dd]2[Ee][Ee]\.[Tt][Pp]2.*: v0\.\([0-5][0-9]\|60\)~ BEGIN
+ FAIL ~Uninstall the previous Tactics4IWD2EE version with its original installer before installing v0.61.~
+END

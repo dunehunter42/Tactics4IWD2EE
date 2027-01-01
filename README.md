@@ -26,6 +26,8 @@ Install **Initialize Tactics components** before installing tactical enhancement
 
 ## Updating and uninstalling
 
+**Updating from v0.60 or earlier.** Uninstall Tactics4IWD2EE using the old installer before copying v0.61 into your game directory. Component IDs have changed in v0.61. Reinstall your choices by component name.
+
 Back up your saves. Close the game, run the WeiDU installer, and use its reinstall or uninstall options. Do not manually delete files from `override` or the mod's `backup` directory.
 
 Creatures already generated in a save may retain their old stats, equipment, or script assignments. Test encounter changes from a save made before entering the affected area. Installing the mod does not rewrite existing saves.
@@ -34,4 +36,4 @@ Creatures already generated in a save may retain their old stats, equipment, or 
 
 Open an issue with your IWD2EE version, selected Tactics components, `WeiDU.log`, and steps to reproduce the problem. For installation errors, include `SETUP-TACTICS4IWD2EE.DEBUG`.
 
-Version: **v0.60-fix-categories**. This is an actively developed mod; component availability and compatibility depend on your installed IWD2EE resources.
+Version: **v0.61-sequential-components**. This is an actively developed mod; component availability and compatibility depend on your installed IWD2EE resources.

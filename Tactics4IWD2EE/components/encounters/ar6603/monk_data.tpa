@@ -58,7 +58,7 @@ ACTION_FOR_EACH i2xm18_cre IN ~I2X66M1~ ~I2X66M2~ ~I2X66M3~ ~I2X66M4~ BEGIN
  ACTION_IF FILE_EXISTS_IN_GAME ~%i2xm18_cre%.CRE~ BEGIN
 COPY_EXISTING ~%i2xm18_cre%.CRE~ ~override~
   WRITE_LONG 0x1c8 (THIS BOR 0x80)
-  PATCH_IF (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 2 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 2) BEGIN
+  PATCH_IF (MOD_IS_INSTALLED ~setup-Tactics4IWD2EE.tp2~ 7 OR MOD_IS_INSTALLED ~Tactics4IWD2EE/setup-Tactics4IWD2EE.tp2~ 7) BEGIN
   // Dread Aura's SPIN232 activation hook tests the persistent Cruel Dominion marker.
   // Ensure both permanent order markers exist, without duplicating inherited effects.
   READ_LONG 0x61e i2xm18_fx

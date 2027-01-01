@@ -3,3 +3,7 @@ INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
 
 // O082: components/creatures/install.tpa
 INCLUDE ~Tactics4IWD2EE/components/chapter_equipment/install.tpa~
+
+INCLUDE ~Tactics4IWD2EE/components/chapter_equipment/weapon_upgrades.tpa~
+
+INCLUDE ~Tactics4IWD2EE/components/chapter_equipment/armor_upgrades.tpa~
