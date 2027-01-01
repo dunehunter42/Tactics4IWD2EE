@@ -1,5 +1,6 @@
 // Standard weapon replacements for audited humanoid encounter loadouts.
 ACTION_DEFINE_ASSOCIATIVE_ARRAY i2t_martial_weapon_upgrades BEGIN
+ ~trsosl~, ~00BOWC98~ => ~USM5BOW~
  ~1~, ~00CWAXEB~ => ~USMW1AXE~
  ~1~, ~00CWBOWE~ => ~USMW1BOW~
  ~1~, ~00CWSWDA~ => ~USMW1SWL~
@@ -69,6 +70,7 @@ END
 
 // Original sources whose ITM flags allow them to drop.
 ACTION_DEFINE_ASSOCIATIVE_ARRAY i2t_martial_weapon_loot BEGIN
+ ~00BOWC98~ => 1
  ~00AX2H01~ => 1
  ~00AX1H01~ => 1
  ~00AX1H05~ => 1

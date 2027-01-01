@@ -298,7 +298,7 @@ REQUIRE_COMPONENT ~iwd2ee/iwd2ee.tp2~ ~5~ ~IWD2EE Creature Revisions is required
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
 INCLUDE ~Tactics4IWD2EE/components/encounters/ar6603/install.tpa~
 
-BEGIN ~Improved Nalakora and the Thayvian Archmages~
+BEGIN ~Improved Nalakora encounter~
 DESIGNATED 28
 GROUP ~Tactical Challenges~
 LABEL i2t_encounter_nalakora
@@ -503,3 +503,5 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~IEex_MiscFixes_Patch.lua~ ~IEex is requir
 INCLUDE ~Tactics4IWD2EE/components/menu_entries/selection.tpa~
 INCLUDE ~Tactics4IWD2EE/components/shared_install/functions.tpa~
 INCLUDE ~Tactics4IWD2EE/summon_difficulty/install.tpa~
+
+

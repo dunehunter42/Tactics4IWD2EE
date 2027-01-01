@@ -160,10 +160,10 @@ WeiDU component IDs run from #0 to #46 in the `v0.61-sequential-components` inst
 1. Gives Pudu and Vyxein separate combat scripts and improves Pudu’s durability and armor.
 2. Adjusts the AR6603 monks’ opening positions, introduction, and peaceful departure.
 
-### #28 Improved Nalakora and the Thayvian Archmages
+### #28 Improved Nalakora encounter
 
 1. Lets the Thayvian Archmages counterspell.
-2. Improves Trsosl Malign’s stats and equipment.
+2. Improves Trsosl Malign’s stats and equips him with a Composite Longbow +5.
 3. Revises the half-orc guards’ levels and feats.
 
 ### #29 Improved Iyachtu Xvim encounter

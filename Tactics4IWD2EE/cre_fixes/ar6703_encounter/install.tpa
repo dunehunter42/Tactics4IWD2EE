@@ -1,6 +1,12 @@
 // Tactics #2: AR6703 encounter data. Normal and HoF share these CREs.
 INCLUDE ~IWD2EE/components/iwd2ee_functions.tpa~
+INCLUDE ~Tactics4IWD2EE/components/chapter_equipment/weapon_upgrades.tph~
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~USM5BOW.ITM~ BEGIN
+ COPY_EXISTING ~00BOWC96.ITM~ ~override/USM5BOW.ITM~
+  WRITE_LONG 0x18 (THIS BAND 0xfffffffb)
+END
 COPY_EXISTING ~67TRMAL.CRE~ ~override~
+ LPF I2T_EQUIP_GENERIC_MARTIAL_WEAPONS STR_VAR weapon_profile=~trsosl~ END
  READ_LONG 0x612 i2t67_slots
  READ_LONG 0x616 i2t67_items
  READ_LONG 0x61a i2t67_count
